@@ -1,4 +1,4 @@
-## 1.0.5 (build 99) — Editing repeating events
+## 1.0.6 (build 99) — Editing repeating events
 
 - Fixed: editing one occurrence of a repeating event ("Save for This Event Only") could make it appear every day, next to the original. EventKit starts a new series when the repeat rule is rewritten on one occurrence; Weekdot now only touches the repeat when it was changed, and never on "this event only".
 - Fixed: when an edit becomes a copy (event from a read-only calendar, or moved between a Weekdot and an Apple calendar), a "this event only" copy no longer repeats, and only that occurrence of the original is removed or hidden.
