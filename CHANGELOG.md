@@ -1,3 +1,8 @@
+## 1.0.6 (build 100) — Review link, cleaner developer card
+
+- Settings › About Weekdot: new "Write a Review" link straight to the review sheet in the App Store (new text in all languages).
+- The "More Apps by the Developer" card (Settings and Apple Watch) no longer shows the lrvdlinden.app address; the card still opens the developer's site.
+
 ## 1.0.6 (build 99) — Editing repeating events
 
 - Fixed: editing one occurrence of a repeating event ("Save for This Event Only") could make it appear every day, next to the original. EventKit starts a new series when the repeat rule is rewritten on one occurrence; Weekdot now only touches the repeat when it was changed, and never on "this event only".

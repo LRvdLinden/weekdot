@@ -8,6 +8,8 @@ enum Weekdot {
     static let website = URL(string: "https://weekdot.com/")!
     static let privacyURL = URL(string: "https://weekdot.com/privacy/")!
     static let supportURL = URL(string: "https://weekdot.com/support/")!
+    /// Opens the review sheet of Weekdot in the App Store.
+    static let reviewURL = URL(string: "https://apps.apple.com/nl/app/id6826670273?action=write-review")!
     /// The developer's own site with all his apps.
     static let developerURL = URL(string: "https://lrvdlinden.app")!
 

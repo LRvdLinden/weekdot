@@ -264,6 +264,7 @@ struct SettingsView: View {
                     LabeledContent("Version", value: Weekdot.version)
                     Link(destination: Weekdot.website) { Label("Website", systemImage: "safari") }
                     Link(destination: Weekdot.supportURL) { Label("Help & Support", systemImage: "questionmark.circle") }
+                    Link(destination: Weekdot.reviewURL) { Label("Write a Review", systemImage: "star") }
                     Link(destination: Weekdot.privacyURL) { Label("Privacy", systemImage: "hand.raised") }
                 } header: {
                     Text("About Weekdot")

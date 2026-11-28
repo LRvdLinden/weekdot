@@ -74,7 +74,7 @@ struct LRLogo: View {
 }
 
 /// "More apps from the developer" card for the bottom of Settings (iPhone, iPad, Mac) and the
-/// watch app. Opens lrvdlinden.app. Texts come from the String Catalog, so every Weekdot language works.
+/// watch app. Opens the developer's site (the address itself is not shown). Texts come from the String Catalog, so every Weekdot language works.
 struct MoreAppsCard: View {
     #if os(watchOS)
     @ScaledMetric(relativeTo: .body) private var logoSize: CGFloat = 34
@@ -93,7 +93,6 @@ struct MoreAppsCard: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title) + Text(verbatim: ". ") + Text(subtitle))
-        .accessibilityHint(Text(verbatim: "lrvdlinden.app"))
         .accessibilityAddTraits(.isLink)
     }
 
@@ -111,18 +110,11 @@ struct MoreAppsCard: View {
                 .font(.caption2)
                 .foregroundStyle(LRBrand.muted)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack {
-                Text("Visit")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(LRBrand.onAccent)
-                    .padding(.horizontal, 12).padding(.vertical, 4)
-                    .background(LRBrand.accent, in: Capsule())
-                Spacer(minLength: 4)
-                Text(verbatim: "lrvdlinden.app")
-                    .font(.system(size: 10))
-                    .foregroundStyle(LRBrand.muted)
-                    .lineLimit(1)
-            }
+            Text("Visit")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(LRBrand.onAccent)
+                .padding(.horizontal, 12).padding(.vertical, 4)
+                .background(LRBrand.accent, in: Capsule())
         }
         .padding(10)
         .background(LRBrand.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -143,19 +135,12 @@ struct MoreAppsCard: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 8)
-            VStack(spacing: 4) {
-                Text("Visit")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(LRBrand.onAccent)
-                    .padding(.horizontal, 14).padding(.vertical, 6)
-                    .background(LRBrand.accent, in: Capsule())
-                    .fixedSize()
-                Text(verbatim: "lrvdlinden.app")
-                    .font(.caption2)
-                    .foregroundStyle(LRBrand.muted)
-                    .lineLimit(1)
-                    .fixedSize()
-            }
+            Text("Visit")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(LRBrand.onAccent)
+                .padding(.horizontal, 14).padding(.vertical, 6)
+                .background(LRBrand.accent, in: Capsule())
+                .fixedSize()
         }
         .padding(16)
         .background(LRBrand.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))

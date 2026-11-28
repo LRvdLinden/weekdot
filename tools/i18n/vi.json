@@ -653,7 +653,8 @@
   "Weekdot did not get permission to create meetings with %@. Try again and tick the box for creating meetings when you sign in.": "Weekdot chưa được cấp quyền tạo cuộc họp bằng %@. Hãy thử lại và đánh dấu ô tạo cuộc họp khi đăng nhập.",
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Chưa thể dùng tài khoản này cho cuộc họp Teams trong Weekdot. Hãy dùng tài khoản cơ quan hoặc trường học, hoặc thử lại sau.",
   "Legal attribution": "Ghi nguồn pháp lý",
-  "This event was changed elsewhere. Close it and open it again.": "Sự kiện này đã được thay đổi ở nơi khác. Hãy đóng rồi mở lại."
+  "This event was changed elsewhere. Close it and open it again.": "Sự kiện này đã được thay đổi ở nơi khác. Hãy đóng rồi mở lại.",
+  "Write a Review": "Viết đánh giá"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",
