@@ -1,3 +1,11 @@
+## 1.0.5 (build 99) — Editing repeating events
+
+- Fixed: editing one occurrence of a repeating event ("Save for This Event Only") could make it appear every day, next to the original. EventKit starts a new series when the repeat rule is rewritten on one occurrence; Weekdot now only touches the repeat when it was changed, and never on "this event only".
+- Fixed: when an edit becomes a copy (event from a read-only calendar, or moved between a Weekdot and an Apple calendar), a "this event only" copy no longer repeats, and only that occurrence of the original is removed or hidden.
+- Fixed: "every weekday" from Google/CalDAV (FREQ=DAILY;BYDAY=MO…FR) is read as weekly on those days instead of every day, so saving no longer turns it into a daily event.
+- Fixed: an Apple event that can't be found any more (changed elsewhere meanwhile) is no longer saved as a second copy; Weekdot asks to reopen it (new text in all languages). Occurrences are matched exactly, so an edit never lands on another occurrence of the series.
+- Changing the repeat of a repeating event applies to this and the following events, as in Apple Calendar.
+
 ## 1.0.5 (build 98) — iPhone Duo and WeatherKit attribution
 
 - iPhone Duo: Month & List puts the month next to the list on the open (inner) display, using the regular size class instead of a fixed width; the folded display stays stacked like any iPhone. The rest of Weekdot already sizes to the window (no UIScreen.main, no device checks, iPhone landscape supported, Split View allowed), so it follows folding, unfolding and Split View on its own.

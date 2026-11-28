@@ -211,15 +211,20 @@ final class CalendarStore: ObservableObject {
     }
 
     /// Finds the EKEvent (the right occurrence for repeating events) behind an Apple item.
+    /// Returns nil rather than another occurrence of the same series: editing the wrong occurrence (or the series'
+    /// first one) moved or duplicated repeating events.
     func ekEvent(for item: EventItem) -> EKEvent? {
         guard !item.isLocal, !item.isReminder, hasAccess else { return nil }
-        let from = item.start.addingTimeInterval(-1)
-        let to = max(item.end, item.start).addingTimeInterval(1)
+        let from = item.start.addingTimeInterval(-86_400)
+        let to = max(item.end, item.start).addingTimeInterval(86_400)
         let predicate = eventStore.predicateForEvents(withStart: from, end: to, calendars: nil)
-        if let match = eventStore.events(matching: predicate).first(where: {
-            ($0.eventIdentifier ?? $0.calendarItemIdentifier) == item.eventIdentifier && $0.startDate == item.start
-        }) { return match }
-        return eventStore.event(withIdentifier: item.eventIdentifier)
+        let same = eventStore.events(matching: predicate).filter {
+            $0.eventIdentifier == item.eventIdentifier || $0.calendarItemIdentifier == item.eventIdentifier
+        }
+        if let exact = same.first(where: { abs($0.startDate.timeIntervalSince(item.start)) < 1 }) { return exact }
+        if let only = same.first, same.count == 1, !only.hasRecurrenceRules { return only }
+        if let e = eventStore.event(withIdentifier: item.eventIdentifier), !e.hasRecurrenceRules { return e }
+        return nil
     }
 
     func calendar(withID id: String?) -> EKCalendar? {
@@ -299,6 +304,12 @@ final class CalendarStore: ObservableObject {
         let cal0 = synced.settings.calendar
         var data = input
         let targetLocal = LocalStore.isLocalID(calendarID) || !appleEnabled || calendar(withID: calendarID) == nil
+        // "This event only" on a repeating event: only this occurrence changes. When the edit ends up as a copy
+        // (other kind of calendar, or a read-only source), the copy must not repeat, or it shows up again on every
+        // day of the series next to the original ("every day, twice").
+        let onlyThisOccurrence = (existing?.isRecurring ?? false) && span == .thisEvent
+        let copies = existing.map { ex in ex.isLocal != targetLocal || (!ex.isLocal && !ex.canEdit) } ?? false
+        if copies && onlyThisOccurrence { data.recurrence = nil }
         if targetLocal {
             if data.isAllDay {
                 // Weekdot stores all-day events with an exclusive end (midnight after the last day)
@@ -332,9 +343,15 @@ final class CalendarStore: ObservableObject {
         var e: EKEvent
         if let ex = existing, !ex.isLocal, let found = ekEvent(for: ex), found.calendar.allowsContentModifications {
             e = found
+        } else if let ex = existing, !ex.isLocal, !ex.isReminder, ex.canEdit {
+            // The event could not be found (changed elsewhere meanwhile): don't make a second copy of it.
+            lastError = String(localized: "This event was changed elsewhere. Close it and open it again.")
+            invalidate()
+            return false
         } else {
             e = EKEvent(eventStore: eventStore)
         }
+        let originalRule = e.eventIdentifier == nil ? nil : RecurrenceSpec(rule: e.recurrenceRules?.first)
         e.calendar = cal
         e.title = data.title.trimmingCharacters(in: .whitespaces).isEmpty ? String(localized: "New Event") : data.title
         e.location = data.location.isEmpty ? nil : data.location
@@ -347,8 +364,13 @@ final class CalendarStore: ObservableObject {
         // that shifts when the user travels.
         if let id = data.timeZoneID, let tz = TimeZone(identifier: id) { e.timeZone = tz }
         e.availability = data.availability == "free" ? .free : .busy
-        for r in e.recurrenceRules ?? [] { e.removeRecurrenceRule(r) }
-        if let rule = data.recurrence { e.addRecurrenceRule(rule.ekRule(start: data.start, calendar: synced.settings.calendar)) }
+        // Only touch the repeat when it really changed: rewriting it on one occurrence ("this event only") makes
+        // EventKit start a new series there, and rules Weekdot can't show (e.g. "last Friday") would get lost.
+        let editsOccurrence = e.eventIdentifier != nil && e.hasRecurrenceRules && span == .thisEvent
+        if e.eventIdentifier == nil || (!editsOccurrence && data.recurrence != originalRule) {
+            for r in e.recurrenceRules ?? [] { e.removeRecurrenceRule(r) }
+            if let rule = data.recurrence { e.addRecurrenceRule(rule.ekRule(start: data.start, calendar: synced.settings.calendar)) }
+        }
         for a in e.alarms ?? [] { e.removeAlarm(a) }
         for m in data.alarms { e.addAlarm(EKAlarm(relativeOffset: TimeInterval(-m * 60))) }
         let style = EventStyle(emoji: data.emoji.isEmpty ? nil : data.emoji, colorHex: data.colorHex,
@@ -356,7 +378,7 @@ final class CalendarStore: ObservableObject {
         let wasNew = e.eventIdentifier == nil
         guard save(e, span: wasNew ? .thisEvent : span, style: style) else { return false }
         if let ex = existing, wasNew, !ex.isReminder {
-            if ex.isLocal { local.delete(ex, span: .futureEvents) }
+            if ex.isLocal { local.delete(ex, span: onlyThisOccurrence ? .thisEvent : .futureEvents) }
             else if !ex.canEdit { synced.hide(ex) }
         }
         return true

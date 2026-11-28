@@ -108553,6 +108553,209 @@
         }
       }
     },
+    "This event was changed elsewhere. Close it and open it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تغيير هذا الحدث في مكان آخر. أغلقه ثم افتحه مرة أخرى."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquest esdeveniment s'ha canviat en un altre lloc. Tanca'l i torna'l a obrir."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tato událost byla mezitím změněna jinde. Zavřete ji a otevřete znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne begivenhed er ændret et andet sted. Luk den, og åbn den igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Ereignis wurde inzwischen an anderer Stelle geändert. Schließe es und öffne es erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το συμβάν άλλαξε αλλού. Κλείσ' το και άνοιξέ το ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este evento se ha cambiado en otro lugar. Ciérralo y vuelve a abrirlo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tätä tapahtumaa on muutettu muualla. Sulje se ja avaa se uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet événement a été modifié ailleurs entre-temps. Ferme-le et rouvre-le."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האירוע הזה שונה במקום אחר. סגרו אותו ופתחו אותו שוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह इवेंट कहीं और बदल दिया गया है। इसे बंद करके फिर से खोलें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ovaj je događaj u međuvremenu promijenjen negdje drugdje. Zatvori ga i ponovno otvori."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezt az eseményt időközben máshol módosították. Zárd be, majd nyisd meg újra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acara ini telah diubah di tempat lain. Tutup lalu buka lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo evento è stato modificato altrove. Chiudilo e riaprilo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このイベントは別の場所で変更されました。閉じてからもう一度開いてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 이벤트가 다른 곳에서 변경되었습니다. 닫았다가 다시 여세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acara ini telah diubah di tempat lain. Tutup dan buka semula."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne hendelsen er endret et annet sted. Lukk den og åpne den på nytt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze activiteit is ondertussen ergens anders gewijzigd. Sluit hem en open hem opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To wydarzenie zostało zmienione w innym miejscu. Zamknij je i otwórz ponownie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este evento foi alterado em outro lugar. Feche e abra de novo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este evento foi alterado noutro sítio. Feche-o e abra-o novamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acest eveniment a fost modificat în altă parte. Închide-l și deschide-l din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это событие было изменено в другом месте. Закройте его и откройте снова."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Táto udalosť bola medzitým zmenená inde. Zatvorte ju a otvorte znova."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den här händelsen har ändrats någon annanstans. Stäng den och öppna den igen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กิจกรรมนี้ถูกเปลี่ยนจากที่อื่น ปิดแล้วเปิดใหม่อีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu etkinlik başka bir yerde değiştirildi. Kapatıp yeniden açın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цю подію змінено в іншому місці. Закрийте її та відкрийте знову."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sự kiện này đã được thay đổi ở nơi khác. Hãy đóng rồi mở lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此日程已在其他地方更改。请关闭后重新打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此行程已在其他地方更改。請關閉後重新打開。"
+          }
+        }
+      }
+    },
     "This feed is already copied by Weekdot. Remove its direct copy after adding it to Apple Calendar to avoid duplicate events.": {
       "extractionState": "manual",
       "localizations": {

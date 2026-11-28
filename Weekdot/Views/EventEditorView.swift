@@ -461,7 +461,10 @@ struct EventEditorView: View {
     // MARK: Saving
 
     private func trySave() {
-        if let item = request.item, item.isRecurring, !isReadOnlySource, draft != original || calendarID != originalCalendarID {
+        if let item = request.item, item.isRecurring, !isReadOnlySource, draft.recurrence != original.recurrence {
+            // a changed repeat applies to this and the following events (as in Apple Calendar)
+            save(span: .futureEvents)
+        } else if let item = request.item, item.isRecurring, !isReadOnlySource, draft != original || calendarID != originalCalendarID {
             askSpan = true
         } else {
             save(span: .thisEvent)

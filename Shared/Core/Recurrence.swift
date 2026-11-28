@@ -89,6 +89,10 @@ struct RecurrenceSpec: Codable, Hashable {
         }
         interval = max(1, r.interval)
         weekdays = (r.daysOfTheWeek ?? []).filter { $0.weekNumber == 0 }.map { $0.dayOfTheWeek.rawValue }
+        // Google and some CalDAV servers write "every weekday" as FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR. Weekdot keeps
+        // weekdays only for weekly rules, so read it as weekly on those days (otherwise it became every day).
+        if frequency == .daily, !weekdays.isEmpty, interval == 1 { frequency = .weekly }
+        if frequency != .weekly { weekdays = [] }
         monthlyMode = (r.frequency == .monthly && (r.daysOfTheWeek?.contains { $0.weekNumber != 0 } ?? false)) ? .nthWeekday : .dayOfMonth
         endDate = r.recurrenceEnd?.endDate
         let c = r.recurrenceEnd?.occurrenceCount ?? 0
