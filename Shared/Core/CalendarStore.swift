@@ -380,6 +380,7 @@ final class CalendarStore: ObservableObject {
         if let ex = existing, wasNew, !ex.isReminder {
             if ex.isLocal { local.delete(ex, span: onlyThisOccurrence ? .thisEvent : .futureEvents) }
             else if !ex.canEdit { synced.hide(ex) }
+            invalidate()   // the list was cached right after saving the copy, still with the original in it
         }
         return true
     }
