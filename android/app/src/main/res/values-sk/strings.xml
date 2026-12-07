@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Dnes</string>
+    <string name="widget_today_desc">Všetky dnešné udalosti.</string>
+    <string name="widget_upnext">Nasleduje</string>
+    <string name="widget_upnext_desc">Vaše ďalšie udalosti.</string>
+    <string name="widget_month">Mesiac</string>
+    <string name="widget_month_desc">Tento mesiac na prvý pohľad.</string>
+    <string name="widget_clock">Dátum a hodiny</string>
+    <string name="widget_clock_desc">Dnešný deň a dátum.</string>
+    <string name="channel_alerts">Upozornenia</string>
+    <string name="channel_alerts_desc">Upozornenia na udalosti s tlačidlom Pripojiť sa pre videohovory.</string>
+    <string name="channel_sync">Synchronizácia</string>
+    <string name="channel_updates">Aktualizácie</string>
+    <string name="channel_updates_desc">Keď bude nová verzia pripravená, dostanete upozornenie s odkazom na stiahnutie.</string>
+</resources>

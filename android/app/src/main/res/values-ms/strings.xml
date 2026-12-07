@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Hari Ini</string>
+    <string name="widget_today_desc">Semua acara hari ini.</string>
+    <string name="widget_upnext">Seterusnya</string>
+    <string name="widget_upnext_desc">Acara anda seterusnya.</string>
+    <string name="widget_month">Bulan</string>
+    <string name="widget_month_desc">Bulan ini sepintas lalu.</string>
+    <string name="widget_clock">Tarikh &amp; Jam</string>
+    <string name="widget_clock_desc">Hari dan tarikh hari ini.</string>
+    <string name="channel_alerts">Amaran</string>
+    <string name="channel_alerts_desc">Amaran untuk acara anda, dengan butang Sertai untuk panggilan video.</string>
+    <string name="channel_sync">Selaras</string>
+    <string name="channel_updates">Kemas Kini</string>
+    <string name="channel_updates_desc">Anda menerima pemberitahuan dengan pautan muat turun apabila versi baharu sedia.</string>
+</resources>

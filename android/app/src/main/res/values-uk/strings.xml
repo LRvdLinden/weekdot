@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Сьогодні</string>
+    <string name="widget_today_desc">Усі події на сьогодні.</string>
+    <string name="widget_upnext">Далі</string>
+    <string name="widget_upnext_desc">Ваші наступні події.</string>
+    <string name="widget_month">Місяць</string>
+    <string name="widget_month_desc">Цей місяць з першого погляду.</string>
+    <string name="widget_clock">Дата й годинник</string>
+    <string name="widget_clock_desc">Сьогоднішній день і дата.</string>
+    <string name="channel_alerts">Нагадування</string>
+    <string name="channel_alerts_desc">Нагадування про події з кнопкою «Приєднатися» для відеодзвінків.</string>
+    <string name="channel_sync">Синхронізація</string>
+    <string name="channel_updates">Оновлення</string>
+    <string name="channel_updates_desc">Ви отримаєте сповіщення з посиланням на завантаження, щойно нова версія буде готова.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Avui</string>
+    <string name="widget_today_desc">Tots els esdeveniments d’avui.</string>
+    <string name="widget_upnext">A continuació</string>
+    <string name="widget_upnext_desc">Els teus propers esdeveniments.</string>
+    <string name="widget_month">Mes</string>
+    <string name="widget_month_desc">Aquest mes d’un cop d’ull.</string>
+    <string name="widget_clock">Data i rellotge</string>
+    <string name="widget_clock_desc">El dia i la data d’avui.</string>
+    <string name="channel_alerts">Avisos</string>
+    <string name="channel_alerts_desc">Avisos dels teus esdeveniments, amb un botó Uneix-t\'hi per a videotrucades.</string>
+    <string name="channel_sync">Sincronització</string>
+    <string name="channel_updates">Actualitzacions</string>
+    <string name="channel_updates_desc">Rebràs una notificació amb un enllaç de baixada quan hi hagi una versió nova.</string>
+</resources>

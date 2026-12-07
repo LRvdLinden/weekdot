@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Vandaag</string>
+    <string name="widget_today_desc">Alle afspraken van vandaag.</string>
+    <string name="widget_upnext">Hierna</string>
+    <string name="widget_upnext_desc">Je volgende activiteiten.</string>
+    <string name="widget_month">Maand</string>
+    <string name="widget_month_desc">Deze maand in één oogopslag.</string>
+    <string name="widget_clock">Datum en klok</string>
+    <string name="widget_clock_desc">De dag en datum van vandaag.</string>
+    <string name="channel_alerts">Meldingen</string>
+    <string name="channel_alerts_desc">Meldingen voor je afspraken, met een Deelnemen-knop voor videogesprekken.</string>
+    <string name="channel_sync">Synchroniseer</string>
+    <string name="channel_updates">Updates</string>
+    <string name="channel_updates_desc">Je krijgt een melding met een downloadlink zodra er een nieuwe versie klaarstaat.</string>
+</resources>

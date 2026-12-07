@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">اليوم</string>
+    <string name="widget_today_desc">كل أحداث اليوم.</string>
+    <string name="widget_upnext">التالي</string>
+    <string name="widget_upnext_desc">أحداثك القادمة.</string>
+    <string name="widget_month">شهر</string>
+    <string name="widget_month_desc">هذا الشهر بنظرة سريعة.</string>
+    <string name="widget_clock">التاريخ والساعة</string>
+    <string name="widget_clock_desc">يوم وتاريخ اليوم.</string>
+    <string name="channel_alerts">التنبيهات</string>
+    <string name="channel_alerts_desc">تنبيهات لأحداثك، مع زر انضمام لمكالمات الفيديو.</string>
+    <string name="channel_sync">مزامنة</string>
+    <string name="channel_updates">التحديثات</string>
+    <string name="channel_updates_desc">ستصلك إشعار برابط تنزيل عندما يصبح إصدار جديد جاهزًا.</string>
+</resources>

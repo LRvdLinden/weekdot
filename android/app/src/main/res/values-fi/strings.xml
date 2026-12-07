@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Tänään</string>
+    <string name="widget_today_desc">Kaikki tämän päivän tapahtumat.</string>
+    <string name="widget_upnext">Seuraavaksi</string>
+    <string name="widget_upnext_desc">Seuraavat tapahtumasi.</string>
+    <string name="widget_month">Kuukausi</string>
+    <string name="widget_month_desc">Tämä kuukausi yhdellä silmäyksellä.</string>
+    <string name="widget_clock">Päivä ja kello</string>
+    <string name="widget_clock_desc">Tämän päivän viikonpäivä ja päivämäärä.</string>
+    <string name="channel_alerts">Muistutukset</string>
+    <string name="channel_alerts_desc">Muistutukset tapahtumistasi ja Liity-painike videopuheluihin.</string>
+    <string name="channel_sync">Synkronoi</string>
+    <string name="channel_updates">Päivitykset</string>
+    <string name="channel_updates_desc">Saat ilmoituksen latauslinkillä, kun uusi versio on valmis.</string>
+</resources>

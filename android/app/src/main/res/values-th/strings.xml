@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">วันนี้</string>
+    <string name="widget_today_desc">กิจกรรมทั้งหมดของวันนี้</string>
+    <string name="widget_upnext">ถัดไป</string>
+    <string name="widget_upnext_desc">เหตุการณ์ถัดไปของคุณ</string>
+    <string name="widget_month">เดือน</string>
+    <string name="widget_month_desc">ภาพรวมเดือนนี้</string>
+    <string name="widget_clock">วันที่และนาฬิกา</string>
+    <string name="widget_clock_desc">วันและวันที่ของวันนี้</string>
+    <string name="channel_alerts">การเตือน</string>
+    <string name="channel_alerts_desc">การแจ้งเตือนกิจกรรมของคุณ พร้อมปุ่มเข้าร่วมสำหรับวิดีโอคอล</string>
+    <string name="channel_sync">ซิงค์</string>
+    <string name="channel_updates">อัปเดต</string>
+    <string name="channel_updates_desc">คุณจะได้รับการแจ้งเตือนพร้อมลิงก์ดาวน์โหลดเมื่อเวอร์ชันใหม่พร้อม</string>
+</resources>

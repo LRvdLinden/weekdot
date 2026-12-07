@@ -14,17 +14,17 @@
     "all_day": "весь день"
   },
   "errors": {
-    "out_of_range": "Weekdot отправил только ближайшие дни (__days__). Обновите Weekdot на iPhone, iPad или Mac, чтобы смотреть дальше.",
+    "out_of_range": "Weekdot отправил только ближайшие дни (__days__). Обновите Weekdot на телефоне, iPad, Mac или Android, чтобы смотреть дальше.",
     "bad_schedule": "Weekdot отправил данные, которые не удалось прочитать.",
-    "not_linked": "Weekdot ещё не подключён. Откройте в Weekdot на iPhone, iPad или Mac Настройки › Homey.",
-    "update_weekdot": "Обновите Weekdot на iPhone, iPad или Mac до версии 1.0.7 или новее, чтобы добавлять события из Homey.",
+    "not_linked": "Weekdot ещё не подключён. Откройте в Weekdot на телефоне, iPad, Mac или Android Настройки › Homey.",
+    "update_weekdot": "Обновите Weekdot на телефоне, iPad, Mac или Android до версии 1.0.7 или новее, чтобы добавлять события из Homey.",
     "no_calendar": "Выберите календарь.",
     "no_title": "Введите название.",
     "read_only": "В __calendar__ нельзя добавлять события.",
     "bad_date": "Не удалось прочитать дату «__value__». Используйте сегодня, завтра, +3, 24-12-2026 или 2026-12-24.",
     "bad_time": "Не удалось прочитать время «__value__». Используйте, например, 18:30, 6:30 pm или сейчас.",
-    "outbox_full": "Уже __max__ событий ждут Weekdot. Откройте Weekdot на iPhone, iPad или Mac, чтобы добавить их.",
-    "expired": "Ни один iPhone, iPad или Mac с Weekdot не забрал событие за 2 дня.",
+    "outbox_full": "Уже __max__ событий ждут Weekdot. Откройте Weekdot на телефоне, iPad, Mac или Android, чтобы добавить их.",
+    "expired": "Ни один iPhone, iPad, Mac или Android с Weekdot не забрал событие за 2 дня.",
     "not_added": "Weekdot не удалось добавить событие."
   },
   "settings": {
@@ -35,9 +35,9 @@
     "updated": "Последнее обновление",
     "events": "События (до __date__)",
     "calendars": "Календари",
-    "stale": "Weekdot давно не присылал обновлений. Откройте Weekdot на iPhone.",
+    "stale": "Weekdot давно не присылал обновлений. Откройте Weekdot на телефоне.",
     "howto": "Как подключить",
-    "step1": "Установите Weekdot на iPhone, iPad или Mac.",
+    "step1": "Установите Weekdot на телефоне, iPad, Mac или Android.",
     "step2": "В Weekdot откройте Настройки › Homey и войдите в аккаунт Homey.",
     "step3": "Выберите этот Homey. Weekdot отправит события на 1, 2 или 3 месяца вперёд — как вы выберете в Weekdot.",
     "privacy": "События хранятся только на этом Homey.",
@@ -51,7 +51,7 @@
     "today": "Сегодня",
     "tomorrow": "Завтра",
     "nothing": "Ничего не запланировано",
-    "not_linked": "Откройте Weekdot на iPhone и подключите Homey в Настройки › Homey.",
+    "not_linked": "Откройте Weekdot на телефоне и подключите Homey в Настройки › Homey.",
     "all_day": "Весь день",
     "now": "Сейчас",
     "busy_until": "Занят до __time__",
@@ -71,7 +71,7 @@
     "dir": "ltr",
     "video_call": "Видеозвонок",
     "no_call": "Нет предстоящих видеозвонков",
-    "no_call_hint": "Weekdot 1.0.4 или новее на iPhone отправляет сюда звонки Meet, Teams, FaceTime и Zoom.",
+    "no_call_hint": "Weekdot 1.0.4 или новее на телефоне отправляет сюда звонки Meet, Teams, FaceTime и Zoom.",
     "this_week": "Эта неделя",
     "this_month": "Этот месяц",
     "nothing_week": "До конца недели ничего не запланировано",
@@ -84,7 +84,7 @@
   "more_apps": {
     "section": "Обзор",
     "title": "Другие приложения разработчика",
-    "subtitle": "Приложения для iPhone, iPad, Apple TV и Homey",
+    "subtitle": "Приложения для iPhone, iPad, Apple TV, Android и Homey",
     "action": "Открыть",
     "aria": "Другие приложения разработчика на lrvdlinden.app"
   }

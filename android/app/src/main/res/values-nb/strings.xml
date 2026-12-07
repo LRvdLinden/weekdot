@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">I dag</string>
+    <string name="widget_today_desc">Alle dagens hendelser.</string>
+    <string name="widget_upnext">Neste</string>
+    <string name="widget_upnext_desc">Dine neste hendelser.</string>
+    <string name="widget_month">Måned</string>
+    <string name="widget_month_desc">Denne måneden på et øyeblikk.</string>
+    <string name="widget_clock">Dato og klokke</string>
+    <string name="widget_clock_desc">Dagens ukedag og dato.</string>
+    <string name="channel_alerts">Varsler</string>
+    <string name="channel_alerts_desc">Varsler for avtalene dine, med en Bli med-knapp for videosamtaler.</string>
+    <string name="channel_sync">Synkroniser</string>
+    <string name="channel_updates">Oppdateringer</string>
+    <string name="channel_updates_desc">Du får et varsel med nedlastingslenke når en ny versjon er klar.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Hôm nay</string>
+    <string name="widget_today_desc">Tất cả sự kiện hôm nay.</string>
+    <string name="widget_upnext">Tiếp theo</string>
+    <string name="widget_upnext_desc">Các sự kiện tiếp theo của bạn.</string>
+    <string name="widget_month">Tháng</string>
+    <string name="widget_month_desc">Tổng quan tháng này.</string>
+    <string name="widget_clock">Ngày và đồng hồ</string>
+    <string name="widget_clock_desc">Thứ và ngày hôm nay.</string>
+    <string name="channel_alerts">Thông báo</string>
+    <string name="channel_alerts_desc">Cảnh báo cho sự kiện của bạn, kèm nút Tham gia cho cuộc gọi video.</string>
+    <string name="channel_sync">Đồng bộ</string>
+    <string name="channel_updates">Bản cập nhật</string>
+    <string name="channel_updates_desc">Bạn sẽ nhận thông báo kèm liên kết tải về khi có phiên bản mới.</string>
+</resources>

@@ -14,17 +14,17 @@
     "all_day": "hele dagen"
   },
   "errors": {
-    "out_of_range": "Weekdot har bare sendt de neste __days__ dagene. Oppdater Weekdot på iPhone, iPad eller Mac for å se lenger frem.",
+    "out_of_range": "Weekdot har bare sendt de neste __days__ dagene. Oppdater Weekdot på telefonen, iPad, Mac eller Android for å se lenger frem.",
     "bad_schedule": "Weekdot sendte data som ikke kunne leses.",
-    "not_linked": "Weekdot er ikke koblet til ennå. Åpne Innstillinger › Homey i Weekdot på iPhone, iPad eller Mac.",
-    "update_weekdot": "Oppdater Weekdot på iPhone, iPad eller Mac til versjon 1.0.7 eller nyere for å legge til avtaler fra Homey.",
+    "not_linked": "Weekdot er ikke koblet til ennå. Åpne Innstillinger › Homey i Weekdot på telefonen, iPad, Mac eller Android.",
+    "update_weekdot": "Oppdater Weekdot på telefonen, iPad, Mac eller Android til versjon 1.0.7 eller nyere for å legge til avtaler fra Homey.",
     "no_calendar": "Velg en kalender.",
     "no_title": "Skriv inn en tittel.",
     "read_only": "Det kan ikke legges til avtaler i __calendar__.",
     "bad_date": "Datoen «__value__» kunne ikke leses. Bruk i dag, i morgen, +3, 24-12-2026 eller 2026-12-24.",
     "bad_time": "Klokkeslettet «__value__» kunne ikke leses. Bruk f.eks. 18:30, 6:30 pm eller nå.",
-    "outbox_full": "Det venter allerede __max__ avtaler på Weekdot. Åpne Weekdot på iPhone, iPad eller Mac for å legge dem til.",
-    "expired": "Ingen iPhone, iPad eller Mac med Weekdot hentet avtalen innen 2 dager.",
+    "outbox_full": "Det venter allerede __max__ avtaler på Weekdot. Åpne Weekdot på telefonen, iPad, Mac eller Android for å legge dem til.",
+    "expired": "Ingen iPhone, iPad, Mac eller Android med Weekdot hentet avtalen innen 2 dager.",
     "not_added": "Weekdot kunne ikke legge til avtalen."
   },
   "settings": {
@@ -35,9 +35,9 @@
     "updated": "Sist oppdatert",
     "events": "Avtaler (til og med __date__)",
     "calendars": "Kalendere",
-    "stale": "Weekdot har ikke sendt en oppdatering på en stund. Åpne Weekdot på iPhone.",
+    "stale": "Weekdot har ikke sendt en oppdatering på en stund. Åpne Weekdot på telefonen.",
     "howto": "Slik kobler du",
-    "step1": "Installer Weekdot på iPhone, iPad eller Mac.",
+    "step1": "Installer Weekdot på telefonen, iPad, Mac eller Android.",
     "step2": "Åpne Innstillinger › Homey i Weekdot og logg inn med Homey-kontoen din.",
     "step3": "Velg denne Homey. Weekdot sender da avtalene for de neste 1, 2 eller 3 månedene, slik du velger i Weekdot.",
     "privacy": "Avtalene dine lagres bare på denne Homey.",
@@ -51,7 +51,7 @@
     "today": "I dag",
     "tomorrow": "I morgen",
     "nothing": "Ingenting planlagt",
-    "not_linked": "Åpne Weekdot på iPhone og koble til Homey under Innstillinger › Homey.",
+    "not_linked": "Åpne Weekdot på telefonen og koble til Homey under Innstillinger › Homey.",
     "all_day": "Hele dagen",
     "now": "Nå",
     "busy_until": "Opptatt til __time__",
@@ -71,7 +71,7 @@
     "dir": "ltr",
     "video_call": "Videosamtale",
     "no_call": "Ingen kommende videosamtaler",
-    "no_call_hint": "Weekdot 1.0.4 eller nyere på iPhone sender Meet-, Teams-, FaceTime- og Zoom-samtaler hit.",
+    "no_call_hint": "Weekdot 1.0.4 eller nyere på telefonen sender Meet-, Teams-, FaceTime- og Zoom-samtaler hit.",
     "this_week": "Denne uken",
     "this_month": "Denne måneden",
     "nothing_week": "Ingenting planlagt resten av uken",
@@ -84,7 +84,7 @@
   "more_apps": {
     "section": "Oppdag",
     "title": "Flere apper fra utvikleren",
-    "subtitle": "Apper for iPhone, iPad, Apple TV og Homey",
+    "subtitle": "Apper for iPhone, iPad, Apple TV, Android og Homey",
     "action": "Vis",
     "aria": "Flere apper fra utvikleren på lrvdlinden.app"
   }

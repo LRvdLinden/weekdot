@@ -311,7 +311,7 @@ CHANGELOG["1.0.1"] = {l: CHANGELOG["1.0.1"][l] + _WIDGETS_NOTE[l] for l in L}
 # ---- Homey App Publish audit (1.0.1): 10 strong search tags per language ----
 def _trim_tags(lang, tags):
     routine = {"en": "routine", "nl": "routine"}.get(lang, tags[-2])
-    keep = tags[:5] + ["iphone"] + [t for t in tags if "google" in t or "구글" in t or "جوجل" in t][:1] + ["outlook", routine, tags[-1]]
+    keep = tags[:5] + ["iphone", "android"] + [t for t in tags if "google" in t or "구글" in t or "جوجل" in t][:1] + ["outlook", routine, tags[-1]]
     out = []
     for t in keep:
         if t not in out:
@@ -599,3 +599,45 @@ CHANGELOG["1.0.9"] = T(
   "Widżety: wybierz do trzech kalendarzy na widżet, data jest teraz widoczna także po Dzisiaj i Jutro, okres pokazuje rok, a Minimiesiąc ma ‹ › do innych miesięcy (dotknij nazwy miesiąca, aby wrócić).",
   "위젯: 위젯마다 캘린더를 최대 3개까지 선택하고, 오늘과 내일 뒤에도 날짜가 표시되며, 기간에 연도가 표시되고, 미니 달력에서 ‹ ›로 다른 달로 이동할 수 있습니다(달 이름을 탭하면 돌아옴).",
   "الأدوات: اختر حتى ثلاثة تقاويم لكل أداة، ويظهر التاريخ الآن بعد اليوم وغدًا أيضًا، وتعرض الفترة السنة، وفي الشهر المصغّر ‹ › للانتقال إلى أشهر أخرى (اضغط اسم الشهر للعودة).")
+
+# ---- 1.1.0: Weekdot is also on Android: the texts name Android next to iPhone, iPad and Mac ----
+_ANDROID = {
+ "en": [("iPhone, iPad or Mac", "iPhone, iPad, Mac or Android device"), ("on your iPhone", "on your phone"), ("Apple TV and", "Apple TV, Android and")],
+ "nl": [("iPhone, iPad of Mac", "iPhone, iPad, Mac of Android-toestel"), ("op je iPhone", "op je telefoon"), ("Apple TV en", "Apple TV, Android en")],
+ "de": [("iPhone, iPad oder Mac", "iPhone, iPad, Mac oder Android-Gerät"), ("auf deinem iPhone", "auf deinem Handy"), ("auf dem iPhone", "auf dem Handy"), ("Apple TV und", "Apple TV, Android und")],
+ "fr": [("iPhone, iPad ou Mac", "iPhone, iPad, Mac ou appareil Android"), ("sur votre iPhone", "sur votre téléphone"), ("sur l'iPhone", "sur le téléphone"), ("Apple TV et", "Apple TV, Android et")],
+ "it": [("iPhone, iPad o Mac", "iPhone, iPad, Mac o Android"), ("sul tuo iPhone", "sul tuo telefono"), ("sull'iPhone", "sul telefono"), ("Apple TV e", "Apple TV, Android e")],
+ "sv": [("iPhone, iPad eller Mac", "iPhone, iPad, Mac eller Android"), ("på din iPhone", "på din telefon"), ("på iPhone", "på telefonen"), ("Apple TV och", "Apple TV, Android och")],
+ "no": [("iPhone, iPad eller Mac", "iPhone, iPad, Mac eller Android"), ("på iPhone", "på telefonen"), ("Apple TV og", "Apple TV, Android og")],
+ "es": [("iPhone, iPad o Mac", "iPhone, iPad, Mac o Android"), ("en tu iPhone", "en tu teléfono"), ("en el iPhone", "en el teléfono"), ("Apple TV y", "Apple TV, Android y")],
+ "da": [("iPhone, iPad eller Mac", "iPhone, iPad, Mac eller Android"), ("på din iPhone", "på din telefon"), ("på iPhone", "på telefonen"), ("Apple TV og", "Apple TV, Android og")],
+ "ru": [("iPhone, iPad или Mac", "iPhone, iPad, Mac или Android"), ("на iPhone", "на телефоне"), ("Apple TV и", "Apple TV, Android и")],
+ "pl": [("iPhonie, iPadzie lub Macu", "iPhonie, iPadzie, Macu lub Androidzie"), ("iPhone'a, iPada lub Maca", "iPhone'a, iPada, Maca lub Androida"), ("iPhone, iPad ani Mac", "iPhone, iPad, Mac ani Android"), ("Apple TV i", "Apple TV, Androida i"), ("na iPhonie", "na telefonie")],
+ "ko": [("iPhone, iPad 또는 Mac", "iPhone, iPad, Mac 또는 Android"), ("iPhone에서", "휴대폰에서"), ("iPhone의", "휴대폰의"), ("Apple TV 및", "Apple TV, Android 및")],
+ "ar": [("iPhone أو iPad أو Mac", "iPhone أو iPad أو Mac أو Android"), ("iPhone وiPad وMac", "iPhone وiPad وMac وAndroid"), ("على iPhone", "على هاتفك"), ("وApple TV وHomey", "وApple TV وAndroid وHomey")],
+}
+def _android(lang, text):
+    for a, b in _ANDROID[lang]:
+        text = text.replace(a, b)
+    return text
+for _table in (S, R):
+    for _k, _v in _table.items():
+        if isinstance(_v, dict) and set(_v) == set(L):
+            _table[_k] = {l: _android(l, _v[l]) if isinstance(_v[l], str) else _v[l] for l in L}
+README = {l: _android(l, README[l]) for l in L}
+
+CHANGELOG["1.1.0"] = T(
+  "Weekdot is now also available for Android. The settings page, messages and widgets now mention Android too, next to iPhone, iPad and Mac.",
+  "Weekdot is nu ook beschikbaar voor Android. De instellingenpagina, meldingen en widgets noemen nu ook Android, naast iPhone, iPad en Mac.",
+  "Weekdot gibt es jetzt auch für Android. Einstellungsseite, Meldungen und Widgets nennen jetzt auch Android, neben iPhone, iPad und Mac.",
+  "Weekdot est maintenant aussi disponible sur Android. La page de réglages, les messages et les widgets mentionnent aussi Android, à côté de l'iPhone, de l'iPad et du Mac.",
+  "Weekdot è ora disponibile anche per Android. La pagina delle impostazioni, i messaggi e i widget ora citano anche Android, oltre a iPhone, iPad e Mac.",
+  "Weekdot finns nu även för Android. Inställningssidan, meddelanden och widgetar nämner nu även Android, bredvid iPhone, iPad och Mac.",
+  "Weekdot finnes nå også for Android. Innstillingssiden, meldinger og widgeter nevner nå også Android, ved siden av iPhone, iPad og Mac.",
+  "Weekdot ya está disponible también para Android. La página de ajustes, los mensajes y los widgets ahora mencionan también Android, junto a iPhone, iPad y Mac.",
+  "Weekdot findes nu også til Android. Indstillingssiden, beskeder og widgets nævner nu også Android ved siden af iPhone, iPad og Mac.",
+  "Weekdot теперь доступен и для Android. Страница настроек, сообщения и виджеты теперь упоминают Android наряду с iPhone, iPad и Mac.",
+  "Weekdot jest teraz dostępny także na Androida. Strona ustawień, komunikaty i widżety wymieniają teraz również Androida obok iPhone'a, iPada i Maca.",
+  "이제 Android용 Weekdot도 있습니다. 설정 페이지, 메시지, 위젯에 iPhone, iPad, Mac과 함께 Android도 표시됩니다.",
+  "أصبح Weekdot متاحًا الآن على Android أيضًا. تذكر صفحة الإعدادات والرسائل والأدوات الآن Android إلى جانب iPhone وiPad وMac.")
+README["en"] = README["en"].replace("Mac or Android device, where", "Mac or Android, where")

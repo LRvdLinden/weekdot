@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Bugün</string>
+    <string name="widget_today_desc">Bugünün tüm etkinlikleri.</string>
+    <string name="widget_upnext">Sıradaki</string>
+    <string name="widget_upnext_desc">Sıradaki etkinlikleriniz.</string>
+    <string name="widget_month">Ay</string>
+    <string name="widget_month_desc">Bu ay bir bakışta.</string>
+    <string name="widget_clock">Tarih ve Saat</string>
+    <string name="widget_clock_desc">Bugünün günü ve tarihi.</string>
+    <string name="channel_alerts">Uyarılar</string>
+    <string name="channel_alerts_desc">Görüntülü aramalar için Katıl düğmesiyle etkinlik uyarıları.</string>
+    <string name="channel_sync">Eşzamanla</string>
+    <string name="channel_updates">Güncellemeler</string>
+    <string name="channel_updates_desc">Yeni sürüm hazır olduğunda indirme bağlantılı bir bildirim alırsınız.</string>
+</resources>

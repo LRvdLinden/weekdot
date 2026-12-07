@@ -14,17 +14,17 @@
     "all_day": "heldag"
   },
   "errors": {
-    "out_of_range": "Weekdot har bara skickat de kommande __days__ dagarna. Uppdatera Weekdot på din iPhone, iPad eller Mac för att se längre fram.",
+    "out_of_range": "Weekdot har bara skickat de kommande __days__ dagarna. Uppdatera Weekdot på din telefon, iPad, Mac eller Android för att se längre fram.",
     "bad_schedule": "Weekdot skickade data som inte kunde läsas.",
-    "not_linked": "Weekdot är inte kopplat än. Öppna Inställningar › Homey i Weekdot på din iPhone, iPad eller Mac.",
-    "update_weekdot": "Uppdatera Weekdot på din iPhone, iPad eller Mac till version 1.0.7 eller senare för att lägga till händelser från Homey.",
+    "not_linked": "Weekdot är inte kopplat än. Öppna Inställningar › Homey i Weekdot på din telefon, iPad, Mac eller Android.",
+    "update_weekdot": "Uppdatera Weekdot på din telefon, iPad, Mac eller Android till version 1.0.7 eller senare för att lägga till händelser från Homey.",
     "no_calendar": "Välj en kalender.",
     "no_title": "Ange en titel.",
     "read_only": "Det går inte att lägga till händelser i __calendar__.",
     "bad_date": "Datumet ”__value__” kunde inte läsas. Använd idag, imorgon, +3, 24-12-2026 eller 2026-12-24.",
     "bad_time": "Tiden ”__value__” kunde inte läsas. Använd t.ex. 18:30, 6:30 pm eller nu.",
-    "outbox_full": "Det väntar redan __max__ händelser på Weekdot. Öppna Weekdot på din iPhone, iPad eller Mac för att lägga till dem.",
-    "expired": "Ingen iPhone, iPad eller Mac med Weekdot hämtade händelsen inom 2 dagar.",
+    "outbox_full": "Det väntar redan __max__ händelser på Weekdot. Öppna Weekdot på din telefon, iPad, Mac eller Android för att lägga till dem.",
+    "expired": "Ingen iPhone, iPad, Mac eller Android med Weekdot hämtade händelsen inom 2 dagar.",
     "not_added": "Weekdot kunde inte lägga till händelsen."
   },
   "settings": {
@@ -35,9 +35,9 @@
     "updated": "Senast uppdaterad",
     "events": "Händelser (till och med __date__)",
     "calendars": "Kalendrar",
-    "stale": "Weekdot har inte skickat någon uppdatering på ett tag. Öppna Weekdot på din iPhone.",
+    "stale": "Weekdot har inte skickat någon uppdatering på ett tag. Öppna Weekdot på din telefon.",
     "howto": "Så länkar du",
-    "step1": "Installera Weekdot på din iPhone, iPad eller Mac.",
+    "step1": "Installera Weekdot på din telefon, iPad, Mac eller Android.",
     "step2": "Öppna Inställningar › Homey i Weekdot och logga in med ditt Homey-konto.",
     "step3": "Välj den här Homey. Weekdot skickar sedan dina händelser för de kommande 1, 2 eller 3 månaderna, som du väljer i Weekdot.",
     "privacy": "Dina händelser sparas bara på den här Homey.",
@@ -51,7 +51,7 @@
     "today": "Idag",
     "tomorrow": "Imorgon",
     "nothing": "Inget planerat",
-    "not_linked": "Öppna Weekdot på iPhone och länka Homey under Inställningar › Homey.",
+    "not_linked": "Öppna Weekdot på telefonen och länka Homey under Inställningar › Homey.",
     "all_day": "Heldag",
     "now": "Nu",
     "busy_until": "Upptagen till __time__",
@@ -71,7 +71,7 @@
     "dir": "ltr",
     "video_call": "Videosamtal",
     "no_call": "Inga kommande videosamtal",
-    "no_call_hint": "Weekdot 1.0.4 eller senare på din iPhone skickar Meet-, Teams-, FaceTime- och Zoom-samtal hit.",
+    "no_call_hint": "Weekdot 1.0.4 eller senare på din telefon skickar Meet-, Teams-, FaceTime- och Zoom-samtal hit.",
     "this_week": "Den här veckan",
     "this_month": "Den här månaden",
     "nothing_week": "Inget planerat resten av veckan",
@@ -84,7 +84,7 @@
   "more_apps": {
     "section": "Upptäck",
     "title": "Fler appar från utvecklaren",
-    "subtitle": "Appar för iPhone, iPad, Apple TV och Homey",
+    "subtitle": "Appar för iPhone, iPad, Apple TV, Android och Homey",
     "action": "Visa",
     "aria": "Fler appar från utvecklaren på lrvdlinden.app"
   }

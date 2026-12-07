@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">היום</string>
+    <string name="widget_today_desc">כל האירועים של היום.</string>
+    <string name="widget_upnext">הבא בתור</string>
+    <string name="widget_upnext_desc">האירועים הבאים שלך.</string>
+    <string name="widget_month">חודש</string>
+    <string name="widget_month_desc">החודש הזה במבט חטוף.</string>
+    <string name="widget_clock">תאריך ושעון</string>
+    <string name="widget_clock_desc">היום והתאריך של היום.</string>
+    <string name="channel_alerts">התראות</string>
+    <string name="channel_alerts_desc">התראות לאירועים שלך, עם כפתור הצטרפות לשיחות וידאו.</string>
+    <string name="channel_sync">סנכרון</string>
+    <string name="channel_updates">עדכונים</string>
+    <string name="channel_updates_desc">תקבל התראה עם קישור להורדה כשגרסה חדשה מוכנה.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Ma</string>
+    <string name="widget_today_desc">Az összes mai esemény.</string>
+    <string name="widget_upnext">Következő</string>
+    <string name="widget_upnext_desc">A következő eseményei.</string>
+    <string name="widget_month">Hónap</string>
+    <string name="widget_month_desc">Ez a hónap egy pillantással.</string>
+    <string name="widget_clock">Dátum és óra</string>
+    <string name="widget_clock_desc">A mai nap és dátum.</string>
+    <string name="channel_alerts">Riasztások</string>
+    <string name="channel_alerts_desc">Értesítések az eseményeidről, Csatlakozás gombbal a videohívásokhoz.</string>
+    <string name="channel_sync">Szinkronizálás</string>
+    <string name="channel_updates">Frissítések</string>
+    <string name="channel_updates_desc">Értesítést kapsz letöltési linkkel, amint új verzió érhető el.</string>
+</resources>

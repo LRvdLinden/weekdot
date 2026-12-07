@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">今天</string>
+    <string name="widget_today_desc">今天的所有日程。</string>
+    <string name="widget_upnext">即将开始</string>
+    <string name="widget_upnext_desc">你接下来的日程。</string>
+    <string name="widget_month">月</string>
+    <string name="widget_month_desc">本月一览。</string>
+    <string name="widget_clock">日期和时钟</string>
+    <string name="widget_clock_desc">今天的星期和日期。</string>
+    <string name="channel_alerts">提醒</string>
+    <string name="channel_alerts_desc">日程提醒，视频通话附带“加入”按钮。</string>
+    <string name="channel_sync">同步</string>
+    <string name="channel_updates">更新</string>
+    <string name="channel_updates_desc">新版本就绪时，你会收到带下载链接的通知。</string>
+</resources>
