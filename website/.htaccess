@@ -32,5 +32,20 @@ ExpiresByType application/javascript "access plus 1 day"
 ExpiresByType image/png "access plus 7 days"
 ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
+# Android APK: right type, always downloaded (never opened as text)
+AddType application/vnd.android.package-archive .apk
+AddType application/json .json
+<FilesMatch "\.apk$">
+  <IfModule mod_headers.c>
+    Header set Content-Disposition "attachment; filename=weekdot.apk"
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+<FilesMatch "^android\.json$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+    Header set Access-Control-Allow-Origin "*"
+  </IfModule>
+</FilesMatch>
 ErrorDocument 404 /
 # END weekdot
