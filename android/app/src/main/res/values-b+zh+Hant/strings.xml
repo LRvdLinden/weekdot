@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">今天</string>
+    <string name="widget_today_desc">今天的所有行程。</string>
+    <string name="widget_upnext">即將到來</string>
+    <string name="widget_upnext_desc">你接下來的行程。</string>
+    <string name="widget_month">月</string>
+    <string name="widget_month_desc">本月一覽。</string>
+    <string name="widget_clock">日期和時鐘</string>
+    <string name="widget_clock_desc">今天的星期和日期。</string>
+    <string name="channel_alerts">提示</string>
+    <string name="channel_alerts_desc">行程提醒，視訊通話附有「加入」按鈕。</string>
+    <string name="channel_sync">同步</string>
+    <string name="channel_updates">更新</string>
+    <string name="channel_updates_desc">新版本就緒時，你會收到附下載連結的通知。</string>
+</resources>

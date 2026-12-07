@@ -133,5 +133,20 @@
     "pl": "Widżety: wybierz do trzech kalendarzy na widżet, data jest teraz widoczna także po Dzisiaj i Jutro, okres pokazuje rok, a Minimiesiąc ma ‹ › do innych miesięcy (dotknij nazwy miesiąca, aby wrócić).",
     "ko": "위젯: 위젯마다 캘린더를 최대 3개까지 선택하고, 오늘과 내일 뒤에도 날짜가 표시되며, 기간에 연도가 표시되고, 미니 달력에서 ‹ ›로 다른 달로 이동할 수 있습니다(달 이름을 탭하면 돌아옴).",
     "ar": "الأدوات: اختر حتى ثلاثة تقاويم لكل أداة، ويظهر التاريخ الآن بعد اليوم وغدًا أيضًا، وتعرض الفترة السنة، وفي الشهر المصغّر ‹ › للانتقال إلى أشهر أخرى (اضغط اسم الشهر للعودة)."
+  },
+  "1.1.0": {
+    "en": "Weekdot is now also available for Android. The settings page, messages and widgets now mention Android too, next to iPhone, iPad and Mac.",
+    "nl": "Weekdot is nu ook beschikbaar voor Android. De instellingenpagina, meldingen en widgets noemen nu ook Android, naast iPhone, iPad en Mac.",
+    "de": "Weekdot gibt es jetzt auch für Android. Einstellungsseite, Meldungen und Widgets nennen jetzt auch Android, neben iPhone, iPad und Mac.",
+    "fr": "Weekdot est maintenant aussi disponible sur Android. La page de réglages, les messages et les widgets mentionnent aussi Android, à côté de l'iPhone, de l'iPad et du Mac.",
+    "it": "Weekdot è ora disponibile anche per Android. La pagina delle impostazioni, i messaggi e i widget ora citano anche Android, oltre a iPhone, iPad e Mac.",
+    "sv": "Weekdot finns nu även för Android. Inställningssidan, meddelanden och widgetar nämner nu även Android, bredvid iPhone, iPad och Mac.",
+    "no": "Weekdot finnes nå også for Android. Innstillingssiden, meldinger og widgeter nevner nå også Android, ved siden av iPhone, iPad og Mac.",
+    "es": "Weekdot ya está disponible también para Android. La página de ajustes, los mensajes y los widgets ahora mencionan también Android, junto a iPhone, iPad y Mac.",
+    "da": "Weekdot findes nu også til Android. Indstillingssiden, beskeder og widgets nævner nu også Android ved siden af iPhone, iPad og Mac.",
+    "ru": "Weekdot теперь доступен и для Android. Страница настроек, сообщения и виджеты теперь упоминают Android наряду с iPhone, iPad и Mac.",
+    "pl": "Weekdot jest teraz dostępny także na Androida. Strona ustawień, komunikaty i widżety wymieniają teraz również Androida obok iPhone'a, iPada i Maca.",
+    "ko": "이제 Android용 Weekdot도 있습니다. 설정 페이지, 메시지, 위젯에 iPhone, iPad, Mac과 함께 Android도 표시됩니다.",
+    "ar": "أصبح Weekdot متاحًا الآن على Android أيضًا. تذكر صفحة الإعدادات والرسائل والأدوات الآن Android إلى جانب iPhone وiPad وMac."
   }
 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Danas</string>
+    <string name="widget_today_desc">Svi današnji događaji.</string>
+    <string name="widget_upnext">Sljedeće</string>
+    <string name="widget_upnext_desc">Vaši sljedeći događaji.</string>
+    <string name="widget_month">Mjesec</string>
+    <string name="widget_month_desc">Ovaj mjesec na prvi pogled.</string>
+    <string name="widget_clock">Datum i sat</string>
+    <string name="widget_clock_desc">Današnji dan i datum.</string>
+    <string name="channel_alerts">Upozorenja</string>
+    <string name="channel_alerts_desc">Podsjetnici za vaše događaje, s gumbom Pridruži se za videopozive.</string>
+    <string name="channel_sync">Sinkronizacija</string>
+    <string name="channel_updates">Ažuriranja</string>
+    <string name="channel_updates_desc">Dobit ćete obavijest s poveznicom za preuzimanje kad nova verzija bude spremna.</string>
+</resources>

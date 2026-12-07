@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">오늘</string>
+    <string name="widget_today_desc">오늘의 모든 이벤트.</string>
+    <string name="widget_upnext">다음 일정</string>
+    <string name="widget_upnext_desc">다음 이벤트.</string>
+    <string name="widget_month">월</string>
+    <string name="widget_month_desc">이번 달을 한눈에.</string>
+    <string name="widget_clock">날짜 및 시계</string>
+    <string name="widget_clock_desc">오늘의 요일과 날짜</string>
+    <string name="channel_alerts">알림</string>
+    <string name="channel_alerts_desc">화상 통화용 참여 버튼이 있는 이벤트 알림.</string>
+    <string name="channel_sync">동기화</string>
+    <string name="channel_updates">업데이트</string>
+    <string name="channel_updates_desc">새 버전이 준비되면 다운로드 링크가 포함된 알림을 받습니다.</string>
+</resources>

@@ -14,17 +14,17 @@
     "all_day": "ganztägig"
   },
   "errors": {
-    "out_of_range": "Weekdot hat nur die nächsten __days__ Tage gesendet. Aktualisiere Weekdot auf deinem iPhone, iPad oder Mac, um weiter vorauszuschauen.",
+    "out_of_range": "Weekdot hat nur die nächsten __days__ Tage gesendet. Aktualisiere Weekdot auf deinem Handy, iPad, Mac oder Android-Gerät, um weiter vorauszuschauen.",
     "bad_schedule": "Weekdot hat Daten gesendet, die nicht gelesen werden konnten.",
-    "not_linked": "Weekdot ist noch nicht verbunden. Öffne in Weekdot auf deinem iPhone, iPad oder Mac Einstellungen › Homey.",
-    "update_weekdot": "Aktualisiere Weekdot auf deinem iPhone, iPad oder Mac auf Version 1.0.7 oder neuer, um Termine aus Homey einzutragen.",
+    "not_linked": "Weekdot ist noch nicht verbunden. Öffne in Weekdot auf deinem Handy, iPad, Mac oder Android-Gerät Einstellungen › Homey.",
+    "update_weekdot": "Aktualisiere Weekdot auf deinem Handy, iPad, Mac oder Android-Gerät auf Version 1.0.7 oder neuer, um Termine aus Homey einzutragen.",
     "no_calendar": "Wähle einen Kalender.",
     "no_title": "Gib einen Titel ein.",
     "read_only": "In __calendar__ können keine Termine eingetragen werden.",
     "bad_date": "Das Datum „__value__“ konnte nicht gelesen werden. Verwende heute, morgen, +3, 24-12-2026 oder 2026-12-24.",
     "bad_time": "Die Uhrzeit „__value__“ konnte nicht gelesen werden. Verwende z. B. 18:30, 6:30 pm oder jetzt.",
-    "outbox_full": "Es warten bereits __max__ Termine auf Weekdot. Öffne Weekdot auf deinem iPhone, iPad oder Mac, um sie einzutragen.",
-    "expired": "Kein iPhone, iPad oder Mac mit Weekdot hat den Termin innerhalb von 2 Tagen abgeholt.",
+    "outbox_full": "Es warten bereits __max__ Termine auf Weekdot. Öffne Weekdot auf deinem Handy, iPad, Mac oder Android-Gerät, um sie einzutragen.",
+    "expired": "Kein iPhone, iPad, Mac oder Android-Gerät mit Weekdot hat den Termin innerhalb von 2 Tagen abgeholt.",
     "not_added": "Weekdot konnte den Termin nicht eintragen."
   },
   "settings": {
@@ -35,9 +35,9 @@
     "updated": "Letzte Aktualisierung",
     "events": "Termine (bis __date__)",
     "calendars": "Kalender",
-    "stale": "Weekdot hat länger kein Update gesendet. Öffne Weekdot auf deinem iPhone zum Aktualisieren.",
+    "stale": "Weekdot hat länger kein Update gesendet. Öffne Weekdot auf deinem Handy zum Aktualisieren.",
     "howto": "So verbindest du",
-    "step1": "Installiere Weekdot auf deinem iPhone, iPad oder Mac.",
+    "step1": "Installiere Weekdot auf deinem Handy, iPad, Mac oder Android-Gerät.",
     "step2": "Öffne in Weekdot Einstellungen › Homey und melde dich mit deinem Homey-Konto an.",
     "step3": "Wähle diesen Homey. Weekdot sendet dann deine Termine der nächsten 1, 2 oder 3 Monate – je nach Wahl in Weekdot.",
     "privacy": "Deine Termine werden nur auf diesem Homey gespeichert.",
@@ -51,7 +51,7 @@
     "today": "Heute",
     "tomorrow": "Morgen",
     "nothing": "Nichts geplant",
-    "not_linked": "Öffne Weekdot auf dem iPhone und verbinde Homey unter Einstellungen › Homey.",
+    "not_linked": "Öffne Weekdot auf dem Handy und verbinde Homey unter Einstellungen › Homey.",
     "all_day": "Ganztägig",
     "now": "Jetzt",
     "busy_until": "Belegt bis __time__",
@@ -71,7 +71,7 @@
     "dir": "ltr",
     "video_call": "Videoanruf",
     "no_call": "Keine anstehenden Videoanrufe",
-    "no_call_hint": "Weekdot 1.0.4 oder neuer auf dem iPhone sendet Meet-, Teams-, FaceTime- und Zoom-Anrufe hierher.",
+    "no_call_hint": "Weekdot 1.0.4 oder neuer auf dem Handy sendet Meet-, Teams-, FaceTime- und Zoom-Anrufe hierher.",
     "this_week": "Diese Woche",
     "this_month": "Dieser Monat",
     "nothing_week": "Für den Rest der Woche nichts geplant",
@@ -84,7 +84,7 @@
   "more_apps": {
     "section": "Entdecken",
     "title": "Weitere Apps des Entwicklers",
-    "subtitle": "Apps für iPhone, iPad, Apple TV und Homey",
+    "subtitle": "Apps für iPhone, iPad, Apple TV, Android und Homey",
     "action": "Ansehen",
     "aria": "Weitere Apps des Entwicklers auf lrvdlinden.app"
   }

@@ -14,17 +14,17 @@
     "all_day": "hele dag"
   },
   "errors": {
-    "out_of_range": "Weekdot heeft alleen de komende __days__ dagen gestuurd. Werk Weekdot bij op je iPhone, iPad of Mac om verder vooruit te kijken.",
+    "out_of_range": "Weekdot heeft alleen de komende __days__ dagen gestuurd. Werk Weekdot bij op je telefoon, iPad, Mac of Android-toestel om verder vooruit te kijken.",
     "bad_schedule": "Weekdot stuurde gegevens die niet gelezen konden worden.",
-    "not_linked": "Weekdot is nog niet gekoppeld. Open in Weekdot op je iPhone, iPad of Mac Instellingen › Homey.",
-    "update_weekdot": "Werk Weekdot op je iPhone, iPad of Mac bij naar versie 1.0.7 of nieuwer om afspraken vanuit Homey toe te voegen.",
+    "not_linked": "Weekdot is nog niet gekoppeld. Open in Weekdot op je telefoon, iPad, Mac of Android-toestel Instellingen › Homey.",
+    "update_weekdot": "Werk Weekdot op je telefoon, iPad, Mac of Android-toestel bij naar versie 1.0.7 of nieuwer om afspraken vanuit Homey toe te voegen.",
     "no_calendar": "Kies een agenda.",
     "no_title": "Vul een titel in.",
     "read_only": "In __calendar__ kunnen geen afspraken worden gezet.",
     "bad_date": "De datum \"__value__\" kon niet worden gelezen. Gebruik vandaag, morgen, +3, 24-12-2026 of 2026-12-24.",
     "bad_time": "De tijd \"__value__\" kon niet worden gelezen. Gebruik bijvoorbeeld 18:30, 6:30 pm of nu.",
-    "outbox_full": "Er wachten al __max__ afspraken op Weekdot. Open Weekdot op je iPhone, iPad of Mac om ze toe te voegen.",
-    "expired": "Geen iPhone, iPad of Mac met Weekdot heeft de afspraak binnen 2 dagen opgehaald.",
+    "outbox_full": "Er wachten al __max__ afspraken op Weekdot. Open Weekdot op je telefoon, iPad, Mac of Android-toestel om ze toe te voegen.",
+    "expired": "Geen iPhone, iPad, Mac of Android-toestel met Weekdot heeft de afspraak binnen 2 dagen opgehaald.",
     "not_added": "Weekdot kon de afspraak niet toevoegen."
   },
   "settings": {
@@ -35,9 +35,9 @@
     "updated": "Laatste update",
     "events": "Afspraken (t/m __date__)",
     "calendars": "Agenda's",
-    "stale": "Weekdot heeft al een tijd geen update gestuurd. Open Weekdot op je iPhone om bij te werken.",
+    "stale": "Weekdot heeft al een tijd geen update gestuurd. Open Weekdot op je telefoon om bij te werken.",
     "howto": "Zo koppel je",
-    "step1": "Installeer Weekdot op je iPhone, iPad of Mac.",
+    "step1": "Installeer Weekdot op je telefoon, iPad, Mac of Android-toestel.",
     "step2": "Open in Weekdot Instellingen › Homey en log in met je Homey-account.",
     "step3": "Kies deze Homey. Weekdot stuurt dan je afspraken van de komende 1, 2 of 3 maanden, zoals je in Weekdot kiest.",
     "privacy": "Je afspraken worden alleen op deze Homey bewaard.",
@@ -51,7 +51,7 @@
     "today": "Vandaag",
     "tomorrow": "Morgen",
     "nothing": "Niets gepland",
-    "not_linked": "Open Weekdot op je iPhone en koppel je Homey bij Instellingen › Homey.",
+    "not_linked": "Open Weekdot op je telefoon en koppel je Homey bij Instellingen › Homey.",
     "all_day": "Hele dag",
     "now": "Nu",
     "busy_until": "Bezet tot __time__",
@@ -71,7 +71,7 @@
     "dir": "ltr",
     "video_call": "Videogesprek",
     "no_call": "Geen komende videogesprekken",
-    "no_call_hint": "Weekdot 1.0.4 of nieuwer op je iPhone stuurt Meet-, Teams-, FaceTime- en Zoom-gesprekken hierheen.",
+    "no_call_hint": "Weekdot 1.0.4 of nieuwer op je telefoon stuurt Meet-, Teams-, FaceTime- en Zoom-gesprekken hierheen.",
     "this_week": "Deze week",
     "this_month": "Deze maand",
     "nothing_week": "Niets meer gepland deze week",
@@ -84,7 +84,7 @@
   "more_apps": {
     "section": "Ontdekken",
     "title": "Meer apps van de ontwikkelaar",
-    "subtitle": "Apps voor iPhone, iPad, Apple TV en Homey",
+    "subtitle": "Apps voor iPhone, iPad, Apple TV, Android en Homey",
     "action": "Bekijk",
     "aria": "Meer apps van de ontwikkelaar op lrvdlinden.app"
   }

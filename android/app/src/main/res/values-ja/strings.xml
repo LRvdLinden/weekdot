@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">今日</string>
+    <string name="widget_today_desc">今日のすべての予定。</string>
+    <string name="widget_upnext">次の予定</string>
+    <string name="widget_upnext_desc">次のイベント。</string>
+    <string name="widget_month">月</string>
+    <string name="widget_month_desc">今月をひと目で。</string>
+    <string name="widget_clock">日付と時計</string>
+    <string name="widget_clock_desc">今日の曜日と日付</string>
+    <string name="channel_alerts">通知</string>
+    <string name="channel_alerts_desc">イベントの通知。ビデオ通話には参加ボタン付き。</string>
+    <string name="channel_sync">同期</string>
+    <string name="channel_updates">アップデート</string>
+    <string name="channel_updates_desc">新しいバージョンの準備ができると、ダウンロードリンク付きの通知が届きます。</string>
+</resources>

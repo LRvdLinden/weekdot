@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Hoy</string>
+    <string name="widget_today_desc">Todos los eventos de hoy.</string>
+    <string name="widget_upnext">A continuación</string>
+    <string name="widget_upnext_desc">Tus próximos eventos.</string>
+    <string name="widget_month">Mes</string>
+    <string name="widget_month_desc">Este mes de un vistazo.</string>
+    <string name="widget_clock">Fecha y reloj</string>
+    <string name="widget_clock_desc">El día y la fecha de hoy.</string>
+    <string name="channel_alerts">Avisos</string>
+    <string name="channel_alerts_desc">Avisos para tus eventos, con un botón Unirse para videollamadas.</string>
+    <string name="channel_sync">Sincronizar</string>
+    <string name="channel_updates">Actualizaciones</string>
+    <string name="channel_updates_desc">Recibirás una notificación con un enlace de descarga cuando haya una nueva versión.</string>
+</resources>

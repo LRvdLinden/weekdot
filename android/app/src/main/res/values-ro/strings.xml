@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Azi</string>
+    <string name="widget_today_desc">Toate evenimentele de azi.</string>
+    <string name="widget_upnext">Urmează</string>
+    <string name="widget_upnext_desc">Următoarele dvs. evenimente.</string>
+    <string name="widget_month">Lună</string>
+    <string name="widget_month_desc">Luna aceasta dintr-o privire.</string>
+    <string name="widget_clock">Dată și ceas</string>
+    <string name="widget_clock_desc">Ziua și data de azi.</string>
+    <string name="channel_alerts">Alerte</string>
+    <string name="channel_alerts_desc">Alerte pentru evenimentele tale, cu un buton Alătură-te pentru apeluri video.</string>
+    <string name="channel_sync">Sincronizare</string>
+    <string name="channel_updates">Actualizări</string>
+    <string name="channel_updates_desc">Primești o notificare cu link de descărcare când o versiune nouă e gata.</string>
+</resources>

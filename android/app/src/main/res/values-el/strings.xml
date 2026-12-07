@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekdot</string>
+    <string name="widget_today">Σήμερα</string>
+    <string name="widget_today_desc">Όλα τα σημερινά συμβάντα.</string>
+    <string name="widget_upnext">Επόμενα</string>
+    <string name="widget_upnext_desc">Τα επόμενα συμβάντα σας.</string>
+    <string name="widget_month">Μήνας</string>
+    <string name="widget_month_desc">Αυτός ο μήνας με μια ματιά.</string>
+    <string name="widget_clock">Ημερομηνία και ρολόι</string>
+    <string name="widget_clock_desc">Η σημερινή ημέρα και ημερομηνία.</string>
+    <string name="channel_alerts">Ειδοποιήσεις</string>
+    <string name="channel_alerts_desc">Ειδοποιήσεις για τα συμβάντα σας, με κουμπί Συμμετοχή για βιντεοκλήσεις.</string>
+    <string name="channel_sync">Συγχρονισμός</string>
+    <string name="channel_updates">Ενημερώσεις</string>
+    <string name="channel_updates_desc">Θα λάβετε ειδοποίηση με σύνδεσμο λήψης μόλις είναι έτοιμη μια νέα έκδοση.</string>
+</resources>

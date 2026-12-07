@@ -14,17 +14,17 @@
     "all_day": "하루 종일"
   },
   "errors": {
-    "out_of_range": "Weekdot이 앞으로 __days__일만 보냈습니다. 더 먼 일정을 보려면 iPhone, iPad 또는 Mac에서 Weekdot을 업데이트하세요.",
+    "out_of_range": "Weekdot이 앞으로 __days__일만 보냈습니다. 더 먼 일정을 보려면 iPhone, iPad, Mac 또는 Android에서 Weekdot을 업데이트하세요.",
     "bad_schedule": "Weekdot에서 읽을 수 없는 데이터를 보냈습니다.",
-    "not_linked": "Weekdot가 아직 연결되지 않았습니다. iPhone, iPad 또는 Mac의 Weekdot에서 설정 › Homey를 여세요.",
-    "update_weekdot": "Homey에서 일정을 추가하려면 iPhone, iPad 또는 Mac의 Weekdot를 1.0.7 이상으로 업데이트하세요.",
+    "not_linked": "Weekdot가 아직 연결되지 않았습니다. iPhone, iPad, Mac 또는 Android의 Weekdot에서 설정 › Homey를 여세요.",
+    "update_weekdot": "Homey에서 일정을 추가하려면 iPhone, iPad, Mac 또는 Android의 Weekdot를 1.0.7 이상으로 업데이트하세요.",
     "no_calendar": "캘린더를 선택하세요.",
     "no_title": "제목을 입력하세요.",
     "read_only": "__calendar__에는 일정을 추가할 수 없습니다.",
     "bad_date": "날짜 \"__value__\"을(를) 읽을 수 없습니다. 오늘, 내일, +3, 24-12-2026 또는 2026-12-24를 사용하세요.",
     "bad_time": "시간 \"__value__\"을(를) 읽을 수 없습니다. 예: 18:30, 6:30 pm 또는 지금.",
-    "outbox_full": "Weekdot를 기다리는 일정이 이미 __max__개 있습니다. iPhone, iPad 또는 Mac에서 Weekdot를 열어 추가하세요.",
-    "expired": "Weekdot가 설치된 iPhone, iPad 또는 Mac이 2일 안에 일정을 가져가지 않았습니다.",
+    "outbox_full": "Weekdot를 기다리는 일정이 이미 __max__개 있습니다. iPhone, iPad, Mac 또는 Android에서 Weekdot를 열어 추가하세요.",
+    "expired": "Weekdot가 설치된 iPhone, iPad, Mac 또는 Android이 2일 안에 일정을 가져가지 않았습니다.",
     "not_added": "Weekdot가 일정을 추가하지 못했습니다."
   },
   "settings": {
@@ -35,9 +35,9 @@
     "updated": "마지막 업데이트",
     "events": "일정 (__date__까지)",
     "calendars": "캘린더",
-    "stale": "Weekdot이 한동안 업데이트를 보내지 않았습니다. iPhone에서 Weekdot을 여세요.",
+    "stale": "Weekdot이 한동안 업데이트를 보내지 않았습니다. 휴대폰에서 Weekdot을 여세요.",
     "howto": "연결 방법",
-    "step1": "iPhone, iPad 또는 Mac에 Weekdot을 설치하세요.",
+    "step1": "iPhone, iPad, Mac 또는 Android에 Weekdot을 설치하세요.",
     "step2": "Weekdot에서 설정 › Homey를 열고 Homey 계정으로 로그인하세요.",
     "step3": "이 Homey를 선택하세요. Weekdot에서 선택한 대로 앞으로 1, 2 또는 3개월의 일정을 보냅니다.",
     "privacy": "일정은 이 Homey에만 저장됩니다.",
@@ -51,7 +51,7 @@
     "today": "오늘",
     "tomorrow": "내일",
     "nothing": "일정 없음",
-    "not_linked": "iPhone에서 Weekdot을 열고 설정 › Homey에서 Homey를 연결하세요.",
+    "not_linked": "휴대폰에서 Weekdot을 열고 설정 › Homey에서 Homey를 연결하세요.",
     "all_day": "하루 종일",
     "now": "지금",
     "busy_until": "__time__까지 바쁨",
@@ -71,7 +71,7 @@
     "dir": "ltr",
     "video_call": "영상 통화",
     "no_call": "예정된 영상 통화 없음",
-    "no_call_hint": "iPhone의 Weekdot 1.0.4 이상이 Meet, Teams, FaceTime, Zoom 통화를 여기로 보냅니다.",
+    "no_call_hint": "휴대폰의 Weekdot 1.0.4 이상이 Meet, Teams, FaceTime, Zoom 통화를 여기로 보냅니다.",
     "this_week": "이번 주",
     "this_month": "이번 달",
     "nothing_week": "이번 주 남은 일정 없음",
@@ -84,7 +84,7 @@
   "more_apps": {
     "section": "둘러보기",
     "title": "개발자의 다른 앱",
-    "subtitle": "iPhone, iPad, Apple TV 및 Homey용 앱",
+    "subtitle": "iPhone, iPad, Apple TV, Android 및 Homey용 앱",
     "action": "보기",
     "aria": "lrvdlinden.app에서 개발자의 다른 앱 보기"
   }
