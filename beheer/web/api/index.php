@@ -2,6 +2,7 @@
 declare(strict_types=1);
 // Weekdot-beheer API (beheer.weekdot.com/api/…). Alle routes komen hier binnen via .htaccess.
 require_once __DIR__ . '/_lib/beheer.php';
+require_once __DIR__ . '/_lib/setup.php';
 
 function wdRespond(int $status, mixed $data = null, array $headers = []): void {
     http_response_code($status);
@@ -41,6 +42,7 @@ try {
             echo wdJson($l); $tick = true; break;
         case $route === 'POST /apple/register': wdRespond(200, wdAppleRegister(wdBody())); $tick = true; break;
         case $route === 'GET /health': wdRespond(200, wdHealth()); break;
+        case $route === 'POST /setup': wdRespond(200, wdSetup(wdBody())); break;
         case $route === 'GET /cron' || $route === 'POST /cron':
             $secret = setting('CRON_SECRET');
             if ($secret === '' || !hash_equals($secret, (string)($_GET['key'] ?? ''))) throw new HttpError(403, 'Geen toegang');

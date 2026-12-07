@@ -1,21 +1,22 @@
 name: Beheer-config
 
-# Zet config.php (geheimen) van beheer.weekdot.com op de hosting, BUITEN de webmap: <FTP-login>/weekdot-beheer-private/.
-# Alleen met de hand: Actions → Beheer-config → Run workflow. Uploadt alleen dat ene bestand, niets anders.
-# De secrets hier zet de workflow "Weekdot beheer" in LRvdLinden/app.lrvdlinden.secrets (zelfde namen).
-# FTP: dezelfde FTP_SERVER / FTP_USER / FTP_PASSWORD / FTP_PORT als de website; BEHEER_PRIVATE_DIR optioneel
-# (standaard weekdot-beheer-private, relatief aan de map waarin de FTP-login begint).
+# Puts the secrets of beheer.weekdot.com on the hosting WITHOUT FTP: this workflow sends them over HTTPS to
+# https://beheer.weekdot.com/api/setup with a GitHub OIDC token. The server checks that token against GitHub's public
+# keys and only accepts this workflow from LRvdLinden/weekdot (branch main); it then writes config.php in its private
+# folder (outside the web root when possible). Nothing is stored in the repo or the ZIP; no value appears in the log.
+# Run by hand: Actions -> Beheer-config -> Run workflow (again after changing a secret).
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   config:
     runs-on: ubuntu-24.04
     steps:
-      - name: config.php maken
+      - name: Send settings to beheer.weekdot.com
         env:
           BEHEER_USER: ${{ secrets.BEHEER_USER }}
           BEHEER_PASSWORD: ${{ secrets.BEHEER_PASSWORD }}
@@ -32,35 +33,21 @@ jobs:
           missing=""
           for v in BEHEER_USER BEHEER_PASSWORD APN_KEY_ID APN_P8_CERT KEY_ID_APPSTORE_CONNECT ISSUER_ID_APPSTORE_CONNECT APPSTORE_CONNECT_P8 VENDOR_APPSTORE_CONNECT; do
             [ -n "${!v}" ] || missing="$missing $v"; done
-          [ -z "$missing" ] || echo "::warning::Ontbreekt (dat onderdeel werkt dan niet):$missing"
-          [ -n "$BEHEER_USER" ] && [ -n "$BEHEER_PASSWORD" ] || { echo "::error::BEHEER_USER / BEHEER_PASSWORD ontbreken"; exit 1; }
+          [ -z "$missing" ] || echo "::warning::Missing (that part will not work):$missing"
+          [ -n "$BEHEER_USER" ] && [ -n "$BEHEER_PASSWORD" ] || { echo "::error::BEHEER_USER / BEHEER_PASSWORD missing in this repo's secrets"; exit 1; }
+          OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://beheer.weekdot.com" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')
+          echo "::add-mask::$OIDC"
           umask 077
-          node -e '
-            const k = ["BEHEER_USER","BEHEER_PASSWORD","APN_KEY_ID","APN_P8_CERT","TEAM_ID","KEY_ID_APPSTORE_CONNECT","ISSUER_ID_APPSTORE_CONNECT",
-              "APPSTORE_CONNECT_P8","VENDOR_APPSTORE_CONNECT","CRON_SECRET"];
-            const q = (s) => "\x27" + String(s).replace(/\\/g, "\\\\").replace(/\x27/g, "\\\x27") + "\x27";
-            let out = "<?php\n// Gemaakt door de workflow Beheer-config. Niet in de webmap zetten.\nreturn [\n";
-            for (const n of k) if (process.env[n]) out += `  ${q(n)} => ${q(process.env[n])},\n`;
-            if (!process.env.TEAM_ID) out += "  \x27TEAM_ID\x27 => \x27EU3UY476T6\x27,\n";
-            require("fs").writeFileSync("/tmp/config.php", out + "];\n");'
-          php -l /tmp/config.php > /dev/null && echo "config.php klaar (waarden niet getoond)"
-      - name: Uploaden (alleen config.php)
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USER || secrets.FTP_USERNAME }}
-          FTP_PORT: ${{ secrets.FTP_PORT }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          DIR: ${{ secrets.BEHEER_PRIVATE_DIR || 'weekdot-beheer-private' }}
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
-          [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ] || { echo "::error::FTP-secrets ontbreken"; exit 1; }
-          PORT=$(printf '%s' "${FTP_PORT:-21}" | tr -cd '0-9'); PORT=${PORT:-21}
-          printf 'Require all denied\n' > /tmp/deny.htaccess
-          export LFTP_PASSWORD="$FTP_PASSWORD"
-          if [ "$PORT" = "22" ]; then HOST="sftp://$FTP_SERVER"; SSL="set sftp:auto-confirm yes";
-          else HOST="$FTP_SERVER"; SSL="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes"; fi
-          lftp -e "set cmd:fail-exit true; set net:max-retries 2; set net:timeout 30; $SSL; open -p $PORT --env-password -u \"$FTP_USERNAME\" \"$HOST\";
-            mkdir -p -f \"$DIR\"; chmod 700 \"$DIR\" || true; put /tmp/config.php -o \"$DIR/config.php\"; put /tmp/deny.htaccess -o \"$DIR/.htaccess\"; chmod 600 \"$DIR/config.php\" || true; bye"
-          rm -f /tmp/config.php
-          echo "### config.php staat in $DIR/ (buiten de webmap)" >> "$GITHUB_STEP_SUMMARY"
+          python3 - > /tmp/body.json <<'PY'
+          import json, os
+          keys = ["BEHEER_USER","BEHEER_PASSWORD","APN_KEY_ID","APN_P8_CERT","TEAM_ID","KEY_ID_APPSTORE_CONNECT",
+                  "ISSUER_ID_APPSTORE_CONNECT","APPSTORE_CONNECT_P8","VENDOR_APPSTORE_CONNECT","CRON_SECRET"]
+          print(json.dumps({k: os.environ[k] for k in keys if os.environ.get(k)}))
+          PY
+          code=$(curl -sS -o /tmp/answer.json -w '%{http_code}' -X POST https://beheer.weekdot.com/api/setup \
+            -H "Authorization: Bearer $OIDC" -H 'Content-Type: application/json' --data-binary @/tmp/body.json)
+          rm -f /tmp/body.json
+          echo "Answer ($code): $(cat /tmp/answer.json)"
+          [ "$code" = "200" ] || { echo "::error::beheer.weekdot.com refused the settings ($code). Is the newest beheer ZIP uploaded?"; exit 1; }
+          curl -sS https://beheer.weekdot.com/api/health; echo
