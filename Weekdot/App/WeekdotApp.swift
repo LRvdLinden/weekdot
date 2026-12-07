@@ -2,6 +2,11 @@ import SwiftUI
 
 @main
 struct WeekdotApp: App {
+    #if os(iOS)
+    @UIApplicationDelegateAdaptor(WeekdotAppDelegate.self) private var appDelegate
+    #elseif os(macOS)
+    @NSApplicationDelegateAdaptor(WeekdotAppDelegate.self) private var appDelegate
+    #endif
     @StateObject private var synced = SyncedStore.shared
     @StateObject private var store = CalendarStore()
     @StateObject private var state = AppState()

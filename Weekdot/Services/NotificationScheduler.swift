@@ -53,6 +53,8 @@ enum NotificationScheduler {
             if auth.authorizationStatus == .notDetermined {
                 _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
             }
+            // Update notifications (new version in the App Store) reuse this one permission; no extra prompt.
+            await UpdatePush.registerIfAllowed()
         }
         center.setNotificationCategories([
             UNNotificationCategory(identifier: categoryID, actions: [snooze, open], intentIdentifiers: [], options: []),
@@ -365,7 +367,14 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
         let eventID = request.content.userInfo["event"] as? String
         let location = request.content.userInfo["location"] as? String
         let join = (request.content.userInfo["join"] as? String).flatMap(URL.init(string:))
+        let isUpdate = request.content.userInfo["type"] as? String == UpdatePush.notificationType
         Task { @MainActor in
+            // "New version in the App Store" (push from beheer.weekdot.com): tap opens the App Store.
+            if isUpdate {
+                if action != UNNotificationDismissActionIdentifier { _ = UpdatePush.handle(["type": UpdatePush.notificationType]) }
+                completionHandler()
+                return
+            }
             switch action {
             case NotificationScheduler.joinAction:
                 if let join { ExternalURL.open(join) }
