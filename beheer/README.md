@@ -3,11 +3,15 @@
 Beheer van Weekdot: downloads per platform (App Store Connect + Android), actieve Android-installaties per versie,
 downloadkliks op weekdot.com, de huidige Android-versie en update-meldingen voor iPhone/iPad en Mac.
 Zelfde opzet als api.a-alerts.nl: PHP op de eigen hosting, geheimen in `config.php` buiten de webmap.
-In de app: omgeving **Weekdot** in LRbeheer (`LRvdLinden/app.lrvdlinden`, `beheer/LRbeheer/Environments/Weekdot/`).
+Apps: omgeving **Weekdot** in LRbeheer (`LRvdLinden/app.lrvdlinden`, `beheer/LRbeheer/Environments/Weekdot/`) en de losse app
+**WeekBeheer** (`apple/`, iPhone/iPad/Mac Catalyst, bundle `app.lrvdlinden.weekbeheer`). De map `apple/WeekBeheer/Weekdot/` is
+dezelfde code als in LRbeheer (alleen `BekendrTile` → `WeekdotTile`, `BekendrStats.dayFormatter` → `WeekdotDay.formatter`,
+icoon `BrandMark`); wijzig beide tegelijk. Project opnieuw maken: `python3 apple/tools/make_project.py`, teksten: `python3 apple/tools/make_strings.py`.
 
 ## Mappen
 - `web/` — de volledige site (document root van beheer.weekdot.com): dashboard + API in `web/api/` (`.htaccess` stuurt `/api/…` naar `api/index.php`).
 - `config.example.php` — alle instellingen; echte waarden alleen in `<FTP-root>/weekdot-beheer-private/config.php`.
+- `apple/` — Xcode-project WeekBeheer.
 - `tests/` — `php beheer/tests/run.php` (geen netwerk), `seed.php` + `router.php` voor lokaal bekijken met voorbeelddata.
 
 ## API

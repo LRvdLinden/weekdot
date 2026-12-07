@@ -66,11 +66,11 @@ function wdOverview(int $days): array {
         $applePerPlatform[$pf] = ($applePerPlatform[$pf] ?? 0) + $n;
         if (isset($perDay[$r['day']])) $perDay[$r['day']][$pf] += $n;
     }
-    $appleVersions = array_map(fn($r) => ['version' => $r['version'], 'downloads' => (int)$r['d'], 'updates' => (int)$r['u']],
+    $appleVersions = array_map(fn($r) => ['version' => (string)$r['version'], 'downloads' => (int)$r['d'], 'updates' => (int)$r['u']],
         wdAll("SELECT version, SUM(CASE WHEN kind = 'download' THEN units ELSE 0 END) AS d, SUM(CASE WHEN kind = 'update' THEN units ELSE 0 END) AS u
                FROM asc_sales WHERE day >= ? GROUP BY version", [$from]));
     usort($appleVersions, fn($a, $b) => wdVersionCmp((string)$b['version'], (string)$a['version']));
-    $countries = array_map(fn($r) => ['country' => $r['country'], 'downloads' => (int)$r['n']],
+    $countries = array_map(fn($r) => ['country' => (string)$r['country'], 'downloads' => (int)$r['n']],
         wdAll("SELECT country, SUM(units) AS n FROM asc_sales WHERE day >= ? AND kind = 'download' GROUP BY country ORDER BY n DESC LIMIT 12", [$from]));
 
     // Website-kliks
@@ -91,12 +91,12 @@ function wdOverview(int $days): array {
         if (isset($perDay[$d])) $perDay[$d]['androidNew']++;
     }
     $t7 = wdNow() - 7 * 86400; $t30 = wdNow() - 30 * 86400;
-    $androidVersions = array_map(fn($r) => ['versionName' => $r['version_name'] ?? '?', 'versionCode' => $r['version_code'] === null ? null : (int)$r['version_code'],
+    $androidVersions = array_map(fn($r) => ['versionName' => (string)($r['version_name'] ?? '?'), 'versionCode' => $r['version_code'] === null ? null : (int)$r['version_code'],
         'active7' => (int)$r['a7'], 'active30' => (int)$r['a30'], 'installs' => (int)$r['n']],
         wdAll("SELECT version_name, version_code, COUNT(*) AS n, SUM(CASE WHEN last_seen >= ? THEN 1 ELSE 0 END) AS a7,
                SUM(CASE WHEN last_seen >= ? THEN 1 ELSE 0 END) AS a30 FROM installs WHERE platform = 'android'
                GROUP BY version_name, version_code ORDER BY version_code DESC", [$t7, $t30]));
-    $versionDays = array_map(fn($r) => ['day' => $r['day'], 'versionName' => $r['version_name'] ?? '?', 'n' => (int)$r['n']],
+    $versionDays = array_map(fn($r) => ['day' => $r['day'], 'versionName' => (string)($r['version_name'] ?? '?'), 'n' => (int)$r['n']],
         wdAll("SELECT day, version_name, COUNT(*) AS n FROM install_days WHERE day >= ? AND platform = 'android' GROUP BY day, version_name ORDER BY day", [$from]));
     $android = [
         'installs' => (int)wdOne("SELECT COUNT(*) FROM installs WHERE platform = 'android'"),
@@ -110,7 +110,7 @@ function wdOverview(int $days): array {
     foreach (['ios', 'ipados', 'macos', 'watchos'] as $pf) $platforms[] = ['platform' => $pf, 'downloads' => $applePerPlatform[$pf] ?? 0, 'source' => 'appstoreconnect'];
     $platforms[] = ['platform' => 'android', 'downloads' => $android['clicks'], 'source' => 'website'];
 
-    $appleDevices = array_map(fn($r) => ['platform' => $r['platform'], 'version' => $r['version'], 'build' => $r['build'] === null ? null : (int)$r['build'], 'n' => (int)$r['n']],
+    $appleDevices = array_map(fn($r) => ['platform' => $r['platform'], 'version' => $r['version'] === null ? null : (string)$r['version'], 'build' => $r['build'] === null ? null : (int)$r['build'], 'n' => (int)$r['n']],
         wdAll('SELECT platform, version, build, COUNT(*) AS n FROM apple_devices WHERE enabled = 1 GROUP BY platform, version, build ORDER BY build DESC'));
 
     return [
@@ -126,7 +126,7 @@ function wdOverview(int $days): array {
         'countries' => $countries,
         'androidVersions' => $androidVersions,
         'androidVersionDays' => $versionDays,
-        'clicks' => $clicks,
+        'clicks' => ['total' => $clicks['total'], 'perPlatform' => (object)$clicks['perPlatform'], 'perPage' => $clicks['perPage']],
         'appleDevices' => $appleDevices,
         'live' => wdLiveInfo(),
         'android' => wdAndroidLatest(),
@@ -169,12 +169,17 @@ function wdAppleAdmin(): array {
     $devices = array_map(fn($r) => ['tokenEnd' => substr($r['token'], -8), 'platform' => $r['platform'], 'env' => $r['env'], 'version' => $r['version'],
         'build' => $r['build'] === null ? null : (int)$r['build'], 'locale' => $r['locale'], 'lastSeen' => (int)$r['last_seen'], 'enabled' => (bool)$r['enabled']],
         wdAll('SELECT token, platform, env, version, build, locale, last_seen, enabled FROM apple_devices ORDER BY last_seen DESC LIMIT 100'));
-    $runs = array_map(fn($r) => array_map(fn($v) => is_numeric($v) && !is_string($v) ? (int)$v : $v, $r),
+    $runs = array_map(fn($r) => ['id' => (int)$r['id'], 'at' => (int)$r['at'], 'platform' => $r['platform'], 'version' => (string)$r['version'],
+        'build' => $r['build'] === null ? null : (int)$r['build'], 'kind' => $r['kind'], 'recipients' => (int)$r['recipients'], 'ok' => (int)$r['ok'], 'failed' => (int)$r['failed']],
         wdAll('SELECT id, at, platform, version, build, kind, recipients, ok, failed FROM push_runs ORDER BY id DESC LIMIT 30'));
-    $log = wdAll('SELECT run_id, at, platform, token_end, env, status, reason, ok FROM push_log ORDER BY id DESC LIMIT 100');
+    $log = array_map(fn($r) => ['runId' => (int)$r['run_id'], 'at' => (int)$r['at'], 'platform' => $r['platform'], 'tokenEnd' => $r['token_end'], 'env' => $r['env'],
+        'status' => $r['status'] === null ? null : (int)$r['status'], 'reason' => $r['reason'], 'ok' => (bool)$r['ok']],
+        wdAll('SELECT run_id, at, platform, token_end, env, status, reason, ok FROM push_log ORDER BY id DESC LIMIT 100'));
+    $counts = array_map(fn($r) => ['platform' => $r['platform'], 'env' => $r['env'], 'n' => (int)$r['n']],
+        wdAll('SELECT platform, env, COUNT(*) AS n FROM apple_devices WHERE enabled = 1 GROUP BY platform, env'));
     return ['live' => wdLiveInfo(), 'autoPush' => wdAutoPush(), 'apns' => wdApnsConfigured(), 'appStoreConnect' => wdAscConfigured(),
         'queued' => (int)wdOne('SELECT COUNT(*) FROM push_queue'), 'devices' => $devices,
-        'counts' => wdAll('SELECT platform, env, COUNT(*) AS n FROM apple_devices WHERE enabled = 1 GROUP BY platform, env'),
+        'counts' => $counts,
         'runs' => $runs, 'log' => $log, 'lastCheck' => kvJson('apple_check_result'), 'storeUrl' => WD_STORE_URL];
 }
 

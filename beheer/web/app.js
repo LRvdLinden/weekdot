@@ -306,8 +306,8 @@ async function viewUpdates() {
         <td>${esc(d.version || "?")} (${d.build ?? "?"})</td><td>${esc(d.env)}</td><td>${esc(d.locale || "")}</td><td>${when(d.lastSeen)}</td>
         <td><button class="btn" data-test="${esc(d.tokenEnd)}">${t("Testmelding")}</button></td></tr>`))}</div>
     <div class="card"><h2>${t("Antwoord van Apple")}</h2>${table([["Platform"], ["Omgeving"], ["Tijd"], ["Status"]],
-      a.log.slice(0, 40).map((l) => `<tr><td>${esc(PF[l.platform]?.[0] || l.platform || "")} <code class="muted">…${esc(l.token_end)}</code></td><td>${esc(l.env)}</td><td>${when(Number(l.at))}</td>
-        <td class="${Number(l.ok) ? "ok" : "bad"}">${esc(l.status)} ${esc(l.reason || "")}</td></tr>`))}</div>`;
+      a.log.slice(0, 40).map((l) => `<tr><td>${esc(PF[l.platform]?.[0] || l.platform || "")} <code class="muted">…${esc(l.tokenEnd)}</code></td><td>${esc(l.env)}</td><td>${when(Number(l.at))}</td>
+        <td class="${l.ok ? "ok" : "bad"}">${esc(l.status)} ${esc(l.reason || "")}</td></tr>`))}</div>`;
   $("auto").addEventListener("change", async (e) => { await api("POST", "/beheer/apple", { autoPush: e.target.checked }); toast(t("Opgeslagen")); });
   $("check").addEventListener("click", async (e) => { e.target.disabled = true; try { await api("POST", "/beheer/apple/check", {}); toast(t("Klaar")); } catch (err) { toast(err.message); } viewUpdates(); });
   document.querySelectorAll("[data-send]").forEach((b) => b.addEventListener("click", async () => {
