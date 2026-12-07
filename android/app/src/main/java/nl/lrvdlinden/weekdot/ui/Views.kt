@@ -91,13 +91,16 @@ fun WeekGrid(anchor: LocalDate, settings: AppSettings, revision: Int, weather: W
     val map = eventsFor(start, 7, revision, settings)
     val days = (0 until 7).map { start.plusDays(it.toLong()) }
     Row(Modifier.fillMaxSize().padding(start = 8.dp, end = 8.dp, bottom = 84.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // the five weekdays in order, the weekend (Saturday and Sunday) shares the last box, whatever the first day of the week
+        val work = days.filterNot { Dates.isWeekend(it) }
+        val weekend = days.filter { Dates.isWeekend(it) }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (i in 0..2) DayBox(days[i], map[days[i]].orEmpty(), settings, weather, open, add, Modifier.weight(1f))
+            for (d in work.take(3)) DayBox(d, map[d].orEmpty(), settings, weather, open, add, Modifier.weight(1f))
         }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (i in 3..4) DayBox(days[i], map[days[i]].orEmpty(), settings, weather, open, add, Modifier.weight(1f))
+            for (d in work.drop(3)) DayBox(d, map[d].orEmpty(), settings, weather, open, add, Modifier.weight(1f))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (i in 5..6) DayBox(days[i], map[days[i]].orEmpty(), settings, weather, open, add, Modifier.weight(1f), compact = true)
+                for (d in weekend) DayBox(d, map[d].orEmpty(), settings, weather, open, add, Modifier.weight(1f), compact = true)
             }
         }
     }
@@ -371,7 +374,7 @@ fun YearView(year: Int, settings: AppSettings, revision: Int, onMonth: (LocalDat
                                     val d = gs.plusDays(w * 7L + i)
                                     val inM = YearMonth.from(d) == ym
                                     val n = if (inM) map[d]?.size ?: 0 else 0
-                                    val today = d == Dates.today()
+                                    val today = d == Dates.today() && inM
                                     Box(
                                         Modifier.weight(1f).aspectRatio(1f).padding(0.5.dp).clip(RoundedCornerShape(3.dp))
                                             .background(
