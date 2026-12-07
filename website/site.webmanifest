@@ -1,7 +1,7 @@
 {
   "name": "Weekdot",
   "short_name": "Weekdot",
-  "description": "Free week calendar app for iPhone, iPad, Mac and Apple Watch.",
+  "description": "Free week calendar app for iPhone, iPad, Mac, Apple Watch and Android.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

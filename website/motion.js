@@ -1,6 +1,6 @@
 // weekdot.com animations (in the spirit of pasr.nl): devices that rise in and float and follow the mouse,
 // sections and tiles that slide in while scrolling, a counting "34", a scrolling band of calendars and services,
-// and two live demos: joining a video call, and Month & List picking days.
+// and live demos: joining a video call, Month & List picking days, and the Date & Clock widget ticking.
 // Everything is skipped when the visitor prefers reduced motion (the html element then lacks the "motion" class).
 (function () {
   "use strict";
@@ -168,5 +168,42 @@
         if (!timer) timer = setInterval(function () { pick(order[++step % order.length]); }, 1900);
       }, function () { clearInterval(timer); timer = null; });
     }
+  }
+
+  // ---------- Date & Clock: today's date and the time with live seconds, with the next events ----------
+  var clk = document.getElementById("clk");
+  if (clk) {
+    var hm = document.getElementById("clk-hm"), sec = document.getElementById("clk-s"), ap = document.getElementById("clk-ap");
+    var h12 = false;
+    try { h12 = new Intl.DateTimeFormat(lang, { hour: "numeric" }).resolvedOptions().hourCycle in { h11: 1, h12: 1 }; } catch (e) { /* 24 h */ }
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function tickClock() {
+      var d = new Date(), h = d.getHours();
+      document.getElementById("clk-wd").textContent = fmt(d, { weekday: "long" });
+      document.getElementById("clk-d").textContent = d.getDate();
+      document.getElementById("clk-m").textContent = fmt(d, { month: "long" });
+      if (h12) {
+        hm.textContent = ((h % 12) || 12) + ":" + pad(d.getMinutes());
+        var p = fmt(d, { hour: "numeric", hour12: true }).replace(/[\d\s:.]/g, "");
+        ap.textContent = p;
+      } else {
+        hm.textContent = pad(h) + ":" + pad(d.getMinutes());
+        ap.textContent = "";
+      }
+      sec.textContent = ":" + pad(d.getSeconds());
+    }
+    // the next events, from now on
+    var EV = [["Meeting", "#0a84ff", 1], ["Lunch", "#34c759", 3], ["Dentist", "#ff9500", 5], ["Gym", "#af52de", 8]];
+    var base = new Date(); base.setMinutes(0, 0, 0);
+    document.getElementById("clk-list").innerHTML = EV.map(function (e) {
+      var at = new Date(base.getTime() + e[2] * 3600e3);
+      var end = new Date(at.getTime() + 3600e3);
+      var tm = function (x) { return fmt(x, { hour: "numeric", minute: "2-digit" }); };
+      return '<div style="border-color:' + e[1] + '">' + (t("mock." + e[0]) || e[0]) + "<small>" + tm(at) + " – " + tm(end) + "</small></div>";
+    }).join("");
+    tickClock();
+    var clkTimer = null;
+    whenVisible(clk, function () { if (!clkTimer) { tickClock(); clkTimer = setInterval(tickClock, 1000); } },
+                function () { clearInterval(clkTimer); clkTimer = null; });
   }
 })();

@@ -19,17 +19,18 @@ def ea(k):
 # topic id, number of questions, icon path(s)
 # section ids used in the address bar (must not clash with ids app.js fills on the home page)
 SID = {"start": "getting-started", "cals": "calendars", "views": "views", "subs": "subscriptions", "alerts": "alerts",
-       "watch": "apple-watch", "sync": "sync", "homey": "homey", "calls": "video-calls"}
+       "watch": "apple-watch", "sync": "sync", "homey": "homey", "calls": "video-calls", "android": "android"}
 TOPICS = [
     ("start", 5, '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'),
     ("cals", 6, '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
-    ("views", 8, '<rect x="3.5" y="4.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>'),
+    ("views", 9, '<rect x="3.5" y="4.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>'),
     ("subs", 5, '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a12.5 12.5 0 0 1 0 17M12 3.5a12.5 12.5 0 0 0 0 17M3.8 9.5h16.4M3.8 14.5h16.4"/>'),
     ("alerts", 7, '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/>'),
     ("calls", 4, '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/>'),
     ("watch", 4, '<rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.8-3h4.4l.8 3M9 18l.8 3h4.4l.8-3M12 9.5V12l1.6 1.2"/>'),
     ("sync", 5, '<path d="M7 18.5h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.2 4.7 4.7 0 0 0 7 18.5z"/><path d="m10 14 1.6 1.6L15 12"/>'),
-    ("homey", 6, '<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'),
+    ("homey", 7, '<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>'),
+    ("android", 7, '<path d="M6.5 11a5.5 5.5 0 0 1 11 0z"/><rect x="6.5" y="12.5" width="11" height="7" rx="1.5"/><path d="M8.5 6.5 7 4.5M15.5 6.5 17 4.5M4 13v4M20 13v4M10 19.5V21M14 19.5V21"/>'),
 ]
 
 def svg(p, cls=""):
@@ -56,6 +57,8 @@ for t, n, ic in TOPICS:
             extra = '<a class="sp-more" href="%s" target="_blank" rel="noopener"><span data-i18n="hs.st.cta">%s</span>%s</a>' % (TESTFLIGHT, e("hs.st.cta"), svg(EXT))
         elif k == "hs.sync.5":
             extra = '<a class="sp-more" href="/privacy/"><span data-i18n="hs.c3.cta">%s</span>%s</a>' % (e("hs.c3.cta"), svg(ARROW))
+        elif t == "android" and i == n:
+            extra = '<a class="sp-more" href="/android/"><span data-i18n="hs.android.more">%s</span>%s</a>' % (e("hs.android.more"), svg(ARROW))
         elif t == "homey" and i == n:
             extra = '<a class="sp-more" href="%s" target="_blank" rel="noopener"><span data-i18n="hs.homey.more">%s</span>%s</a>' % (COMMUNITY, e("hs.homey.more"), svg(EXT))
         qs.append('      <details id="%s-%d"><summary data-i18n="%s.q">%s</summary><div class="sp-a"><p data-i18n="%s.a">%s</p>%s</div></details>'
@@ -83,7 +86,7 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{meta}" data-i18n-content="hs.meta">
-<meta name="keywords" content="Weekdot help, Weekdot support, calendar app help, iPhone calendar, Google Calendar iPhone, Outlook calendar iPhone, calendar widgets, Apple Watch complications, iCloud calendar sync, Homey calendar, TestFlight beta, Weekdot">
+<meta name="keywords" content="Weekdot help, Weekdot support, calendar app help, iPhone calendar, Google Calendar iPhone, Outlook calendar iPhone, calendar widgets, Apple Watch complications, iCloud calendar sync, Homey calendar, TestFlight beta, Android calendar app, Weekdot Android, Weekdot">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="LRvdLinden">
 <meta name="application-name" content="Weekdot">
@@ -103,14 +106,14 @@ page = f'''<!doctype html>
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Weekdot help: answers about calendars, alerts, widgets, sync and Homey, with the event and list view on iPhone">
+<meta property="og:image:alt" content="{ea("og.support.alt")}" data-i18n-content="og.support.alt">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="nl_NL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{meta}">
 <meta name="twitter:image" content="https://weekdot.com/og/support-en.jpg">
-<meta name="twitter:image:alt" content="Weekdot help: answers about calendars, alerts, widgets, sync and Homey, with the event and list view on iPhone">
+<meta name="twitter:image:alt" content="{ea("og.support.alt")}" data-i18n-content="og.support.alt">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -153,7 +156,7 @@ page = f'''<!doctype html>
     <section class="sp-block sp-steps" data-hide-on-search>
       <h2 data-i18n="hs.start.h">{e("hs.start.h")}</h2>
       <ol>
-        <li><span class="sp-num">1</span><b data-i18n="hs.st1.t">{e("hs.st1.t")}</b><p data-i18n="hs.st1.d">{e("hs.st1.d")}</p><a class="sp-more" href="{APPSTORE}" target="_blank" rel="noopener"><span data-i18n="hs.st.store">{e("hs.st.store")}</span>{svg(EXT)}</a></li>
+        <li><span class="sp-num">1</span><b data-i18n="hs.st1.t">{e("hs.st1.t")}</b><p data-i18n="hs.st1.d">{e("hs.st1.d")}</p><a class="sp-more" href="{APPSTORE}" target="_blank" rel="noopener"><span data-i18n="hs.st.store">{e("hs.st.store")}</span>{svg(EXT)}</a><a class="sp-more" href="/android/"><span data-i18n="hs.st.android">{e("hs.st.android")}</span>{svg(ARROW)}</a></li>
         <li><span class="sp-num">2</span><b data-i18n="hs.st2.t">{e("hs.st2.t")}</b><p data-i18n="hs.st2.d">{e("hs.st2.d")}</p></li>
         <li><span class="sp-num">3</span><b data-i18n="hs.st3.t">{e("hs.st3.t")}</b><p data-i18n="hs.st3.d">{e("hs.st3.d")}</p></li>
       </ol>

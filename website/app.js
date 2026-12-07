@@ -35,6 +35,21 @@
     $$("[data-testflight-badge]").forEach(function (el) {
       el.setAttribute("aria-label", lang === "nl" ? "Probeer de bèta via TestFlight" : "Get the beta on TestFlight");
     });
+    // Android badge (Weekdot red) in Dutch or English
+    $$("[data-android-badge] img").forEach(function (img) {
+      img.src = "/assets/badges/android-" + (lang === "nl" ? "nl" : "en") + ".svg";
+      img.alt = lang === "nl" ? "Download voor Android" : "Download for Android";
+    });
+    // Dutch pages point to the Dutch Open Graph image (og/<page>-nl.jpg next to og/<page>-en.jpg)
+    if (lang === "nl") {
+      $$('meta[property="og:image"], meta[property="og:image:secure_url"], meta[name="twitter:image"]').forEach(function (el) {
+        var c = el.getAttribute("content") || "";
+        if (c.indexOf("/og/") > 0) el.setAttribute("content", c.split("-en.jpg").join("-nl.jpg"));
+      });
+      var loc = document.querySelector('meta[property="og:locale"]'), alt = document.querySelector('meta[property="og:locale:alternate"]');
+      if (loc) loc.setAttribute("content", "nl_NL");
+      if (alt) alt.setAttribute("content", "en_US");
+    }
     document.documentElement.dir = RTL.indexOf(lang) >= 0 ? "rtl" : "ltr";
     $$("[data-i18n]").forEach(function (el) { var v = t(el.getAttribute("data-i18n")); if (v) el.textContent = v; });
     $$("[data-i18n-content]").forEach(function (el) { var v = t(el.getAttribute("data-i18n-content")); if (v) el.setAttribute("content", v); });
@@ -373,6 +388,21 @@
     lb.querySelector("figcaption").textContent = it.cap;
     if (!lb.open) lb.showModal();
   }
+
+  // Anonymous download count (no cookies, no ID) for beheer.weekdot.com. Fire-and-forget: the link itself
+  // always opens the App Store or the APK, also when beheer is offline or the beacon is blocked.
+  function track(a) {
+    try {
+      var body = JSON.stringify({ event: "download_click", platform: a.getAttribute("data-track"), page: location.pathname, lang: lang === "nl" ? "nl" : "en" });
+      var url = "https://beheer.weekdot.com/api/track";
+      if (navigator.sendBeacon) navigator.sendBeacon(url, body);
+      else if (window.fetch) fetch(url, { method: "POST", body: body, mode: "no-cors", keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[data-track]") : null;
+    if (a) track(a);
+  }, true);
 
   document.addEventListener("DOMContentLoaded", function () {
     apply();
