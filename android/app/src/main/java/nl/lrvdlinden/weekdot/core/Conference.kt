@@ -1,6 +1,5 @@
 package nl.lrvdlinden.weekdot.core
 
-import android.net.Uri
 
 /** Video-call services Weekdot recognises in an event (location or notes), as in the Apple app. */
 enum class ConferenceService(val displayName: String, val brandHex: String, val patterns: List<String>) {
@@ -55,11 +54,14 @@ object ConferenceDetector {
     }
 
     fun service(url: String): ConferenceService? {
-        val u = runCatching { Uri.parse(url) }.getOrNull() ?: return null
-        val s = ((u.host ?: "") + (u.path ?: "")).lowercase()
+        // plain Kotlin (no android.net.Uri), so it also runs in unit tests
+        val rest = url.substringAfter("://", url)
+        val host = rest.substringBefore('/').substringBefore('?').substringBefore('#').substringAfter('@')
+        val path = rest.substring(host.length).substringBefore('?').substringBefore('#')
+        val s = (host + path).lowercase()
         for (svc in ConferenceService.values()) {
             if (svc.patterns.any { s.contains(it) }) {
-                if (svc == ConferenceService.MEET && (u.path?.length ?: 0) < 4) continue
+                if (svc == ConferenceService.MEET && path.length < 4) continue
                 return svc
             }
         }

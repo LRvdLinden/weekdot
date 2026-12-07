@@ -23,7 +23,7 @@ import androidx.test.core.app.ApplicationProvider
 /** Renders the main screens to PNG (build/outputs/roborazzi) so the layout can be checked without a phone. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi", application = android.app.Application::class)
 class ScreensTest {
     @get:Rule val rule = createComposeRule()
 
