@@ -1,3 +1,7 @@
+## 1.0.7 (build 102) — Update notifications
+
+- New version in the App Store? iPhone/iPad and Mac each get one notification as soon as that platform's version is live; tapping it opens Weekdot in the App Store. Uses the notification permission Weekdot already asks for (no extra prompt); only the push token, platform, app version/build and language are sent to beheer.weekdot.com, nothing about calendars or events.
+
 ## 1.0.7 (build 101) — Date & Clock widget, time format, events from Homey
 
 - New widget "Date & Clock" (small, medium, large and Lock Screen): today's date and the time with live seconds; medium and large also show your next events. The seconds come from a running timer that WidgetKit keeps going by itself, so the widget does not need to reload every second.
