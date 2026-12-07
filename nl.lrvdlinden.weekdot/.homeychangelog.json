@@ -118,5 +118,20 @@
     "pl": "Nowa karta akcji: dodaj wydarzenie do jednego ze swoich kalendarzy z Flow lub Advanced Flow (tytuł, data, godzina, czas trwania lub cały dzień, miejsce, notatki; tagi działają w każdym polu). Weekdot 1.0.7 lub nowszy na iPhonie, iPadzie lub Macu doda je przy następnej synchronizacji. Nowe wyzwalacze informują, kiedy zostało dodane lub dlaczego się nie udało.",
     "ko": "새 동작 카드: Flow 또는 Advanced Flow에서 캘린더에 일정을 추가합니다(제목, 날짜, 시간, 기간 또는 하루 종일, 장소, 메모, 모든 필드에서 태그 사용 가능). iPhone, iPad 또는 Mac의 Weekdot 1.0.7 이상이 다음 동기화 때 추가합니다. 새 트리거가 추가된 시점이나 실패한 이유를 알려 줍니다.",
     "ar": "بطاقة إجراء جديدة: أضف موعدًا إلى أحد تقاويمك من Flow أو Advanced Flow (العنوان والتاريخ والوقت والمدة أو طوال اليوم والموقع والملاحظات؛ تعمل الوسوم في كل حقل). يضيفه Weekdot 1.0.7 أو أحدث على iPhone أو iPad أو Mac عند المزامنة التالية. تُعلمك مشغلات جديدة بموعد إضافته أو سبب تعذر ذلك."
+  },
+  "1.0.9": {
+    "en": "Widgets: choose up to three calendars per widget, the date now also shows after Today and Tomorrow, the date range shows the year, and Mini Month has ‹ › to go to other months (tap the month name to go back).",
+    "nl": "Widgets: kies tot drie agenda's per widget, de datum staat nu ook achter Vandaag en Morgen, de periode toont het jaar, en Minimaand heeft ‹ › om naar andere maanden te gaan (tik op de maandnaam om terug te gaan).",
+    "de": "Widgets: bis zu drei Kalender pro Widget, das Datum steht jetzt auch hinter Heute und Morgen, der Zeitraum zeigt das Jahr, und der Minimonat hat ‹ › für andere Monate (tippe auf den Monatsnamen, um zurückzukehren).",
+    "fr": "Widgets : choisissez jusqu'à trois calendriers par widget, la date s'affiche aussi après Aujourd'hui et Demain, la période indique l'année, et le Mini-mois a ‹ › pour changer de mois (touchez le nom du mois pour revenir).",
+    "it": "Widget: scegli fino a tre calendari per widget, la data appare ora anche dopo Oggi e Domani, il periodo mostra l'anno e il Mini mese ha ‹ › per andare ad altri mesi (tocca il nome del mese per tornare).",
+    "sv": "Widgets: välj upp till tre kalendrar per widget, datumet visas nu även efter Idag och Imorgon, perioden visar året och Minimånad har ‹ › för andra månader (tryck på månadens namn för att gå tillbaka).",
+    "no": "Widgeter: velg opptil tre kalendere per widget, datoen vises nå også etter I dag og I morgen, perioden viser året, og Minimåned har ‹ › for andre måneder (trykk på månedsnavnet for å gå tilbake).",
+    "es": "Widgets: elige hasta tres calendarios por widget, la fecha aparece ahora también tras Hoy y Mañana, el periodo muestra el año y el Minimes tiene ‹ › para ir a otros meses (toca el nombre del mes para volver).",
+    "da": "Widgets: vælg op til tre kalendere pr. widget, datoen vises nu også efter I dag og I morgen, perioden viser året, og Minimåned har ‹ › til andre måneder (tryk på månedens navn for at gå tilbage).",
+    "ru": "Виджеты: до трёх календарей в одном виджете, дата теперь показана и после «Сегодня» и «Завтра», в периоде виден год, а в мини-месяце есть ‹ › для других месяцев (нажмите на название месяца, чтобы вернуться).",
+    "pl": "Widżety: wybierz do trzech kalendarzy na widżet, data jest teraz widoczna także po Dzisiaj i Jutro, okres pokazuje rok, a Minimiesiąc ma ‹ › do innych miesięcy (dotknij nazwy miesiąca, aby wrócić).",
+    "ko": "위젯: 위젯마다 캘린더를 최대 3개까지 선택하고, 오늘과 내일 뒤에도 날짜가 표시되며, 기간에 연도가 표시되고, 미니 달력에서 ‹ ›로 다른 달로 이동할 수 있습니다(달 이름을 탭하면 돌아옴).",
+    "ar": "الأدوات: اختر حتى ثلاثة تقاويم لكل أداة، ويظهر التاريخ الآن بعد اليوم وغدًا أيضًا، وتعرض الفترة السنة، وفي الشهر المصغّر ‹ › للانتقال إلى أشهر أخرى (اضغط اسم الشهر للعودة)."
   }
 }

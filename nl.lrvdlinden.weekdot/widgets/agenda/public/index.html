@@ -70,7 +70,7 @@ function onHomeyReady(Homey) {
     let html = `<div class="hdr">${LOGO}<div class="day">${dayLabel(today)}</div><div class="sp"></div><div class="count">${today.events.length}</div></div>`;
     html += today.events.length ? today.events.map(row).join('') : `<div class="empty">${esc(t('nothing'))}</div>`;
     for (const d of data.days.slice(1)) {
-      html += `<div class="sec">${esc(t('tomorrow'))}</div>`;
+      html += `<div class="sec">${dayLabel(d)}</div>`;
       html += d.events.length ? d.events.map(row).join('') : `<div class="empty">${esc(t('nothing'))}</div>`;
     }
     root.innerHTML = html;

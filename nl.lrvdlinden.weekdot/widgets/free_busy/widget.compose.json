@@ -35,6 +35,44 @@
         "ko": "캘린더",
         "ar": "التقويم"
       }
+    },
+    {
+      "id": "calendar2",
+      "type": "autocomplete",
+      "title": {
+        "en": "2nd calendar (optional)",
+        "nl": "2e agenda (optioneel)",
+        "de": "2. Kalender (optional)",
+        "fr": "2e calendrier (facultatif)",
+        "it": "2° calendario (facoltativo)",
+        "sv": "Kalender 2 (valfritt)",
+        "no": "Kalender 2 (valgfritt)",
+        "es": "2.º calendario (opcional)",
+        "da": "Kalender 2 (valgfrit)",
+        "ru": "2-й календарь (необязательно)",
+        "pl": "2. kalendarz (opcjonalnie)",
+        "ko": "두 번째 캘린더(선택)",
+        "ar": "التقويم الثاني (اختياري)"
+      }
+    },
+    {
+      "id": "calendar3",
+      "type": "autocomplete",
+      "title": {
+        "en": "3rd calendar (optional)",
+        "nl": "3e agenda (optioneel)",
+        "de": "3. Kalender (optional)",
+        "fr": "3e calendrier (facultatif)",
+        "it": "3° calendario (facoltativo)",
+        "sv": "Kalender 3 (valfritt)",
+        "no": "Kalender 3 (valgfritt)",
+        "es": "3.er calendario (opcional)",
+        "da": "Kalender 3 (valgfrit)",
+        "ru": "3-й календарь (необязательно)",
+        "pl": "3. kalendarz (opcjonalnie)",
+        "ko": "세 번째 캘린더(선택)",
+        "ar": "التقويم الثالث (اختياري)"
+      }
     }
   ],
   "api": {

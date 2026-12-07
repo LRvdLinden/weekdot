@@ -76,7 +76,10 @@
     "this_month": "Ten miesiąc",
     "nothing_week": "Do końca tygodnia nic nie zaplanowano",
     "nothing_month": "Do końca miesiąca nic nie zaplanowano",
-    "more": "+__n__ więcej"
+    "more": "+__n__ więcej",
+    "prev_month": "Poprzedni miesiąc",
+    "next_month": "Następny miesiąc",
+    "no_data_month": "Brak wydarzeń w tym miesiącu. Weekdot wysyła do Homey dzisiejszy dzień plus 1, 2 lub 3 miesiące."
   },
   "more_apps": {
     "section": "Odkrywaj",

@@ -76,7 +76,10 @@
     "this_month": "Den här månaden",
     "nothing_week": "Inget planerat resten av veckan",
     "nothing_month": "Inget planerat resten av månaden",
-    "more": "+__n__ till"
+    "more": "+__n__ till",
+    "prev_month": "Föregående månad",
+    "next_month": "Nästa månad",
+    "no_data_month": "Inga händelser tillgängliga för den här månaden. Weekdot skickar idag plus 1, 2 eller 3 månader till Homey."
   },
   "more_apps": {
     "section": "Upptäck",

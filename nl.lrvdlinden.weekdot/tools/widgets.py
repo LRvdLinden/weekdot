@@ -11,6 +11,12 @@ body{--text:var(--homey-text-color,#141418);--sec:var(--homey-text-color-light,#
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"SF Pro Text",Inter,Roboto,sans-serif;color:var(--text);padding:12px 14px 12px;-webkit-font-smoothing:antialiased;overflow:hidden}
 .hdr{display:flex;align-items:center;gap:7px;margin-bottom:8px;min-width:0}
+.nav{display:flex;align-items:center;gap:2px;flex:none}
+.nav button{width:26px;height:24px;border-radius:8px;font-size:17px;line-height:22px;color:var(--red);font-weight:600}
+.nav button:active{background:var(--soft)}
+.mname{font-size:11px;font-weight:700;color:var(--sec);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mname.cur{color:var(--sec)}
+.mname.away{color:var(--red)}
 .logo{width:16px;height:16px;flex:none}
 .lab{font-size:11px;font-weight:700;color:var(--sec);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sp{flex:1}
@@ -48,7 +54,13 @@ const fill = (s, v) => Object.keys(v || {}).reduce((r, k) => r.split(`__${k}__`)
 const fmtDay = (day, o) => { try { return new Date(day + 'T12:00:00').toLocaleDateString(undefined, o); } catch (e) { return day; } };
 // Tap state survives the minute refresh: the selected day (week/month) and the opened event row.
 let SEL = null, OPEN = null;
-const dayLabel = (day, d, t) => day === d.today ? t('today') : (day === d.tomorrow ? t('tomorrow') : fmtDay(day, { weekday: 'long', day: 'numeric', month: 'long' }));
+// "Today · Monday 7 December": the date also after Today and Tomorrow
+const dayLabel = (day, d, t) => {
+  const date = fmtDay(day, { weekday: 'long', day: 'numeric', month: 'long' });
+  return day === d.today ? `${t('today')} · ${date}` : (day === d.tomorrow ? `${t('tomorrow')} · ${date}` : date);
+};
+// Mini Month: months away from the current one (‹ ›); survives the minute refresh
+let MOFF = 0;
 // One tappable row per event; a tap shows the time span, place and calendar.
 function evRows(list, t, key) {
   return list.map((e, i) => {
@@ -71,7 +83,11 @@ function onHomeyReady(Homey) {
   let first = true;
   const query = () => {
     const p = new URLSearchParams();
-    if (settings.calendar && settings.calendar.id && settings.calendar.id !== '*') p.set('calendar', settings.calendar.id);
+    // up to three calendars (Calendar, 2nd and 3rd calendar); none = all calendars
+    const ids = [settings.calendar, settings.calendar2, settings.calendar3]
+      .map(c => (c && c.id && c.id !== '*' ? c.id : '')).filter(Boolean);
+    if (ids.length) p.set('calendar', [...new Set(ids)].join(','));
+    if (MOFF) p.set('offset', String(MOFF));
     if (settings.keyword) p.set('keyword', settings.keyword);
     if (settings.weekStart) p.set('weekStart', settings.weekStart);
     return '/?' + p.toString();
@@ -91,6 +107,13 @@ function onHomeyReady(Homey) {
   root.addEventListener('click', ev => {
     const day = ev.target.closest('[data-day]');
     const row = ev.target.closest('[data-ev]');
+    const nav = ev.target.closest('[data-nav]');
+    if (nav) {   // Mini Month: ‹ › to another month, the month name back to today
+      const n = Number(nav.getAttribute('data-nav'));
+      MOFF = n === 0 ? 0 : Math.max(-24, Math.min(24, MOFF + n));
+      SEL = null; OPEN = null; load();
+      return;
+    }
     if (day) { SEL = day.getAttribute('data-day'); OPEN = null; draw(); }
     else if (row) { const k = row.getAttribute('data-ev'); OPEN = OPEN === k ? null : k; draw(); }
   });
@@ -292,15 +315,21 @@ function render(d, t) {
 .dots i{width:4px;height:4px;border-radius:50%}
 """, js=r"""
 function render(d, t) {
-  const sel = d.days.some(x => x.day === SEL) ? SEL : d.today;
+  const first = d.days.find(x => x.inMonth).day;
+  const sel = d.days.some(x => x.day === SEL) ? SEL : (d.days.some(x => x.day === d.today && x.inMonth) ? d.today : first);
   const heads = d.days.slice(0, 7).map(x => `<div class="wd">${esc(fmtDay(x.day, { weekday: 'narrow' }))}</div>`).join('');
   const cells = d.days.map(x => `<button class="c${x.inMonth ? '' : ' o'}${x.day === sel ? ' on' : ''}" data-day="${x.day}" aria-pressed="${x.day === sel}" aria-label="${esc(fmtDay(x.day, { weekday: 'long', day: 'numeric', month: 'long' }))}">`
     + `<div class="n${x.today ? ' t' : ''}">${Number(x.day.slice(8))}</div>`
     + `<div class="dots">${x.colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div></button>`).join('');
   const day = d.days.find(x => x.day === sel);
   const list = day.events.length ? evRows(day.events, t, sel) : `<div class="hint">${esc(t('nothing'))}</div>`;
-  return header(fmtDay(d.today, { month: 'long', year: 'numeric' })) + `<div class="m">${heads}${cells}</div>`
-    + `<div class="sel-h"><span class="${sel === d.today ? 't' : ''}">${esc(dayLabel(sel, d, t))}</span></div>${list}`;
+  const away = d.month !== d.today.slice(0, 7);
+  const name = fmtDay(first, { month: 'long', year: 'numeric' });
+  const hdr = `<div class="hdr">${LOGO}<button class="mname ${away ? 'away' : 'cur'}" data-nav="0" aria-label="${esc(t('today'))}">${esc(name)}</button><div class="sp"></div>`
+    + `<div class="nav"><button data-nav="-1" aria-label="${esc(t('prev_month'))}">‹</button><button data-nav="1" aria-label="${esc(t('next_month'))}">›</button></div></div>`;
+  const tail = d.outside ? `<div class="hint">${esc(t('no_data_month'))}</div>`
+    : `<div class="sel-h"><span class="${sel === d.today ? 't' : ''}">${esc(dayLabel(sel, d, t))}</span></div>${list}`;
+  return hdr + `<div class="m">${heads}${cells}</div>` + tail;
 }
 """),
  "week_list": dict(height=260, name="wn_week_list", settings=["calendar", "keyword", "week_start"], css="""
@@ -342,8 +371,10 @@ module.exports = {
 
 def write_widgets(S, W):
     def setting(kind):
-        if kind == "calendar":
-            return {"id": "calendar", "type": "autocomplete", "title": S["arg_calendar"]}
+        if kind == "calendar":   # up to three calendars (1.0.9); empty = all calendars
+            return [{"id": "calendar", "type": "autocomplete", "title": W["ws_calendar_1"]},
+                    {"id": "calendar2", "type": "autocomplete", "title": W["ws_calendar_2"]},
+                    {"id": "calendar3", "type": "autocomplete", "title": W["ws_calendar_3"]}]
         if kind == "keyword":
             return {"id": "keyword", "type": "text", "title": S["arg_keyword"], "value": ""}
         if kind == "keyword_cd":
@@ -357,7 +388,7 @@ def write_widgets(S, W):
         d = os.path.join(ROOT, "widgets", wid)
         os.makedirs(os.path.join(d, "public"), exist_ok=True)
         compose = {"name": W[w["name"]], "height": w["height"], "transparent": False,
-                   "settings": [setting(k) for k in w["settings"]],
+                   "settings": [x for k in w["settings"] for x in (lambda v: v if isinstance(v, list) else [v])(setting(k))],
                    "api": {"getData": {"method": "GET", "path": "/"}}}
         with open(os.path.join(d, "widget.compose.json"), "w", encoding="utf-8") as f:
             json.dump(compose, f, indent=2, ensure_ascii=False)

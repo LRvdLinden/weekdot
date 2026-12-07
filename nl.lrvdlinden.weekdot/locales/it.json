@@ -76,7 +76,10 @@
     "this_month": "Questo mese",
     "nothing_week": "Niente in programma per il resto della settimana",
     "nothing_month": "Niente in programma per il resto del mese",
-    "more": "+__n__ altri"
+    "more": "+__n__ altri",
+    "prev_month": "Mese precedente",
+    "next_month": "Mese successivo",
+    "no_data_month": "Nessun evento disponibile per questo mese. Weekdot invia a Homey oggi più 1, 2 o 3 mesi."
   },
   "more_apps": {
     "section": "Scopri",

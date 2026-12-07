@@ -118,7 +118,10 @@ class WeekdotApp extends Homey.App {
     // widgets: choose a calendar in the widget settings
     for (const id of WIDGETS) {
       try {
-        this.homey.dashboards.getWidget(id).registerSettingAutocompleteListener('calendar', async query => calendarAutocomplete(query));
+        const widget = this.homey.dashboards.getWidget(id);
+        for (const key of ['calendar', 'calendar2', 'calendar3']) {
+          widget.registerSettingAutocompleteListener(key, async query => calendarAutocomplete(query));
+        }
       } catch (err) { this.error('widget', id, err.message); }
     }
 
@@ -276,8 +279,10 @@ class WeekdotApp extends Homey.App {
     const now = new Date();
     const nowMs = now.getTime();
     const today = a.dayKey(now);
-    const args = { calendar: q.calendar ? { id: String(q.calendar) } : null, keyword: String(q.keyword || '') };
-    const evs = a.events.filter(e => a.matches(e, args));
+    // one or more calendars, comma separated (1.0.9: up to three per widget); none = all
+    const calIds = String(q.calendar || '').split(',').map(x => x.trim()).filter(x => x && x !== '*');
+    const args = { calendar: calIds.length === 1 ? { id: calIds[0] } : null, keyword: String(q.keyword || '') };
+    const evs = a.events.filter(e => a.matches(e, args) && (calIds.length < 2 || calIds.includes(e.calendarId)));
     const addDays = (day, n) => {
       const [y, m, d] = day.split('-').map(Number);
       return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
@@ -301,9 +306,18 @@ class WeekdotApp extends Homey.App {
       location: e.location || '', calendar: e.calendar || '',
     }));
     const base = { linked: true, now: nowMs, today, tomorrow: addDays(today, 1), lastDay: a.lastDay };
+    // "Dec 7 – 31, 2026", with the year (1.0.9)
     const fmtRange = (from, to) => {
-      const f = d => new Date(`${d}T12:00:00Z`).toLocaleDateString(this.homey.i18n.getLanguage(), { day: 'numeric', month: 'short', timeZone: 'UTC' });
-      return from === to ? f(from) : `${f(from)} – ${f(to)}`;
+      const lang = this.homey.i18n.getLanguage();
+      const o = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' };
+      const d = x => new Date(`${x}T12:00:00Z`);
+      try {
+        const f = new Intl.DateTimeFormat(lang, o);
+        return from === to ? f.format(d(from)) : f.formatRange(d(from), d(to));
+      } catch (err) {
+        const f = x => d(x).toLocaleDateString(lang, o);
+        return from === to ? f(from) : `${f(from)} – ${f(to)}`;
+      }
     };
     // list of the rest of a period (from today), grouped by day, at most 30 events
     const periodList = (to, label, empty) => {
@@ -385,17 +399,25 @@ class WeekdotApp extends Homey.App {
       }
       case 'month': {
         const first = q.weekStart === 'sunday' ? 0 : 1;
-        const monthStart = `${today.slice(0, 8)}01`;
+        // 1.0.9: ‹ › show other months (offset from the current month)
+        const offset = Math.max(-24, Math.min(24, Math.round(Number(q.offset) || 0)));
+        const [ty, tm] = today.split('-').map(Number);
+        const target = new Date(Date.UTC(ty, tm - 1 + offset, 1));
+        const y = target.getUTCFullYear(), m = target.getUTCMonth() + 1;
+        const month = `${y}-${String(m).padStart(2, '0')}`;
+        const monthStart = `${month}-01`;
         const gridStart = addDays(monthStart, -((weekday(monthStart) - first + 7) % 7));
-        const [y, m] = today.split('-').map(Number);
         const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        const monthEnd = `${month}-${String(daysInMonth).padStart(2, '0')}`;
+        // no events known for this month: before the data starts, or after the last day Weekdot sent
+        const outside = monthEnd < today || (!!a.lastDay && monthStart > a.lastDay);
         const cells = Math.ceil(((weekday(monthStart) - first + 7) % 7 + daysInMonth) / 7) * 7;
         const days = Array.from({ length: cells }, (_, i) => {
           const day = addDays(gridStart, i);
           const c = colorsOn(day);
-          return { day, inMonth: day.slice(0, 7) === today.slice(0, 7), today: day === today, colors: c.colors.slice(0, 3), events: eventsOn(day) };
+          return { day, inMonth: day.slice(0, 7) === month, today: day === today, colors: c.colors.slice(0, 3), events: eventsOn(day) };
         });
-        return { ...base, month: today.slice(0, 7), days };
+        return { ...base, month, outside, days };
       }
       case 'next_call': {
         const calls = evs.filter(e => e.call && !e.allDay && Date.parse(e.end) > nowMs);

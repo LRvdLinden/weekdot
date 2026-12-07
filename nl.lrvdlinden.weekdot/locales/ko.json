@@ -76,7 +76,10 @@
     "this_month": "이번 달",
     "nothing_week": "이번 주 남은 일정 없음",
     "nothing_month": "이번 달 남은 일정 없음",
-    "more": "+__n__개 더"
+    "more": "+__n__개 더",
+    "prev_month": "이전 달",
+    "next_month": "다음 달",
+    "no_data_month": "이 달에는 표시할 일정이 없습니다. Weekdot는 오늘부터 1, 2 또는 3개월을 Homey로 보냅니다."
   },
   "more_apps": {
     "section": "둘러보기",

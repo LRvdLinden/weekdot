@@ -76,7 +76,10 @@
     "this_month": "Dieser Monat",
     "nothing_week": "Für den Rest der Woche nichts geplant",
     "nothing_month": "Für den Rest des Monats nichts geplant",
-    "more": "+__n__ weitere"
+    "more": "+__n__ weitere",
+    "prev_month": "Vorheriger Monat",
+    "next_month": "Nächster Monat",
+    "no_data_month": "Keine Termine für diesen Monat verfügbar. Weekdot sendet heute plus 1, 2 oder 3 Monate an Homey."
   },
   "more_apps": {
     "section": "Entdecken",

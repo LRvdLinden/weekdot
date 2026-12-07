@@ -76,7 +76,10 @@
     "this_month": "Denne måneden",
     "nothing_week": "Ingenting planlagt resten av uken",
     "nothing_month": "Ingenting planlagt resten av måneden",
-    "more": "+__n__ til"
+    "more": "+__n__ til",
+    "prev_month": "Forrige måned",
+    "next_month": "Neste måned",
+    "no_data_month": "Ingen avtaler tilgjengelig for denne måneden. Weekdot sender i dag pluss 1, 2 eller 3 måneder til Homey."
   },
   "more_apps": {
     "section": "Oppdag",

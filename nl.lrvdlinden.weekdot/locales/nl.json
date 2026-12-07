@@ -76,7 +76,10 @@
     "this_month": "Deze maand",
     "nothing_week": "Niets meer gepland deze week",
     "nothing_month": "Niets meer gepland deze maand",
-    "more": "+__n__ meer"
+    "more": "+__n__ meer",
+    "prev_month": "Vorige maand",
+    "next_month": "Volgende maand",
+    "no_data_month": "Geen afspraken beschikbaar voor deze maand. Weekdot stuurt vandaag plus 1, 2 of 3 maanden naar Homey."
   },
   "more_apps": {
     "section": "Ontdekken",

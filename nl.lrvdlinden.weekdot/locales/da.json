@@ -76,7 +76,10 @@
     "this_month": "Denne måned",
     "nothing_week": "Intet planlagt resten af ugen",
     "nothing_month": "Intet planlagt resten af måneden",
-    "more": "+__n__ mere"
+    "more": "+__n__ mere",
+    "prev_month": "Forrige måned",
+    "next_month": "Næste måned",
+    "no_data_month": "Ingen begivenheder tilgængelige for denne måned. Weekdot sender i dag plus 1, 2 eller 3 måneder til Homey."
   },
   "more_apps": {
     "section": "Opdag",
