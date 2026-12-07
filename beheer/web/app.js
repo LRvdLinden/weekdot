@@ -1,0 +1,344 @@
+// Weekdot-beheer (beheer.weekdot.com): dashboard op de eigen API in /api (zelfde server).
+const API = (/^(localhost|127\.)/.test(location.hostname) && new URLSearchParams(location.search).get("api")) || "/api";
+const EN = !/^nl\b/i.test(navigator.language || "nl");
+
+// Teksten: Nederlands is de sleutel, Engels als het apparaat niet Nederlands is.
+const T_EN = {
+  "Beheer van Weekdot": "Weekdot admin", "Gebruikersnaam": "Username", "Wachtwoord": "Password", "Inloggen": "Sign in",
+  "Weekdot-beheer": "Weekdot admin", "Update-meldingen": "Update notifications", "Uitloggen": "Sign out", "Vernieuwen": "Refresh",
+  "Downloads (App Store)": "Downloads (App Store)", "Android-kliks": "Android clicks", "Android actief": "Android active",
+  "Apparaten met update-melding": "Devices with update alerts", "Downloads per platform": "Downloads per platform",
+  "Downloads per dag": "Downloads per day", "Eerste downloads uit App Store Connect; Android = downloadkliks op weekdot.com":
+  "First-time downloads from App Store Connect; Android = download clicks on weekdot.com", "Live in de App Store": "Live in the App Store",
+  "Huidige Android-versie": "Current Android version", "Per versie": "Per version", "Versie": "Version", "Downloads": "Downloads",
+  "Updates": "Updates", "Opnieuw gedownload": "Redownloads", "Landen": "Countries", "Land": "Country", "Actieve installaties per dag": "Active installs per day",
+  "Installaties per versie": "Installs per version", "Actief 7 d": "Active 7 d", "Actief 30 d": "Active 30 d", "Totaal": "Total",
+  "Android-versie instellen": "Set Android version", "Opslaan": "Save", "Volg android.json": "Follow android.json", "Bron": "Source",
+  "Notities (NL)": "Notes (NL)", "Notities (EN)": "Notes (EN)", "Downloadkliks per dag": "Download clicks per day", "Pagina": "Page", "Taal": "Language",
+  "Kliks": "Clicks", "Platform": "Platform", "Automatisch versturen": "Send automatically", "Nu controleren": "Check now",
+  "Versturen naar": "Send to", "Testmelding": "Test notification", "Apparaten": "Devices", "Laatst gezien": "Last seen", "Meldingen": "Notifications",
+  "Ontvangers": "Recipients", "Gelukt": "Delivered", "Mislukt": "Failed", "Soort": "Kind", "Server": "Server", "Database": "Database",
+  "Nooit": "Never", "nog niet": "not yet", "Nu ophalen": "Fetch now", "Opgeslagen": "Saved", "Verstuurd": "Sent", "Klaar": "Done",
+  "Geen gegevens in deze periode.": "No data in this period.", "Laatste dag uit App Store Connect": "Last day from App Store Connect",
+  "Gemeld": "Notified", "Tijd": "Time", "Wacht op versturen": "Waiting to be sent", "Omgeving": "Environment", "Antwoord van Apple": "Apple's response",
+};
+const t = (s) => (EN && T_EN[s]) || s;
+document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.textContent.trim())));
+document.querySelectorAll("[data-ph]").forEach((el) => (el.placeholder = t(el.dataset.ph)));
+if (EN) document.documentElement.lang = "en";
+
+const PF = {
+  ios: ["iPhone", "#E8352F"], ipados: ["iPad", "#F59E0B"], macos: ["Mac", "#3B82F6"], watchos: ["Apple Watch", "#16A34A"],
+  android: ["Android", "#14B8A6"], other: [EN ? "Other" : "Overig", "#9CA3AF"],
+};
+const VERSION_COLORS = ["#E8352F", "#3B82F6", "#F59E0B", "#14B8A6", "#8B5CF6", "#9CA3AF"];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = new Intl.NumberFormat(EN ? "en-GB" : "nl-NL");
+const num = (n) => nf.format(n || 0);
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+};
+let token = store.get("wdbeheer.token");
+let cache = {};
+
+function toast(text) {
+  const el = $("toast"); el.textContent = text; el.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => (el.hidden = true), 2600);
+}
+async function api(method, path, body) {
+  const res = await fetch(API + path, {
+    method,
+    headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body !== undefined ? { "content-type": "application/json" } : {}) },
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+  let data = null;
+  try { data = await res.json(); } catch {}
+  if (res.status === 401 && path !== "/beheer/login") { logout(); throw new Error(data?.error || "Niet ingelogd"); }
+  if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+  return data;
+}
+const when = (sec) => {
+  if (!sec) return t("Nooit");
+  const s = Math.round(Date.now() / 1000 - sec);
+  if (s < 60) return EN ? "just now" : "zojuist";
+  if (s < 3600) return `${Math.floor(s / 60)} min`;
+  if (s < 86400) return `${Math.floor(s / 3600)} ${EN ? "h ago" : "uur geleden"}`;
+  const d = Math.floor(s / 86400);
+  return EN ? `${d} day${d === 1 ? "" : "s"} ago` : `${d} ${d === 1 ? "dag" : "dagen"} geleden`;
+};
+const dayLabel = (d) => new Date(d + "T12:00:00").toLocaleDateString(EN ? "en-GB" : "nl-NL", { day: "numeric", month: "short" });
+
+// ------------------------------------------------------------------ grafieken (SVG, geen externe bibliotheken)
+
+/** Gestapelde staven per dag. series: [{key,label,color}] */
+function barChart(rows, series, { height = 200 } = {}) {
+  const W = 760, H = height, pad = { l: 34, r: 6, t: 8, b: 22 };
+  const tot = rows.map((r) => series.reduce((s, x) => s + (r[x.key] || 0), 0));
+  const max = Math.max(1, ...tot);
+  const step = niceStep(max);
+  const top = Math.ceil(max / step) * step;
+  const bw = (W - pad.l - pad.r) / rows.length;
+  const y = (v) => pad.t + (H - pad.t - pad.b) * (1 - v / top);
+  let g = "";
+  for (let v = 0; v <= top; v += step) g += `<line class="grid-line" x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${pad.l - 6}" y="${y(v) + 3}" text-anchor="end">${num(v)}</text>`;
+  const every = Math.ceil(rows.length / 8);
+  rows.forEach((r, i) => {
+    let acc = 0;
+    const x = pad.l + i * bw + Math.max(0.5, bw * 0.12);
+    const w = Math.max(1, bw * 0.76);
+    const tip = `${dayLabel(r.day)}: ` + series.map((s) => `${s.label} ${num(r[s.key] || 0)}`).join(", ");
+    series.forEach((s) => {
+      const v = r[s.key] || 0;
+      if (!v) return;
+      g += `<rect x="${x}" y="${y(acc + v)}" width="${w}" height="${Math.max(0, y(acc) - y(acc + v))}" fill="${s.color}" rx="1.5"><title>${esc(tip)}</title></rect>`;
+      acc += v;
+    });
+    if (i % every === 0) g += `<text class="axis" x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${esc(dayLabel(r.day))}</text>`;
+  });
+  const legend = series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("");
+  const empty = tot.every((v) => !v) ? `<p class="muted">${t("Geen gegevens in deze periode.")}</p>` : "";
+  return `<div class="chart">${empty}<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="legend">${legend}</div></div>`;
+}
+function niceStep(max) {
+  const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  return Math.max(1, [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw));
+}
+const tile = (label, value, note = "", color) =>
+  `<div class="card tile"><div class="label">${color ? `<span class="dot" style="background:${color}"></span>` : ""}${esc(t(label))}</div><div class="value">${num(value)}</div><div class="note">${note}</div></div>`;
+const table = (head, rows) => `<table><thead><tr>${head.map((h) => `<th class="${h[1] || ""}">${esc(t(h[0]))}</th>`).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${head.length}" class="muted">${t("Geen gegevens in deze periode.")}</td></tr>`}</tbody></table>`;
+const barCell = (v, max) => `<div class="bar-cell"><span style="width:${Math.round((v / Math.max(1, max)) * 120)}px"></span>${num(v)}</div>`;
+
+// ------------------------------------------------------------------ login en routing
+
+function showLogin() { $("login").hidden = false; $("app").hidden = true; $("user").focus(); }
+function showApp() { $("login").hidden = true; $("app").hidden = false; $("whoami").textContent = store.get("wdbeheer.user") || ""; route(); }
+function logout() { token = null; store.set("wdbeheer.token", null); showLogin(); }
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("loginBtn").disabled = true; $("loginError").hidden = true;
+  try {
+    const r = await api("POST", "/beheer/login", { user: $("user").value.trim(), password: $("password").value });
+    token = r.token; store.set("wdbeheer.token", r.token); store.set("wdbeheer.user", r.user);
+    $("password").value = ""; showApp();
+  } catch (err) { $("loginError").textContent = err.message; $("loginError").hidden = false; }
+  finally { $("loginBtn").disabled = false; }
+});
+$("logout").addEventListener("click", logout);
+$("refresh").addEventListener("click", () => { cache = {}; route(); });
+$("range").value = store.get("wdbeheer.days") || "30";
+for (const o of $("range").options) o.textContent = `${o.value} ${EN ? "days" : "dagen"}`;
+$("range").addEventListener("change", () => { store.set("wdbeheer.days", $("range").value); cache = {}; route(); });
+window.addEventListener("hashchange", route);
+
+const VIEWS = { dashboard: viewDashboard, apple: viewApple, android: viewAndroid, website: viewWebsite, updates: viewUpdates, status: viewStatus };
+async function route() {
+  const name = (location.hash.slice(1) || "dashboard").split("?")[0];
+  const view = VIEWS[name] ? name : "dashboard";
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.view === view));
+  $("title").textContent = document.querySelector(`#nav a[data-view="${view}"]`).textContent;
+  $("error").hidden = true;
+  try { await VIEWS[view](); $("updated").textContent = new Date().toLocaleTimeString(EN ? "en-GB" : "nl-NL", { hour: "2-digit", minute: "2-digit" }); }
+  catch (err) { $("error").textContent = err.message; $("error").hidden = false; }
+}
+async function overview() {
+  const days = $("range").value;
+  if (!cache.overview || cache.days !== days) { cache.overview = await api("GET", `/beheer/overview?days=${days}`); cache.days = days; }
+  return cache.overview;
+}
+
+// ------------------------------------------------------------------ dashboard
+
+async function viewDashboard() {
+  const o = await overview();
+  const tt = o.totals;
+  const live = (pf) => o.live[pf]?.live?.version ? `${o.live[pf].live.version} (${o.live[pf].live.build ?? "?"})` : t("nog niet");
+  const a = o.android;
+  $("view").innerHTML = `
+    <div class="grid">
+      ${tile("Downloads (App Store)", tt.appleDownloads, `${num(tt.appleUpdates)} ${t("Updates").toLowerCase()} · ${num(tt.appleRedownloads)} ${t("Opnieuw gedownload").toLowerCase()}`)}
+      ${tile("Android-kliks", tt.androidClicks, `weekdot.com`, PF.android[1])}
+      ${tile("Android actief", tt.androidActive30, `${num(tt.androidActive7)} · 7 d · ${num(tt.androidInstalls)} ${t("Totaal").toLowerCase()}`, PF.android[1])}
+      ${tile("Apparaten met update-melding", tt.appleDevices, "iPhone · iPad · Mac")}
+    </div>
+    <div class="card"><h2>${t("Downloads per platform")}<small>${o.days} ${EN ? "days" : "dagen"}</small></h2>
+      <div class="grid" style="margin:0">${o.platforms.map((p) => tile(PF[p.platform][0], p.downloads, p.source === "website" ? (EN ? "download clicks" : "downloadkliks") : "App Store Connect", PF[p.platform][1])).join("")}</div>
+    </div>
+    <div class="card"><h2>${t("Downloads per dag")}<small>${t("Eerste downloads uit App Store Connect; Android = downloadkliks op weekdot.com")}</small></h2>
+      ${barChart(o.perDay, [["ios"], ["ipados"], ["macos"], ["watchos"], ["other"]].map(([k]) => ({ key: k, label: PF[k][0], color: PF[k][1] }))
+        .concat([{ key: "androidClicks", label: "Android", color: PF.android[1] }]))}
+    </div>
+    <div class="cols">
+      <div class="card"><h2>${t("Live in de App Store")}</h2><dl class="kv">
+        <dt>iPhone / iPad</dt><dd>${esc(live("ios"))}</dd><dt>Mac</dt><dd>${esc(live("macos"))}</dd></dl></div>
+      <div class="card"><h2>${t("Huidige Android-versie")}</h2><dl class="kv">
+        <dt>${t("Versie")}</dt><dd>${a.versionCode ? `${esc(a.versionName)} (${a.versionCode})` : t("nog niet")}</dd>
+        <dt>${t("Bron")}</dt><dd>${esc(a.source)}</dd></dl></div>
+    </div>`;
+}
+
+// ------------------------------------------------------------------ App Store
+
+async function viewApple() {
+  const o = await overview();
+  const maxV = Math.max(1, ...o.appleVersions.map((v) => v.downloads + v.updates));
+  const maxC = Math.max(1, ...o.countries.map((c) => c.downloads));
+  $("view").innerHTML = `
+    <div class="grid">
+      ${tile("Downloads", o.totals.appleDownloads, "App Store Connect")}
+      ${tile("Updates", o.totals.appleUpdates)}
+      ${tile("Opnieuw gedownload", o.totals.appleRedownloads)}
+    </div>
+    <div class="card"><h2>${t("Downloads per dag")}<small>${t("Laatste dag uit App Store Connect")}: ${esc(o.status.salesLastDay || t("nog niet"))}</small></h2>
+      ${barChart(o.perDay, ["ios", "ipados", "macos", "watchos", "other"].map((k) => ({ key: k, label: PF[k][0], color: PF[k][1] })))}
+    </div>
+    <div class="card"><h2>${t("Updates")}</h2>${barChart(o.perDay, [{ key: "updates", label: t("Updates"), color: "#8B5CF6" }], { height: 140 })}</div>
+    <div class="cols">
+      <div class="card"><h2>${t("Per versie")}</h2>${table([["Versie"], ["Downloads", "num"], ["Updates", "num"]],
+        o.appleVersions.map((v) => `<tr><td>${esc(v.version)}</td><td class="num">${barCell(v.downloads, maxV)}</td><td class="num">${num(v.updates)}</td></tr>`))}</div>
+      <div class="card"><h2>${t("Landen")}</h2>${table([["Land"], ["Downloads", "num"]],
+        o.countries.map((c) => `<tr><td>${esc(c.country)}</td><td class="num">${barCell(c.downloads, maxC)}</td></tr>`))}</div>
+    </div>`;
+}
+
+// ------------------------------------------------------------------ Android
+
+async function viewAndroid() {
+  const [o, adm] = await Promise.all([overview(), api("GET", "/beheer/android")]);
+  const versions = [...new Set(o.androidVersionDays.map((r) => r.versionName))].slice(-6);
+  const days = o.perDay.map((d) => {
+    const row = { day: d.day };
+    o.androidVersionDays.filter((r) => r.day === d.day).forEach((r) => (row["v:" + r.versionName] = r.n));
+    return row;
+  });
+  const c = adm.current;
+  const ov = adm.override || {};
+  const val = (k) => esc(ov[k] ?? c[k] ?? "");
+  $("view").innerHTML = `
+    <div class="grid">
+      ${tile("Android-kliks", o.totals.androidClicks, "weekdot.com", PF.android[1])}
+      ${tile("Android actief", o.totals.androidActive7, "7 d")}
+      ${tile("Actief 30 d", o.totals.androidActive30)}
+      ${tile("Totaal", o.totals.androidInstalls, EN ? "installs that pinged" : "installaties die zich meldden")}
+    </div>
+    <div class="card"><h2>${t("Actieve installaties per dag")}</h2>
+      ${barChart(days, versions.map((v, i) => ({ key: "v:" + v, label: v, color: VERSION_COLORS[i % VERSION_COLORS.length] })))}</div>
+    <div class="card"><h2>${t("Downloadkliks per dag")}</h2>${barChart(o.perDay, [{ key: "androidClicks", label: "Android", color: PF.android[1] }], { height: 140 })}</div>
+    <div class="card"><h2>${t("Installaties per versie")}</h2>${table([["Versie"], ["Actief 7 d", "num"], ["Actief 30 d", "num"], ["Totaal", "num"]],
+      o.androidVersions.map((v) => `<tr><td>${esc(v.versionName)} <span class="muted">(${v.versionCode ?? "?"})</span></td><td class="num">${num(v.active7)}</td><td class="num">${num(v.active30)}</td><td class="num">${num(v.installs)}</td></tr>`))}</div>
+    <div class="card"><h2>${t("Android-versie instellen")}<small>GET /api/android/latest · ${t("Bron")}: ${esc(c.source)}</small></h2>
+      <p class="muted" style="margin-top:0">${EN
+        ? "Android users get a notification with a download link as soon as the versionCode is higher than theirs (the app checks every ~6 hours). If android.json on weekdot.com has a higher versionCode, that one wins."
+        : "Android-gebruikers krijgen een melding met downloadlink zodra de versionCode hoger is dan die van hun app (de app kijkt elke ~6 uur). Heeft android.json op weekdot.com een hogere versionCode, dan wint die."}</p>
+      <form id="andForm" class="form">
+        <label>versionName<input name="versionName" value="${val("versionName")}" required pattern="[0-9][0-9A-Za-z.\\-]*"></label>
+        <label>versionCode<input name="versionCode" type="number" min="1" value="${val("versionCode")}" required></label>
+        <label class="wide">URL<input name="url" value="${val("url") || "https://weekdot.com/download/weekdot.apk"}" required></label>
+        <label>size (bytes)<input name="size" type="number" min="0" value="${val("size")}"></label>
+        <label>sha256<input name="sha256" value="${val("sha256")}"></label>
+        <label class="wide">${t("Notities (NL)")}<textarea name="nl">${esc((ov.notes || c.notes || {}).nl || "")}</textarea></label>
+        <label class="wide">${t("Notities (EN)")}<textarea name="en">${esc((ov.notes || c.notes || {}).en || "")}</textarea></label>
+        <div class="row wide"><button class="btn primary" type="submit">${t("Opslaan")}</button>
+          <button class="btn" type="button" id="andReset">${t("Volg android.json")}</button>
+          <span class="muted">android.json: ${adm.remote ? `${esc(adm.remote.versionName)} (${adm.remote.versionCode})` : t("nog niet")}</span></div>
+      </form></div>`;
+  $("andForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    try {
+      await api("POST", "/beheer/android", { versionName: f.get("versionName"), versionCode: Number(f.get("versionCode")), url: f.get("url"),
+        size: Number(f.get("size")) || undefined, sha256: f.get("sha256") || undefined, notes: { nl: f.get("nl"), en: f.get("en") } });
+      toast(t("Opgeslagen")); cache = {}; viewAndroid();
+    } catch (err) { toast(err.message); }
+  });
+  $("andReset").addEventListener("click", async () => { await api("POST", "/beheer/android", { reset: true }); toast(t("Klaar")); cache = {}; viewAndroid(); });
+}
+
+// ------------------------------------------------------------------ website
+
+async function viewWebsite() {
+  const o = await overview();
+  const c = o.clicks;
+  const max = Math.max(1, ...c.perPage.map((p) => p.n));
+  $("view").innerHTML = `
+    <div class="grid">${Object.entries(c.perPlatform).map(([pf, n]) => tile(PF[pf]?.[0] || pf, n, t("Kliks"), PF[pf]?.[1])).join("") || tile("Kliks", 0)}</div>
+    <div class="card"><h2>${t("Downloadkliks per dag")}</h2>${barChart(o.perDay, [{ key: "androidClicks", label: "Android", color: PF.android[1] }])}</div>
+    <div class="card"><h2>${t("Pagina")}</h2>${table([["Pagina"], ["Taal"], ["Platform"], ["Kliks", "num"]],
+      c.perPage.map((p) => `<tr><td><code>${esc(p.page)}</code></td><td>${esc(p.lang)}</td><td>${esc(PF[p.platform]?.[0] || p.platform)}</td><td class="num">${barCell(p.n, max)}</td></tr>`))}
+      <p class="muted">POST /api/track · ${EN ? "no cookies, no IP addresses" : "geen cookies, geen IP-adressen"}</p></div>`;
+}
+
+// ------------------------------------------------------------------ update-meldingen (Apple)
+
+async function viewUpdates() {
+  const a = await api("GET", "/beheer/apple");
+  const name = { ios: "iPhone / iPad", macos: "Mac" };
+  const box = (pf) => {
+    const l = a.live[pf] || {};
+    const v = l.live?.version ? `${l.live.version} (${l.live.build ?? "?"})` : t("nog niet");
+    const states = (l.live?.states || []).map((s) => `${esc(s.version)}: ${esc(s.state)}`).join(" · ");
+    return `<div class="card"><h2>${name[pf]}</h2><dl class="kv">
+      <dt>${t("Live in de App Store")}</dt><dd><b>${esc(v)}</b></dd>
+      <dt>${t("Gemeld")}</dt><dd>${esc(l.pushed || "–")}</dd>
+      ${l.pending ? `<dt>${t("Wacht op versturen")}</dt><dd><span class="pill warn">${esc(l.pending)}</span></dd>` : ""}
+      <dt>App Store Connect</dt><dd class="muted">${states || "–"}</dd></dl>
+      <div class="row" style="margin-top:12px"><button class="btn" data-send="${pf}">${t("Versturen naar")} ${name[pf]}</button></div></div>`;
+  };
+  const counts = a.counts.map((c) => `${PF[c.platform]?.[0] || c.platform} (${c.env}): ${num(c.n)}`).join(" · ") || "–";
+  $("view").innerHTML = `
+    <div class="card"><h2>${EN ? "How it works" : "Zo werkt het"}</h2>
+      <p class="muted" style="margin:0 0 10px">${EN
+        ? "Every 15 minutes the server asks App Store Connect for the live version of iOS and macOS separately. Once a new version is READY_FOR_SALE, devices of that platform on an older build get one notification that opens the App Store."
+        : "Elke 15 minuten vraagt de server App Store Connect naar de live versie van iOS en macOS, elk apart. Zodra een nieuwe versie READY_FOR_SALE is, krijgen de apparaten van dat platform met een oudere build één melding die de App Store opent."}</p>
+      <div class="row"><label class="row"><input type="checkbox" id="auto" ${a.autoPush ? "checked" : ""}> ${t("Automatisch versturen")}</label>
+        <span class="pill ${a.apns ? "on" : "warn"}">APNs ${a.apns ? "✓" : "✗"}</span>
+        <span class="pill ${a.appStoreConnect ? "on" : "warn"}">App Store Connect ${a.appStoreConnect ? "✓" : "✗"}</span>
+        <button class="btn" id="check">${t("Nu controleren")}</button>
+        ${a.queued ? `<span class="pill warn">${num(a.queued)} in wachtrij</span>` : ""}</div></div>
+    <div class="cols">${box("ios")}${box("macos")}</div>
+    <div class="card"><h2>${t("Meldingen")}</h2>${table([["Soort"], ["Platform"], ["Versie"], ["Ontvangers", "num"], ["Gelukt", "num"], ["Mislukt", "num"]],
+      a.runs.map((r) => `<tr><td>${esc(r.kind)} <span class="muted">${new Date(r.at * 1000).toLocaleString(EN ? "en-GB" : "nl-NL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></td>
+        <td>${esc(name[r.platform] || r.platform)}</td><td>${esc(r.version)} ${r.build ? `(${r.build})` : ""}</td><td class="num">${num(r.recipients)}</td><td class="num">${num(r.ok)}</td><td class="num">${num(r.failed)}</td></tr>`))}</div>
+    <div class="card"><h2>${t("Apparaten")}<small>${esc(counts)}</small></h2>${table([["Platform"], ["Versie"], ["Omgeving"], ["Taal"], ["Laatst gezien"], [""]],
+      a.devices.slice(0, 25).map((d) => `<tr><td>${esc(PF[d.platform]?.[0] || d.platform)} <code class="muted">…${esc(d.tokenEnd)}</code>${d.enabled ? "" : ' <span class="pill">uit</span>'}</td>
+        <td>${esc(d.version || "?")} (${d.build ?? "?"})</td><td>${esc(d.env)}</td><td>${esc(d.locale || "")}</td><td>${when(d.lastSeen)}</td>
+        <td><button class="btn" data-test="${esc(d.tokenEnd)}">${t("Testmelding")}</button></td></tr>`))}</div>
+    <div class="card"><h2>${t("Antwoord van Apple")}</h2>${table([["Platform"], ["Omgeving"], ["Tijd"], ["Status"]],
+      a.log.slice(0, 40).map((l) => `<tr><td>${esc(PF[l.platform]?.[0] || l.platform || "")} <code class="muted">…${esc(l.tokenEnd)}</code></td><td>${esc(l.env)}</td><td>${when(Number(l.at))}</td>
+        <td class="${l.ok ? "ok" : "bad"}">${esc(l.status)} ${esc(l.reason || "")}</td></tr>`))}</div>`;
+  $("auto").addEventListener("change", async (e) => { await api("POST", "/beheer/apple", { autoPush: e.target.checked }); toast(t("Opgeslagen")); });
+  $("check").addEventListener("click", async (e) => { e.target.disabled = true; try { await api("POST", "/beheer/apple/check", {}); toast(t("Klaar")); } catch (err) { toast(err.message); } viewUpdates(); });
+  document.querySelectorAll("[data-send]").forEach((b) => b.addEventListener("click", async () => {
+    if (!confirm(`${t("Versturen naar")} ${name[b.dataset.send]}?`)) return;
+    try { const r = await api("POST", "/beheer/apple/send", { platform: b.dataset.send }); toast(`${t("Verstuurd")}: ${r.drain?.ok ?? 0}/${r.run.recipients}`); } catch (err) { toast(err.message); }
+    viewUpdates();
+  }));
+  document.querySelectorAll("[data-test]").forEach((b) => b.addEventListener("click", async () => {
+    try { const r = await api("POST", "/beheer/apple/test", { tokenEnd: b.dataset.test }); toast(r.ok ? t("Verstuurd") : `${r.status} ${r.reason || ""}`); } catch (err) { toast(err.message); }
+  }));
+}
+
+// ------------------------------------------------------------------ status
+
+async function viewStatus() {
+  const o = await overview();
+  const s = o.status;
+  const flag = (b) => `<span class="${b ? "ok" : "bad"}">${b ? "✓" : "✗"}</span>`;
+  $("view").innerHTML = `
+    <div class="card"><h2>${t("Server")}</h2><dl class="kv">
+      <dt>${t("Database")}</dt><dd>${esc(s.db)}</dd>
+      <dt>APNs</dt><dd>${flag(s.apns)} <span class="muted">APN_KEY_ID · APN_P8_CERT · TEAM_ID</span></dd>
+      <dt>App Store Connect</dt><dd>${flag(s.appStoreConnect)} ${flag(s.vendor)} <span class="muted">KEY_ID_APPSTORE_CONNECT · ISSUER_ID_APPSTORE_CONNECT · APPSTORE_CONNECT_P8 · VENDOR_APPSTORE_CONNECT</span></dd>
+      <dt>${EN ? "Background work" : "Achtergrondwerk"}</dt><dd>${when(s.lastTick)} <span class="muted">(${s.cron === "secret" ? "cron" : EN ? "runs along with requests" : "loopt mee met verzoeken"})</span></dd>
+      <dt>Sales &amp; Trends</dt><dd>${when(s.lastSalesSync)} · ${t("Laatste dag uit App Store Connect")}: ${esc(s.salesLastDay || t("nog niet"))}
+        ${(s.salesErrors || []).length ? `<br><span class="bad">${esc(s.salesErrors.join(", "))}</span>` : ""}</dd>
+      <dt>${t("Live in de App Store")}</dt><dd>${when(s.lastAppleCheck)}</dd>
+      <dt>${t("Automatisch versturen")}</dt><dd>${flag(s.autoPush)}</dd></dl>
+      <div class="row" style="margin-top:12px"><button class="btn" id="sync">${t("Nu ophalen")}</button>
+        <a class="btn" href="${API}/health" target="_blank" rel="noopener">/api/health</a></div></div>`;
+  $("sync").addEventListener("click", async (e) => { e.target.disabled = true; try { await api("POST", "/beheer/sync", {}); toast(t("Klaar")); } catch (err) { toast(err.message); } cache = {}; viewStatus(); });
+}
+
+token ? showApp() : showLogin();

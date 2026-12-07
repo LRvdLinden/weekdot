@@ -1,0 +1,66 @@
+name: Beheer-config
+
+# Zet config.php (geheimen) van beheer.weekdot.com op de hosting, BUITEN de webmap: <FTP-login>/weekdot-beheer-private/.
+# Alleen met de hand: Actions → Beheer-config → Run workflow. Uploadt alleen dat ene bestand, niets anders.
+# De secrets hier zet de workflow "Weekdot beheer" in LRvdLinden/app.lrvdlinden.secrets (zelfde namen).
+# FTP: dezelfde FTP_SERVER / FTP_USER / FTP_PASSWORD / FTP_PORT als de website; BEHEER_PRIVATE_DIR optioneel
+# (standaard weekdot-beheer-private, relatief aan de map waarin de FTP-login begint).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  config:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: config.php maken
+        env:
+          BEHEER_USER: ${{ secrets.BEHEER_USER }}
+          BEHEER_PASSWORD: ${{ secrets.BEHEER_PASSWORD }}
+          APN_KEY_ID: ${{ secrets.APN_KEY_ID }}
+          APN_P8_CERT: ${{ secrets.APN_P8_CERT }}
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+          KEY_ID_APPSTORE_CONNECT: ${{ secrets.KEY_ID_APPSTORE_CONNECT }}
+          ISSUER_ID_APPSTORE_CONNECT: ${{ secrets.ISSUER_ID_APPSTORE_CONNECT }}
+          APPSTORE_CONNECT_P8: ${{ secrets.APPSTORE_CONNECT_P8 }}
+          VENDOR_APPSTORE_CONNECT: ${{ secrets.VENDOR_APPSTORE_CONNECT }}
+          CRON_SECRET: ${{ secrets.BEHEER_CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          missing=""
+          for v in BEHEER_USER BEHEER_PASSWORD APN_KEY_ID APN_P8_CERT KEY_ID_APPSTORE_CONNECT ISSUER_ID_APPSTORE_CONNECT APPSTORE_CONNECT_P8 VENDOR_APPSTORE_CONNECT; do
+            [ -n "${!v}" ] || missing="$missing $v"; done
+          [ -z "$missing" ] || echo "::warning::Ontbreekt (dat onderdeel werkt dan niet):$missing"
+          [ -n "$BEHEER_USER" ] && [ -n "$BEHEER_PASSWORD" ] || { echo "::error::BEHEER_USER / BEHEER_PASSWORD ontbreken"; exit 1; }
+          umask 077
+          node -e '
+            const k = ["BEHEER_USER","BEHEER_PASSWORD","APN_KEY_ID","APN_P8_CERT","TEAM_ID","KEY_ID_APPSTORE_CONNECT","ISSUER_ID_APPSTORE_CONNECT",
+              "APPSTORE_CONNECT_P8","VENDOR_APPSTORE_CONNECT","CRON_SECRET"];
+            const q = (s) => "\x27" + String(s).replace(/\\/g, "\\\\").replace(/\x27/g, "\\\x27") + "\x27";
+            let out = "<?php\n// Gemaakt door de workflow Beheer-config. Niet in de webmap zetten.\nreturn [\n";
+            for (const n of k) if (process.env[n]) out += `  ${q(n)} => ${q(process.env[n])},\n`;
+            if (!process.env.TEAM_ID) out += "  \x27TEAM_ID\x27 => \x27EU3UY476T6\x27,\n";
+            require("fs").writeFileSync("/tmp/config.php", out + "];\n");'
+          php -l /tmp/config.php > /dev/null && echo "config.php klaar (waarden niet getoond)"
+      - name: Uploaden (alleen config.php)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USER || secrets.FTP_USERNAME }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          DIR: ${{ secrets.BEHEER_PRIVATE_DIR || 'weekdot-beheer-private' }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
+          [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ] || { echo "::error::FTP-secrets ontbreken"; exit 1; }
+          PORT=$(printf '%s' "${FTP_PORT:-21}" | tr -cd '0-9'); PORT=${PORT:-21}
+          printf 'Require all denied\n' > /tmp/deny.htaccess
+          export LFTP_PASSWORD="$FTP_PASSWORD"
+          if [ "$PORT" = "22" ]; then HOST="sftp://$FTP_SERVER"; SSL="set sftp:auto-confirm yes";
+          else HOST="$FTP_SERVER"; SSL="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes"; fi
+          lftp -e "set cmd:fail-exit true; set net:max-retries 2; set net:timeout 30; $SSL; open -p $PORT --env-password -u \"$FTP_USERNAME\" \"$HOST\";
+            mkdir -p -f \"$DIR\"; chmod 700 \"$DIR\" || true; put /tmp/config.php -o \"$DIR/config.php\"; put /tmp/deny.htaccess -o \"$DIR/.htaccess\"; chmod 600 \"$DIR/config.php\" || true; bye"
+          rm -f /tmp/config.php
+          echo "### config.php staat in $DIR/ (buiten de webmap)" >> "$GITHUB_STEP_SUMMARY"
