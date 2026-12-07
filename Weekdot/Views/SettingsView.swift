@@ -58,7 +58,7 @@ struct SettingsView: View {
                         }
                     }
                     if let last = synced.lastSync {
-                        LabeledContent("Last Sync", value: last.formatted(date: .abbreviated, time: .shortened))
+                        LabeledContent("Last Sync", value: Fmt.dateTime(last))
                     }
                     Button { synced.syncNow(); store.reload() } label: {
                         Label("Sync Now", systemImage: "arrow.triangle.2.circlepath")
@@ -239,6 +239,16 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text("Smart Home")
+                }
+
+                Section {
+                    Picker("Time Format", selection: s.timeFormat) {
+                        ForEach(TimeFormat.allCases) { Text(LocalizedStringKey($0.titleKey)).tag($0) }
+                    }
+                } header: {
+                    Text("Time")
+                } footer: {
+                    Text("Applies to all times in Weekdot and in the widgets.")
                 }
 
                 Section {

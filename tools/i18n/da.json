@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Denne konto kan endnu ikke bruges til Teams-møder i Weekdot. Brug en arbejds- eller skolekonto, eller prøv igen senere.",
   "Legal attribution": "Juridisk kildeangivelse",
   "This event was changed elsewhere. Close it and open it again.": "Denne begivenhed er ændret et andet sted. Luk den, og åbn den igen.",
-  "Write a Review": "Skriv en anmeldelse"
+  "Write a Review": "Skriv en anmeldelse",
+  "Time Format": "Tidsformat",
+  "24-Hour": "24 timer",
+  "12-Hour (AM/PM)": "12 timer (AM/PM)",
+  "Applies to all times in Weekdot and in the widgets.": "Gælder for alle tidspunkter i Weekdot og i widgets.",
+  "Date & Clock": "Dato og ur",
+  "Today's date and the time with seconds, with your next events.": "Dagens dato og klokkeslættet med sekunder, med dine næste begivenheder."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot viser, opretter og redigerer begivenhederne i dine kalendere.",

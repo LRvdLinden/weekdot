@@ -234,6 +234,7 @@ enum NotificationScheduler {
     /// "Today at 14:00 – 15:00", "Tomorrow, all-day", "Fri 30 Oct at 09:00 – 10:00".
     private static func when(_ item: EventItem, calendar cal: Calendar) -> String {
         let f = DateFormatter()
+        f.locale = TimeStyle.locale
         f.doesRelativeDateFormatting = true
         f.dateStyle = .medium
         if item.isAllDay {

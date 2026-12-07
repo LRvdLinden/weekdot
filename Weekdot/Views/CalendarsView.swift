@@ -121,7 +121,7 @@ struct CalendarsView: View {
                                             .font(.caption2).foregroundStyle(.secondary)
                                     }
                                     if let date = subscription.lastRefreshed {
-                                        Text("Updated \(date.formatted(date: .abbreviated, time: .shortened))")
+                                        Text("Updated \(Fmt.dateTime(date))")
                                             .font(.caption2).foregroundStyle(.secondary)
                                     }
                                     if let error = subscription.lastError {

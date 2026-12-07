@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "このアカウントはまだWeekdotでTeams会議に使用できません。職場または学校のアカウントを使用するか、後でもう一度お試しください。",
   "Legal attribution": "法的帰属表示",
   "This event was changed elsewhere. Close it and open it again.": "このイベントは別の場所で変更されました。閉じてからもう一度開いてください。",
-  "Write a Review": "レビューを書く"
+  "Write a Review": "レビューを書く",
+  "Time Format": "時刻の表示形式",
+  "24-Hour": "24時間表示",
+  "12-Hour (AM/PM)": "12時間表示（午前/午後）",
+  "Applies to all times in Weekdot and in the widgets.": "Weekdot とウィジェットのすべての時刻に適用されます。",
+  "Date & Clock": "日付と時計",
+  "Today's date and the time with seconds, with your next events.": "今日の日付と秒まで表示する時刻、次の予定。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdotはカレンダー内のイベントを表示、作成、編集します。",

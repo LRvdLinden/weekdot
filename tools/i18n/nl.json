@@ -731,7 +731,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Dit account kan nog niet worden gebruikt voor Teams-vergaderingen in Weekdot. Gebruik een werk- of schoolaccount, of probeer het later opnieuw.",
   "Legal attribution": "Juridische bronvermelding",
   "This event was changed elsewhere. Close it and open it again.": "Deze activiteit is ondertussen ergens anders gewijzigd. Sluit hem en open hem opnieuw.",
-  "Write a Review": "Schrijf een recensie"
+  "Write a Review": "Schrijf een recensie",
+  "Time Format": "Tijdnotatie",
+  "24-Hour": "24 uur",
+  "12-Hour (AM/PM)": "12 uur (AM/PM)",
+  "Applies to all times in Weekdot and in the widgets.": "Geldt voor alle tijden in Weekdot en in de widgets.",
+  "Date & Clock": "Datum en klok",
+  "Today's date and the time with seconds, with your next events.": "De datum van vandaag en de tijd met seconden, met je volgende afspraken."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot toont, maakt en wijzigt de activiteiten in je agenda's.",

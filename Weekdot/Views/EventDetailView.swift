@@ -249,7 +249,7 @@ struct EventDetailView: View {
         if cal.isDate(item.start, inSameDayAs: item.end) {
             return item.start.formatted(date: .complete, time: .omitted) + "\n" + Fmt.time(item.start) + " – " + Fmt.time(item.end)
         }
-        return item.start.formatted(date: .abbreviated, time: .shortened) + " –\n" + item.end.formatted(date: .abbreviated, time: .shortened)
+        return Fmt.dateTime(item.start) + " –\n" + Fmt.dateTime(item.end)
     }
 
     private func open(_ req: EditorRequest) {

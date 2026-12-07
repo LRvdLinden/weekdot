@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Bu hesap Weekdot'ta henüz Teams toplantıları için kullanılamıyor. İş veya okul hesabı kullanın ya da daha sonra yeniden deneyin.",
   "Legal attribution": "Yasal atıf",
   "This event was changed elsewhere. Close it and open it again.": "Bu etkinlik başka bir yerde değiştirildi. Kapatıp yeniden açın.",
-  "Write a Review": "Değerlendirme yaz"
+  "Write a Review": "Değerlendirme yaz",
+  "Time Format": "Saat biçimi",
+  "24-Hour": "24 saat",
+  "12-Hour (AM/PM)": "12 saat (ÖÖ/ÖS)",
+  "Applies to all times in Weekdot and in the widgets.": "Weekdot’taki ve widget’lardaki tüm saatler için geçerlidir.",
+  "Date & Clock": "Tarih ve Saat",
+  "Today's date and the time with seconds, with your next events.": "Bugünün tarihi ve saniyeli saat, sıradaki etkinliklerinle birlikte."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",

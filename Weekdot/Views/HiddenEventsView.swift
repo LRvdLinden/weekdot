@@ -21,7 +21,7 @@ struct HiddenEventsView: View {
                             Text(entry.title.isEmpty ? String(localized: "Event Series") : entry.title)
                                 .font(.body)
                             if let start = entry.start {
-                                Text(start.formatted(date: .abbreviated, time: .shortened))
+                                Text(Fmt.dateTime(start))
                                     .font(.footnote).foregroundStyle(.secondary)
                             } else {
                                 Text("All events in this series")

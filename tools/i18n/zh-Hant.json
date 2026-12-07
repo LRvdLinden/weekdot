@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "此帳號暫時無法在 Weekdot 中用於 Teams 會議。請使用公司或學校帳號，或稍後再試。",
   "Legal attribution": "法律聲明",
   "This event was changed elsewhere. Close it and open it again.": "此行程已在其他地方更改。請關閉後重新打開。",
-  "Write a Review": "撰寫評論"
+  "Write a Review": "撰寫評論",
+  "Time Format": "時間格式",
+  "24-Hour": "24小時制",
+  "12-Hour (AM/PM)": "12小時制（上午/下午）",
+  "Applies to all times in Weekdot and in the widgets.": "適用於 Weekdot 和小工具中的所有時間。",
+  "Date & Clock": "日期和時鐘",
+  "Today's date and the time with seconds, with your next events.": "今天的日期和精確到秒的時間，以及接下來的行程。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 會顯示、建立和編輯你行事曆中的行程。",

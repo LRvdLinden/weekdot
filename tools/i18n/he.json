@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "עדיין אי אפשר להשתמש בחשבון זה לפגישות Teams ב־Weekdot. השתמש/י בחשבון עבודה או בית ספר, או נסה/י שוב מאוחר יותר.",
   "Legal attribution": "ייחוס משפטי",
   "This event was changed elsewhere. Close it and open it again.": "האירוע הזה שונה במקום אחר. סגרו אותו ופתחו אותו שוב.",
-  "Write a Review": "כתבו ביקורת"
+  "Write a Review": "כתבו ביקורת",
+  "Time Format": "תבנית שעה",
+  "24-Hour": "24 שעות",
+  "12-Hour (AM/PM)": "12 שעות (AM/PM)",
+  "Applies to all times in Weekdot and in the widgets.": "חל על כל השעות ב־Weekdot ובווידג׳טים.",
+  "Date & Clock": "תאריך ושעון",
+  "Today's date and the time with seconds, with your next events.": "התאריך של היום והשעה עם שניות, עם האירועים הבאים שלך."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot מציג, יוצר ועורך את האירועים בלוחות השנה שלך.",

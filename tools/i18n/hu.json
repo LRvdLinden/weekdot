@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Ez a fiók még nem használható Teams-megbeszélésekhez a Weekdotban. Használj munkahelyi vagy iskolai fiókot, vagy próbáld újra később.",
   "Legal attribution": "Jogi információk",
   "This event was changed elsewhere. Close it and open it again.": "Ezt az eseményt időközben máshol módosították. Zárd be, majd nyisd meg újra.",
-  "Write a Review": "Értékelés írása"
+  "Write a Review": "Értékelés írása",
+  "Time Format": "Időformátum",
+  "24-Hour": "24 órás",
+  "12-Hour (AM/PM)": "12 órás (de./du.)",
+  "Applies to all times in Weekdot and in the widgets.": "A Weekdot összes időpontjára és a widgetekre is vonatkozik.",
+  "Date & Clock": "Dátum és óra",
+  "Today's date and the time with seconds, with your next events.": "A mai dátum és a pontos idő másodpercekkel, a következő eseményeiddel."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",

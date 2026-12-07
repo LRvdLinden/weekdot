@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Αυτός ο λογαριασμός δεν μπορεί ακόμη να χρησιμοποιηθεί για συσκέψεις Teams στο Weekdot. Χρησιμοποιήστε εταιρικό ή σχολικό λογαριασμό ή δοκιμάστε αργότερα.",
   "Legal attribution": "Νομική απόδοση",
   "This event was changed elsewhere. Close it and open it again.": "Αυτό το συμβάν άλλαξε αλλού. Κλείσ' το και άνοιξέ το ξανά.",
-  "Write a Review": "Γράψτε μια κριτική"
+  "Write a Review": "Γράψτε μια κριτική",
+  "Time Format": "Μορφή ώρας",
+  "24-Hour": "24ωρη",
+  "12-Hour (AM/PM)": "12ωρη (π.μ./μ.μ.)",
+  "Applies to all times in Weekdot and in the widgets.": "Ισχύει για όλες τις ώρες στο Weekdot και στα widget.",
+  "Date & Clock": "Ημερομηνία και ρολόι",
+  "Today's date and the time with seconds, with your next events.": "Η σημερινή ημερομηνία και η ώρα με δευτερόλεπτα, με τα επόμενα συμβάντα σου."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",

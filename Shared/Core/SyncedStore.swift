@@ -8,7 +8,12 @@ import Combine
 final class SyncedStore: ObservableObject {
     static let shared = SyncedStore()
 
-    @Published var settings: AppSettings = AppSettings() { didSet { if !loading { persist(Key.settings, settings) } } }
+    @Published var settings: AppSettings = AppSettings() {
+        didSet {
+            if settings.timeFormat != oldValue.timeFormat { TimeStyle.store(settings.timeFormat) }
+            if !loading { persist(Key.settings, settings) }
+        }
+    }
     @Published var templates: [EventTemplate] = [] { didSet { if !loading { persist(Key.templates, templates) } } }
     @Published var sets: [CalendarSet] = [] { didSet { if !loading { persist(Key.sets, sets) } } }
     @Published var rules: [StyleRule] = [] { didSet { if !loading { persist(Key.rules, rules) } } }

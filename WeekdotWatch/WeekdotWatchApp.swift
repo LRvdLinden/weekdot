@@ -10,6 +10,7 @@ struct WeekdotWatchApp: App {
         WindowGroup {
             WatchRootView()
             .environmentObject(synced)
+            .environment(\.locale, TimeStyle.locale(for: synced.settings.timeFormat))
             .environmentObject(store)
             .tint(Color.weekdotRed)
             .onAppear {

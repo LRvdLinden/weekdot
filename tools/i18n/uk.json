@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Цей обліковий запис поки не можна використовувати для нарад Teams у Weekdot. Скористайтеся робочим або навчальним обліковим записом чи спробуйте пізніше.",
   "Legal attribution": "Правова інформація",
   "This event was changed elsewhere. Close it and open it again.": "Цю подію змінено в іншому місці. Закрийте її та відкрийте знову.",
-  "Write a Review": "Написати відгук"
+  "Write a Review": "Написати відгук",
+  "Time Format": "Формат часу",
+  "24-Hour": "24-годинний",
+  "12-Hour (AM/PM)": "12-годинний (AM/PM)",
+  "Applies to all times in Weekdot and in the widgets.": "Застосовується до всього часу в Weekdot і у віджетах.",
+  "Date & Clock": "Дата й годинник",
+  "Today's date and the time with seconds, with your next events.": "Сьогоднішня дата й час із секундами, а також найближчі події."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot показує, створює й редагує події у ваших календарях.",

@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Chưa thể dùng tài khoản này cho cuộc họp Teams trong Weekdot. Hãy dùng tài khoản cơ quan hoặc trường học, hoặc thử lại sau.",
   "Legal attribution": "Ghi nguồn pháp lý",
   "This event was changed elsewhere. Close it and open it again.": "Sự kiện này đã được thay đổi ở nơi khác. Hãy đóng rồi mở lại.",
-  "Write a Review": "Viết đánh giá"
+  "Write a Review": "Viết đánh giá",
+  "Time Format": "Định dạng giờ",
+  "24-Hour": "24 giờ",
+  "12-Hour (AM/PM)": "12 giờ (SA/CH)",
+  "Applies to all times in Weekdot and in the widgets.": "Áp dụng cho mọi giờ trong Weekdot và trong tiện ích.",
+  "Date & Clock": "Ngày và đồng hồ",
+  "Today's date and the time with seconds, with your next events.": "Ngày hôm nay và giờ có giây, kèm các sự kiện sắp tới."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",

@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Tento účet zatiaľ nemožno vo Weekdot použiť na schôdze Teams. Použite pracovný alebo školský účet, alebo to skúste neskôr.",
   "Legal attribution": "Právne informácie",
   "This event was changed elsewhere. Close it and open it again.": "Táto udalosť bola medzitým zmenená inde. Zatvorte ju a otvorte znova.",
-  "Write a Review": "Napísať recenziu"
+  "Write a Review": "Napísať recenziu",
+  "Time Format": "Formát času",
+  "24-Hour": "24-hodinový",
+  "12-Hour (AM/PM)": "12-hodinový (AM/PM)",
+  "Applies to all times in Weekdot and in the widgets.": "Platí pre všetky časy vo Weekdote a vo widgetoch.",
+  "Date & Clock": "Dátum a hodiny",
+  "Today's date and the time with seconds, with your next events.": "Dnešný dátum a čas so sekundami a vaše ďalšie udalosti."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytvára a upravuje udalosti vo vašich kalendároch.",

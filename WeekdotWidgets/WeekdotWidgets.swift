@@ -6,6 +6,7 @@ import EventKit
 struct WeekdotWidgetsBundle: WidgetBundle {
     var body: some Widget {
         TodayIconWidget()
+        ClockWidget()
         UpNextWidget()
         TodayEventsWidget()
         ListWidget()

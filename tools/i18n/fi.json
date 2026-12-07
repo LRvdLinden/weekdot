@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Tätä tiliä ei voi vielä käyttää Teams-kokouksiin Weekdotissa. Käytä työpaikan tai oppilaitoksen tiliä tai yritä myöhemmin uudelleen.",
   "Legal attribution": "Oikeudelliset tiedot",
   "This event was changed elsewhere. Close it and open it again.": "Tätä tapahtumaa on muutettu muualla. Sulje se ja avaa se uudelleen.",
-  "Write a Review": "Kirjoita arvio"
+  "Write a Review": "Kirjoita arvio",
+  "Time Format": "Ajan muoto",
+  "24-Hour": "24 tuntia",
+  "12-Hour (AM/PM)": "12 tuntia (ap./ip.)",
+  "Applies to all times in Weekdot and in the widgets.": "Koskee kaikkia Weekdotin ja widgetien aikoja.",
+  "Date & Clock": "Päivä ja kello",
+  "Today's date and the time with seconds, with your next events.": "Tämän päivän päivämäärä ja aika sekunteineen sekä seuraavat tapahtumasi."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot näyttää, luo ja muokkaa kalentereidesi tapahtumia.",

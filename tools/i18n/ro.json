@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Acest cont nu poate fi folosit încă pentru întâlniri Teams în Weekdot. Folosește un cont de serviciu sau de școală ori încearcă mai târziu.",
   "Legal attribution": "Atribuire legală",
   "This event was changed elsewhere. Close it and open it again.": "Acest eveniment a fost modificat în altă parte. Închide-l și deschide-l din nou.",
-  "Write a Review": "Scrie o recenzie"
+  "Write a Review": "Scrie o recenzie",
+  "Time Format": "Format oră",
+  "24-Hour": "24 de ore",
+  "12-Hour (AM/PM)": "12 ore (AM/PM)",
+  "Applies to all times in Weekdot and in the widgets.": "Se aplică tuturor orelor din Weekdot și din widgeturi.",
+  "Date & Clock": "Dată și ceas",
+  "Today's date and the time with seconds, with your next events.": "Data de azi și ora cu secunde, cu următoarele tale evenimente."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot afișează, creează și editează evenimentele din calendarele dvs.",

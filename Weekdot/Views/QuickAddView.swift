@@ -48,7 +48,7 @@ struct QuickAddView: View {
                             Text(p.title.isEmpty ? String(localized: "New Event") : p.title).font(.headline)
                             Text(p.allDay
                                  ? p.start.formatted(date: .complete, time: .omitted) + " · " + String(localized: "All-day")
-                                 : p.start.formatted(date: .complete, time: .shortened))
+                                 : Fmt.dateTime(p.start, date: .complete))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                             Text(store.calendarTitle(store.defaultCalendarID))

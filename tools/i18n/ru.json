@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Эту учётную запись пока нельзя использовать для встреч Teams в Weekdot. Используйте рабочую или учебную учётную запись или повторите попытку позже.",
   "Legal attribution": "Правовая информация",
   "This event was changed elsewhere. Close it and open it again.": "Это событие было изменено в другом месте. Закройте его и откройте снова.",
-  "Write a Review": "Написать отзыв"
+  "Write a Review": "Написать отзыв",
+  "Time Format": "Формат времени",
+  "24-Hour": "24-часовой",
+  "12-Hour (AM/PM)": "12-часовой (AM/PM)",
+  "Applies to all times in Weekdot and in the widgets.": "Применяется ко всему времени в Weekdot и в виджетах.",
+  "Date & Clock": "Дата и часы",
+  "Today's date and the time with seconds, with your next events.": "Сегодняшняя дата и время с секундами, а также ближайшие события."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot показывает, создает и изменяет события в ваших календарях.",

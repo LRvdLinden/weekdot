@@ -370,7 +370,7 @@ private struct FixtureCard: View {
                     .font(.caption.weight(.semibold))
                     .lineLimit(1)
                 Spacer(minLength: 4)
-                Text(fixture.start.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute()))
+                Text(fixture.start.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute().locale(TimeStyle.locale)))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -789,7 +789,7 @@ struct MaakAgendaPageView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(fixture.start.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
                                 .font(.caption.weight(.semibold))
-                            Text(fixture.start.formatted(date: .omitted, time: .shortened))
+                            Text(Fmt.time(fixture.start))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

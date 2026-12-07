@@ -597,5 +597,11 @@
  "🇳🇱 Nederland",
  "🇳🇴 Noorwegen",
  "This event was changed elsewhere. Close it and open it again.",
- "Write a Review"
+ "Write a Review",
+ "Time Format",
+ "24-Hour",
+ "12-Hour (AM/PM)",
+ "Applies to all times in Weekdot and in the widgets.",
+ "Date & Clock",
+ "Today's date and the time with seconds, with your next events."
 ]

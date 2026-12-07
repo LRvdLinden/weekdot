@@ -184,7 +184,7 @@ struct NextEventView: View {
                         Image(systemName: "calendar")
                             .font(.system(size: 11, weight: .semibold))
                             .widgetAccentable()
-                        Text(e.start, format: .dateTime.hour().minute())
+                        Text(e.start, format: .dateTime.hour().minute().locale(TimeStyle.locale))
                             .font(.system(size: 13, weight: .bold))
                             .minimumScaleFactor(0.6)
                             .lineLimit(1)

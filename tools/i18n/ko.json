@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "이 계정은 아직 Weekdot에서 Teams 회의에 사용할 수 없습니다. 회사 또는 학교 계정을 사용하거나 나중에 다시 시도하세요.",
   "Legal attribution": "법적 출처 표시",
   "This event was changed elsewhere. Close it and open it again.": "이 이벤트가 다른 곳에서 변경되었습니다. 닫았다가 다시 여세요.",
-  "Write a Review": "리뷰 작성"
+  "Write a Review": "리뷰 작성",
+  "Time Format": "시간 형식",
+  "24-Hour": "24시간제",
+  "12-Hour (AM/PM)": "12시간제(오전/오후)",
+  "Applies to all times in Weekdot and in the widgets.": "Weekdot과 위젯의 모든 시간에 적용됩니다.",
+  "Date & Clock": "날짜 및 시계",
+  "Today's date and the time with seconds, with your next events.": "오늘 날짜와 초 단위 시간, 다음 이벤트."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot은 캘린더의 이벤트를 표시, 생성 및 편집합니다.",

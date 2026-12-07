@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Akaun ini belum boleh digunakan untuk mesyuarat Teams dalam Weekdot. Gunakan akaun kerja atau sekolah, atau cuba lagi kemudian.",
   "Legal attribution": "Atribusi undang-undang",
   "This event was changed elsewhere. Close it and open it again.": "Acara ini telah diubah di tempat lain. Tutup dan buka semula.",
-  "Write a Review": "Tulis Ulasan"
+  "Write a Review": "Tulis Ulasan",
+  "Time Format": "Format Masa",
+  "24-Hour": "24 Jam",
+  "12-Hour (AM/PM)": "12 Jam (PG/PTG)",
+  "Applies to all times in Weekdot and in the widgets.": "Digunakan untuk semua masa dalam Weekdot dan widget.",
+  "Date & Clock": "Tarikh & Jam",
+  "Today's date and the time with seconds, with your next events.": "Tarikh hari ini dan masa dengan saat, berserta acara seterusnya."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot menunjukkan, mencipta dan mengedit acara dalam kalendar anda.",

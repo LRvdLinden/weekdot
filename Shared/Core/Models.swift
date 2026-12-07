@@ -76,6 +76,19 @@ enum TemperatureUnit: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// How times are shown everywhere in Weekdot (app, widgets, watch).
+enum TimeFormat: String, Codable, CaseIterable, Identifiable {
+    case system, h24, h12
+    var id: String { rawValue }
+    var titleKey: String {
+        switch self {
+        case .system: return "Automatic"
+        case .h24: return "24-Hour"
+        case .h12: return "12-Hour (AM/PM)"
+        }
+    }
+}
+
 struct AppSettings: Codable, Equatable {
     /// 0 = follow the system, 1 = Sunday … 7 = Saturday.
     var firstWeekday: Int = 0
@@ -122,6 +135,7 @@ struct AppSettings: Codable, Equatable {
     var showBirthdays: Bool = true
     /// Weekdot also sends the alerts of Apple Calendar events (on by default).
     var alertsForAllCalendars: Bool = true
+    var timeFormat: TimeFormat = .system
 
     init() {}
 
@@ -131,7 +145,7 @@ struct AppSettings: Codable, Equatable {
              eventStyle, textScale, showWeather, temperatureUnit, snapMinutes, showDeclined, showYearHeatmap,
              autofillFromHistory, accentHex, activeSetID, useAppleCalendar, onboardingDone, timeZoneOverride,
              alternateCalendar, showReminders, defaultAllDayAlarmMinutes, birthdayAlarmMinutes, locationSuggestions,
-             showBirthdays
+             showBirthdays, timeFormat
         // New key name so the old "off" default from build 7 doesn't stick: alerts are on for everyone.
         case alertsForAllCalendars = "alertsForAllCalendarsOn"
     }
@@ -175,6 +189,7 @@ struct AppSettings: Codable, Equatable {
         locationSuggestions = (try? c.decode(Bool.self, forKey: .locationSuggestions)) ?? d.locationSuggestions
         alertsForAllCalendars = (try? c.decode(Bool.self, forKey: .alertsForAllCalendars)) ?? d.alertsForAllCalendars
         showBirthdays = (try? c.decode(Bool.self, forKey: .showBirthdays)) ?? d.showBirthdays
+        timeFormat = (try? c.decode(TimeFormat.self, forKey: .timeFormat)) ?? d.timeFormat
     }
 
     /// The calendar used for all date math (respects the chosen first weekday).

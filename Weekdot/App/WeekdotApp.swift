@@ -13,6 +13,7 @@ struct WeekdotApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(synced)
+                .environment(\.locale, TimeStyle.locale(for: synced.settings.timeFormat))
                 .environmentObject(store)
                 .environmentObject(state)
                 .environmentObject(weather)

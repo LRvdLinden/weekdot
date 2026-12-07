@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Ovaj se račun još ne može koristiti za Teams sastanke u Weekdotu. Upotrijebite poslovni ili školski račun ili pokušajte kasnije.",
   "Legal attribution": "Pravne napomene",
   "This event was changed elsewhere. Close it and open it again.": "Ovaj je događaj u međuvremenu promijenjen negdje drugdje. Zatvori ga i ponovno otvori.",
-  "Write a Review": "Napiši recenziju"
+  "Write a Review": "Napiši recenziju",
+  "Time Format": "Format vremena",
+  "24-Hour": "24-satni",
+  "12-Hour (AM/PM)": "12-satni (AM/PM)",
+  "Applies to all times in Weekdot and in the widgets.": "Vrijedi za sva vremena u Weekdotu i u widgetima.",
+  "Date & Clock": "Datum i sat",
+  "Today's date and the time with seconds, with your next events.": "Današnji datum i vrijeme sa sekundama, uz tvoje sljedeće događaje."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot prikazuje, stvara i uređuje događaje u vašim kalendarima.",

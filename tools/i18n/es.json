@@ -654,7 +654,13 @@
   "This account can't be used for Teams meetings in Weekdot yet. Use a work or school account, or try again later.": "Esta cuenta aún no se puede usar para reuniones de Teams en Weekdot. Usa una cuenta profesional o educativa, o inténtalo más tarde.",
   "Legal attribution": "Atribución legal",
   "This event was changed elsewhere. Close it and open it again.": "Este evento se ha cambiado en otro lugar. Ciérralo y vuelve a abrirlo.",
-  "Write a Review": "Escribir una reseña"
+  "Write a Review": "Escribir una reseña",
+  "Time Format": "Formato de hora",
+  "24-Hour": "24 horas",
+  "12-Hour (AM/PM)": "12 horas (a. m./p. m.)",
+  "Applies to all times in Weekdot and in the widgets.": "Se aplica a todas las horas de Weekdot y de los widgets.",
+  "Date & Clock": "Fecha y reloj",
+  "Today's date and the time with seconds, with your next events.": "La fecha de hoy y la hora con segundos, con tus próximos eventos."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot muestra, crea y edita los eventos de tus calendarios.",

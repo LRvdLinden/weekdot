@@ -72,7 +72,7 @@ struct HomeySettingsView: View {
                         }
                     }
                     if let last = homey.lastSync {
-                        LabeledContent("Last Update", value: last.formatted(date: .abbreviated, time: .shortened))
+                        LabeledContent("Last Update", value: Fmt.dateTime(last))
                         LabeledContent("Events Sent", value: "\(homey.lastSyncCount)")
                     }
                     Button {
