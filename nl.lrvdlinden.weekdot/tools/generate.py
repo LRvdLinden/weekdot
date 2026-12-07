@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from strings import L, S, C, R, W, TAGS, README, CHANGELOG  # noqa: E402
 
-VERSION = "1.0.7"
+VERSION = "1.0.8"
 
 
 def write(path, data):
@@ -45,6 +45,12 @@ EVENT_TOKENS = [
     tok("call_link", "string", "tok_call_link", {l: "https://meet.google.com/abc-defg-hij" for l in L}),
     tok("travel_minutes", "number", "tok_travel", 15),
     tok("leave_time", "string", "tok_leave_time", {l: "12:15" for l in L}),
+]
+CREATED_TOKENS = [
+    tok("title", "string", "tok_title", {l: "Lunch" for l in L}),
+    tok("calendar", "string", "tok_calendar", S["tok_calendar"]),
+    tok("date", "string", "tok_date", {l: "2026-12-24" for l in L}),
+    tok("start_time", "string", "tok_start", {l: "18:30" for l in L}),
 ]
 AGENDA_TOKENS = [
     tok("count", "number", "tok_count", 3),
@@ -96,6 +102,9 @@ def main():
             "postSchedule": {"method": "POST", "path": "/schedule", "public": True},
             "getStatus": {"method": "GET", "path": "/status"},
             "deleteSchedule": {"method": "DELETE", "path": "/schedule"},
+            # 1.0.8: Weekdot fetches the events made with "Add an event to a calendar" and reports back
+            "postOutbox": {"method": "POST", "path": "/outbox", "public": True},
+            "postOutboxDone": {"method": "POST", "path": "/outbox/done", "public": True},
         },
     }
     write(".homeycompose/app.json", app)
@@ -121,6 +130,9 @@ def main():
         "call_ended": card("call_ended", [keyword_arg(), calendar_arg()], EVENT_TOKENS),
         "first_event_starts_in": card("first_event_starts_in", [keyword_arg(), calendar_arg(), minutes], EVENT_TOKENS),
         "time_to_leave": card("time_to_leave", [keyword_arg(), calendar_arg(), extra], EVENT_TOKENS),
+        "event_created": card("event_created", None, CREATED_TOKENS),
+        "event_create_failed": card("event_create_failed", None,
+                                    CREATED_TOKENS + [tok("reason", "string", "tok_reason", {l: "…" for l in L})]),
         "schedule_received": card("schedule_received", None,
                                   [tok("count", "number", "tok_count", 12), tok("device", "string", "tok_device", {l: "iPhone" for l in L})]),
     }
@@ -131,9 +143,21 @@ def main():
     next_tokens = [tok("found", "boolean", "tok_found", True)] + EVENT_TOKENS[:5] + [
         tok("date", "string", "tok_date", {l: "2026-10-30" for l in L}),
         tok("minutes_until", "number", "tok_minutes_until", 45)]
+    write_cal = {"name": "calendar", "type": "autocomplete", "title": S["arg_write_calendar"], "placeholder": S["arg_write_calendar_ph"]}
+    create_args = [
+        write_cal,
+        {"name": "title", "type": "text", "title": S["arg_title"], "placeholder": S["arg_title_ph"]},
+        {"name": "date", "type": "text", "title": S["arg_date"], "placeholder": S["arg_date_ph"]},
+        {"name": "time", "type": "text", "required": False, "title": S["arg_start"], "placeholder": S["arg_start_ph"]},
+        {"name": "duration", "type": "number", "required": False, "min": 1, "max": 10080, "step": 1,
+         "title": S["arg_duration"], "placeholder": {l: "60" for l in L}},
+        {"name": "location", "type": "text", "required": False, "title": S["arg_location"], "placeholder": S["arg_location"]},
+        {"name": "notes", "type": "text", "required": False, "title": S["arg_notes"], "placeholder": S["arg_notes"]},
+    ]
     actions = {
         "get_next_event": card("get_next_event", [keyword_arg(), calendar_arg()], next_tokens),
         "get_agenda": card("get_agenda", [day_arg], AGENDA_TOKENS),
+        "create_event": card("create_event", create_args),
     }
     for kind, cards in (("triggers", triggers), ("conditions", conditions), ("actions", actions)):
         for cid, c in cards.items():

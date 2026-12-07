@@ -15,7 +15,17 @@
   },
   "errors": {
     "out_of_range": "Weekdot이 앞으로 __days__일만 보냈습니다. 더 먼 일정을 보려면 iPhone, iPad 또는 Mac에서 Weekdot을 업데이트하세요.",
-    "bad_schedule": "Weekdot에서 읽을 수 없는 데이터를 보냈습니다."
+    "bad_schedule": "Weekdot에서 읽을 수 없는 데이터를 보냈습니다.",
+    "not_linked": "Weekdot가 아직 연결되지 않았습니다. iPhone, iPad 또는 Mac의 Weekdot에서 설정 › Homey를 여세요.",
+    "update_weekdot": "Homey에서 일정을 추가하려면 iPhone, iPad 또는 Mac의 Weekdot를 1.0.7 이상으로 업데이트하세요.",
+    "no_calendar": "캘린더를 선택하세요.",
+    "no_title": "제목을 입력하세요.",
+    "read_only": "__calendar__에는 일정을 추가할 수 없습니다.",
+    "bad_date": "날짜 \"__value__\"을(를) 읽을 수 없습니다. 오늘, 내일, +3, 24-12-2026 또는 2026-12-24를 사용하세요.",
+    "bad_time": "시간 \"__value__\"을(를) 읽을 수 없습니다. 예: 18:30, 6:30 pm 또는 지금.",
+    "outbox_full": "Weekdot를 기다리는 일정이 이미 __max__개 있습니다. iPhone, iPad 또는 Mac에서 Weekdot를 열어 추가하세요.",
+    "expired": "Weekdot가 설치된 iPhone, iPad 또는 Mac이 2일 안에 일정을 가져가지 않았습니다.",
+    "not_added": "Weekdot가 일정을 추가하지 못했습니다."
   },
   "settings": {
     "subtitle": "Homey의 Weekdot 캘린더.",
@@ -34,7 +44,8 @@
     "clear": "Homey에서 일정 삭제",
     "cleared": "삭제됨.",
     "website": "Weekdot 자세히 보기",
-    "dir": "ltr"
+    "dir": "ltr",
+    "waiting": "Weekdot 대기 중"
   },
   "widget": {
     "today": "오늘",

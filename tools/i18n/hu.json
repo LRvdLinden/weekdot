@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 órás (de./du.)",
   "Applies to all times in Weekdot and in the widgets.": "A Weekdot összes időpontjára és a widgetekre is vonatkozik.",
   "Date & Clock": "Dátum és óra",
-  "Today's date and the time with seconds, with your next events.": "A mai dátum és a pontos idő másodpercekkel, a következő eseményeiddel."
+  "Today's date and the time with seconds, with your next events.": "A mai dátum és a pontos idő másodpercekkel, a következő eseményeiddel.",
+  "Added from Homey: %@": "Hozzáadva a Homeyból: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "A naptár nem található ezen az eszközön, vagy nem lehet hozzá eseményt adni.",
+  "Weekdot could not add the event.": "A Weekdot nem tudta hozzáadni az eseményt."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",

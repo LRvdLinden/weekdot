@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 saat (ÖÖ/ÖS)",
   "Applies to all times in Weekdot and in the widgets.": "Weekdot’taki ve widget’lardaki tüm saatler için geçerlidir.",
   "Date & Clock": "Tarih ve Saat",
-  "Today's date and the time with seconds, with your next events.": "Bugünün tarihi ve saniyeli saat, sıradaki etkinliklerinle birlikte."
+  "Today's date and the time with seconds, with your next events.": "Bugünün tarihi ve saniyeli saat, sıradaki etkinliklerinle birlikte.",
+  "Added from Homey: %@": "Homey’den eklendi: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "Takvim bu aygıtta bulunamadı veya takvime etkinlik eklenemiyor.",
+  "Weekdot could not add the event.": "Weekdot etkinliği ekleyemedi."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",

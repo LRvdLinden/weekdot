@@ -747,7 +747,10 @@
   "12-Hour (AM/PM)",
   "Applies to all times in Weekdot and in the widgets.",
   "Date & Clock",
-  "Today's date and the time with seconds, with your next events."
+  "Today's date and the time with seconds, with your next events.",
+  "Added from Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.",
+  "Weekdot could not add the event."
  ],
  "plist": [
   "Weekdot shows, creates and edits the events in your calendars.",

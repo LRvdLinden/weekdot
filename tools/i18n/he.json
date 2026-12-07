@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 שעות (AM/PM)",
   "Applies to all times in Weekdot and in the widgets.": "חל על כל השעות ב־Weekdot ובווידג׳טים.",
   "Date & Clock": "תאריך ושעון",
-  "Today's date and the time with seconds, with your next events.": "התאריך של היום והשעה עם שניות, עם האירועים הבאים שלך."
+  "Today's date and the time with seconds, with your next events.": "התאריך של היום והשעה עם שניות, עם האירועים הבאים שלך.",
+  "Added from Homey: %@": "נוסף מ־Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "לוח השנה לא נמצא במכשיר הזה, או שלא ניתן להוסיף אליו אירועים.",
+  "Weekdot could not add the event.": "Weekdot לא הצליח להוסיף את האירוע."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot מציג, יוצר ועורך את האירועים בלוחות השנה שלך.",

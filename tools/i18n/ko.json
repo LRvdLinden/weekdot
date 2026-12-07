@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12시간제(오전/오후)",
   "Applies to all times in Weekdot and in the widgets.": "Weekdot과 위젯의 모든 시간에 적용됩니다.",
   "Date & Clock": "날짜 및 시계",
-  "Today's date and the time with seconds, with your next events.": "오늘 날짜와 초 단위 시간, 다음 이벤트."
+  "Today's date and the time with seconds, with your next events.": "오늘 날짜와 초 단위 시간, 다음 이벤트.",
+  "Added from Homey: %@": "Homey에서 추가됨: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "이 기기에서 캘린더를 찾을 수 없거나 이벤트를 추가할 수 없습니다.",
+  "Weekdot could not add the event.": "Weekdot이 이벤트를 추가하지 못했습니다."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot은 캘린더의 이벤트를 표시, 생성 및 편집합니다.",

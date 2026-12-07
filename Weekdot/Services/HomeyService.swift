@@ -1,5 +1,6 @@
 import AuthenticationServices
 import CryptoKit
+import EventKit
 import Foundation
 import Security
 #if os(iOS)
@@ -256,6 +257,8 @@ final class HomeyService: NSObject, ObservableObject {
             return
         }
         if force { steps = [] }
+        // events made in Homey Flows ("Add an event to a calendar"): add them first, so they go along in the schedule
+        await processOutbox(store: store)
         let payload = makePayload(store: store)
         guard let body = try? JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys]) else { return }
         // compare without the "sentAt" time
@@ -400,7 +403,7 @@ final class HomeyService: NSObject, ObservableObject {
         }
         let calendars: [[String: Any]] = store.allChoices
             .filter { !excludedCalendarIDs.contains($0.id) }
-            .map { ["id": $0.id, "title": $0.title, "color": $0.colorHex] }
+            .map { ["id": $0.id, "title": $0.title, "color": $0.colorHex, "writable": $0.writable, "source": $0.sourceTitle] }
         return [
             "version": 1,
             "app": "Weekdot",
@@ -413,7 +416,91 @@ final class HomeyService: NSObject, ObservableObject {
             "to": iso.string(from: to),
             "calendars": calendars,
             "events": events,
+            // Weekdot fetches the events made in Homey Flows (Homey app 1.0.8+)
+            "outbox": 1,
         ]
+    }
+
+    // MARK: Events made in Homey Flows
+    //
+    // The Homey app keeps the events of its "Add an event to a calendar" card in a list. Weekdot takes them
+    // (POST /outbox; each stays reserved for this device for 5 minutes, so iPhone, iPad and Mac don't all add it),
+    // adds them to the chosen calendar and reports back (POST /outbox/done), after which Homey runs its
+    // "added" or "could not be added" trigger.
+
+    private static let outboxDoneKey = "weekdot.homey.outboxDone"
+    private var outboxBusy = false
+
+    private func processOutbox(store: CalendarStore) async {
+        guard !outboxBusy else { return }
+        outboxBusy = true
+        defer { outboxBusy = false }
+        let key = linkKey()
+        guard !key.isEmpty,
+              let data = try? await publicRequest("POST", "/outbox", json: ["key": key, "device": Self.deviceName]),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let items = obj["items"] as? [[String: Any]], !items.isEmpty else { return }
+        var done = Set(defaults.stringArray(forKey: Self.outboxDoneKey) ?? [])
+        var results: [[String: Any]] = []
+        for item in items {
+            guard let id = item["id"] as? String else { continue }
+            if done.contains(id) {   // added earlier, but the report did not reach Homey
+                results.append(["id": id, "ok": true])
+                continue
+            }
+            if let error = addOutboxEvent(item, store: store) {
+                results.append(["id": id, "ok": false, "error": error])
+                step("✗ " + error)
+            } else {
+                results.append(["id": id, "ok": true])
+                done.insert(id)
+                step("✓ " + String(localized: "Added from Homey: \(item["title"] as? String ?? "")"))
+            }
+        }
+        defaults.set(Array(done.suffix(200)), forKey: Self.outboxDoneKey)
+        _ = try? await publicRequest("POST", "/outbox/done", json: ["key": key, "results": results])
+    }
+
+    /// Adds one event; returns an error text, or nil when it was added.
+    private func addOutboxEvent(_ item: [String: Any], store: CalendarStore) -> String? {
+        guard let calendarID = item["calendarId"] as? String,
+              store.writableChoices.contains(where: { $0.id == calendarID }) else {
+            return String(localized: "The calendar was not found on this device, or events can't be added to it.")
+        }
+        let parts = (item["day"] as? String ?? "").split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return String(localized: "Weekdot could not add the event.") }
+        let settings = store.synced.settings
+        let cal = settings.calendar
+        var d = LocalEventData()
+        d.title = (item["title"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        d.location = item["location"] as? String ?? ""
+        d.notes = item["notes"] as? String ?? ""
+        d.isAllDay = item["allDay"] as? Bool ?? false
+        if d.isAllDay {
+            guard let day = cal.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else {
+                return String(localized: "Weekdot could not add the event.")
+            }
+            d.start = cal.startOfDay(for: day)
+            d.end = d.start
+            d.alarms = settings.defaultAllDayAlarmMinutes.map { [$0] } ?? []
+        } else {
+            // the time is in Homey's time zone
+            let hm = (item["time"] as? String ?? "").split(separator: ":").compactMap { Int($0) }
+            var homeyCal = Calendar(identifier: .gregorian)
+            homeyCal.timeZone = (item["timeZone"] as? String).flatMap(TimeZone.init(identifier:)) ?? cal.timeZone
+            guard hm.count == 2, let start = homeyCal.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2],
+                                                                                    hour: hm[0], minute: hm[1])) else {
+                return String(localized: "Weekdot could not add the event.")
+            }
+            let minutes = max(1, min(10_080, (item["minutes"] as? NSNumber)?.intValue ?? settings.defaultDurationMinutes))
+            d.start = start
+            d.end = start.addingTimeInterval(TimeInterval(minutes * 60))
+            if settings.defaultAlarmMinutes >= 0 { d.alarms = [settings.defaultAlarmMinutes] }
+        }
+        guard !d.title.isEmpty else { return String(localized: "Weekdot could not add the event.") }
+        store.lastError = nil
+        if store.saveEvent(d, calendarID: calendarID, existing: nil, span: .thisEvent) { return nil }
+        return store.lastError ?? String(localized: "Weekdot could not add the event.")
     }
 
     private static var deviceName: String {

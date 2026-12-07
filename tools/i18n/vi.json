@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 giờ (SA/CH)",
   "Applies to all times in Weekdot and in the widgets.": "Áp dụng cho mọi giờ trong Weekdot và trong tiện ích.",
   "Date & Clock": "Ngày và đồng hồ",
-  "Today's date and the time with seconds, with your next events.": "Ngày hôm nay và giờ có giây, kèm các sự kiện sắp tới."
+  "Today's date and the time with seconds, with your next events.": "Ngày hôm nay và giờ có giây, kèm các sự kiện sắp tới.",
+  "Added from Homey: %@": "Đã thêm từ Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "Không tìm thấy lịch trên thiết bị này hoặc không thể thêm sự kiện vào lịch.",
+  "Weekdot could not add the event.": "Weekdot không thể thêm sự kiện."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",

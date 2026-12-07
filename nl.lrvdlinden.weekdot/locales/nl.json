@@ -15,7 +15,17 @@
   },
   "errors": {
     "out_of_range": "Weekdot heeft alleen de komende __days__ dagen gestuurd. Werk Weekdot bij op je iPhone, iPad of Mac om verder vooruit te kijken.",
-    "bad_schedule": "Weekdot stuurde gegevens die niet gelezen konden worden."
+    "bad_schedule": "Weekdot stuurde gegevens die niet gelezen konden worden.",
+    "not_linked": "Weekdot is nog niet gekoppeld. Open in Weekdot op je iPhone, iPad of Mac Instellingen › Homey.",
+    "update_weekdot": "Werk Weekdot op je iPhone, iPad of Mac bij naar versie 1.0.7 of nieuwer om afspraken vanuit Homey toe te voegen.",
+    "no_calendar": "Kies een agenda.",
+    "no_title": "Vul een titel in.",
+    "read_only": "In __calendar__ kunnen geen afspraken worden gezet.",
+    "bad_date": "De datum \"__value__\" kon niet worden gelezen. Gebruik vandaag, morgen, +3, 24-12-2026 of 2026-12-24.",
+    "bad_time": "De tijd \"__value__\" kon niet worden gelezen. Gebruik bijvoorbeeld 18:30, 6:30 pm of nu.",
+    "outbox_full": "Er wachten al __max__ afspraken op Weekdot. Open Weekdot op je iPhone, iPad of Mac om ze toe te voegen.",
+    "expired": "Geen iPhone, iPad of Mac met Weekdot heeft de afspraak binnen 2 dagen opgehaald.",
+    "not_added": "Weekdot kon de afspraak niet toevoegen."
   },
   "settings": {
     "subtitle": "Je Weekdot-agenda in Homey.",
@@ -34,7 +44,8 @@
     "clear": "Ontkoppelen en afspraken verwijderen",
     "cleared": "Verwijderd.",
     "website": "Meer over Weekdot",
-    "dir": "ltr"
+    "dir": "ltr",
+    "waiting": "Wacht op Weekdot"
   },
   "widget": {
     "today": "Vandaag",

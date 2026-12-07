@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12小時制（上午/下午）",
   "Applies to all times in Weekdot and in the widgets.": "適用於 Weekdot 和小工具中的所有時間。",
   "Date & Clock": "日期和時鐘",
-  "Today's date and the time with seconds, with your next events.": "今天的日期和精確到秒的時間，以及接下來的行程。"
+  "Today's date and the time with seconds, with your next events.": "今天的日期和精確到秒的時間，以及接下來的行程。",
+  "Added from Homey: %@": "已從 Homey 加入：%@",
+  "The calendar was not found on this device, or events can't be added to it.": "在此裝置上找不到該行事曆，或無法在其中加入行程。",
+  "Weekdot could not add the event.": "Weekdot 無法加入該行程。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 會顯示、建立和編輯你行事曆中的行程。",

@@ -737,7 +737,10 @@
   "12-Hour (AM/PM)": "12 uur (AM/PM)",
   "Applies to all times in Weekdot and in the widgets.": "Geldt voor alle tijden in Weekdot en in de widgets.",
   "Date & Clock": "Datum en klok",
-  "Today's date and the time with seconds, with your next events.": "De datum van vandaag en de tijd met seconden, met je volgende afspraken."
+  "Today's date and the time with seconds, with your next events.": "De datum van vandaag en de tijd met seconden, met je volgende afspraken.",
+  "Added from Homey: %@": "Toegevoegd vanuit Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "De agenda is niet gevonden op dit apparaat, of er kunnen geen afspraken in worden gezet.",
+  "Weekdot could not add the event.": "Weekdot kon de afspraak niet toevoegen."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot toont, maakt en wijzigt de activiteiten in je agenda's.",

@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 tuntia (ap./ip.)",
   "Applies to all times in Weekdot and in the widgets.": "Koskee kaikkia Weekdotin ja widgetien aikoja.",
   "Date & Clock": "Päivä ja kello",
-  "Today's date and the time with seconds, with your next events.": "Tämän päivän päivämäärä ja aika sekunteineen sekä seuraavat tapahtumasi."
+  "Today's date and the time with seconds, with your next events.": "Tämän päivän päivämäärä ja aika sekunteineen sekä seuraavat tapahtumasi.",
+  "Added from Homey: %@": "Lisätty Homeysta: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "Kalenteria ei löytynyt tältä laitteelta tai siihen ei voi lisätä tapahtumia.",
+  "Weekdot could not add the event.": "Weekdot ei voinut lisätä tapahtumaa."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot näyttää, luo ja muokkaa kalentereidesi tapahtumia.",

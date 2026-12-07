@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 ore (AM/PM)",
   "Applies to all times in Weekdot and in the widgets.": "Se aplică tuturor orelor din Weekdot și din widgeturi.",
   "Date & Clock": "Dată și ceas",
-  "Today's date and the time with seconds, with your next events.": "Data de azi și ora cu secunde, cu următoarele tale evenimente."
+  "Today's date and the time with seconds, with your next events.": "Data de azi și ora cu secunde, cu următoarele tale evenimente.",
+  "Added from Homey: %@": "Adăugat din Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "Calendarul nu a fost găsit pe acest dispozitiv sau nu se pot adăuga evenimente în el.",
+  "Weekdot could not add the event.": "Weekdot nu a putut adăuga evenimentul."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot afișează, creează și editează evenimentele din calendarele dvs.",

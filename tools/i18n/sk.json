@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12-hodinový (AM/PM)",
   "Applies to all times in Weekdot and in the widgets.": "Platí pre všetky časy vo Weekdote a vo widgetoch.",
   "Date & Clock": "Dátum a hodiny",
-  "Today's date and the time with seconds, with your next events.": "Dnešný dátum a čas so sekundami a vaše ďalšie udalosti."
+  "Today's date and the time with seconds, with your next events.": "Dnešný dátum a čas so sekundami a vaše ďalšie udalosti.",
+  "Added from Homey: %@": "Pridané z Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "Kalendár sa na tomto zariadení nenašiel alebo doň nemožno pridávať udalosti.",
+  "Weekdot could not add the event.": "Weekdot nemohol pridať udalosť."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytvára a upravuje udalosti vo vašich kalendároch.",

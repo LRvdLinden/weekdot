@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12時間表示（午前/午後）",
   "Applies to all times in Weekdot and in the widgets.": "Weekdot とウィジェットのすべての時刻に適用されます。",
   "Date & Clock": "日付と時計",
-  "Today's date and the time with seconds, with your next events.": "今日の日付と秒まで表示する時刻、次の予定。"
+  "Today's date and the time with seconds, with your next events.": "今日の日付と秒まで表示する時刻、次の予定。",
+  "Added from Homey: %@": "Homey から追加: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "このデバイスでカレンダーが見つからないか、イベントを追加できません。",
+  "Weekdot could not add the event.": "Weekdot はイベントを追加できませんでした。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdotはカレンダー内のイベントを表示、作成、編集します。",

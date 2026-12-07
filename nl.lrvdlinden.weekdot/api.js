@@ -15,6 +15,13 @@ module.exports = {
   async postSchedule({ homey, body }) {
     return homey.app.receiveSchedule(body);
   },
+  // Public, with the registered key: Weekdot fetches the events made in Flows and reports which it added.
+  async postOutbox({ homey, body }) {
+    return homey.app.takeOutbox(body);
+  },
+  async postOutboxDone({ homey, body }) {
+    return homey.app.outboxDone(body);
+  },
   async getStatus({ homey }) {
     return homey.app.status();
   },

@@ -15,7 +15,17 @@
   },
   "errors": {
     "out_of_range": "Weekdot har kun sendt de næste __days__ dage. Opdater Weekdot på din iPhone, iPad eller Mac for at se længere frem.",
-    "bad_schedule": "Weekdot sendte data, der ikke kunne læses."
+    "bad_schedule": "Weekdot sendte data, der ikke kunne læses.",
+    "not_linked": "Weekdot er ikke forbundet endnu. Åbn Indstillinger › Homey i Weekdot på din iPhone, iPad eller Mac.",
+    "update_weekdot": "Opdater Weekdot på din iPhone, iPad eller Mac til version 1.0.7 eller nyere for at tilføje begivenheder fra Homey.",
+    "no_calendar": "Vælg en kalender.",
+    "no_title": "Angiv en titel.",
+    "read_only": "Der kan ikke føjes begivenheder til __calendar__.",
+    "bad_date": "Datoen »__value__« kunne ikke læses. Brug i dag, i morgen, +3, 24-12-2026 eller 2026-12-24.",
+    "bad_time": "Tidspunktet »__value__« kunne ikke læses. Brug f.eks. 18:30, 6:30 pm eller nu.",
+    "outbox_full": "Der venter allerede __max__ begivenheder på Weekdot. Åbn Weekdot på din iPhone, iPad eller Mac for at tilføje dem.",
+    "expired": "Ingen iPhone, iPad eller Mac med Weekdot hentede begivenheden inden for 2 dage.",
+    "not_added": "Weekdot kunne ikke tilføje begivenheden."
   },
   "settings": {
     "subtitle": "Din Weekdot-kalender i Homey.",
@@ -34,7 +44,8 @@
     "clear": "Fjern begivenheder fra Homey",
     "cleared": "Fjernet.",
     "website": "Mere om Weekdot",
-    "dir": "ltr"
+    "dir": "ltr",
+    "waiting": "Venter på Weekdot"
   },
   "widget": {
     "today": "I dag",

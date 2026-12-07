@@ -1,6 +1,6 @@
 {
   "id": "nl.lrvdlinden.weekdot",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
@@ -248,6 +248,16 @@
     "deleteSchedule": {
       "method": "DELETE",
       "path": "/schedule"
+    },
+    "postOutbox": {
+      "method": "POST",
+      "path": "/outbox",
+      "public": true
+    },
+    "postOutboxDone": {
+      "method": "POST",
+      "path": "/outbox/done",
+      "public": true
     }
   }
 }

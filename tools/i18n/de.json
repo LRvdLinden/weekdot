@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 Stunden (AM/PM)",
   "Applies to all times in Weekdot and in the widgets.": "Gilt für alle Uhrzeiten in Weekdot und in den Widgets.",
   "Date & Clock": "Datum & Uhr",
-  "Today's date and the time with seconds, with your next events.": "Das heutige Datum und die Uhrzeit mit Sekunden, mit deinen nächsten Ereignissen."
+  "Today's date and the time with seconds, with your next events.": "Das heutige Datum und die Uhrzeit mit Sekunden, mit deinen nächsten Ereignissen.",
+  "Added from Homey: %@": "Aus Homey eingetragen: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "Der Kalender wurde auf diesem Gerät nicht gefunden oder es können keine Termine eingetragen werden.",
+  "Weekdot could not add the event.": "Weekdot konnte den Termin nicht eintragen."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zeigt, erstellt und bearbeitet die Ereignisse in deinen Kalendern.",

@@ -1,0 +1,189 @@
+{
+  "title": {
+    "en": "An event from a Flow could not be added",
+    "nl": "Een afspraak uit een Flow kon niet worden toegevoegd",
+    "de": "Ein Termin aus einem Flow konnte nicht eingetragen werden",
+    "fr": "Un événement d'un Flow n'a pas pu être ajouté",
+    "it": "Non è stato possibile aggiungere un evento da un Flow",
+    "sv": "En händelse från ett flöde kunde inte läggas till",
+    "no": "En avtale fra en Flow kunne ikke legges til",
+    "es": "No se pudo añadir un evento de un Flow",
+    "da": "En begivenhed fra et Flow kunne ikke tilføjes",
+    "ru": "Не удалось добавить событие из Flow",
+    "pl": "Nie udało się dodać wydarzenia z Flow",
+    "ko": "Flow의 일정을 추가하지 못함",
+    "ar": "تعذرت إضافة موعد من Flow"
+  },
+  "tokens": [
+    {
+      "name": "title",
+      "type": "string",
+      "title": {
+        "en": "Title",
+        "nl": "Titel",
+        "de": "Titel",
+        "fr": "Titre",
+        "it": "Titolo",
+        "sv": "Titel",
+        "no": "Tittel",
+        "es": "Título",
+        "da": "Titel",
+        "ru": "Название",
+        "pl": "Tytuł",
+        "ko": "제목",
+        "ar": "العنوان"
+      },
+      "example": {
+        "en": "Lunch",
+        "nl": "Lunch",
+        "de": "Lunch",
+        "fr": "Lunch",
+        "it": "Lunch",
+        "sv": "Lunch",
+        "no": "Lunch",
+        "es": "Lunch",
+        "da": "Lunch",
+        "ru": "Lunch",
+        "pl": "Lunch",
+        "ko": "Lunch",
+        "ar": "Lunch"
+      }
+    },
+    {
+      "name": "calendar",
+      "type": "string",
+      "title": {
+        "en": "Calendar",
+        "nl": "Agenda",
+        "de": "Kalender",
+        "fr": "Calendrier",
+        "it": "Calendario",
+        "sv": "Kalender",
+        "no": "Kalender",
+        "es": "Calendario",
+        "da": "Kalender",
+        "ru": "Календарь",
+        "pl": "Kalendarz",
+        "ko": "캘린더",
+        "ar": "التقويم"
+      },
+      "example": {
+        "en": "Calendar",
+        "nl": "Agenda",
+        "de": "Kalender",
+        "fr": "Calendrier",
+        "it": "Calendario",
+        "sv": "Kalender",
+        "no": "Kalender",
+        "es": "Calendario",
+        "da": "Kalender",
+        "ru": "Календарь",
+        "pl": "Kalendarz",
+        "ko": "캘린더",
+        "ar": "التقويم"
+      }
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "title": {
+        "en": "Date",
+        "nl": "Datum",
+        "de": "Datum",
+        "fr": "Date",
+        "it": "Data",
+        "sv": "Datum",
+        "no": "Dato",
+        "es": "Fecha",
+        "da": "Dato",
+        "ru": "Дата",
+        "pl": "Data",
+        "ko": "날짜",
+        "ar": "التاريخ"
+      },
+      "example": {
+        "en": "2026-12-24",
+        "nl": "2026-12-24",
+        "de": "2026-12-24",
+        "fr": "2026-12-24",
+        "it": "2026-12-24",
+        "sv": "2026-12-24",
+        "no": "2026-12-24",
+        "es": "2026-12-24",
+        "da": "2026-12-24",
+        "ru": "2026-12-24",
+        "pl": "2026-12-24",
+        "ko": "2026-12-24",
+        "ar": "2026-12-24"
+      }
+    },
+    {
+      "name": "start_time",
+      "type": "string",
+      "title": {
+        "en": "Start time",
+        "nl": "Begintijd",
+        "de": "Beginn",
+        "fr": "Heure de début",
+        "it": "Ora di inizio",
+        "sv": "Starttid",
+        "no": "Starttid",
+        "es": "Hora de inicio",
+        "da": "Starttid",
+        "ru": "Время начала",
+        "pl": "Godzina rozpoczęcia",
+        "ko": "시작 시간",
+        "ar": "وقت البدء"
+      },
+      "example": {
+        "en": "18:30",
+        "nl": "18:30",
+        "de": "18:30",
+        "fr": "18:30",
+        "it": "18:30",
+        "sv": "18:30",
+        "no": "18:30",
+        "es": "18:30",
+        "da": "18:30",
+        "ru": "18:30",
+        "pl": "18:30",
+        "ko": "18:30",
+        "ar": "18:30"
+      }
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "title": {
+        "en": "Reason",
+        "nl": "Reden",
+        "de": "Grund",
+        "fr": "Raison",
+        "it": "Motivo",
+        "sv": "Orsak",
+        "no": "Årsak",
+        "es": "Motivo",
+        "da": "Årsag",
+        "ru": "Причина",
+        "pl": "Powód",
+        "ko": "이유",
+        "ar": "السبب"
+      },
+      "example": {
+        "en": "…",
+        "nl": "…",
+        "de": "…",
+        "fr": "…",
+        "it": "…",
+        "sv": "…",
+        "no": "…",
+        "es": "…",
+        "da": "…",
+        "ru": "…",
+        "pl": "…",
+        "ko": "…",
+        "ar": "…"
+      }
+    }
+  ]
+}

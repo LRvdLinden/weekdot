@@ -1,3 +1,10 @@
+## 1.0.7 (build 101) — Date & Clock widget, time format, events from Homey
+
+- New widget "Date & Clock" (small, medium, large and Lock Screen): today's date and the time with live seconds; medium and large also show your next events. The seconds come from a running timer that WidgetKit keeps going by itself, so the widget does not need to reload every second.
+- Settings › More › Time: choose Automatic, 24-hour or 12-hour (AM/PM). Applies to all times in the app (lists, week and day views, event details, pickers, alerts) and in the widgets.
+- Homey: events made with the new "Add an event to a calendar" card of the Weekdot Homey app (1.0.8) are added to the chosen calendar when Weekdot syncs with Homey, and Weekdot reports back so Homey can run its "added" or "could not be added" trigger. Each event is reserved for one device for 5 minutes, so iPhone, iPad and Mac don't add it twice. Weekdot now also tells Homey which calendars can be written to.
+- "Write a Review" link in Settings › More › About Weekdot (from build 100).
+
 ## 1.0.6 (build 100) — Review link, cleaner developer card
 
 - Settings › About Weekdot: new "Write a Review" link straight to the review sheet in the App Store (new text in all languages).

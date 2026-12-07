@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12ωρη (π.μ./μ.μ.)",
   "Applies to all times in Weekdot and in the widgets.": "Ισχύει για όλες τις ώρες στο Weekdot και στα widget.",
   "Date & Clock": "Ημερομηνία και ρολόι",
-  "Today's date and the time with seconds, with your next events.": "Η σημερινή ημερομηνία και η ώρα με δευτερόλεπτα, με τα επόμενα συμβάντα σου."
+  "Today's date and the time with seconds, with your next events.": "Η σημερινή ημερομηνία και η ώρα με δευτερόλεπτα, με τα επόμενα συμβάντα σου.",
+  "Added from Homey: %@": "Προστέθηκε από το Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "Το ημερολόγιο δεν βρέθηκε σε αυτή τη συσκευή ή δεν μπορούν να προστεθούν συμβάντα σε αυτό.",
+  "Weekdot could not add the event.": "Το Weekdot δεν μπόρεσε να προσθέσει το συμβάν."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",

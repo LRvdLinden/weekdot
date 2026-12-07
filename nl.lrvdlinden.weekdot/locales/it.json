@@ -15,7 +15,17 @@
   },
   "errors": {
     "out_of_range": "Weekdot ha inviato solo i prossimi __days__ giorni. Aggiorna Weekdot su iPhone, iPad o Mac per guardare più avanti.",
-    "bad_schedule": "Weekdot ha inviato dati non leggibili."
+    "bad_schedule": "Weekdot ha inviato dati non leggibili.",
+    "not_linked": "Weekdot non è ancora collegato. In Weekdot su iPhone, iPad o Mac apri Impostazioni › Homey.",
+    "update_weekdot": "Aggiorna Weekdot su iPhone, iPad o Mac alla versione 1.0.7 o successiva per aggiungere eventi da Homey.",
+    "no_calendar": "Scegli un calendario.",
+    "no_title": "Inserisci un titolo.",
+    "read_only": "Non è possibile aggiungere eventi a __calendar__.",
+    "bad_date": "Impossibile leggere la data \"__value__\". Usa oggi, domani, +3, 24-12-2026 o 2026-12-24.",
+    "bad_time": "Impossibile leggere l'ora \"__value__\". Usa ad esempio 18:30, 6:30 pm o ora.",
+    "outbox_full": "Ci sono già __max__ eventi in attesa di Weekdot. Apri Weekdot su iPhone, iPad o Mac per aggiungerli.",
+    "expired": "Nessun iPhone, iPad o Mac con Weekdot ha preso l'evento entro 2 giorni.",
+    "not_added": "Weekdot non è riuscito ad aggiungere l'evento."
   },
   "settings": {
     "subtitle": "Il tuo calendario Weekdot in Homey.",
@@ -34,7 +44,8 @@
     "clear": "Rimuovi gli eventi da Homey",
     "cleared": "Rimosso.",
     "website": "Scopri Weekdot",
-    "dir": "ltr"
+    "dir": "ltr",
+    "waiting": "In attesa di Weekdot"
   },
   "widget": {
     "today": "Oggi",

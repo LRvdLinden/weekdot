@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 Jam (AM/PM)",
   "Applies to all times in Weekdot and in the widgets.": "Berlaku untuk semua waktu di Weekdot dan di widget.",
   "Date & Clock": "Tanggal & Jam",
-  "Today's date and the time with seconds, with your next events.": "Tanggal hari ini dan waktu dengan detik, beserta acara berikutnya."
+  "Today's date and the time with seconds, with your next events.": "Tanggal hari ini dan waktu dengan detik, beserta acara berikutnya.",
+  "Added from Homey: %@": "Ditambahkan dari Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "Kalender tidak ditemukan di perangkat ini, atau acara tidak dapat ditambahkan ke dalamnya.",
+  "Weekdot could not add the event.": "Weekdot tidak dapat menambahkan acara."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot menampilkan, membuat, dan mengedit acara di kalender Anda.",

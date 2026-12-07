@@ -45,6 +45,9 @@ class Agenda {
     })).filter(e => !Number.isNaN(Date.parse(e.start)) && !Number.isNaN(Date.parse(e.end)));
     let calendars = (Array.isArray(body.calendars) ? body.calendars : []).slice(0, 200).map(c => ({
       id: str(c.id, 200), title: str(c.title, 120), color: /^#[0-9a-fA-F]{6}$/.test(c.color || '') ? c.color : '#E8352F',
+      // Weekdot 1.0.6+: whether events can be added to it, and its account (iCloud, Google, Weekdot …)
+      writable: c.writable === true ? true : (c.writable === false ? false : undefined),
+      source: str(c.source, 60),
     }));
     // Weekdot did not send its calendar list: use the calendars of the events
     if (!calendars.length) {
@@ -59,6 +62,8 @@ class Agenda {
       sentAt: str(body.sentAt, 40),
       device: str(body.device, 120) || 'Weekdot',
       appVersion: str(body.appVersion, 20),
+      // Weekdot 1.0.6+ fetches events made in Flows ("Create an event") and adds them to the calendar
+      outbox: body.outbox === 1 ? 1 : 0,
       from: str(body.from, 40),
       to: str(body.to, 40),
       calendars,

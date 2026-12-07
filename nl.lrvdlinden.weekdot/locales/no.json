@@ -15,7 +15,17 @@
   },
   "errors": {
     "out_of_range": "Weekdot har bare sendt de neste __days__ dagene. Oppdater Weekdot på iPhone, iPad eller Mac for å se lenger frem.",
-    "bad_schedule": "Weekdot sendte data som ikke kunne leses."
+    "bad_schedule": "Weekdot sendte data som ikke kunne leses.",
+    "not_linked": "Weekdot er ikke koblet til ennå. Åpne Innstillinger › Homey i Weekdot på iPhone, iPad eller Mac.",
+    "update_weekdot": "Oppdater Weekdot på iPhone, iPad eller Mac til versjon 1.0.7 eller nyere for å legge til avtaler fra Homey.",
+    "no_calendar": "Velg en kalender.",
+    "no_title": "Skriv inn en tittel.",
+    "read_only": "Det kan ikke legges til avtaler i __calendar__.",
+    "bad_date": "Datoen «__value__» kunne ikke leses. Bruk i dag, i morgen, +3, 24-12-2026 eller 2026-12-24.",
+    "bad_time": "Klokkeslettet «__value__» kunne ikke leses. Bruk f.eks. 18:30, 6:30 pm eller nå.",
+    "outbox_full": "Det venter allerede __max__ avtaler på Weekdot. Åpne Weekdot på iPhone, iPad eller Mac for å legge dem til.",
+    "expired": "Ingen iPhone, iPad eller Mac med Weekdot hentet avtalen innen 2 dager.",
+    "not_added": "Weekdot kunne ikke legge til avtalen."
   },
   "settings": {
     "subtitle": "Weekdot-kalenderen din i Homey.",
@@ -34,7 +44,8 @@
     "clear": "Fjern avtaler fra Homey",
     "cleared": "Fjernet.",
     "website": "Mer om Weekdot",
-    "dir": "ltr"
+    "dir": "ltr",
+    "waiting": "Venter på Weekdot"
   },
   "widget": {
     "today": "I dag",

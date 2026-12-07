@@ -15,7 +15,17 @@
   },
   "errors": {
     "out_of_range": "Weekdot отправил только ближайшие дни (__days__). Обновите Weekdot на iPhone, iPad или Mac, чтобы смотреть дальше.",
-    "bad_schedule": "Weekdot отправил данные, которые не удалось прочитать."
+    "bad_schedule": "Weekdot отправил данные, которые не удалось прочитать.",
+    "not_linked": "Weekdot ещё не подключён. Откройте в Weekdot на iPhone, iPad или Mac Настройки › Homey.",
+    "update_weekdot": "Обновите Weekdot на iPhone, iPad или Mac до версии 1.0.7 или новее, чтобы добавлять события из Homey.",
+    "no_calendar": "Выберите календарь.",
+    "no_title": "Введите название.",
+    "read_only": "В __calendar__ нельзя добавлять события.",
+    "bad_date": "Не удалось прочитать дату «__value__». Используйте сегодня, завтра, +3, 24-12-2026 или 2026-12-24.",
+    "bad_time": "Не удалось прочитать время «__value__». Используйте, например, 18:30, 6:30 pm или сейчас.",
+    "outbox_full": "Уже __max__ событий ждут Weekdot. Откройте Weekdot на iPhone, iPad или Mac, чтобы добавить их.",
+    "expired": "Ни один iPhone, iPad или Mac с Weekdot не забрал событие за 2 дня.",
+    "not_added": "Weekdot не удалось добавить событие."
   },
   "settings": {
     "subtitle": "Ваш календарь Weekdot в Homey.",
@@ -34,7 +44,8 @@
     "clear": "Удалить события с Homey",
     "cleared": "Удалено.",
     "website": "Подробнее о Weekdot",
-    "dir": "ltr"
+    "dir": "ltr",
+    "waiting": "Ждут Weekdot"
   },
   "widget": {
     "today": "Сегодня",

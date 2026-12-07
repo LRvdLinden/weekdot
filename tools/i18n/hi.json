@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 घंटे (AM/PM)",
   "Applies to all times in Weekdot and in the widgets.": "Weekdot और विजेट के सभी समय पर लागू होता है।",
   "Date & Clock": "तारीख़ और घड़ी",
-  "Today's date and the time with seconds, with your next events.": "आज की तारीख़ और सेकंड सहित समय, आपके अगले इवेंट के साथ।"
+  "Today's date and the time with seconds, with your next events.": "आज की तारीख़ और सेकंड सहित समय, आपके अगले इवेंट के साथ।",
+  "Added from Homey: %@": "Homey से जोड़ा गया: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "इस डिवाइस पर कैलेंडर नहीं मिला, या उसमें इवेंट नहीं जोड़े जा सकते।",
+  "Weekdot could not add the event.": "Weekdot इवेंट नहीं जोड़ सका।"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot आपके कैलेंडर में इवेंट दिखाता, बनाता और संपादित करता है।",

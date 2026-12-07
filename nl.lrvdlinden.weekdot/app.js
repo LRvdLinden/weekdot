@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const Homey = require('homey');
 const Agenda = require('./lib/agenda');
+const Outbox = require('./lib/outbox');
 
 const TICK = 30 * 1000;
 const WIDGETS = ['next_event', 'free_busy', 'countdown', 'week', 'timeline', 'month', 'next_call', 'week_list', 'month_list'];
@@ -15,6 +16,7 @@ class WeekdotApp extends Homey.App {
       this.homey.settings.unset('pairingKey');
     }
     this.agenda = new Agenda(this.homey);
+    this.outbox = new Outbox(this.homey);
     this.lastTick = Date.now();
     this.fired = new Set();
 
@@ -94,6 +96,13 @@ class WeekdotApp extends Homey.App {
         minutes_until: Math.max(0, Math.round((Date.parse(e.start) - Date.now()) / 60000)),
       };
     });
+    // 1.0.8: add an event to a calendar (Weekdot on the iPhone, iPad or Mac adds it at its next sync)
+    this.created = flow.getTriggerCard('event_created');
+    this.createFailed = flow.getTriggerCard('event_create_failed');
+    const createCard = flow.getActionCard('create_event');
+    createCard.registerArgumentAutocompleteListener('calendar', async query => this.writableCalendarChoices(query));
+    createCard.registerRunListener(async args => this.createEvent(args));
+
     flow.getActionCard('get_agenda').registerRunListener(async args => {
       const day = this.agenda.dayKey(new Date(), args.day === 'tomorrow' ? 1 : 0);
       return this.agenda.agendaTokens(this.agenda.eventsOn(day));
@@ -165,11 +174,77 @@ class WeekdotApp extends Homey.App {
       app: 'Weekdot', version: this.homey.manifest.version, linked: !!d || paired, paired,
       device: d ? d.device : (this.homey.settings.get('pairedDevice') || null), receivedAt: d ? d.receivedAt : null,
       events: this.agenda.events.length, calendars: this.agenda.calendars, lastDay: this.agenda.lastDay || null,
+      waiting: this.outbox.items.length,
     };
+  }
+
+  // ---- events made in Flows ----
+
+  writableCalendarChoices(query) {
+    const q = (query || '').toLowerCase();
+    return this.agenda.calendars
+      .filter(c => c.writable !== false)
+      .map(c => ({ id: c.id, name: c.title, description: c.source || undefined }))
+      .filter(c => !q || c.name.toLowerCase().includes(q));
+  }
+
+  createEvent(args) {
+    const d = this.agenda.data;
+    if (!d) throw new Error(this.homey.__('errors.not_linked'));
+    if (d.outbox !== 1) throw new Error(this.homey.__('errors.update_weekdot'));
+    const cal = args.calendar && this.agenda.calendars.find(c => c.id === args.calendar.id);
+    if (!cal) throw new Error(this.homey.__('errors.no_calendar'));
+    if (cal.writable === false) throw new Error(this.homey.__('errors.read_only', { calendar: cal.title }));
+    const item = this.outbox.add({
+      calendarId: cal.id, calendar: cal.title, title: args.title, date: args.date, time: args.time,
+      minutes: args.duration, location: args.location, notes: args.notes,
+    });
+    this.log('Queued event for', cal.title, item.day, item.time || 'all day');
+    this.homey.api.realtime('outbox', { count: this.outbox.items.length });
+    return true;
+  }
+
+  checkKey(body) {
+    if (!body || !this.keyMatches(body.key)) {
+      const err = new Error('Invalid pairing key');
+      err.statusCode = 401;
+      throw err;
+    }
+  }
+
+  /** Weekdot asks for the events to add (they stay reserved for that device for 5 minutes). */
+  takeOutbox(body) {
+    this.checkKey(body);
+    const device = String(body.device || 'Weekdot').slice(0, 120);
+    const items = this.outbox.claim(device).map(it => ({
+      id: it.id, calendarId: it.calendarId, title: it.title, day: it.day, time: it.time, allDay: it.allDay,
+      minutes: it.minutes, location: it.location, notes: it.notes, timeZone: it.timeZone,
+    }));
+    return { items };
+  }
+
+  /** Weekdot reports which events it added: { key, results: [{ id, ok, error? }] }. */
+  async outboxDone(body) {
+    this.checkKey(body);
+    for (const r of this.outbox.complete(body.results)) {
+      await this.reportCreated(r.item, r.ok, r.error);
+    }
+    this.homey.api.realtime('outbox', { count: this.outbox.items.length });
+    return { ok: true };
+  }
+
+  async reportCreated(item, ok, reason) {
+    const tokens = { title: item.title, calendar: item.calendar, date: item.day, start_time: item.allDay ? '' : item.time };
+    if (ok) {
+      await this.created.trigger(tokens).catch(err => this.error(err));
+    } else {
+      await this.createFailed.trigger({ ...tokens, reason: reason || this.homey.__('errors.not_added') }).catch(err => this.error(err));
+    }
   }
 
   async clearSchedule() {
     this.agenda.clear();
+    this.outbox.clear();
     this.homey.settings.unset('pairingKey');
     this.homey.settings.unset('pairedDevice');
     await this.updateTokens();
@@ -355,6 +430,11 @@ class WeekdotApp extends Homey.App {
     this.lastTick = nowMs;
     const crossed = ms => ms > from && ms <= nowMs;
     const once = key => (this.fired.has(key) ? false : (this.fired.add(key), true));
+
+    // events from Flows that no device picked up within 2 days
+    for (const item of this.outbox.expire()) {
+      await this.reportCreated(item, false, this.homey.__('errors.expired'));
+    }
 
     for (const e of this.agenda.events) {
       const start = Date.parse(e.start);

@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 timmar (fm/em)",
   "Applies to all times in Weekdot and in the widgets.": "Gäller alla tider i Weekdot och i widgetarna.",
   "Date & Clock": "Datum och klocka",
-  "Today's date and the time with seconds, with your next events.": "Dagens datum och tiden med sekunder, med dina nästa händelser."
+  "Today's date and the time with seconds, with your next events.": "Dagens datum och tiden med sekunder, med dina nästa händelser.",
+  "Added from Homey: %@": "Tillagt från Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "Kalendern hittades inte på den här enheten, eller så går det inte att lägga till händelser i den.",
+  "Weekdot could not add the event.": "Weekdot kunde inte lägga till händelsen."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot visar, skapar och redigerar händelserna i dina kalendrar.",

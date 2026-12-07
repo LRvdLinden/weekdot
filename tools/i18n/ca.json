@@ -660,7 +660,10 @@
   "12-Hour (AM/PM)": "12 hores (a. m./p. m.)",
   "Applies to all times in Weekdot and in the widgets.": "S’aplica a totes les hores de Weekdot i dels ginys.",
   "Date & Clock": "Data i rellotge",
-  "Today's date and the time with seconds, with your next events.": "La data d’avui i l’hora amb segons, amb els teus propers esdeveniments."
+  "Today's date and the time with seconds, with your next events.": "La data d’avui i l’hora amb segons, amb els teus propers esdeveniments.",
+  "Added from Homey: %@": "Afegit des de Homey: %@",
+  "The calendar was not found on this device, or events can't be added to it.": "No s’ha trobat el calendari en aquest dispositiu o no s’hi poden afegir esdeveniments.",
+  "Weekdot could not add the event.": "Weekdot no ha pogut afegir l’esdeveniment."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "El Weekdot mostra, crea i edita els esdeveniments dels teus calendaris.",
