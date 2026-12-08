@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "A mai dátum és a pontos idő másodpercekkel, a következő eseményeiddel.",
   "Added from Homey: %@": "Hozzáadva a Homeyból: %@",
   "The calendar was not found on this device, or events can't be added to it.": "A naptár nem található ezen az eszközön, vagy nem lehet hozzá eseményt adni.",
-  "Weekdot could not add the event.": "A Weekdot nem tudta hozzáadni az eseményt."
+  "Weekdot could not add the event.": "A Weekdot nem tudta hozzáadni az eseményt.",
+  "Weekdot Alerts": "Weekdot-értesítések",
+  "All Calendars": "Összes naptár",
+  "%lld of %lld calendars": "%lld/%lld naptár",
+  "Turn All On": "Mind be",
+  "Turn All Off": "Mind ki",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Válaszd ki, mely naptárakhoz küldjön értesítést a Weekdot. Az új naptárak automatikusan be vannak kapcsolva. A Naptár app is értesíthet az iCloud-, Google- és Exchange-eseményekről.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "A Weekdot értesít a naptár azon eseményeiről, amelyekhez értesítés tartozik."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",

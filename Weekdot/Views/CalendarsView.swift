@@ -288,6 +288,14 @@ struct CalendarEditView: View {
                     Section {
                         LabeledContent("Account", value: c.isLocal ? String(localized: "Weekdot (iCloud)") : c.sourceTitle)
                     }
+                    Section {
+                        Toggle("Alerts", isOn: Binding(
+                            get: { synced.settings.alerts(forCalendarID: c.id, isApple: !c.isLocal) },
+                            set: { AlertCalendars.set(c.id, on: $0, synced: synced, store: store) }
+                        ))
+                    } footer: {
+                        Text("Weekdot alerts you for the events in this calendar that have an alert.")
+                    }
                     if c.isLocal || (apple.map { $0.allowsContentModifications || $0.type == .subscription } ?? false) {
                         Section {
                             Button("Delete Calendar", role: .destructive) { askDelete = true }

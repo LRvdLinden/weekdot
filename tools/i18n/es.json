@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "La fecha de hoy y la hora con segundos, con tus próximos eventos.",
   "Added from Homey: %@": "Añadido desde Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "No se encontró el calendario en este dispositivo o no se pueden añadir eventos.",
-  "Weekdot could not add the event.": "Weekdot no pudo añadir el evento."
+  "Weekdot could not add the event.": "Weekdot no pudo añadir el evento.",
+  "Weekdot Alerts": "Avisos de Weekdot",
+  "All Calendars": "Todos los calendarios",
+  "%lld of %lld calendars": "%lld de %lld calendarios",
+  "Turn All On": "Activar todos",
+  "Turn All Off": "Desactivar todos",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Elige de qué calendarios te avisa Weekdot. Los calendarios nuevos se activan automáticamente. La app Calendario también puede avisar de eventos de iCloud, Google y Exchange.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot te avisa de los eventos de este calendario que tienen un aviso."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot muestra, crea y edita los eventos de tus calendarios.",

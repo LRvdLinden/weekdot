@@ -174,12 +174,13 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Toggle("Weekdot Alerts for All Calendars", isOn: s.alertsForAllCalendars)
-                        .disabled(!store.appleEnabled)
+                    NavigationLink { AlertCalendarsView() } label: {
+                        LabeledContent("Weekdot Alerts", value: AlertCalendars.summary(synced: synced, store: store))
+                    }
                 } header: {
                     Text("Notifications")
                 } footer: {
-                    Text("Alerts for Weekdot calendars always arrive as notifications. Turn this on to also get alerts for Apple Calendar events from Weekdot. The Calendar app may then alert as well.")
+                    Text("Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.")
                 }
 
                 Section {

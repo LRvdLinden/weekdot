@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "วันที่วันนี้และเวลาพร้อมวินาที พร้อมกิจกรรมถัดไปของคุณ",
   "Added from Homey: %@": "เพิ่มจาก Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "ไม่พบปฏิทินในอุปกรณ์นี้ หรือไม่สามารถเพิ่มกิจกรรมลงในปฏิทินได้",
-  "Weekdot could not add the event.": "Weekdot เพิ่มกิจกรรมไม่ได้"
+  "Weekdot could not add the event.": "Weekdot เพิ่มกิจกรรมไม่ได้",
+  "Weekdot Alerts": "การแจ้งเตือน Weekdot",
+  "All Calendars": "ปฏิทินทั้งหมด",
+  "%lld of %lld calendars": "%lld จาก %lld ปฏิทิน",
+  "Turn All On": "เปิดทั้งหมด",
+  "Turn All Off": "ปิดทั้งหมด",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "เลือกปฏิทินที่ต้องการให้ Weekdot แจ้งเตือน ปฏิทินใหม่จะเปิดโดยอัตโนมัติ แอปปฏิทินอาจแจ้งเตือนกิจกรรมของ iCloud, Google และ Exchange ด้วย",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot จะแจ้งเตือนกิจกรรมในปฏิทินนี้ที่มีการแจ้งเตือน"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot แสดง สร้าง และแก้ไขเหตุการณ์ในปฏิทินของคุณ",

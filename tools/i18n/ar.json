@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "تاريخ اليوم والوقت بالثواني، مع أحداثك التالية.",
   "Added from Homey: %@": "أُضيف من Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "لم يتم العثور على التقويم على هذا الجهاز، أو لا يمكن إضافة مواعيد إليه.",
-  "Weekdot could not add the event.": "تعذر على Weekdot إضافة الموعد."
+  "Weekdot could not add the event.": "تعذر على Weekdot إضافة الموعد.",
+  "Weekdot Alerts": "تنبيهات Weekdot",
+  "All Calendars": "كل التقويمات",
+  "%lld of %lld calendars": "%lld من %lld تقويمات",
+  "Turn All On": "تشغيل الكل",
+  "Turn All Off": "إيقاف الكل",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "اختر التقويمات التي ينبهك Weekdot لأحداثها. تُفعَّل التقويمات الجديدة تلقائيًا. قد ينبهك تطبيق التقويم أيضًا لأحداث iCloud وGoogle وExchange.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "ينبهك Weekdot للأحداث في هذا التقويم التي لها تنبيه."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "يعرض Weekdot الأحداث في تقويماتك وينشئها ويعدّلها.",

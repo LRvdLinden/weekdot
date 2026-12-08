@@ -93,7 +93,7 @@ class ReminderReceiver : BroadcastReceiver() {
                     val calId = c.getLong(7)
                     val cal = calendars[calId]
                     if (calId in settings.hiddenCalendarIds) continue
-                    if (!settings.alertsForAllCalendars && cal?.isWeekdot != true) continue
+                    if (!settings.alerts(calId, cal?.isWeekdot == true)) continue
                     val tag = "$eventId@$begin@$alarmTime"
                     if (prefs.getBoolean(tag, false)) continue
                     prefs.edit().putBoolean(tag, true).apply()

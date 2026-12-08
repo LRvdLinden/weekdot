@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Bugünün tarihi ve saniyeli saat, sıradaki etkinliklerinle birlikte.",
   "Added from Homey: %@": "Homey’den eklendi: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Takvim bu aygıtta bulunamadı veya takvime etkinlik eklenemiyor.",
-  "Weekdot could not add the event.": "Weekdot etkinliği ekleyemedi."
+  "Weekdot could not add the event.": "Weekdot etkinliği ekleyemedi.",
+  "Weekdot Alerts": "Weekdot uyarıları",
+  "All Calendars": "Tüm takvimler",
+  "%lld of %lld calendars": "%lld/%lld takvim",
+  "Turn All On": "Tümünü aç",
+  "Turn All Off": "Tümünü kapat",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Weekdot'un hangi takvimler için sizi uyaracağını seçin. Yeni takvimler otomatik olarak açılır. Takvim uygulaması da iCloud, Google ve Exchange etkinlikleri için uyarabilir.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot bu takvimde uyarısı olan etkinlikler için sizi uyarır."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",

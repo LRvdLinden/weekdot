@@ -124,6 +124,7 @@ private fun ScreenHost(s: Screen, settings: AppSettings) {
         Screen.Homey -> HomeyScreen(settings)
         Screen.Rules -> RulesScreen(settings)
         Screen.Templates -> TemplatesScreen(settings)
+        Screen.Alerts -> AlertsScreen(settings)
         Screen.Hidden -> HiddenScreen(settings)
         Screen.About -> AboutScreen()
         Screen.Search -> SearchScreen(settings)

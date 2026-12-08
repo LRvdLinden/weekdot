@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "今天的日期和精確到秒的時間，以及接下來的行程。",
   "Added from Homey: %@": "已從 Homey 加入：%@",
   "The calendar was not found on this device, or events can't be added to it.": "在此裝置上找不到該行事曆，或無法在其中加入行程。",
-  "Weekdot could not add the event.": "Weekdot 無法加入該行程。"
+  "Weekdot could not add the event.": "Weekdot 無法加入該行程。",
+  "Weekdot Alerts": "Weekdot 提醒",
+  "All Calendars": "所有行事曆",
+  "%lld of %lld calendars": "%lld/%lld 個行事曆",
+  "Turn All On": "全部開啟",
+  "Turn All Off": "全部關閉",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "選擇 Weekdot 要為哪些行事曆傳送提醒。新的行事曆會自動開啟。「行事曆」App 也可能為 iCloud、Google 和 Exchange 行程傳送提醒。",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot 會為此行事曆中設有提醒的行程傳送提醒。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 會顯示、建立和編輯你行事曆中的行程。",
