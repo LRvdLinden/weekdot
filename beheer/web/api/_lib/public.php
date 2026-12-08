@@ -114,6 +114,14 @@ function wdAppleRegister(array $b): array {
     wdUpsert('apple_devices', ['token' => $token, 'platform' => $platform, 'env' => $env, 'version' => wdStr($b['version'] ?? null, 32),
         'build' => $build, 'locale' => wdStr($b['locale'] ?? null, 16), 'first_seen' => $first ? (int)$first : $now, 'last_seen' => $now,
         'enabled' => $enabled ? 1 : 0, 'fails' => 0], ['token']);
+    // Weekdot 1.0.9 (105)+: gekoppeld aan Homey? Dan elk uur een stille push (oudere versies sturen dit veld niet)
+    if (array_key_exists('homey', $b)) {
+        if ($b['homey'] === true && $enabled) {
+            if (!wdOne('SELECT token FROM homey_devices WHERE token = ?', [$token])) wdUpsert('homey_devices', ['token' => $token, 'since' => $now], ['token']);
+        } else {
+            db()->prepare('DELETE FROM homey_devices WHERE token = ?')->execute([$token]);
+        }
+    }
     return ['ok' => true, 'enabled' => $enabled];
 }
 

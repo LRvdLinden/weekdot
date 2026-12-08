@@ -47,3 +47,7 @@ CREATE TABLE IF NOT EXISTS admin_devices (token VARCHAR(200) NOT NULL PRIMARY KE
   kinds TEXT, name VARCHAR(80), last_seen BIGINT NOT NULL, enabled INT NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS admin_notices (id {AUTO}, at BIGINT NOT NULL, kind VARCHAR(16) NOT NULL, title TEXT, body TEXT, url VARCHAR(200),
   sent INT NOT NULL DEFAULT 0, failed INT NOT NULL DEFAULT 0);
+
+-- (1.1.1) Apple-apparaten met Weekdot gekoppeld aan Homey: elk uur een stille push zodat Weekdot naar Homey synchroniseert.
+CREATE TABLE IF NOT EXISTS homey_devices (token VARCHAR(200) NOT NULL PRIMARY KEY, since BIGINT NOT NULL, last_push BIGINT NOT NULL DEFAULT 0,
+  ok INT NOT NULL DEFAULT 0, failed INT NOT NULL DEFAULT 0);

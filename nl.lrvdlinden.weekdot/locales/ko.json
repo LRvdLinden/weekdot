@@ -87,5 +87,13 @@
     "subtitle": "iPhone, iPad, Apple TV, Android 및 Homey용 앱",
     "action": "보기",
     "aria": "lrvdlinden.app에서 개발자의 다른 앱 보기"
+  },
+  "changes": {
+    "title": "제목",
+    "location": "장소",
+    "start": "시작",
+    "end": "종료",
+    "allDay": "하루 종일",
+    "calendarId": "캘린더"
   }
 }

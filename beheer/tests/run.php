@@ -230,6 +230,23 @@ throwsStatus(fn() => wdExport('x', 7), 400, 'onbekende export');
 $o = wdOverview(7);
 ok(isset($o['adoption'], $o['delivery'], $o['website'], $o['counts']['openFeedback']), 'overview bevat de nieuwe onderdelen');
 
+// (1.1.1) Homey-wekker: stille push naar gekoppelde Apple-apparaten
+wdAppleRegister(['token' => $tok('e'), 'platform' => 'ios', 'env' => 'production', 'version' => '1.0.9', 'build' => '105', 'homey' => true]);
+wdAppleRegister(['token' => $tok('a'), 'platform' => 'ios', 'env' => 'production', 'version' => '1.0.9', 'build' => '104']);
+ok((int)wdOne('SELECT COUNT(*) FROM homey_devices') === 1, 'alleen apparaat met Homey in de wekker');
+$n0 = count($apns);
+$w = wdHomeyWake(true);
+$last = end($apns);
+ok($w['ok'] === 1 && count($apns) === $n0 + 1 && str_contains($last['url'], $tok('e')), 'stille push naar het Homey-apparaat');
+ok(in_array('apns-push-type: background', $last['headers'], true) && in_array('apns-priority: 5', $last['headers'], true)
+    && $last['body']['aps']['content-available'] === 1 && !isset($last['body']['aps']['alert']) && $last['body']['wd'] === 'homey', 'stille push: background, prioriteit 5, geen tekst');
+ok(isset(wdHomeyWake()['skipped']), 'niet vaker dan elk uur');
+ok(wdDelivery()['homey']['devices'] === 1 && wdDelivery()['homey']['lastOk'] === 1, 'wekker in de aflevering');
+wdAppleRegister(['token' => $tok('e'), 'platform' => 'ios', 'env' => 'production', 'version' => '1.0.9', 'build' => '105', 'homey' => false]);
+ok((int)wdOne('SELECT COUNT(*) FROM homey_devices') === 0, 'ontkoppeld: uit de wekker');
+unset($_SERVER['HTTP_AUTHORIZATION'], $_SERVER['REDIRECT_HTTP_AUTHORIZATION']);
+throwsStatus(fn() => wdCiTick(), 401, 'ci/tick zonder token');
+
 // --- schema werkt ook in MySQL-vorm (alleen de SQL-opbouw)
 $GLOBALS['WD_TEST_CONFIG']['DB_DSN'] = 'mysql:host=x';
 ok(str_contains(wdUpsertSql('kv', ['k', 'v'], ['k']), 'ON DUPLICATE KEY UPDATE v = VALUES(v)'), 'MySQL-upsert');

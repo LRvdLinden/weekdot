@@ -87,5 +87,13 @@
     "subtitle": "Appar för iPhone, iPad, Apple TV, Android och Homey",
     "action": "Visa",
     "aria": "Fler appar från utvecklaren på lrvdlinden.app"
+  },
+  "changes": {
+    "title": "titel",
+    "location": "plats",
+    "start": "start",
+    "end": "slut",
+    "allDay": "heldag",
+    "calendarId": "kalender"
   }
 }

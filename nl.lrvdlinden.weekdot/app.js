@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const Homey = require('homey');
 const Agenda = require('./lib/agenda');
 const Outbox = require('./lib/outbox');
+const Changes = require('./lib/changes');
 
 const TICK = 30 * 1000;
 const WIDGETS = ['next_event', 'free_busy', 'countdown', 'week', 'timeline', 'month', 'next_call', 'week_list', 'month_list'];
@@ -17,6 +18,7 @@ class WeekdotApp extends Homey.App {
     }
     this.agenda = new Agenda(this.homey);
     this.outbox = new Outbox(this.homey);
+    this.changes = new Changes(this.homey);
     this.lastTick = Date.now();
     this.fired = new Set();
 
@@ -58,6 +60,15 @@ class WeekdotApp extends Homey.App {
     this.firstKey = args => `${Number(args.minutes)}|${(args.calendar && args.calendar.id) || '*'}|${(args.keyword || '').trim().toLowerCase()}`;
     this.firstStartsIn.registerRunListener(async (args, state) => this.firstKey(args) === state.key);
     this.firstStartsIn.registerArgumentAutocompleteListener('calendar', calendarAutocomplete);
+    // 1.1.1: an event was added, changed or deleted (state: the event; for "changed" also the previous version)
+    this.added = flow.getTriggerCard('event_added');
+    this.changedCard = flow.getTriggerCard('event_changed');
+    this.deleted = flow.getTriggerCard('event_deleted');
+    for (const card of [this.added, this.changedCard, this.deleted]) {
+      card.registerRunListener(async (args, state) => this.agenda.matches(state.event, args)
+        || (!!state.before && this.agenda.matches(state.before, args)));
+      card.registerArgumentAutocompleteListener('calendar', calendarAutocomplete);
+    }
 
     const now = () => new Date();
     const conditions = {
@@ -167,7 +178,55 @@ class WeekdotApp extends Homey.App {
     await this.updateTokens();
     this.homey.api.realtime('update', { count });
     await this.received.trigger({ count, device: this.agenda.data.device }).catch(err => this.error(err));
+    this.reportChanges(this.agenda.data).catch(err => this.error('changes', err));
     return { ok: true, count };
+  }
+
+  /** Fires "added", "changed" and "deleted" for what differs from the previous schedule of the same device. */
+  async reportChanges(data) {
+    const r = this.changes.compare(data);
+    if (r.skipped) this.log('Skipped', r.skipped, 'changes at once from', data.device);
+    const device = data.device || 'Weekdot';
+    for (const e of r.added) {
+      await this.added.trigger(this.changeTokens(e, device), { event: e }).catch(err => this.error(err));
+    }
+    for (const c of r.changed) {
+      const t = this.changeTokens(c.after, device);
+      const was = this.changeTokens(c.before, device);
+      const tokens = {
+        ...t,
+        changes: c.fields.map(f => this.homey.__(`changes.${f}`)).join(', '),
+        old_title: was.title, old_location: was.location, old_calendar: was.calendar, old_date: was.date,
+        old_start_time: was.start_time, old_end_date: was.end_date, old_end_time: was.end_time, old_all_day: was.all_day,
+      };
+      await this.changedCard.trigger(tokens, { event: c.after, before: c.before }).catch(err => this.error(err));
+    }
+    for (const e of r.deleted) {
+      await this.deleted.trigger(this.changeTokens(e, device), { event: e }).catch(err => this.error(err));
+    }
+    const n = r.added.length + r.changed.length + r.deleted.length;
+    if (n) this.log('Changes from', device, '- added', r.added.length, 'changed', r.changed.length, 'deleted', r.deleted.length);
+  }
+
+  /** Tokens of an event for the added/changed/deleted cards (dates yyyy-mm-dd and times in Homey's time zone). */
+  changeTokens(e, device) {
+    const a = this.agenda;
+    const start = new Date(e.start);
+    // all-day: endDay is the day after the last day
+    const endDay = e.allDay
+      ? (e.endDay ? a.dayKey(new Date(Date.parse(`${e.endDay}T12:00:00Z`)), -1) : a.dayKey(start))
+      : a.dayKey(new Date(Math.max(start.getTime(), Date.parse(e.end) - 1)));
+    return {
+      title: e.title || '',
+      location: e.location || '',
+      calendar: e.calendar || '',
+      date: e.allDay ? (e.startDay || a.dayKey(start)) : a.dayKey(start),
+      start_time: e.allDay ? '' : a.time(start),
+      end_date: endDay,
+      end_time: e.allDay ? '' : a.time(new Date(e.end)),
+      all_day: !!e.allDay,
+      device,
+    };
   }
 
   status() {
@@ -247,6 +306,7 @@ class WeekdotApp extends Homey.App {
 
   async clearSchedule() {
     this.agenda.clear();
+    this.changes.clear();
     this.outbox.clear();
     this.homey.settings.unset('pairingKey');
     this.homey.settings.unset('pairedDevice');

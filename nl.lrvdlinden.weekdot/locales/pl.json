@@ -87,5 +87,13 @@
     "subtitle": "Aplikacje na iPhone’a, iPada, Apple TV, Androida i Homey",
     "action": "Zobacz",
     "aria": "Więcej aplikacji od dewelopera na lrvdlinden.app"
+  },
+  "changes": {
+    "title": "tytuł",
+    "location": "miejsce",
+    "start": "początek",
+    "end": "koniec",
+    "allDay": "cały dzień",
+    "calendarId": "kalendarz"
   }
 }

@@ -87,5 +87,13 @@
     "subtitle": "Приложения для iPhone, iPad, Apple TV, Android и Homey",
     "action": "Открыть",
     "aria": "Другие приложения разработчика на lrvdlinden.app"
+  },
+  "changes": {
+    "title": "название",
+    "location": "место",
+    "start": "начало",
+    "end": "окончание",
+    "allDay": "весь день",
+    "calendarId": "календарь"
   }
 }
