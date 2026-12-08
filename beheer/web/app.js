@@ -21,6 +21,16 @@ const T_EN = {
   "Nooit": "Never", "nog niet": "not yet", "Nu ophalen": "Fetch now", "Opgeslagen": "Saved", "Verstuurd": "Sent", "Klaar": "Done",
   "Geen gegevens in deze periode.": "No data in this period.", "Laatste dag uit App Store Connect": "Last day from App Store Connect",
   "Gemeld": "Notified", "Tijd": "Time", "Wacht op versturen": "Waiting to be sent", "Omgeving": "Environment", "Antwoord van Apple": "Apple's response",
+  "TestFlight-feedback": "TestFlight feedback", "Reviews": "Reviews", "TestFlight": "TestFlight", "Weekoverzicht": "Weekly summary",
+  "Open feedback": "Open feedback", "Reviews zonder antwoord": "Unanswered reviews", "Op de nieuwste versie": "On the latest version",
+  "Overstap naar de nieuwste versie": "Moving to the latest version", "Actieve Apple-apparaten per versie": "Active Apple devices per version",
+  "Aflevering van update-meldingen": "Delivery of update notifications", "Opgeruimd": "Cleaned up", "Uitgeschakeld": "Disabled", "Reden": "Reason",
+  "Afgehandeld": "Handled", "Openen": "Open", "Crashlog": "Crash log", "Antwoorden": "Reply", "Antwoord": "Response", "Verwijderen": "Delete",
+  "Sterren per land": "Ratings per country", "Gemiddeld": "Average", "Aantal": "Count", "Testers": "Testers", "Groepen": "Groups", "Verloopt": "Expires",
+  "Openbare link": "Public link", "Paginaweergaven": "Page views", "Weergaven per dag": "Views per day", "Verwijzers": "Referrers", "Direct": "Direct",
+  "Conversie": "Conversion", "Minimumversie": "Minimum version", "Dringende tekst (NL)": "Urgent text (NL)", "Dringende tekst (EN)": "Urgent text (EN)",
+  "Notities voor deze versie": "Notes for this version", "Exporteren (CSV)": "Export (CSV)", "Deze week": "This week", "Vorige week": "Previous week",
+  "Nu versturen": "Send now", "Eerdere weken": "Earlier weeks", "Meldingen aan beheerder": "Notifications to the admin", "Alles": "All",
 };
 const t = (s) => (EN && T_EN[s]) || s;
 document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.textContent.trim())));
@@ -111,6 +121,20 @@ const tile = (label, value, note = "", color) =>
 const table = (head, rows) => `<table><thead><tr>${head.map((h) => `<th class="${h[1] || ""}">${esc(t(h[0]))}</th>`).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${head.length}" class="muted">${t("Geen gegevens in deze periode.")}</td></tr>`}</tbody></table>`;
 const barCell = (v, max) => `<div class="bar-cell"><span style="width:${Math.round((v / Math.max(1, max)) * 120)}px"></span>${num(v)}</div>`;
 
+
+const ratingNote = (r) => (r && r.length ? r.filter((x) => x.count).map((x) => `${x.country} ★${x.average.toFixed(1)}`).join(" · ") : "") || "–";
+function adoptionBars(a) {
+  const rows = [["ios", "iPhone / iPad"], ["macos", "Mac"], ["android", "Android"]].map(([k, label]) => {
+    const x = a[k] || {};
+    const pct = x.share ?? 0;
+    return `<div class="adopt"><div class="adopt-head"><b>${label}</b><span class="muted">${x.latest ? esc(x.latest) + (x.build ? ` (${x.build})` : "") : t("nog niet")}</span>
+      <span>${x.share == null ? "–" : pct + "%"} <span class="muted">${num(x.onLatest)} / ${num(x.active)}</span></span></div>
+      <div class="adopt-bar"><span style="width:${pct}%;background:${PF[k === "macos" ? "macos" : k === "android" ? "android" : "ios"][1]}"></span></div></div>`;
+  });
+  return rows.join("");
+}
+const fmtDate = (sec) => (sec ? new Date(sec * 1000).toLocaleString(EN ? "en-GB" : "nl-NL", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "–");
+
 // ------------------------------------------------------------------ login en routing
 
 function showLogin() { $("login").hidden = false; $("app").hidden = true; $("user").focus(); }
@@ -133,7 +157,8 @@ for (const o of $("range").options) o.textContent = `${o.value} ${EN ? "days" : 
 $("range").addEventListener("change", () => { store.set("wdbeheer.days", $("range").value); cache = {}; route(); });
 window.addEventListener("hashchange", route);
 
-const VIEWS = { dashboard: viewDashboard, apple: viewApple, android: viewAndroid, website: viewWebsite, updates: viewUpdates, status: viewStatus };
+const VIEWS = { dashboard: viewDashboard, apple: viewApple, android: viewAndroid, website: viewWebsite, updates: viewUpdates, status: viewStatus,
+  feedback: viewFeedback, reviews: viewReviews, testflight: viewTestflight, report: viewReport };
 async function route() {
   const name = (location.hash.slice(1) || "dashboard").split("?")[0];
   const view = VIEWS[name] ? name : "dashboard";
@@ -162,7 +187,11 @@ async function viewDashboard() {
       ${tile("Android-kliks", tt.androidClicks, `weekdot.com`, PF.android[1])}
       ${tile("Android actief", tt.androidActive30, `${num(tt.androidActive7)} · 7 d · ${num(tt.androidInstalls)} ${t("Totaal").toLowerCase()}`, PF.android[1])}
       ${tile("Apparaten met update-melding", tt.appleDevices, "iPhone · iPad · Mac")}
+      ${tile("Open feedback", o.counts.openFeedback, `<a href="#feedback">TestFlight</a>`)}
+      ${tile("Reviews zonder antwoord", o.counts.unansweredReviews, ratingNote(o.counts.ratings))}
+      ${tile("Paginaweergaven", o.website.views, "weekdot.com")}
     </div>
+    <div class="card"><h2>${t("Overstap naar de nieuwste versie")}<small>${EN ? "active in the last 30 days" : "actief in de laatste 30 dagen"}</small></h2>${adoptionBars(o.adoption)}</div>
     <div class="card"><h2>${t("Downloads per platform")}<small>${o.days} ${EN ? "days" : "dagen"}</small></h2>
       <div class="grid" style="margin:0">${o.platforms.map((p) => tile(PF[p.platform][0], p.downloads, p.source === "website" ? (EN ? "download clicks" : "downloadkliks") : "App Store Connect", PF[p.platform][1])).join("")}</div>
     </div>
@@ -200,7 +229,12 @@ async function viewApple() {
         o.appleVersions.map((v) => `<tr><td>${esc(v.version)}</td><td class="num">${barCell(v.downloads, maxV)}</td><td class="num">${num(v.updates)}</td></tr>`))}</div>
       <div class="card"><h2>${t("Landen")}</h2>${table([["Land"], ["Downloads", "num"]],
         o.countries.map((c) => `<tr><td>${esc(c.country)}</td><td class="num">${barCell(c.downloads, maxC)}</td></tr>`))}</div>
-    </div>`;
+    </div>
+    <div class="card"><h2>${t("Actieve Apple-apparaten per versie")}<small>${EN ? "devices that registered for update notifications" : "apparaten die zich voor update-meldingen aanmeldden"}</small></h2>
+      ${table([["Platform"], ["Versie"], ["Actief 7 d", "num"], ["Actief 30 d", "num"]],
+        ["ios", "macos"].flatMap((pf) => (o.adoption[pf]?.versions || []).map((v) => `<tr><td>${pf === "ios" ? "iPhone / iPad" : "Mac"}</td>
+          <td>${esc(v.version || "?")} <span class="muted">(${v.build ?? "?"})</span>${o.adoption[pf].build && v.build >= o.adoption[pf].build ? ' <span class="pill on">✓</span>' : ""}</td>
+          <td class="num">${num(v.active7)}</td><td class="num">${num(v.active30)}</td></tr>`)))}</div>`;
 }
 
 // ------------------------------------------------------------------ Android
@@ -243,7 +277,25 @@ async function viewAndroid() {
         <div class="row wide"><button class="btn primary" type="submit">${t("Opslaan")}</button>
           <button class="btn" type="button" id="andReset">${t("Volg android.json")}</button>
           <span class="muted">android.json: ${adm.remote ? `${esc(adm.remote.versionName)} (${adm.remote.versionCode})` : t("nog niet")}</span></div>
+      </form></div>
+    <div class="card"><h2>${t("Minimumversie")}<small>${EN ? "below this, users get an urgent update notification" : "daaronder krijgen gebruikers een dringende update-melding"}</small></h2>
+      <form id="minForm" class="form">
+        <label>minVersionCode<input name="min" type="number" min="0" value="${adm.extra?.minVersionCode || 0}"></label>
+        <label class="wide">${t("Dringende tekst (NL)")}<input name="unl" value="${esc(adm.extra?.urgent?.nl || "")}" placeholder="Deze versie werkt binnenkort niet meer. Werk Weekdot bij."></label>
+        <label class="wide">${t("Dringende tekst (EN)")}<input name="uen" value="${esc(adm.extra?.urgent?.en || "")}" placeholder="This version will stop working soon. Please update Weekdot."></label>
+        <label class="wide">${t("Notities voor deze versie")} (NL · ${c.versionCode || "?"})<textarea name="nnl">${esc(adm.extra?.notes?.versionCode === c.versionCode ? adm.extra.notes.nl : "")}</textarea></label>
+        <label class="wide">${t("Notities voor deze versie")} (EN · ${c.versionCode || "?"})<textarea name="nen">${esc(adm.extra?.notes?.versionCode === c.versionCode ? adm.extra.notes.en : "")}</textarea></label>
+        <div class="row wide"><button class="btn primary" type="submit">${t("Opslaan")}</button></div>
       </form></div>`;
+  $("minForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    try {
+      await api("POST", "/beheer/android", { minVersionCode: Number(f.get("min")) || 0, urgent: { nl: f.get("unl"), en: f.get("uen") },
+        notesFor: { versionCode: c.versionCode, nl: f.get("nnl"), en: f.get("nen") } });
+      toast(t("Opgeslagen")); cache = {}; viewAndroid();
+    } catch (err) { toast(err.message); }
+  });
   $("andForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
@@ -260,20 +312,30 @@ async function viewAndroid() {
 
 async function viewWebsite() {
   const o = await overview();
-  const c = o.clicks;
+  const c = o.clicks, w = o.website;
   const max = Math.max(1, ...c.perPage.map((p) => p.n));
+  const maxP = Math.max(1, ...w.pages.map((p) => p.views));
+  const maxR = Math.max(1, ...w.referrers.map((p) => p.views));
   $("view").innerHTML = `
-    <div class="grid">${Object.entries(c.perPlatform).map(([pf, n]) => tile(PF[pf]?.[0] || pf, n, t("Kliks"), PF[pf]?.[1])).join("") || tile("Kliks", 0)}</div>
-    <div class="card"><h2>${t("Downloadkliks per dag")}</h2>${barChart(o.perDay, [{ key: "androidClicks", label: "Android", color: PF.android[1] }])}</div>
-    <div class="card"><h2>${t("Pagina")}</h2>${table([["Pagina"], ["Taal"], ["Platform"], ["Kliks", "num"]],
+    <div class="grid">${tile("Paginaweergaven", w.views, "weekdot.com")}${Object.entries(c.perPlatform).map(([pf, n]) => tile(PF[pf]?.[0] || pf, n, t("Kliks"), PF[pf]?.[1])).join("")}</div>
+    <div class="card"><h2>${t("Weergaven per dag")}</h2>${barChart(w.perDay, [{ key: "views", label: t("Paginaweergaven"), color: "#6366F1" }])}</div>
+    <div class="card"><h2>${t("Downloadkliks per dag")}</h2>${barChart(o.perDay, [{ key: "androidClicks", label: "Android", color: PF.android[1] }], { height: 140 })}</div>
+    <div class="cols">
+      <div class="card"><h2>${t("Pagina")}</h2>${table([["Pagina"], ["Paginaweergaven", "num"], ["Kliks", "num"], ["Conversie", "num"]],
+        w.pages.map((p) => `<tr><td><code>${esc(p.page)}</code></td><td class="num">${barCell(p.views, maxP)}</td><td class="num">${num(p.clicks)}</td><td class="num">${p.rate}%</td></tr>`))}</div>
+      <div class="card"><h2>${t("Verwijzers")}</h2>${table([["Bron"], ["Paginaweergaven", "num"]],
+        w.referrers.map((r) => `<tr><td>${esc(r.ref || t("Direct"))}</td><td class="num">${barCell(r.views, maxR)}</td></tr>`))}
+        <p class="muted">${w.languages.map((l) => `${esc(l.lang)}: ${num(l.views)}`).join(" · ")}</p></div>
+    </div>
+    <div class="card"><h2>${t("Kliks")}</h2>${table([["Pagina"], ["Taal"], ["Platform"], ["Kliks", "num"]],
       c.perPage.map((p) => `<tr><td><code>${esc(p.page)}</code></td><td>${esc(p.lang)}</td><td>${esc(PF[p.platform]?.[0] || p.platform)}</td><td class="num">${barCell(p.n, max)}</td></tr>`))}
-      <p class="muted">POST /api/track · ${EN ? "no cookies, no IP addresses" : "geen cookies, geen IP-adressen"}</p></div>`;
+      <p class="muted">POST /api/track · ${EN ? "no cookies, no IP addresses; referrer = host only" : "geen cookies, geen IP-adressen; verwijzer = alleen de site"}</p></div>`;
 }
 
 // ------------------------------------------------------------------ update-meldingen (Apple)
 
 async function viewUpdates() {
-  const a = await api("GET", "/beheer/apple");
+  const [a] = await Promise.all([api("GET", "/beheer/apple"), overview()]);
   const name = { ios: "iPhone / iPad", macos: "Mac" };
   const box = (pf) => {
     const l = a.live[pf] || {};
@@ -298,6 +360,11 @@ async function viewUpdates() {
         <button class="btn" id="check">${t("Nu controleren")}</button>
         ${a.queued ? `<span class="pill warn">${num(a.queued)} in wachtrij</span>` : ""}</div></div>
     <div class="cols">${box("ios")}${box("macos")}</div>
+    <div class="card"><h2>${t("Aflevering van update-meldingen")}<small>90 ${EN ? "days" : "dagen"}</small></h2>
+      <div class="grid" style="margin:0">${tile("Gelukt", (cache.overview?.delivery || a.delivery || {}).ok ?? 0)}${tile("Mislukt", (cache.overview?.delivery || a.delivery || {}).failed ?? 0)}
+      ${tile("Uitgeschakeld", (cache.overview?.delivery || a.delivery || {}).disabled ?? 0, EN ? "app removed / token invalid" : "app verwijderd / token ongeldig")}
+      ${tile("Opgeruimd", (cache.overview?.delivery || a.delivery || {}).cleaned ?? 0, EN ? "after 30 days" : "na 30 dagen")}</div>
+      ${((cache.overview?.delivery || a.delivery || {}).reasons || []).length ? table([["Reden"], ["Aantal", "num"]], (cache.overview?.delivery || a.delivery).reasons.map((r) => `<tr><td>${esc(r.reason)}</td><td class="num">${num(r.n)}</td></tr>`)) : ""}</div>
     <div class="card"><h2>${t("Meldingen")}</h2>${table([["Soort"], ["Platform"], ["Versie"], ["Ontvangers", "num"], ["Gelukt", "num"], ["Mislukt", "num"]],
       a.runs.map((r) => `<tr><td>${esc(r.kind)} <span class="muted">${new Date(r.at * 1000).toLocaleString(EN ? "en-GB" : "nl-NL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></td>
         <td>${esc(name[r.platform] || r.platform)}</td><td>${esc(r.version)} ${r.build ? `(${r.build})` : ""}</td><td class="num">${num(r.recipients)}</td><td class="num">${num(r.ok)}</td><td class="num">${num(r.failed)}</td></tr>`))}</div>
@@ -337,8 +404,126 @@ async function viewStatus() {
       <dt>${t("Live in de App Store")}</dt><dd>${when(s.lastAppleCheck)}</dd>
       <dt>${t("Automatisch versturen")}</dt><dd>${flag(s.autoPush)}</dd></dl>
       <div class="row" style="margin-top:12px"><button class="btn" id="sync">${t("Nu ophalen")}</button>
-        <a class="btn" href="${API}/health" target="_blank" rel="noopener">/api/health</a></div></div>`;
+        <a class="btn" href="${API}/health" target="_blank" rel="noopener">/api/health</a></div></div>
+    <div class="card"><h2>${t("Meldingen aan beheerder")}<small>LRbeheer · WeekBeheer</small></h2>${table([["Tijd"], ["Soort"], ["Meldingen"], ["Gelukt", "num"]],
+      (await api("GET", "/beheer/push/notices")).notices.map((n) => `<tr><td>${when(n.at)}</td><td>${esc(n.kind)}</td><td><b>${esc(n.title)}</b><br><span class="muted">${esc(n.body || "")}</span></td><td class="num">${num(n.sent)}${n.failed ? ` <span class="bad">/ ${num(n.failed)}</span>` : ""}</td></tr>`))}</div>`;
   $("sync").addEventListener("click", async (e) => { e.target.disabled = true; try { await api("POST", "/beheer/sync", {}); toast(t("Klaar")); } catch (err) { toast(err.message); } cache = {}; viewStatus(); });
+}
+
+// ------------------------------------------------------------------ TestFlight-feedback
+
+async function viewFeedback() {
+  const f = await api("GET", "/beheer/feedback");
+  const filter = store.get("wdbeheer.fbfilter") || "open";
+  const items = f.items.filter((x) => filter === "all" || !x.handled);
+  $("view").innerHTML = `
+    <div class="row" style="margin-bottom:14px"><button class="btn ${filter === "open" ? "primary" : ""}" data-f="open">${t("Open feedback")} (${num(f.open)})</button>
+      <button class="btn ${filter === "all" ? "primary" : ""}" data-f="all">${t("Alles")} (${num(f.items.length)})</button>
+      <button class="btn" id="fbSync">${t("Nu ophalen")}</button><span class="muted">${when(f.lastSync)}</span>
+      ${f.error ? `<span class="bad">${esc(f.error)}</span>` : ""}</div>
+    ${items.map((x) => `<div class="card fb ${x.handled ? "done" : ""}">
+      <div class="fb-head"><span class="pill ${x.kind === "crash" ? "warn" : "on"}">${x.kind === "crash" ? "Crash" : "Feedback"}</span>
+        <b>${esc(x.device || "?")}</b><span class="muted">${esc(x.platform || "")} ${esc(x.os || "")} · build ${esc(x.build || "?")} · ${fmtDate(x.created)}</span></div>
+      ${x.comment ? `<p class="fb-text">${esc(x.comment)}</p>` : ""}
+      ${x.shots.length ? `<div class="shots">${x.shots.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><img src="${esc(s.url)}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}
+      <div class="row">${x.email ? `<a class="btn" href="mailto:${esc(x.email)}?subject=Weekdot">${esc(x.email)}</a>` : ""}
+        ${x.kind === "crash" ? `<button class="btn" data-log="${esc(x.id)}">${t("Crashlog")}</button>` : ""}
+        <label class="row"><input type="checkbox" data-done="${esc(x.id)}" ${x.handled ? "checked" : ""}> ${t("Afgehandeld")}</label></div>
+      <pre class="log" id="log-${esc(x.id)}" hidden></pre></div>`).join("") || `<div class="card muted">${t("Geen gegevens in deze periode.")}</div>`}`;
+  document.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { store.set("wdbeheer.fbfilter", b.dataset.f); viewFeedback(); }));
+  $("fbSync").addEventListener("click", async (e) => { e.target.disabled = true; try { await api("POST", "/beheer/feedback/sync", {}); } catch (err) { toast(err.message); } viewFeedback(); });
+  document.querySelectorAll("[data-done]").forEach((c) => c.addEventListener("change", async () => {
+    try { await api("POST", "/beheer/feedback", { id: c.dataset.done, handled: c.checked }); cache = {}; toast(t("Opgeslagen")); viewFeedback(); } catch (err) { toast(err.message); }
+  }));
+  document.querySelectorAll("[data-log]").forEach((b) => b.addEventListener("click", async () => {
+    const el = $("log-" + b.dataset.log);
+    if (!el.hidden) { el.hidden = true; return; }
+    try { el.textContent = (await api("GET", `/beheer/feedback/crashlog?id=${encodeURIComponent(b.dataset.log)}`)).log || "–"; el.hidden = false; } catch (err) { toast(err.message); }
+  }));
+}
+
+// ------------------------------------------------------------------ reviews
+
+async function viewReviews() {
+  const r = await api("GET", "/beheer/reviews");
+  const total = Object.values(r.distribution).reduce((a, b) => a + b, 0);
+  const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+  $("view").innerHTML = `
+    <div class="cols">
+      <div class="card"><h2>${t("Sterren per land")}<small>App Store</small></h2>${table([["Land"], ["Gemiddeld", "num"], ["Aantal", "num"]],
+        r.ratings.map((x) => `<tr><td>${esc(x.country)}</td><td class="num">${x.count ? "★ " + x.average.toFixed(1) : "–"}</td><td class="num">${num(x.count)}</td></tr>`))}</div>
+      <div class="card"><h2>${t("Reviews")}<small>${num(total)} · ${num(r.unanswered)} ${EN ? "unanswered" : "zonder antwoord"}</small></h2>
+        ${[5, 4, 3, 2, 1].map((n) => `<div class="bar-cell"><span class="muted" style="width:70px;background:none">${stars(n)}</span><span style="width:${Math.round(((r.distribution[n] || 0) / Math.max(1, total)) * 160)}px"></span>${num(r.distribution[n] || 0)}</div>`).join("")}
+        <div class="row" style="margin-top:12px"><button class="btn" id="rvSync">${t("Nu ophalen")}</button><span class="muted">${when(r.lastSync)}</span></div></div>
+    </div>
+    ${r.items.map((x) => `<div class="card review">
+      <div class="fb-head"><span class="stars">${stars(x.rating)}</span><b>${esc(x.title || "")}</b><span class="muted">${esc(x.nickname || "")} · ${esc(x.territory || "")} · ${fmtDate(x.created)}</span></div>
+      <p class="fb-text">${esc(x.body || "")}</p>
+      ${x.response ? `<div class="response"><b>${t("Antwoord")}</b> <span class="pill">${esc(x.response.state || "")}</span><p>${esc(x.response.body || "")}</p></div>` : ""}
+      <form class="form reply" data-id="${esc(x.id)}"><label class="wide"><textarea name="body" maxlength="5970" placeholder="${t("Antwoorden")}…">${esc(x.response?.body || "")}</textarea></label>
+        <div class="row wide"><button class="btn primary" type="submit">${t("Antwoorden")}</button>${x.response ? `<button class="btn" type="button" data-del="${esc(x.id)}">${t("Verwijderen")}</button>` : ""}</div></form>
+    </div>`).join("") || `<div class="card muted">${t("Geen gegevens in deze periode.")}</div>`}`;
+  $("rvSync").addEventListener("click", async (e) => { e.target.disabled = true; try { await api("POST", "/beheer/reviews/sync", {}); } catch (err) { toast(err.message); } viewReviews(); });
+  document.querySelectorAll("form.reply").forEach((f) => f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try { await api("POST", "/beheer/reviews/reply", { id: f.dataset.id, body: new FormData(f).get("body") }); toast(t("Verstuurd")); cache = {}; viewReviews(); } catch (err) { toast(err.message); }
+  }));
+  document.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {
+    if (!confirm(t("Verwijderen") + "?")) return;
+    try { await api("POST", "/beheer/reviews/delete", { id: b.dataset.del }); toast(t("Klaar")); viewReviews(); } catch (err) { toast(err.message); }
+  }));
+}
+
+// ------------------------------------------------------------------ TestFlight
+
+async function viewTestflight() {
+  const tf = await api("GET", "/beheer/testflight");
+  $("view").innerHTML = `
+    ${tf.error ? `<div class="banner">${esc(tf.error)}</div>` : ""}
+    <div class="grid">${tile("Testers", tf.testers || 0, "TestFlight")}${tile("Groepen", (tf.groups || []).length)}</div>
+    <div class="card"><h2>Builds<small>${when(tf.at)}</small></h2>${table([["Versie"], ["Platform"], ["Status"], ["Verloopt"]],
+      (tf.builds || []).map((b) => `<tr><td>${esc(b.version || "?")} <span class="muted">(${esc(b.build || "?")})</span></td><td>${esc(b.platform || "")}</td>
+        <td>${esc(b.processing || "")}${b.external ? ` · <span class="muted">${esc(b.external)}</span>` : ""}</td>
+        <td class="${b.expired ? "bad" : b.daysLeft != null && b.daysLeft <= 7 ? "bad" : ""}">${b.expired ? (EN ? "expired" : "verlopen") : b.daysLeft != null ? `${b.daysLeft} ${EN ? "days" : "dagen"}` : "–"}</td></tr>`))}</div>
+    <div class="card"><h2>${t("Groepen")}</h2>${table([["Groepen"], ["Openbare link"]],
+      (tf.groups || []).map((g) => `<tr><td>${esc(g.name)} ${g.internal ? '<span class="pill">intern</span>' : ""}</td><td>${g.publicLink ? `<a href="${esc(g.publicLink)}" target="_blank" rel="noopener">${esc(g.publicLink)}</a>` : "–"}</td></tr>`))}
+      <div class="row" style="margin-top:12px"><button class="btn" id="tfSync">${t("Nu ophalen")}</button></div></div>`;
+  $("tfSync").addEventListener("click", async (e) => { e.target.disabled = true; await api("GET", "/beheer/testflight?force=1").catch((err) => toast(err.message)); viewTestflight(); });
+}
+
+// ------------------------------------------------------------------ weekoverzicht en export
+
+async function viewReport() {
+  const r = await api("GET", "/beheer/report");
+  const c = r.current.current, p = r.current.previous;
+  const row = (label, k) => `<tr><td>${esc(label)}</td><td class="num">${num(c[k])}</td><td class="num muted">${num(p[k])}</td>
+    <td class="num ${c[k] > p[k] ? "ok" : c[k] < p[k] ? "bad" : ""}">${c[k] === p[k] ? "–" : (c[k] > p[k] ? "+" : "") + num(c[k] - p[k])}</td></tr>`;
+  const days = $("range").value;
+  const exp = [["daily", EN ? "Per day" : "Per dag"], ["sales", "App Store Connect"], ["android", "Android"], ["pages", t("Paginaweergaven")], ["reviews", t("Reviews")], ["feedback", t("TestFlight-feedback")]];
+  $("view").innerHTML = `
+    <div class="card"><h2>${t("Weekoverzicht")} ${esc(r.current.week)}<small>${esc(c.from)} – ${esc(c.to)}</small></h2>
+      ${table([["Soort"], ["Deze week", "num"], ["Vorige week", "num"], ["", "num"]], [
+        row("Downloads (App Store)", "appleDownloads"), row(t("Updates"), "appleUpdates"), row(t("Android-kliks"), "androidClicks"),
+        row(EN ? "New Android installs" : "Nieuwe Android-installaties", "androidNew"), row(t("Paginaweergaven"), "pageviews"),
+        row(t("Reviews"), "reviews"), row(t("TestFlight-feedback"), "feedback")])}
+      <p class="muted">${t("Open feedback")}: ${num(r.current.openFeedback)} · ${t("Reviews zonder antwoord")}: ${num(r.current.unanswered)}</p>
+      <p class="muted">${EN ? "Every Monday from 08:00 as a notification in LRbeheer/WeekBeheer" : "Elke maandag vanaf 8:00 als melding in LRbeheer/WeekBeheer"}${r.email ? (EN ? " and by email" : " en per e-mail") : (EN ? " (email: set REPORT_EMAIL)" : " (e-mail: zet REPORT_EMAIL)")}.</p>
+      <div class="row"><button class="btn" id="repSend">${t("Nu versturen")}</button></div></div>
+    <div class="card"><h2>${t("Exporteren (CSV)")}<small>${days} ${EN ? "days" : "dagen"}</small></h2>
+      <div class="row">${exp.map(([k, l]) => `<button class="btn" data-exp="${k}">${esc(l)}</button>`).join("")}</div></div>
+    ${r.history.length ? `<div class="card"><h2>${t("Eerdere weken")}</h2>${table([["Versie"], ["Downloads (App Store)", "num"], ["Android-kliks", "num"], ["Paginaweergaven", "num"]],
+      r.history.map((h) => `<tr><td>${esc(h.week)}</td><td class="num">${num(h.current.appleDownloads)}</td><td class="num">${num(h.current.androidClicks)}</td><td class="num">${num(h.current.pageviews)}</td></tr>`))}</div>` : ""}`;
+  $("repSend").addEventListener("click", async (e) => { e.target.disabled = true; try { await api("POST", "/beheer/report/send", {}); toast(t("Verstuurd")); } catch (err) { toast(err.message); } viewReport(); });
+  document.querySelectorAll("[data-exp]").forEach((b) => b.addEventListener("click", async () => {
+    try {
+      const res = await fetch(`${API}/beheer/export?type=${b.dataset.exp}&days=${days}`, { headers: { authorization: `Bearer ${token}` } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const name = (res.headers.get("content-disposition") || "").match(/filename="([^"]+)"/)?.[1] || "weekdot.csv";
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    } catch (err) { toast(err.message); }
+  }));
 }
 
 token ? showApp() : showLogin();

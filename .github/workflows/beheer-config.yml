@@ -28,6 +28,7 @@ jobs:
           APPSTORE_CONNECT_P8: ${{ secrets.APPSTORE_CONNECT_P8 }}
           VENDOR_APPSTORE_CONNECT: ${{ secrets.VENDOR_APPSTORE_CONNECT }}
           CRON_SECRET: ${{ secrets.BEHEER_CRON_SECRET }}
+          REPORT_EMAIL: ${{ secrets.BEHEER_REPORT_EMAIL }}
         run: |
           set -euo pipefail
           missing=""
@@ -42,7 +43,7 @@ jobs:
           python3 - > /tmp/body.json <<'PY'
           import json, os
           keys = ["BEHEER_USER","BEHEER_PASSWORD","APN_KEY_ID","APN_P8_CERT","TEAM_ID","KEY_ID_APPSTORE_CONNECT",
-                  "ISSUER_ID_APPSTORE_CONNECT","APPSTORE_CONNECT_P8","VENDOR_APPSTORE_CONNECT","CRON_SECRET"]
+                  "ISSUER_ID_APPSTORE_CONNECT","APPSTORE_CONNECT_P8","VENDOR_APPSTORE_CONNECT","CRON_SECRET","REPORT_EMAIL"]
           print(json.dumps({k: os.environ[k] for k in keys if os.environ.get(k)}))
           PY
           code=$(curl -sS -o /tmp/answer.json -w '%{http_code}' -X POST https://beheer.weekdot.com/api/setup \

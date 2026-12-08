@@ -130,6 +130,12 @@ function wdOverview(int $days): array {
         'appleDevices' => $appleDevices,
         'live' => wdLiveInfo(),
         'android' => wdAndroidLatest(),
+        'adoption' => wdAdoption(),
+        'delivery' => wdDelivery(),
+        'website' => wdWebsiteStats($days),
+        'counts' => ['openFeedback' => (int)wdOne('SELECT COUNT(*) FROM feedback WHERE handled = 0'),
+            'unansweredReviews' => (int)wdOne('SELECT COUNT(*) FROM reviews WHERE response_id IS NULL'),
+            'ratings' => kvJson('ratings') ?? []],
     ];
 }
 
@@ -153,11 +159,16 @@ function wdLiveInfo(): array {
 /** GET /api/beheer/android — huidige versie, bron, android.json van weekdot.com en de beheer-versie. */
 function wdAndroidAdmin(): array {
     return ['current' => wdAndroidLatest(), 'override' => kvJson('android_latest'), 'remote' => wdAndroidRemote(true),
-        'remoteStatus' => kvJson('android_remote_status'), 'manifest' => WD_ANDROID_JSON];
+        'remoteStatus' => kvJson('android_remote_status'), 'manifest' => WD_ANDROID_JSON, 'extra' => wdAndroidExtra()];
 }
 /** POST /api/beheer/android {versionName, versionCode, url, size?, sha256?, published?, minSdk?, notes:{nl,en}} of {reset:true}. */
 function wdAndroidSet(array $b): array {
     if (!empty($b['reset'])) { kvDel('android_latest'); return wdAndroidAdmin(); }
+    // Alleen minimumversie / dringende tekst / notities? Dan blijft de versie zelf zoals hij is.
+    if (array_key_exists('minVersionCode', $b) || array_key_exists('urgent', $b) || array_key_exists('notesFor', $b)) {
+        wdAndroidExtraSet($b);
+        if (!array_key_exists('versionCode', $b)) return wdAndroidAdmin();
+    }
     $v = wdAndroidValidate($b);
     if (!$v) throw new HttpError(400, 'Controleer versie, versionCode (≥ 1) en de URL (https://weekdot.com/….apk)');
     kvSet('android_latest', wdJson($v));
@@ -206,14 +217,23 @@ function wdTick(bool $force = false): array {
     kvSet('tick_lock', (string)wdNow());
     $out = [];
     foreach (['apple' => fn() => wdAppleCheck($force), 'queue' => fn() => wdDrainQueue(25), 'sales' => fn() => wdSyncSales($force),
-                 'android' => fn() => wdAndroidRemote($force) ? 'ok' : 'geen android.json'] as $k => $fn) {
+                 'android' => function () use ($force) { $r = wdAndroidRemote($force) ? 'ok' : 'geen android.json'; wdAndroidWatch(); return $r; },
+                 'feedback' => fn() => wdSyncFeedback($force), 'reviews' => fn() => wdSyncReviews($force),
+                 'testflight' => fn() => isset(wdTestflight($force)['error']) ? 'fout' : 'ok', 'report' => fn() => wdMaybeWeekReport()] as $k => $fn) {
         try { $out[$k] = $fn(); } catch (Throwable $e) { $out[$k] = ['error' => $e->getMessage()]; }
+        $err = is_array($out[$k]) ? ($out[$k]['error'] ?? null) : null;
+        if (is_string($err)) wdNotifyError($k, $err);
     }
+    foreach (['ios', 'macos'] as $pf) if (is_string($out['apple'][$pf]['error'] ?? null)) wdNotifyError("App Store Connect ($pf)", $out['apple'][$pf]['error']);
+    foreach (($out['sales']['errors'] ?? []) as $e) if (is_string($e)) wdNotifyError('verkoopcijfers', $e);
     if (wdNow() - kvAt('prune') > 86400) {
         db()->prepare('DELETE FROM install_days WHERE day < ?')->execute([wdDaysAgo(400)]);
         db()->prepare('DELETE FROM track_daily WHERE day < ?')->execute([wdDaysAgo(800)]);
         db()->prepare('DELETE FROM push_log WHERE at < ?')->execute([wdNow() - 90 * 86400]);
         db()->prepare('DELETE FROM apple_devices WHERE last_seen < ?')->execute([wdNow() - 180 * 86400]);
+        wdCleanDevices();
+        db()->prepare('DELETE FROM page_daily WHERE day < ?')->execute([wdDaysAgo(800)]);
+        db()->prepare('DELETE FROM admin_notices WHERE at < ?')->execute([wdNow() - 180 * 86400]);
         kvSet('prune', (string)wdNow());
     }
     kvSet('tick', (string)wdNow());

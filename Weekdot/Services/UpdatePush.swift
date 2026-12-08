@@ -37,7 +37,8 @@ enum UpdatePush {
         #endif
     }
 
-    /// Sends the token to beheer.weekdot.com when it, the app version or the build changed, or once a week.
+    /// Sends the token to beheer.weekdot.com when it, the app version or the build changed, or once a day (so beheer can
+    /// count active devices per version; only token, platform, version, build and language are sent).
     static func didRegister(deviceToken: Data) {
         let token = deviceToken.map { String(format: "%02x", $0) }.joined()
         let info = Bundle.main.infoDictionary
@@ -46,7 +47,7 @@ enum UpdatePush {
         let signature = "\(token)|\(version)|\(build)"
         let defaults = UserDefaults.standard
         if defaults.string(forKey: sentKey + ".sig") == signature,
-           Date().timeIntervalSince1970 - defaults.double(forKey: sentKey + ".at") < 7 * 86_400 { return }
+           Date().timeIntervalSince1970 - defaults.double(forKey: sentKey + ".at") < 86_400 { return }
 
         let body: [String: String] = [
             "token": token, "platform": platform, "env": environment,

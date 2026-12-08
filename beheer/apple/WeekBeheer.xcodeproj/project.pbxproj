@@ -10,6 +10,8 @@
 		6F41AF9BCE2F77A78F4D8581 /* WeekBeheer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WeekBeheer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		64B6DEDD42831573930E2460 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Base.xcconfig"; sourceTree = "<group>"; };
 		D956CD96EF6B1616E93B5659 /* WeekBeheer-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "WeekBeheer-Info.plist"; sourceTree = "<group>"; };
+		868DFDD6F7FAABF7945C705A /* WeekBeheer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "WeekBeheer.entitlements"; sourceTree = "<group>"; };
+		4A866AB3FB9AA7360243777E /* WeekBeheer-macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "WeekBeheer-macOS.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -41,6 +43,8 @@
 			children = (
 				64B6DEDD42831573930E2460 /* Base.xcconfig */,
 				D956CD96EF6B1616E93B5659 /* WeekBeheer-Info.plist */,
+				868DFDD6F7FAABF7945C705A /* WeekBeheer.entitlements */,
+				4A866AB3FB9AA7360243777E /* WeekBeheer-macOS.entitlements */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -185,6 +189,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/WeekBeheer.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Config/WeekBeheer-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = EU3UY476T6;
@@ -223,6 +229,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/WeekBeheer.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Config/WeekBeheer-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = EU3UY476T6;

@@ -45,8 +45,12 @@ object UpdateChecker {
         val published: String? = null,
         val minSdk: Int? = null,
         val notes: Map<String, String> = emptyMap(),
+        /** Set in beheer: builds below this get an urgent notification ("this version will stop working"). */
+        val minVersionCode: Int = 0,
+        val urgent: Map<String, String> = emptyMap(),
     ) {
-        val note: String? get() = notes[L.code.substringBefore('-')] ?: notes["en"]
+        val note: String? get() = (notes[L.code.substringBefore('-')] ?: notes["en"])?.takeIf { it.isNotBlank() }
+        val urgentText: String? get() = (urgent[L.code.substringBefore('-')] ?: urgent["en"])?.takeIf { it.isNotBlank() }
     }
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -57,6 +61,8 @@ object UpdateChecker {
     val currentCode: Int get() = BuildConfig.VERSION_CODE
 
     fun isNewer(r: Release?) = r != null && r.versionCode > currentCode && (r.minSdk ?: 0) <= Build.VERSION.SDK_INT
+    /** This build is below the minimum version set in beheer. */
+    fun isRequired(r: Release?) = isNewer(r) && r!!.minVersionCode > currentCode
 
     /** Reads the latest release; [notify] shows the notification once per new build. */
     suspend fun check(context: Context, notify: Boolean = true): Release? = withContext(Dispatchers.IO) {
@@ -65,8 +71,14 @@ object UpdateChecker {
             val r = fetch(LATEST) ?: fetch(FALLBACK)
             if (r != null) latest.value = r
             val prefs = context.getSharedPreferences("updates", Context.MODE_PRIVATE)
-            if (notify && isNewer(r) && prefs.getInt("notified", 0) < r!!.versionCode) {
-                if (show(context, r)) prefs.edit().putInt("notified", r.versionCode).apply()
+            if (notify && isNewer(r)) {
+                val required = isRequired(r)
+                // An urgent (required) update is repeated once a day until it is installed; a normal one only once per build.
+                val due = if (required) System.currentTimeMillis() - prefs.getLong("urgentAt", 0) > 20 * 3600_000L
+                          else prefs.getInt("notified", 0) < r!!.versionCode
+                if (due && show(context, r!!, required)) {
+                    prefs.edit().putInt("notified", r.versionCode).putLong("urgentAt", if (required) System.currentTimeMillis() else 0).apply()
+                }
             }
             ping(context)
             r
@@ -87,16 +99,18 @@ object UpdateChecker {
         } finally { c.disconnect() }
     }.getOrNull()
 
-    private fun show(context: Context, r: Release): Boolean {
+    private fun show(context: Context, r: Release, required: Boolean = false): Boolean {
         val nm = NotificationManagerCompat.from(context)
         if (!nm.areNotificationsEnabled()) return false
         val download = PendingIntent.getActivity(context, 9001, Intent(Intent.ACTION_VIEW, Uri.parse(r.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
         val page = PendingIntent.getActivity(context, 9002, Intent(Intent.ACTION_VIEW, Uri.parse(DOWNLOAD_PAGE)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
-        val text = t("Weekdot %@ (build %lld) is ready to download.", r.versionName, r.versionCode)
+        val text = if (required) r.urgentText ?: t("This version of Weekdot will stop working soon. Please update to %@.", r.versionName)
+                   else t("Weekdot %@ (build %lld) is ready to download.", r.versionName, r.versionCode)
         val b = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_weekdot)
             .setColor(0xFFE8352F.toInt())
-            .setContentTitle(t("New version available"))
+            .setContentTitle(if (required) t("Please update Weekdot") else t("New version available"))
+            .setPriority(if (required) NotificationCompat.PRIORITY_HIGH else NotificationCompat.PRIORITY_DEFAULT)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(listOfNotNull(text, r.note).joinToString("\n\n")))
             .setContentIntent(download)

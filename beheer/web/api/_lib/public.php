@@ -10,8 +10,10 @@ declare(strict_types=1);
  */
 require_once __DIR__ . '/core.php';
 require_once __DIR__ . '/apple.php';
+require_once __DIR__ . '/extra.php';
+require_once __DIR__ . '/setup.php';
 
-const WD_TRACK_EVENTS = ['download_click', 'store_click', 'testflight_click'];
+const WD_TRACK_EVENTS = ['download_click', 'store_click', 'testflight_click', 'pageview'];
 
 function wdIsBot(): bool {
     $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
@@ -23,6 +25,7 @@ function wdTrack(array $b): void {
     $event = (string)($b['event'] ?? '');
     $platform = (string)($b['platform'] ?? '');
     if (!in_array($event, WD_TRACK_EVENTS, true)) throw new HttpError(400, 'Onbekend event');
+    if ($event === 'pageview') { wdPageview($b); return; }
     if (!in_array($platform, WD_PLATFORMS, true)) throw new HttpError(400, 'Onbekend platform');
     if (wdIsBot()) return;
     $page = (string)($b['page'] ?? '/');
@@ -90,8 +93,8 @@ function wdAndroidRemote(bool $force = false): ?array {
 function wdAndroidLatest(): array {
     $own = kvJson('android_latest');
     $remote = wdAndroidRemote();
-    if ($own && (!$remote || (int)$own['versionCode'] >= (int)$remote['versionCode'])) return $own + ['source' => 'beheer'];
-    if ($remote) return $remote + ['source' => 'weekdot.com'];
+    if ($own && (!$remote || (int)$own['versionCode'] >= (int)$remote['versionCode'])) return wdAndroidDecorate($own + ['source' => 'beheer']);
+    if ($remote) return wdAndroidDecorate($remote + ['source' => 'weekdot.com']);
     return ['versionName' => '', 'versionCode' => 0, 'url' => WD_ANDROID_APK, 'notes' => ['nl' => '', 'en' => ''], 'source' => 'geen'];
 }
 

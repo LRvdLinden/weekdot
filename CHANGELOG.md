@@ -1,3 +1,7 @@
+## 1.0.9 (build 104) — Active devices for beheer
+
+- The update-notification registration with beheer.weekdot.com is refreshed once a day instead of once a week, so beheer can count active iPhone, iPad and Mac devices per version. Still only the push token, platform, version, build and language.
+
 ## 1.0.9 (build 103) — Alerts per calendar
 
 - Settings › Notifications › Weekdot Alerts: choose per calendar (Weekdot and iCloud/Google/Exchange) whether Weekdot alerts you, with Turn All On / Turn All Off. The same switch is in each calendar's edit screen (Calendars › ⓘ › Alerts). Every calendar is on by default, also calendars added later. Replaces the single "Weekdot Alerts for All Calendars" switch; when that was off, Apple calendars stay off until you turn them on. New texts in all languages.

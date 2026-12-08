@@ -29,11 +29,11 @@ function wdApnsJwt(): string {
 }
 
 /** Eén melding naar één apparaat: ['ok','status','reason']. */
-function wdApnsSend(array $device, array $payload, string $collapse = '', mixed $curl = null): array {
+function wdApnsSend(array $device, array $payload, string $collapse = '', mixed $curl = null, string $topic = ''): array {
     if (!wdApnsConfigured()) return ['ok' => false, 'status' => 0, 'reason' => 'APNs niet ingesteld'];
     $host = $device['env'] === 'sandbox' ? 'https://api.sandbox.push.apple.com' : 'https://api.push.apple.com';
     try {
-        $h = ['authorization: bearer ' . wdApnsJwt(), 'apns-topic: ' . (setting('APN_TOPIC') ?: WD_BUNDLE), 'apns-push-type: alert',
+        $h = ['authorization: bearer ' . wdApnsJwt(), 'apns-topic: ' . ($topic !== '' ? $topic : (setting('APN_TOPIC') ?: WD_BUNDLE)), 'apns-push-type: alert',
             'apns-priority: 10', 'apns-expiration: ' . (wdNow() + 3 * 86400), 'content-type: application/json'];
         if ($collapse !== '') $h[] = 'apns-collapse-id: ' . substr($collapse, 0, 64);
         $r = wdHttp('POST', $host . '/3/device/' . $device['token'], $h, wdJson($payload), 15, true, $curl);
@@ -220,6 +220,8 @@ function wdAppleCheck(bool $force = false): array {
         if ($pushed === $key) { $out[$pf] = ['live' => $key, 'new' => false]; continue; }
         if ($pushed === null) { kvSet("apple_pushed:$pf", $key); $out[$pf] = ['live' => $key, 'baseline' => true]; continue; }
         if (!wdAutoPush() || !wdApnsConfigured()) {
+            if (kvGet("apple_pending:$pf") !== $key && function_exists('wdAdminNotify'))
+                wdAdminNotify('live', ($pf === 'macos' ? 'Mac' : 'iPhone/iPad') . " $key is live", 'De update-melding staat klaar om te versturen.', 'updates');
             kvSet("apple_pending:$pf", $key);
             $out[$pf] = ['live' => $key, 'pending' => true];
             continue;
@@ -228,6 +230,8 @@ function wdAppleCheck(bool $force = false): array {
         kvSet("apple_pushed:$pf", $key);
         kvDel("apple_pending:$pf");
         $out[$pf] = ['live' => $key, 'run' => $run];
+        if (function_exists('wdAdminNotify')) wdAdminNotify('live', ($pf === 'macos' ? 'Mac' : 'iPhone/iPad') . " $key is live",
+            "Update-melding gaat naar {$run['recipients']} apparaten.", 'updates');
     }
     kvSet('apple_check_result', wdJson($out + ['at' => wdNow()]));
     return $out;

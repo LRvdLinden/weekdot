@@ -10,7 +10,7 @@ const WD_OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 const WD_OIDC_AUDIENCE = 'https://beheer.weekdot.com';
 const WD_SETUP_REPO = 'LRvdLinden/weekdot';
 const WD_SETUP_KEYS = ['BEHEER_USER', 'BEHEER_PASSWORD', 'APN_KEY_ID', 'APN_P8_CERT', 'TEAM_ID', 'KEY_ID_APPSTORE_CONNECT',
-    'ISSUER_ID_APPSTORE_CONNECT', 'APPSTORE_CONNECT_P8', 'VENDOR_APPSTORE_CONNECT', 'CRON_SECRET', 'APPLE_PUSH_AUTO'];
+    'ISSUER_ID_APPSTORE_CONNECT', 'APPSTORE_CONNECT_P8', 'VENDOR_APPSTORE_CONNECT', 'CRON_SECRET', 'APPLE_PUSH_AUTO', 'REPORT_EMAIL'];
 
 function wdB64urlDecode(string $s): string {
     return (string)base64_decode(strtr($s, '-_', '+/') . str_repeat('=', (4 - strlen($s) % 4) % 4), true);
@@ -36,7 +36,7 @@ function wdJwkToPem(string $n, string $e): string {
 }
 
 /** Checks the GitHub Actions OIDC token; returns its claims or throws 403. */
-function wdVerifyGithubOidc(string $jwt): array {
+function wdVerifyGithubOidc(string $jwt, array $workflows = ['beheer-config.yml']): array {
     $parts = explode('.', $jwt);
     if (count($parts) !== 3) throw new HttpError(403, 'Geen geldig token');
     $head = json_decode(wdB64urlDecode($parts[0]), true);
@@ -53,9 +53,11 @@ function wdVerifyGithubOidc(string $jwt): array {
     $aud = (array)($claims['aud'] ?? []);
     if (($claims['iss'] ?? '') !== WD_OIDC_ISSUER || !in_array(WD_OIDC_AUDIENCE, $aud, true)
         || ($claims['exp'] ?? 0) < $now - 30 || ($claims['nbf'] ?? $now) > $now + 60) throw new HttpError(403, 'Token verlopen of niet voor dit beheer');
-    if (($claims['repository'] ?? '') !== WD_SETUP_REPO || ($claims['ref'] ?? '') !== 'refs/heads/main'
-        || !str_contains((string)($claims['workflow_ref'] ?? ''), '/.github/workflows/beheer-config.yml@')) {
-        throw new HttpError(403, 'Alleen de workflow Beheer-config van ' . WD_SETUP_REPO . ' mag dit');
+    $wf = (string)($claims['workflow_ref'] ?? '');
+    $okWf = false;
+    foreach ($workflows as $w) if (str_contains($wf, "/.github/workflows/$w@")) $okWf = true;
+    if (($claims['repository'] ?? '') !== WD_SETUP_REPO || ($claims['ref'] ?? '') !== 'refs/heads/main' || !$okWf) {
+        throw new HttpError(403, 'Alleen de workflow ' . implode('/', $workflows) . ' van ' . WD_SETUP_REPO . ' (main) mag dit');
     }
     return $claims;
 }
