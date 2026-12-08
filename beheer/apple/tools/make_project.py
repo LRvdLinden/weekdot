@@ -10,7 +10,7 @@ def oid(name):
 BUNDLE = "app.lrvdlinden.weekbeheer"
 I = {k: oid(k) for k in ["project", "main", "products", "config", "grpApp", "appProduct", "appTarget", "appSources",
                          "appResources", "appFrameworks", "projDebug", "projRelease", "projList", "appDebug", "appRelease", "appList"]}
-config_files = ["Base.xcconfig", "WeekBeheer-Info.plist"]
+config_files = ["Base.xcconfig", "WeekBeheer-Info.plist", "WeekBeheer.entitlements", "WeekBeheer-macOS.entitlements"]
 cfg = {f: oid("cfg-" + f) for f in config_files}
 
 def ftype(f):
@@ -39,6 +39,8 @@ proj_release = dict(common, DEBUG_INFORMATION_FORMAT="dwarf-with-dsym", ENABLE_N
 app = {
     "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
     "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+    "CODE_SIGN_ENTITLEMENTS": "Config/WeekBeheer.entitlements",
+    "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": "Config/WeekBeheer-macOS.entitlements",
     "CODE_SIGN_STYLE": "Automatic",
     "COMBINE_HIDPI_IMAGES": "YES",
     "DEVELOPMENT_TEAM": "EU3UY476T6",

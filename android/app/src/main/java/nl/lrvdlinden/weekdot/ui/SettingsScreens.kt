@@ -223,7 +223,10 @@ private fun UpdatesSection() {
         Divider()
         if (UpdateChecker.isNewer(latest)) {
             val r = latest!!
-            Row(t("Download %@ (build %lld)", r.versionName, r.versionCode), titleColor = c.accent, subtitle = r.note, onClick = { context.openUrl(r.url) })
+            val required = UpdateChecker.isRequired(r)
+            Row(t("Download %@ (build %lld)", r.versionName, r.versionCode), titleColor = c.accent,
+                subtitle = if (required) (r.urgentText ?: t("This version of Weekdot will stop working soon. Please update to %@.", r.versionName)) else r.note,
+                onClick = { context.openUrl(r.url) })
         } else {
             Row(
                 if (checking) t("Checking…") else if (checked) t("Weekdot is up to date") else t("Check for Updates"),

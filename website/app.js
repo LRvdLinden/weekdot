@@ -391,7 +391,22 @@
 
   // Anonymous download count (no cookies, no ID) for beheer.weekdot.com. Fire-and-forget: the link itself
   // always opens the App Store or the APK, also when beheer is offline or the beacon is blocked.
+  // Anonieme tellingen (geen cookies, geen ID, geen IP): paginaweergave en downloadklik. Met Do Not Track aan: niets.
+  var noTrack = navigator.doNotTrack === "1" || window.doNotTrack === "1" || /bot|crawl|spider|headless/i.test(navigator.userAgent || "");
+  function beacon(data) {
+    if (noTrack) return;
+    try {
+      var body = JSON.stringify(data);
+      var url = "https://beheer.weekdot.com/api/track";
+      if (navigator.sendBeacon) navigator.sendBeacon(url, body);
+      else if (window.fetch) fetch(url, { method: "POST", body: body, mode: "no-cors", keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  var ref = "";
+  try { ref = document.referrer ? new URL(document.referrer).origin : ""; } catch (e) {}
+  beacon({ event: "pageview", platform: "web", page: location.pathname, lang: lang === "nl" ? "nl" : "en", ref: ref });
   function track(a) {
+    if (noTrack) return;
     try {
       var body = JSON.stringify({ event: "download_click", platform: a.getAttribute("data-track"), page: location.pathname, lang: lang === "nl" ? "nl" : "en" });
       var url = "https://beheer.weekdot.com/api/track";

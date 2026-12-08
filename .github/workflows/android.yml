@@ -36,6 +36,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # only for the failure notice to beheer.weekdot.com (GitHub OIDC, no secret)
 
 concurrency:
   group: android-${{ github.ref }}
@@ -258,3 +259,12 @@ jobs:
             android/dist/weekdot.apk
             android/dist/weekdot-${{ steps.version.outputs.name }}.apk
             android/dist/android.json
+
+      - name: Tell beheer when the upload failed
+        if: failure() && inputs.upload && github.ref == 'refs/heads/main'
+        run: |
+          OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://beheer.weekdot.com" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])') || exit 0
+          echo "::add-mask::$OIDC"
+          curl -sS -X POST https://beheer.weekdot.com/api/ci/notify -H "Authorization: Bearer $OIDC" -H 'Content-Type: application/json' \
+            --data "{\"title\":\"APK-upload mislukt\",\"body\":\"Workflow Android ${{ inputs.version }} (run ${{ github.run_number }}) is mislukt.\"}" || true

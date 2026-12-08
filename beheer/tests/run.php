@@ -43,6 +43,28 @@ $GLOBALS['WD_HTTP_MOCK'] = function ($method, $url, $headers, $body) use (&$live
         return str_contains($url, 'dead') || str_ends_with($url, str_repeat('d', 64)) ? ['status' => 410, 'body' => '{"reason":"Unregistered"}', 'error' => null]
             : ['status' => 200, 'body' => '', 'error' => null];
     }
+    if (str_contains($url, 'betaFeedbackScreenshotSubmissions')) return ['status' => 200, 'error' => null, 'body' => json_encode(['data' => [
+        ['id' => 'fb1', 'attributes' => ['createdDate' => '2026-12-08T08:22:00Z', 'comment' => 'Alerts per calendar please', 'email' => 't@x.uk', 'deviceModel' => 'iPhone16,2',
+            'osVersion' => '26.1', 'appPlatform' => 'IOS', 'screenshots' => [['url' => 'https://example.com/s.png', 'width' => 1, 'height' => 2, 'expirationDate' => '2026-12-20T00:00:00Z']]],
+         'relationships' => ['build' => ['data' => ['id' => 'b1']]]]], 'included' => [['type' => 'builds', 'id' => 'b1', 'attributes' => ['version' => '103']]]])];
+    if (str_contains($url, 'betaFeedbackCrashSubmissions/fbc1/crashLog')) return ['status' => 200, 'error' => null, 'body' => json_encode(['data' => ['attributes' => ['logText' => 'Thread 0 crashed']]])];
+    if (str_contains($url, 'betaFeedbackCrashSubmissions')) return ['status' => 200, 'error' => null, 'body' => json_encode(['data' => $GLOBALS['crashes'] ?? []])];
+    if (str_contains($url, '/customerReviewResponses')) { $GLOBALS['replied'][] = [$method, json_decode((string)$body, true)];
+        return $method === 'DELETE' ? ['status' => 204, 'body' => '', 'error' => null] : ['status' => 201, 'error' => null, 'body' => json_encode(['data' => ['id' => 'resp9', 'attributes' => ['state' => 'PENDING_PUBLISH']]])]; }
+    if (str_contains($url, '/customerReviews')) return ['status' => 200, 'error' => null, 'body' => json_encode(['data' => [
+        ['id' => 'rv1', 'attributes' => ['createdDate' => '2026-12-07T10:00:00Z', 'rating' => 5, 'title' => 'Top', 'body' => 'Mooie app', 'reviewerNickname' => 'a', 'territory' => 'NLD']],
+        ['id' => 'rv2', 'attributes' => ['createdDate' => '2026-12-06T10:00:00Z', 'rating' => 2, 'title' => '=cmd', 'body' => 'Mist iets', 'reviewerNickname' => 'b', 'territory' => 'GBR'],
+         'relationships' => ['response' => ['data' => ['id' => 'resp1']]]]],
+        'included' => [['type' => 'customerReviewResponses', 'id' => 'resp1', 'attributes' => ['responseBody' => 'Dank!', 'state' => 'PUBLISHED', 'lastModifiedDate' => '2026-12-07T11:00:00Z']]]])];
+    if (str_contains($url, 'itunes.apple.com/lookup')) return ['status' => 200, 'error' => null, 'body' => json_encode(['results' => [['averageUserRating' => 4.6, 'userRatingCount' => 12, 'version' => '1.0.7']]])];
+    if (str_contains($url, '/v1/builds?')) return ['status' => 200, 'error' => null, 'body' => json_encode(['data' => [
+        ['id' => 'b103', 'attributes' => ['version' => '103', 'uploadedDate' => '2026-12-08T09:00:00Z', 'expirationDate' => gmdate('c', time() + 5 * 86400), 'expired' => false, 'processingState' => 'VALID'],
+         'relationships' => ['preReleaseVersion' => ['data' => ['id' => 'p1']], 'buildBetaDetail' => ['data' => ['id' => 'd1']]]]],
+        'included' => [['type' => 'preReleaseVersions', 'id' => 'p1', 'attributes' => ['version' => '1.0.9', 'platform' => 'IOS']],
+                       ['type' => 'buildBetaDetails', 'id' => 'd1', 'attributes' => ['internalBuildState' => 'IN_BETA_TESTING', 'externalBuildState' => 'IN_BETA_TESTING']]]])];
+    if (str_contains($url, '/v1/betaTesters')) return ['status' => 200, 'error' => null, 'body' => json_encode(['data' => [], 'meta' => ['paging' => ['total' => 42]]])];
+    if (str_contains($url, '/betaGroups')) return ['status' => 200, 'error' => null, 'body' => json_encode(['data' => [['attributes' => ['name' => 'Publiek', 'isInternalGroup' => false,
+        'publicLinkEnabled' => true, 'publicLink' => 'https://testflight.apple.com/join/kaFEvrXd']]]])];
     return ['status' => 599, 'body' => '', 'error' => "onverwacht: $url"];
 };
 
@@ -134,6 +156,79 @@ ok($o['live']['ios']['live']['version'] === '1.0.8' && $o['live']['ios']['live']
 $a = wdAppleAdmin();
 ok(count($a['devices']) === 4 && count($a['runs']) >= 3, 'apple-beheer: apparaten en runs');
 ok(!str_contains(wdJson($a), $tok('a')), 'apple-beheer toont geen volledige tokens');
+
+
+// ================================================================== 1.1-uitbreidingen
+// (9) paginaweergaven
+$_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (iPhone)';
+wdTrack(['event' => 'pageview', 'platform' => 'web', 'page' => '/android/', 'lang' => 'nl', 'ref' => 'https://www.google.nl/search?q=weekdot']);
+wdTrack(['event' => 'pageview', 'platform' => 'web', 'page' => '/android/', 'lang' => 'nl', 'ref' => 'https://community.homey.app/t/x/1?y=2']);
+wdTrack(['event' => 'pageview', 'platform' => 'web', 'page' => '/', 'lang' => 'en', 'ref' => '']);
+ok((int)wdOne("SELECT SUM(n) FROM page_daily") === 3, 'pageview telt');
+ok(wdOne("SELECT ref FROM page_daily WHERE ref LIKE 'community%'") === 'community.homey.app', 'pageview: alleen host van verwijzer');
+ok(wdRefHost('https://www.google.com/x') === 'google' && wdRefHost('https://t.co/abc') === 'x.com' && wdRefHost('https://weekdot.com/') === '', 'refHost');
+$w = wdWebsiteStats(7);
+ok($w['views'] === 3 && $w['pages'][0]['page'] === '/android/' && $w['pages'][0]['clicks'] === 2, 'website-statistiek met conversie');
+
+// (4) TestFlight-feedback
+$GLOBALS['crashes'] = [];
+$fb = wdSyncFeedback(true);
+ok($fb['new'] === 1 && wdFeedbackList()['open'] === 1, 'feedback opgehaald');
+$GLOBALS['crashes'] = [['id' => 'fbc1', 'attributes' => ['createdDate' => '2026-12-08T09:00:00Z', 'deviceModel' => 'iPad', 'osVersion' => '26.1']]];
+$apnsBefore = count($apns);
+wdAdminRegister(['token' => str_repeat('c', 64), 'topic' => 'app.lrvdlinden.lrbeheer', 'env' => 'production']);
+$fb = wdSyncFeedback(true);
+ok($fb['new'] === 1 && count($apns) === $apnsBefore + 1, 'nieuwe crash geeft melding aan beheerder');
+$last = end($apns);
+ok(in_array('apns-topic: app.lrvdlinden.lrbeheer', $last['headers'], true) && $last['body']['lrenv'] === 'weekdot' && $last['body']['kind'] === 'feedback', 'beheermelding: topic, lrenv, soort');
+$l = wdFeedbackHandle(['id' => 'fb1', 'handled' => true]);
+ok($l['open'] === 1 && $l['items'][1]['handled'] === true, 'feedback afvinken');
+ok(wdCrashLog('fbc1')['log'] === 'Thread 0 crashed', 'crashlog ophalen');
+
+// (7) per soort uitzetten
+wdAdminRegister(['token' => str_repeat('c', 64), 'topic' => 'app.lrvdlinden.lrbeheer', 'kinds' => ['review' => false]]);
+throwsStatus(fn() => wdAdminRegister(['token' => str_repeat('c', 64), 'topic' => 'com.evil']), 400, 'onbekende app geweigerd');
+
+// (5) reviews
+$n0 = count($apns);
+$rv = wdSyncReviews(true);
+ok($rv['new'] === 2 && count($apns) === $n0, 'reviews opgehaald; eerste keer geen melding');
+$list = wdReviewList();
+ok($list['unanswered'] === 1 && $list['distribution']['5'] === 1 && $list['ratings'][0]['average'] === 4.6, 'reviews: onbeantwoord, verdeling, sterren');
+$list = wdReviewReply(['id' => 'rv1', 'body' => 'Dank je wel!']);
+ok($list['unanswered'] === 0 && $GLOBALS['replied'][0][1]['data']['relationships']['review']['data']['id'] === 'rv1', 'review beantwoorden');
+throwsStatus(fn() => wdReviewReply(['id' => 'rv1', 'body' => '']), 400, 'leeg antwoord geweigerd');
+wdReviewDelete(['id' => 'rv1']);
+ok(wdReviewList()['unanswered'] === 1 && $GLOBALS['replied'][1][0] === 'DELETE', 'antwoord verwijderen');
+
+// (6) TestFlight
+$n0 = count($apns);
+$tf = wdTestflight(true);
+ok($tf['testers'] === 42 && $tf['builds'][0]['version'] === '1.0.9' && $tf['groups'][0]['publicLink'] !== null, 'TestFlight-overzicht');
+ok(count($apns) === $n0 + 1 && wdTestflight(true) && count($apns) === $n0 + 1, 'verloopt-bijna-melding één keer');
+
+// (8) Android minimumversie en notities
+wdAndroidSet(['minVersionCode' => 2, 'urgent' => ['nl' => 'Werk bij', 'en' => 'Please update'], 'notesFor' => ['versionCode' => (int)wdAndroidLatest()['versionCode'], 'nl' => 'Nieuw!', 'en' => '']]);
+$al = wdAndroidLatest();
+ok($al['minVersionCode'] === 2 && $al['urgent']['nl'] === 'Werk bij' && $al['notes']['nl'] === 'Nieuw!' && $al['notes']['en'] !== '', 'android: minimumversie en notities');
+
+// (1)(2)(3) overstap en opruimen
+$ad = wdAdoption();
+ok(isset($ad['ios']['share'], $ad['android']['active']) && $ad['ios']['active'] >= 1, 'overstap per platform');
+db()->prepare('UPDATE apple_devices SET last_seen = ? WHERE enabled = 0')->execute([wdNow() - 40 * 86400]);
+$gone = wdCleanDevices();
+ok($gone >= 1 && wdDelivery()['cleaned'] === $gone, 'uitgeschakelde apparaten opgeruimd en geteld');
+
+// (10) weekoverzicht en export
+$r = wdMaybeWeekReport(true);
+ok(isset($r['sent']) && wdReports()['history'][0]['week'] === $r['sent'], 'weekoverzicht bewaard');
+[$name, $csv] = wdExport('reviews', 30);
+ok(str_starts_with($name, 'weekdot-reviews-') && str_contains($csv, "'=cmd") && !str_contains($csv, ',=cmd'), 'CSV-export, geen formules');
+[$name, $csv] = wdExport('daily', 30);
+ok(count(explode("\n", trim($csv))) === 31, 'CSV per dag');
+throwsStatus(fn() => wdExport('x', 7), 400, 'onbekende export');
+$o = wdOverview(7);
+ok(isset($o['adoption'], $o['delivery'], $o['website'], $o['counts']['openFeedback']), 'overview bevat de nieuwe onderdelen');
 
 // --- schema werkt ook in MySQL-vorm (alleen de SQL-opbouw)
 $GLOBALS['WD_TEST_CONFIG']['DB_DSN'] = 'mysql:host=x';
