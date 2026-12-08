@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "오늘 날짜와 초 단위 시간, 다음 이벤트.",
   "Added from Homey: %@": "Homey에서 추가됨: %@",
   "The calendar was not found on this device, or events can't be added to it.": "이 기기에서 캘린더를 찾을 수 없거나 이벤트를 추가할 수 없습니다.",
-  "Weekdot could not add the event.": "Weekdot이 이벤트를 추가하지 못했습니다."
+  "Weekdot could not add the event.": "Weekdot이 이벤트를 추가하지 못했습니다.",
+  "Weekdot Alerts": "Weekdot 알림",
+  "All Calendars": "모든 캘린더",
+  "%lld of %lld calendars": "%lld/%lld개 캘린더",
+  "Turn All On": "모두 켜기",
+  "Turn All Off": "모두 끄기",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Weekdot이 알림을 보낼 캘린더를 선택하세요. 새 캘린더는 자동으로 켜집니다. 캘린더 앱도 iCloud, Google, Exchange 이벤트에 대해 알릴 수 있습니다.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot은 이 캘린더에서 알림이 설정된 이벤트를 알려 줍니다."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot은 캘린더의 이벤트를 표시, 생성 및 편집합니다.",

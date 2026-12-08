@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Dagens dato og klokkeslættet med sekunder, med dine næste begivenheder.",
   "Added from Homey: %@": "Tilføjet fra Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Kalenderen blev ikke fundet på denne enhed, eller der kan ikke føjes begivenheder til den.",
-  "Weekdot could not add the event.": "Weekdot kunne ikke tilføje begivenheden."
+  "Weekdot could not add the event.": "Weekdot kunne ikke tilføje begivenheden.",
+  "Weekdot Alerts": "Weekdot-påmindelser",
+  "All Calendars": "Alle kalendere",
+  "%lld of %lld calendars": "%lld af %lld kalendere",
+  "Turn All On": "Slå alle til",
+  "Turn All Off": "Slå alle fra",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Vælg, hvilke kalendere Weekdot giver dig påmindelser for. Nye kalendere er automatisk slået til. Kalender-appen kan også give påmindelser for iCloud-, Google- og Exchange-begivenheder.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot giver påmindelser for de begivenheder i denne kalender, der har en påmindelse."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot viser, opretter og redigerer begivenhederne i dine kalendere.",

@@ -17,6 +17,7 @@ sealed interface Screen {
     data object Homey : Screen
     data object Rules : Screen
     data object Templates : Screen
+    data object Alerts : Screen
     data object Hidden : Screen
     data object About : Screen
     data object Search : Screen

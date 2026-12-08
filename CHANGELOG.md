@@ -1,3 +1,8 @@
+## 1.0.9 (build 103) — Alerts per calendar
+
+- Settings › Notifications › Weekdot Alerts: choose per calendar (Weekdot and iCloud/Google/Exchange) whether Weekdot alerts you, with Turn All On / Turn All Off. The same switch is in each calendar's edit screen (Calendars › ⓘ › Alerts). Every calendar is on by default, also calendars added later. Replaces the single "Weekdot Alerts for All Calendars" switch; when that was off, Apple calendars stay off until you turn them on. New texts in all languages.
+- Update notifications from Weekdot (new version in the App Store) are separate from these choices and always arrive.
+
 ## 1.0.7 (build 102) — Update notifications
 
 - New version in the App Store? iPhone/iPad and Mac each get one notification as soon as that platform's version is live; tapping it opens Weekdot in the App Store. Uses the notification permission Weekdot already asks for (no extra prompt); only the push token, platform, app version/build and language are sent to beheer.weekdot.com, nothing about calendars or events.

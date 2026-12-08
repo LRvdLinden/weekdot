@@ -100,6 +100,8 @@ data class AppSettings(
     val accentHex: String? = null,
     val alternateCalendar: String = "none",
     val alertsForAllCalendars: Boolean = true,
+    /** Calendars Weekdot does NOT alert for; every other calendar, also a new one, alerts (1.0.9). */
+    val mutedAlertCalendarIds: Set<Long> = emptySet(),
     val timeFormat: TimeFormat = TimeFormat.SYSTEM,
     val onboardingDone: Boolean = false,
     val rules: List<EmojiRule> = emptyList(),
@@ -116,6 +118,10 @@ data class AppSettings(
     val homeyHideDetails: Boolean = false,
     val homeyExcluded: List<Long> = emptyList(),
 ) {
+    /** Does Weekdot alert for this calendar? Before 1.0.9 one switch covered all non-Weekdot calendars. */
+    fun alerts(calendarId: Long, isWeekdot: Boolean): Boolean =
+        (isWeekdot || alertsForAllCalendars) && calendarId !in mutedAlertCalendarIds
+
     val weekStart: DayOfWeek
         get() = if (firstWeekday in 1..7) {
             // 1 = Sunday … 7 = Saturday

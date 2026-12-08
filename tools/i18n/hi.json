@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "आज की तारीख़ और सेकंड सहित समय, आपके अगले इवेंट के साथ।",
   "Added from Homey: %@": "Homey से जोड़ा गया: %@",
   "The calendar was not found on this device, or events can't be added to it.": "इस डिवाइस पर कैलेंडर नहीं मिला, या उसमें इवेंट नहीं जोड़े जा सकते।",
-  "Weekdot could not add the event.": "Weekdot इवेंट नहीं जोड़ सका।"
+  "Weekdot could not add the event.": "Weekdot इवेंट नहीं जोड़ सका।",
+  "Weekdot Alerts": "Weekdot अलर्ट",
+  "All Calendars": "सभी कैलेंडर",
+  "%lld of %lld calendars": "%lld में से %lld कैलेंडर",
+  "Turn All On": "सभी चालू करें",
+  "Turn All Off": "सभी बंद करें",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "चुनें कि Weekdot किन कैलेंडर के लिए आपको अलर्ट दे। नए कैलेंडर अपने आप चालू रहते हैं। कैलेंडर ऐप भी iCloud, Google और Exchange इवेंट के लिए अलर्ट दे सकता है।",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "इस कैलेंडर के जिन इवेंट में अलर्ट है, उनके लिए Weekdot आपको अलर्ट देता है।"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot आपके कैलेंडर में इवेंट दिखाता, बनाता और संपादित करता है।",

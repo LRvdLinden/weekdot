@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Dagens datum och tiden med sekunder, med dina nästa händelser.",
   "Added from Homey: %@": "Tillagt från Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Kalendern hittades inte på den här enheten, eller så går det inte att lägga till händelser i den.",
-  "Weekdot could not add the event.": "Weekdot kunde inte lägga till händelsen."
+  "Weekdot could not add the event.": "Weekdot kunde inte lägga till händelsen.",
+  "Weekdot Alerts": "Weekdot-påminnelser",
+  "All Calendars": "Alla kalendrar",
+  "%lld of %lld calendars": "%lld av %lld kalendrar",
+  "Turn All On": "Slå på alla",
+  "Turn All Off": "Stäng av alla",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Välj vilka kalendrar Weekdot påminner dig om. Nya kalendrar är automatiskt påslagna. Kalender-appen kan också påminna om iCloud-, Google- och Exchange-händelser.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot påminner dig om händelserna i den här kalendern som har en påminnelse."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot visar, skapar och redigerar händelserna i dina kalendrar.",

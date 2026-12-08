@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Ngày hôm nay và giờ có giây, kèm các sự kiện sắp tới.",
   "Added from Homey: %@": "Đã thêm từ Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Không tìm thấy lịch trên thiết bị này hoặc không thể thêm sự kiện vào lịch.",
-  "Weekdot could not add the event.": "Weekdot không thể thêm sự kiện."
+  "Weekdot could not add the event.": "Weekdot không thể thêm sự kiện.",
+  "Weekdot Alerts": "Cảnh báo Weekdot",
+  "All Calendars": "Tất cả lịch",
+  "%lld of %lld calendars": "%lld trên %lld lịch",
+  "Turn All On": "Bật tất cả",
+  "Turn All Off": "Tắt tất cả",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Chọn những lịch mà Weekdot sẽ cảnh báo cho bạn. Lịch mới được bật tự động. Ứng dụng Lịch cũng có thể cảnh báo cho sự kiện iCloud, Google và Exchange.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot cảnh báo bạn về các sự kiện trong lịch này có cảnh báo."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",

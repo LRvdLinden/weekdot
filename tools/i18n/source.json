@@ -750,7 +750,14 @@
   "Today's date and the time with seconds, with your next events.",
   "Added from Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.",
-  "Weekdot could not add the event."
+  "Weekdot could not add the event.",
+  "Weekdot Alerts",
+  "All Calendars",
+  "%lld of %lld calendars",
+  "Turn All On",
+  "Turn All Off",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.",
+  "Weekdot alerts you for the events in this calendar that have an alert."
  ],
  "plist": [
   "Weekdot shows, creates and edits the events in your calendars.",

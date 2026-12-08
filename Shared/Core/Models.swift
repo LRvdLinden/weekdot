@@ -136,6 +136,8 @@ struct AppSettings: Codable, Equatable {
     /// Weekdot also sends the alerts of Apple Calendar events (on by default).
     var alertsForAllCalendars: Bool = true
     var timeFormat: TimeFormat = .system
+    /// Calendars (Weekdot or Apple) that Weekdot does NOT alert for. Everything else, also every new calendar, alerts.
+    var mutedAlertCalendarIDs: [String] = []
 
     init() {}
 
@@ -145,7 +147,7 @@ struct AppSettings: Codable, Equatable {
              eventStyle, textScale, showWeather, temperatureUnit, snapMinutes, showDeclined, showYearHeatmap,
              autofillFromHistory, accentHex, activeSetID, useAppleCalendar, onboardingDone, timeZoneOverride,
              alternateCalendar, showReminders, defaultAllDayAlarmMinutes, birthdayAlarmMinutes, locationSuggestions,
-             showBirthdays, timeFormat
+             showBirthdays, timeFormat, mutedAlertCalendarIDs
         // New key name so the old "off" default from build 7 doesn't stick: alerts are on for everyone.
         case alertsForAllCalendars = "alertsForAllCalendarsOn"
     }
@@ -190,6 +192,14 @@ struct AppSettings: Codable, Equatable {
         alertsForAllCalendars = (try? c.decode(Bool.self, forKey: .alertsForAllCalendars)) ?? d.alertsForAllCalendars
         showBirthdays = (try? c.decode(Bool.self, forKey: .showBirthdays)) ?? d.showBirthdays
         timeFormat = (try? c.decode(TimeFormat.self, forKey: .timeFormat)) ?? d.timeFormat
+        mutedAlertCalendarIDs = (try? c.decode([String].self, forKey: .mutedAlertCalendarIDs)) ?? d.mutedAlertCalendarIDs
+    }
+
+    /// Does Weekdot alert for events in this calendar? (Before 1.0.9 there was one switch for all Apple calendars:
+    /// when that is still off, Apple calendars stay silent until the user picks calendars in the new screen.)
+    func alerts(forCalendarID id: String, isApple: Bool) -> Bool {
+        if isApple && !alertsForAllCalendars { return false }
+        return !mutedAlertCalendarIDs.contains(id)
     }
 
     /// The calendar used for all date math (respects the chosen first weekday).

@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "התאריך של היום והשעה עם שניות, עם האירועים הבאים שלך.",
   "Added from Homey: %@": "נוסף מ־Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "לוח השנה לא נמצא במכשיר הזה, או שלא ניתן להוסיף אליו אירועים.",
-  "Weekdot could not add the event.": "Weekdot לא הצליח להוסיף את האירוע."
+  "Weekdot could not add the event.": "Weekdot לא הצליח להוסיף את האירוע.",
+  "Weekdot Alerts": "התראות Weekdot",
+  "All Calendars": "כל היומנים",
+  "%lld of %lld calendars": "%lld מתוך %lld יומנים",
+  "Turn All On": "הפעלת הכול",
+  "Turn All Off": "כיבוי הכול",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "בחר עבור אילו יומנים Weekdot ישלח לך התראות. יומנים חדשים מופעלים אוטומטית. גם אפליקציית לוח השנה עשויה להתריע על אירועי iCloud,‏ Google ו-Exchange.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot מתריע על האירועים ביומן הזה שיש להם התראה."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot מציג, יוצר ועורך את האירועים בלוחות השנה שלך.",

@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Dnešný dátum a čas so sekundami a vaše ďalšie udalosti.",
   "Added from Homey: %@": "Pridané z Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Kalendár sa na tomto zariadení nenašiel alebo doň nemožno pridávať udalosti.",
-  "Weekdot could not add the event.": "Weekdot nemohol pridať udalosť."
+  "Weekdot could not add the event.": "Weekdot nemohol pridať udalosť.",
+  "Weekdot Alerts": "Upozornenia Weekdot",
+  "All Calendars": "Všetky kalendáre",
+  "%lld of %lld calendars": "%lld z %lld kalendárov",
+  "Turn All On": "Zapnúť všetko",
+  "Turn All Off": "Vypnúť všetko",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Vyberte, pre ktoré kalendáre vás Weekdot upozorňuje. Nové kalendáre sú zapnuté automaticky. Aplikácia Kalendár môže upozorňovať aj na udalosti z iCloudu, Googlu a Exchange.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot vás upozorní na udalosti v tomto kalendári, ktoré majú upozornenie."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytvára a upravuje udalosti vo vašich kalendároch.",

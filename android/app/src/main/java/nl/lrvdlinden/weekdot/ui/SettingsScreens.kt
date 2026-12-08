@@ -153,7 +153,7 @@ fun SettingsScreen(s: AppSettings) {
         item {
             SectionHeader(t("Notifications"))
             Card {
-                ToggleRow(t("Weekdot Alerts for All Calendars"), s.alertsForAllCalendars, subtitle = t("Turn off when Google Calendar already alerts you, so you don't get every alert twice.")) { v -> set { it.copy(alertsForAllCalendars = v) } }
+                Row(t("Weekdot Alerts"), value = alertSummary(s), chevron = true, onClick = { Nav.push(Screen.Alerts) })
                 Divider()
                 Row(t("Notifications"), chevron = true, onClick = {
                     context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
@@ -281,6 +281,56 @@ fun AboutScreen() {
             Spacer(Modifier.height(18.dp))
             MoreAppsCard()
             Text("© ${java.time.Year.now()} Léon van der Linden", color = c.tertiary, fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(top = 20.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+    }
+}
+
+// ---------------------------------------------------------------- alerts per calendar
+
+/** Turns the old all-or-nothing switch (off) into per-calendar choices before changing one. */
+private fun AppSettings.migrated(): AppSettings =
+    if (alertsForAllCalendars) this
+    else copy(alertsForAllCalendars = true, mutedAlertCalendarIds = mutedAlertCalendarIds + App.repo.calendars().filter { !it.isWeekdot }.map { it.id })
+
+fun setCalendarAlerts(id: Long, on: Boolean) = App.settings.update { s ->
+    val m = s.migrated()
+    m.copy(mutedAlertCalendarIds = if (on) m.mutedAlertCalendarIds - id else m.mutedAlertCalendarIds + id)
+}
+
+fun alertSummary(s: AppSettings): String {
+    val all = App.repo.calendars()
+    val on = all.count { s.alerts(it.id, it.isWeekdot) }
+    return if (on == all.size) t("All Calendars") else t("%lld of %lld calendars", on, all.size)
+}
+
+@Composable
+fun AlertsScreen(s: AppSettings) {
+    val c = LocalWeekdot.current
+    val calendars = remember { App.repo.calendars() }
+    Page(t("Weekdot Alerts"), onBack = { Nav.pop() }) {
+        item {
+            Card {
+                Row(t("Turn All On"), titleColor = c.accent, onClick = { App.settings.update { it.migrated().copy(mutedAlertCalendarIds = emptySet()) } })
+                Divider()
+                Row(t("Turn All Off"), titleColor = c.accent, onClick = { App.settings.update { it.migrated().copy(mutedAlertCalendarIds = calendars.map { x -> x.id }.toSet()) } })
+            }
+            SectionFooter(t("Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events."))
+        }
+        calendars.groupBy { it.sourceTitle }.forEach { (source, list) ->
+            item {
+                SectionHeader(source)
+                Card {
+                    list.forEachIndexed { i, cal ->
+                        if (i > 0) Divider()
+                        Row(cal.title, leading = { Dot(Color(cal.color)) }, onClick = { setCalendarAlerts(cal.id, !s.alerts(cal.id, cal.isWeekdot)) }) {
+                            androidx.compose.material3.Switch(
+                                checked = s.alerts(cal.id, cal.isWeekdot), onCheckedChange = { setCalendarAlerts(cal.id, it) },
+                                colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = Color(0xFF34C759), checkedThumbColor = Color.White, checkedBorderColor = Color.Transparent),
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

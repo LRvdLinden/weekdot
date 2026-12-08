@@ -102,7 +102,8 @@ enum NotificationScheduler {
         let settings = store.synced.settings
         let cal = settings.calendar
         let now = Date()
-        var list: [Alarm] = store.local.upcomingAlarms(limit: maxPending, calendar: cal).map { a in
+        var list: [Alarm] = store.local.upcomingAlarms(limit: maxPending * 4, calendar: cal)
+            .filter { settings.alerts(forCalendarID: $0.item.calendarID, isApple: false) }.map { a in
             var item = a.item
             item.colorHex = store.color(forCalendarID: item.calendarID)
             return Alarm(id: a.id, item: item, fire: a.fire)
@@ -113,13 +114,14 @@ enum NotificationScheduler {
             let apple = store.events(from: now, to: horizon).filter { !$0.isLocal && !$0.isReminder }
             if let m = settings.birthdayAlarmMinutes {
                 let ids = Set(store.calendars.filter { $0.type == .birthday }.map(\.calendarIdentifier))
-                for item in apple where ids.contains(item.calendarID) {
+                for item in apple where ids.contains(item.calendarID) && settings.alerts(forCalendarID: item.calendarID, isApple: false) {
                     let fire = cal.startOfDay(for: item.start).addingTimeInterval(TimeInterval(-m * 60))
                     if fire > now { list.append(Alarm(id: "bd." + item.id, item: item, fire: fire, isBirthday: true)) }
                 }
             }
-            if settings.alertsForAllCalendars {
-                for item in apple where store.calendar(withID: item.calendarID)?.type != .birthday {
+            do {
+                for item in apple where store.calendar(withID: item.calendarID)?.type != .birthday
+                    && settings.alerts(forCalendarID: item.calendarID, isApple: true) {
                     guard let e = store.ekEvent(for: item), let alarms = e.alarms else { continue }
                     for alarm in alarms {
                         let fire = alarm.absoluteDate ?? item.start.addingTimeInterval(alarm.relativeOffset)

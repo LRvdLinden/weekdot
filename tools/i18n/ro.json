@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Data de azi și ora cu secunde, cu următoarele tale evenimente.",
   "Added from Homey: %@": "Adăugat din Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Calendarul nu a fost găsit pe acest dispozitiv sau nu se pot adăuga evenimente în el.",
-  "Weekdot could not add the event.": "Weekdot nu a putut adăuga evenimentul."
+  "Weekdot could not add the event.": "Weekdot nu a putut adăuga evenimentul.",
+  "Weekdot Alerts": "Alerte Weekdot",
+  "All Calendars": "Toate calendarele",
+  "%lld of %lld calendars": "%lld din %lld calendare",
+  "Turn All On": "Activează tot",
+  "Turn All Off": "Dezactivează tot",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Alege pentru ce calendare te alertează Weekdot. Calendarele noi sunt activate automat. Aplicația Calendar poate alerta și pentru evenimentele iCloud, Google și Exchange.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot te alertează pentru evenimentele din acest calendar care au o alertă."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot afișează, creează și editează evenimentele din calendarele dvs.",

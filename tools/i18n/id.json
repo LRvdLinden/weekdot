@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Tanggal hari ini dan waktu dengan detik, beserta acara berikutnya.",
   "Added from Homey: %@": "Ditambahkan dari Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Kalender tidak ditemukan di perangkat ini, atau acara tidak dapat ditambahkan ke dalamnya.",
-  "Weekdot could not add the event.": "Weekdot tidak dapat menambahkan acara."
+  "Weekdot could not add the event.": "Weekdot tidak dapat menambahkan acara.",
+  "Weekdot Alerts": "Peringatan Weekdot",
+  "All Calendars": "Semua Kalender",
+  "%lld of %lld calendars": "%lld dari %lld kalender",
+  "Turn All On": "Nyalakan Semua",
+  "Turn All Off": "Matikan Semua",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Pilih kalender mana yang diberi peringatan oleh Weekdot. Kalender baru otomatis menyala. App Kalender juga dapat memberi peringatan untuk acara iCloud, Google, dan Exchange.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot memberi peringatan untuk acara di kalender ini yang memiliki peringatan."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot menampilkan, membuat, dan mengedit acara di kalender Anda.",

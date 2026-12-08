@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Tämän päivän päivämäärä ja aika sekunteineen sekä seuraavat tapahtumasi.",
   "Added from Homey: %@": "Lisätty Homeysta: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Kalenteria ei löytynyt tältä laitteelta tai siihen ei voi lisätä tapahtumia.",
-  "Weekdot could not add the event.": "Weekdot ei voinut lisätä tapahtumaa."
+  "Weekdot could not add the event.": "Weekdot ei voinut lisätä tapahtumaa.",
+  "Weekdot Alerts": "Weekdot-muistutukset",
+  "All Calendars": "Kaikki kalenterit",
+  "%lld of %lld calendars": "%lld/%lld kalenteria",
+  "Turn All On": "Kaikki päälle",
+  "Turn All Off": "Kaikki pois",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Valitse, mistä kalentereista Weekdot muistuttaa sinua. Uudet kalenterit ovat automaattisesti päällä. Kalenteri-appi voi myös muistuttaa iCloud-, Google- ja Exchange-tapahtumista.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot muistuttaa tämän kalenterin tapahtumista, joissa on muistutus."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot näyttää, luo ja muokkaa kalentereidesi tapahtumia.",

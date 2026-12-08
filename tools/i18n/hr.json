@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Današnji datum i vrijeme sa sekundama, uz tvoje sljedeće događaje.",
   "Added from Homey: %@": "Dodano iz Homeyja: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Kalendar nije pronađen na ovom uređaju ili mu se ne mogu dodavati događaji.",
-  "Weekdot could not add the event.": "Weekdot nije mogao dodati događaj."
+  "Weekdot could not add the event.": "Weekdot nije mogao dodati događaj.",
+  "Weekdot Alerts": "Weekdot podsjetnici",
+  "All Calendars": "Svi kalendari",
+  "%lld of %lld calendars": "%lld od %lld kalendara",
+  "Turn All On": "Uključi sve",
+  "Turn All Off": "Isključi sve",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Odaberite za koje vas kalendare Weekdot podsjeća. Novi kalendari automatski su uključeni. Aplikacija Kalendar također može podsjećati na iCloud, Google i Exchange događaje.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Weekdot vas podsjeća na događaje u ovom kalendaru koji imaju podsjetnik."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot prikazuje, stvara i uređuje događaje u vašim kalendarima.",

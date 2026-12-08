@@ -663,7 +663,14 @@
   "Today's date and the time with seconds, with your next events.": "Η σημερινή ημερομηνία και η ώρα με δευτερόλεπτα, με τα επόμενα συμβάντα σου.",
   "Added from Homey: %@": "Προστέθηκε από το Homey: %@",
   "The calendar was not found on this device, or events can't be added to it.": "Το ημερολόγιο δεν βρέθηκε σε αυτή τη συσκευή ή δεν μπορούν να προστεθούν συμβάντα σε αυτό.",
-  "Weekdot could not add the event.": "Το Weekdot δεν μπόρεσε να προσθέσει το συμβάν."
+  "Weekdot could not add the event.": "Το Weekdot δεν μπόρεσε να προσθέσει το συμβάν.",
+  "Weekdot Alerts": "Ειδοποιήσεις Weekdot",
+  "All Calendars": "Όλα τα ημερολόγια",
+  "%lld of %lld calendars": "%lld από %lld ημερολόγια",
+  "Turn All On": "Ενεργοποίηση όλων",
+  "Turn All Off": "Απενεργοποίηση όλων",
+  "Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.": "Επιλέξτε για ποια ημερολόγια σάς ειδοποιεί το Weekdot. Τα νέα ημερολόγια ενεργοποιούνται αυτόματα. Η εφαρμογή Ημερολόγιο μπορεί επίσης να ειδοποιεί για συμβάντα iCloud, Google και Exchange.",
+  "Weekdot alerts you for the events in this calendar that have an alert.": "Το Weekdot σάς ειδοποιεί για τα συμβάντα αυτού του ημερολογίου που έχουν ειδοποίηση."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",

@@ -172,7 +172,7 @@ fun SubscribeDialog(url: String, name: String, onDone: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun NameColorDialog(title: String, name: String, color: String, onDelete: (() -> Unit)? = null, nameEditable: Boolean = true, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {
+fun NameColorDialog(title: String, name: String, color: String, onDelete: (() -> Unit)? = null, nameEditable: Boolean = true, extra: (@Composable () -> Unit)? = null, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {
     var n by remember { mutableStateOf(name) }
     var col by remember { mutableStateOf(color) }
     AlertDialog(
@@ -190,6 +190,7 @@ fun NameColorDialog(title: String, name: String, color: String, onDelete: (() ->
                         ) { if (hex.equals(col, true)) Icon(Icons.Filled.Check, null, tint = Color.White) }
                     }
                 }
+                extra?.invoke()
                 if (onDelete != null) TextButton(onDelete) { Text(t("Delete Calendar"), color = Color(0xFFFF3B30)) }
             }
         },
@@ -204,6 +205,15 @@ private fun EditCalendarDialog(cal: CalendarInfo, settings: AppSettings, onDone:
     val sub = settings.subscriptions.firstOrNull { it.calendarId == cal.id }
     NameColorDialog(
         title = t("Edit Calendar"), name = cal.title, color = cal.colorHex, nameEditable = cal.isWeekdot,
+        extra = {
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(t("Alerts"), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    androidx.compose.material3.Switch(checked = settings.alerts(cal.id, cal.isWeekdot), onCheckedChange = { setCalendarAlerts(cal.id, it) })
+                }
+                Text(t("Weekdot alerts you for the events in this calendar that have an alert."), fontSize = 12.sp)
+            }
+        },
         onDelete = if (cal.isWeekdot) ({
             onDone()
             scope.launch {
