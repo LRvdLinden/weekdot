@@ -10,8 +10,11 @@ import AppKit
 /// devices of that platform (iPhone/iPad and Mac each on their own). Tapping it opens Weekdot in the App Store.
 ///
 /// Never asks for permission itself: Weekdot already asks once at launch for event alerts (NotificationScheduler.setUp).
-/// Only when that permission is given does the device register its APNs token. The token, platform, version, build and
-/// language are the only things sent; nothing about calendars or events.
+/// Only when that permission is given does the device register its APNs token. The token, platform, version, build,
+/// language and whether Weekdot is linked to Homey are the only things sent; nothing about calendars or events.
+///
+/// Linked to Homey: beheer.weekdot.com sends a silent push ("wd": "homey", no alert) about once an hour, so Weekdot sends
+/// changed events to Homey in the background (WeekdotAppDelegate → HomeyService.backgroundSync).
 @MainActor
 enum UpdatePush {
     nonisolated static let registerURL = URL(string: "https://beheer.weekdot.com/api/apple/register")!
@@ -44,14 +47,16 @@ enum UpdatePush {
         let info = Bundle.main.infoDictionary
         let version = info?["CFBundleShortVersionString"] as? String ?? ""
         let build = info?["CFBundleVersion"] as? String ?? ""
-        let signature = "\(token)|\(version)|\(build)"
+        let homey = HomeyService.shared.isLinked
+        let signature = "\(token)|\(version)|\(build)|\(homey)"
         let defaults = UserDefaults.standard
         if defaults.string(forKey: sentKey + ".sig") == signature,
            Date().timeIntervalSince1970 - defaults.double(forKey: sentKey + ".at") < 86_400 { return }
 
-        let body: [String: String] = [
+        let body: [String: Any] = [
             "token": token, "platform": platform, "env": environment,
             "version": version, "build": build, "locale": Locale.current.identifier.replacingOccurrences(of: "_", with: "-"),
+            "homey": homey,
         ]
         let url = registerURL
         let key = sentKey
@@ -101,12 +106,24 @@ final class WeekdotAppDelegate: NSObject, UIApplicationDelegate {
         Task { @MainActor in UpdatePush.didRegister(deviceToken: deviceToken) }
     }
 
+    /// Silent push from beheer.weekdot.com: send changed events to Homey.
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult {
+        guard userInfo["wd"] as? String == "homey" else { return .noData }
+        return await HomeyService.shared.backgroundSync() ? .newData : .noData
+    }
+
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {}
 }
 #elseif os(macOS)
 final class WeekdotAppDelegate: NSObject, NSApplicationDelegate {
     func application(_ application: NSApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         Task { @MainActor in UpdatePush.didRegister(deviceToken: deviceToken) }
+    }
+
+    /// Silent push from beheer.weekdot.com: send changed events to Homey.
+    func application(_ application: NSApplication, didReceiveRemoteNotification userInfo: [String: Any]) {
+        guard userInfo["wd"] as? String == "homey" else { return }
+        Task { @MainActor in await HomeyService.shared.backgroundSync() }
     }
 
     func application(_ application: NSApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {}

@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from strings import L, S, C, R, W, TAGS, README, CHANGELOG  # noqa: E402
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 
 def write(path, data):
@@ -51,6 +51,29 @@ CREATED_TOKENS = [
     tok("calendar", "string", "tok_calendar", S["tok_calendar"]),
     tok("date", "string", "tok_date", {l: "2026-12-24" for l in L}),
     tok("start_time", "string", "tok_start", {l: "18:30" for l in L}),
+]
+# 1.1.1: an event was added, changed or deleted
+CHANGE_TOKENS = [
+    tok("title", "string", "tok_title", {l: "Lunch" for l in L}),
+    tok("location", "string", "tok_location", {l: "Café" for l in L}),
+    tok("calendar", "string", "tok_calendar", S["tok_calendar"]),
+    tok("date", "string", "tok_start_date", {l: "2026-12-24" for l in L}),
+    tok("start_time", "string", "tok_start", {l: "12:30" for l in L}),
+    tok("end_date", "string", "tok_end_date", {l: "2026-12-24" for l in L}),
+    tok("end_time", "string", "tok_end", {l: "13:30" for l in L}),
+    tok("all_day", "boolean", "tok_allday", False),
+    tok("device", "string", "tok_device", {l: "iPhone" for l in L}),
+]
+CHANGED_TOKENS = CHANGE_TOKENS + [
+    tok("changes", "string", "tok_changes", {l: "start, end" for l in L}),
+    tok("old_title", "string", "tok_title_was", {l: "Lunch" for l in L}),
+    tok("old_location", "string", "tok_location_was", {l: "Café" for l in L}),
+    tok("old_calendar", "string", "tok_calendar_was", S["tok_calendar"]),
+    tok("old_date", "string", "tok_start_date_was", {l: "2026-12-23" for l in L}),
+    tok("old_start_time", "string", "tok_start_was", {l: "12:00" for l in L}),
+    tok("old_end_date", "string", "tok_end_date_was", {l: "2026-12-23" for l in L}),
+    tok("old_end_time", "string", "tok_end_was", {l: "13:00" for l in L}),
+    tok("old_all_day", "boolean", "tok_allday_was", False),
 ]
 AGENDA_TOKENS = [
     tok("count", "number", "tok_count", 3),
@@ -133,6 +156,9 @@ def main():
         "event_created": card("event_created", None, CREATED_TOKENS),
         "event_create_failed": card("event_create_failed", None,
                                     CREATED_TOKENS + [tok("reason", "string", "tok_reason", {l: "…" for l in L})]),
+        "event_added": card("event_added", [keyword_arg(), calendar_arg()], CHANGE_TOKENS),
+        "event_changed": card("event_changed", [keyword_arg(), calendar_arg()], CHANGED_TOKENS),
+        "event_deleted": card("event_deleted", [keyword_arg(), calendar_arg()], CHANGE_TOKENS),
         "schedule_received": card("schedule_received", None,
                                   [tok("count", "number", "tok_count", 12), tok("device", "string", "tok_device", {l: "iPhone" for l in L})]),
     }

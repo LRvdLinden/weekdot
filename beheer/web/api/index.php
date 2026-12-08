@@ -20,7 +20,7 @@ function wdBody(): array {
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $path = '/' . trim(explode('?', (string)($_SERVER['REQUEST_URI'] ?? '/'), 2)[0], '/');
 $path = preg_replace('#^/api#', '', $path) ?: '/';
-$public = in_array($path, ['/track', '/ping', '/android/latest', '/apple/register', '/health', '/setup', '/ci/notify'], true);
+$public = in_array($path, ['/track', '/ping', '/android/latest', '/apple/register', '/health', '/setup', '/ci/notify', '/ci/tick'], true);
 
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
@@ -43,6 +43,7 @@ try {
         case $route === 'GET /health': wdRespond(200, wdHealth()); break;
         case $route === 'POST /setup': wdRespond(200, wdSetup(wdBody())); break;
         case $route === 'POST /ci/notify': wdRespond(200, wdCiNotify(wdBody())); break;
+        case $route === 'POST /ci/tick': wdRespond(200, wdCiTick()); break;
         case $route === 'GET /cron' || $route === 'POST /cron':
             $secret = setting('CRON_SECRET');
             if ($secret === '' || !hash_equals($secret, (string)($_GET['key'] ?? ''))) throw new HttpError(403, 'Geen toegang');

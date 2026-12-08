@@ -1,3 +1,8 @@
+## 1.0.9 (build 105) — Homey in the background
+
+- Linked to Homey: beheer.weekdot.com sends a silent push about once an hour (no notification), so Weekdot sends changed events to Homey in the background, also when it is not opened. The Weekdot Homey app 1.1.1 uses this for its new "event added / changed / deleted" triggers. Apple limits silent pushes and skips them when Weekdot was swiped away; the background refresh still syncs too.
+- The registration with beheer.weekdot.com now also says whether Weekdot is linked to Homey (nothing about calendars or events). Linking or signing out of Homey updates it at once.
+
 ## 1.0.9 (build 104) — Active devices for beheer
 
 - The update-notification registration with beheer.weekdot.com is refreshed once a day instead of once a week, so beheer can count active iPhone, iPad and Mac devices per version. Still only the push token, platform, version, build and language.

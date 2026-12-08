@@ -1,4 +1,4 @@
 // WeekBeheer – gedeelde instellingen (alle targets dezelfde versie en build).
 MARKETING_VERSION = 1.1.0
-CURRENT_PROJECT_VERSION = 2
+CURRENT_PROJECT_VERSION = 3
 DEVELOPMENT_TEAM = EU3UY476T6

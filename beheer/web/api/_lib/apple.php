@@ -29,12 +29,14 @@ function wdApnsJwt(): string {
 }
 
 /** Eén melding naar één apparaat: ['ok','status','reason']. */
-function wdApnsSend(array $device, array $payload, string $collapse = '', mixed $curl = null, string $topic = ''): array {
+function wdApnsSend(array $device, array $payload, string $collapse = '', mixed $curl = null, string $topic = '', bool $background = false): array {
     if (!wdApnsConfigured()) return ['ok' => false, 'status' => 0, 'reason' => 'APNs niet ingesteld'];
     $host = $device['env'] === 'sandbox' ? 'https://api.sandbox.push.apple.com' : 'https://api.push.apple.com';
     try {
-        $h = ['authorization: bearer ' . wdApnsJwt(), 'apns-topic: ' . ($topic !== '' ? $topic : (setting('APN_TOPIC') ?: WD_BUNDLE)), 'apns-push-type: alert',
-            'apns-priority: 10', 'apns-expiration: ' . (wdNow() + 3 * 86400), 'content-type: application/json'];
+        // stille push (content-available): Apple eist push-type background en prioriteit 5
+        $h = ['authorization: bearer ' . wdApnsJwt(), 'apns-topic: ' . ($topic !== '' ? $topic : (setting('APN_TOPIC') ?: WD_BUNDLE)),
+            'apns-push-type: ' . ($background ? 'background' : 'alert'), 'apns-priority: ' . ($background ? '5' : '10'),
+            'apns-expiration: ' . (wdNow() + ($background ? 3600 : 3 * 86400)), 'content-type: application/json'];
         if ($collapse !== '') $h[] = 'apns-collapse-id: ' . substr($collapse, 0, 64);
         $r = wdHttp('POST', $host . '/3/device/' . $device['token'], $h, wdJson($payload), 15, true, $curl);
         if ($r['error']) return ['ok' => false, 'status' => 0, 'reason' => substr($r['error'], 0, 80)];

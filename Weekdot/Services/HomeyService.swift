@@ -186,6 +186,29 @@ final class HomeyService: NSObject, ObservableObject {
         Keychain.delete(Key.tokens)
         
         for k in [Key.selected, Key.lastSync, Key.digest] { defaults.removeObject(forKey: k) }
+        // beheer.weekdot.com stops the hourly silent push for this device
+        Task { await UpdatePush.registerIfAllowed() }
+    }
+
+    /// Store used when Weekdot was started in the background (silent push) before any window existed.
+    private var backgroundStore: CalendarStore?
+
+    /// Silent push from beheer.weekdot.com ("wd": "homey", about once an hour) or background refresh: sends the
+    /// schedule to Homey when something changed (sync() skips it otherwise). True when a schedule was sent.
+    @discardableResult
+    func backgroundSync() async -> Bool {
+        guard isLinked, !ScreenshotMode.isActive else { return false }
+        let store: CalendarStore
+        if let s = calendarStore ?? NotificationScheduler.store ?? backgroundStore {
+            store = s
+        } else {
+            store = CalendarStore()
+            backgroundStore = store
+        }
+        store.reload()
+        let before = lastSync
+        await sync(store: store)
+        return lastSync != before
     }
 
     /// The user's Homeys (Homey Pro and Homey Cloud).
@@ -214,8 +237,11 @@ final class HomeyService: NSObject, ObservableObject {
     }
 
     private func store(selected h: HomeyInfo) {
+        let wasLinked = selected != nil
         selected = h
         defaults.set(try? JSONEncoder().encode(h), forKey: Key.selected)
+        // beheer.weekdot.com starts the hourly silent push for this device
+        if !wasLinked { Task { await UpdatePush.registerIfAllowed() } }
     }
 
     /// Is the Weekdot app installed on the chosen Homey?

@@ -24,6 +24,7 @@ Openbaar (CORS open, geen persoonsgegevens; zie `/home/claude/shared/CONTRACT.md
 | `GET /api/android/latest` | zelfde JSON als `weekdot.com/download/android.json` (404 als er nog geen is) |
 | `POST /api/apple/register` | `{"token":"<hex>","platform":"ios|ipados|macos","env":"production|sandbox","version":"1.0.7","build":"102","locale":"nl-NL"}` (+ `"enabled":false` om af te melden) → `{"ok":true,"enabled":true}` |
 | `POST /api/track` (pageview) | `{"event":"pageview","platform":"web","page":"/","lang":"nl","ref":"https://google.com"}` → 204; zonder cookies en IP, alleen de host van de verwijzer (`google`, `direct`, …); de site stuurt niets bij Do Not Track |
+| `POST /api/ci/tick` | GitHub Actions OIDC (workflow `beheer-tick.yml`, main, elke 15 min): het beheer tikt ook zonder bezoek |
 | `POST /api/ci/notify` | GitHub Actions OIDC (workflow `android.yml`, main): melding aan de beheerder als de APK-upload mislukt |
 | `GET /api/health` | `{"ok","db","apns","appStoreConnect","beheer"}` |
 
@@ -51,6 +52,9 @@ READY_FOR_DISTRIBUTION) → bij een nieuwe versie één APNs-melding naar de app
 Elke 30 min TestFlight-feedback en -crashes, elk uur reviews en sterren (iTunes lookup nl, be, us, gb, de), TestFlight-builds
 (waarschuwing 7 dagen voor het verlopen), dode push-tokens na 30 dagen opruimen, en op maandag vanaf 08:00 (Amsterdam) het
 weekoverzicht van de vorige week (melding, en e-mail als `REPORT_EMAIL` in config.php staat).
+Elk uur (1.1.1) een stille push (`apns-push-type: background`, prioriteit 5, `{"aps":{"content-available":1},"wd":"homey"}`)
+naar Apple-apparaten die bij `POST /api/apple/register` `"homey": true` meesturen (Weekdot 1.0.9 build 105+): Weekdot stuurt
+dan op de achtergrond zijn agenda naar Homey. De tik komt van de workflow `beheer-tick.yml` (elke 15 minuten, OIDC, geen geheim).
 Zonder cron loopt dit mee met binnenkomende verzoeken; met `CRON_SECRET` via cPanel-cron:
 `php ~/beheer.weekdot.com/api/cron.php` of `curl https://beheer.weekdot.com/api/cron?key=…`.
 

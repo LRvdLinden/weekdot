@@ -87,5 +87,13 @@
     "subtitle": "Apps pour iPhone, iPad, Apple TV, Android et Homey",
     "action": "Voir",
     "aria": "Plus d’apps du développeur sur lrvdlinden.app"
+  },
+  "changes": {
+    "title": "titre",
+    "location": "lieu",
+    "start": "début",
+    "end": "fin",
+    "allDay": "toute la journée",
+    "calendarId": "calendrier"
   }
 }

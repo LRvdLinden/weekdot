@@ -87,5 +87,13 @@
     "subtitle": "تطبيقات لـ iPhone وiPad وApple TV وAndroid وHomey",
     "action": "عرض",
     "aria": "المزيد من تطبيقات المطوّر على lrvdlinden.app"
+  },
+  "changes": {
+    "title": "العنوان",
+    "location": "الموقع",
+    "start": "البدء",
+    "end": "الانتهاء",
+    "allDay": "طوال اليوم",
+    "calendarId": "التقويم"
   }
 }

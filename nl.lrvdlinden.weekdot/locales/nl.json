@@ -87,5 +87,13 @@
     "subtitle": "Apps voor iPhone, iPad, Apple TV, Android en Homey",
     "action": "Bekijk",
     "aria": "Meer apps van de ontwikkelaar op lrvdlinden.app"
+  },
+  "changes": {
+    "title": "titel",
+    "location": "locatie",
+    "start": "begin",
+    "end": "einde",
+    "allDay": "hele dag",
+    "calendarId": "agenda"
   }
 }

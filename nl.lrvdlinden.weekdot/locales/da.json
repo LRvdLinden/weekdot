@@ -87,5 +87,13 @@
     "subtitle": "Apps til iPhone, iPad, Apple TV, Android og Homey",
     "action": "Vis",
     "aria": "Flere apps fra udvikleren på lrvdlinden.app"
+  },
+  "changes": {
+    "title": "titel",
+    "location": "sted",
+    "start": "start",
+    "end": "slut",
+    "allDay": "hele dagen",
+    "calendarId": "kalender"
   }
 }

@@ -122,6 +122,7 @@ struct WeekBeheerWhatsNew: View {
                     Label("Overstap naar de nieuwste versie, actieve Apple-apparaten per versie, aflevering van update-meldingen en paginaweergaven van weekdot.com zonder cookies", systemImage: "chart.bar")
                     Label("Android-minimumversie met dringende melding en eigen notities per build", systemImage: "arrow.down.app")
                     Label("Meldingen voor jou (Instellingen → Meldingen) bij nieuwe feedback, reviews, een versie die live gaat, een nieuwe APK, fouten en het weekoverzicht, per soort aan of uit", systemImage: "bell.badge")
+                    Label("Homey-wekker: hoeveel Apple-apparaten met Homey elk uur een stille push krijgen, zodat gewijzigde afspraken sneller op Homey staan", systemImage: "house")
                     Label("Nieuw app-icoon, zodat WeekBeheer niet meer op Weekdot lijkt", systemImage: "app.badge")
                 }
                 Section("1.0.0") {

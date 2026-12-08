@@ -24,7 +24,7 @@ const T_EN = {
   "TestFlight-feedback": "TestFlight feedback", "Reviews": "Reviews", "TestFlight": "TestFlight", "Weekoverzicht": "Weekly summary",
   "Open feedback": "Open feedback", "Reviews zonder antwoord": "Unanswered reviews", "Op de nieuwste versie": "On the latest version",
   "Overstap naar de nieuwste versie": "Moving to the latest version", "Actieve Apple-apparaten per versie": "Active Apple devices per version",
-  "Aflevering van update-meldingen": "Delivery of update notifications", "Opgeruimd": "Cleaned up", "Uitgeschakeld": "Disabled", "Reden": "Reason",
+  "Aflevering van update-meldingen": "Delivery of update notifications", "Homey-wekker": "Homey wake-up", "Opgeruimd": "Cleaned up", "Uitgeschakeld": "Disabled", "Reden": "Reason",
   "Afgehandeld": "Handled", "Openen": "Open", "Crashlog": "Crash log", "Antwoorden": "Reply", "Antwoord": "Response", "Verwijderen": "Delete",
   "Sterren per land": "Ratings per country", "Gemiddeld": "Average", "Aantal": "Count", "Testers": "Testers", "Groepen": "Groups", "Verloopt": "Expires",
   "Openbare link": "Public link", "Paginaweergaven": "Page views", "Weergaven per dag": "Views per day", "Verwijzers": "Referrers", "Direct": "Direct",
@@ -365,6 +365,11 @@ async function viewUpdates() {
       ${tile("Uitgeschakeld", (cache.overview?.delivery || a.delivery || {}).disabled ?? 0, EN ? "app removed / token invalid" : "app verwijderd / token ongeldig")}
       ${tile("Opgeruimd", (cache.overview?.delivery || a.delivery || {}).cleaned ?? 0, EN ? "after 30 days" : "na 30 dagen")}</div>
       ${((cache.overview?.delivery || a.delivery || {}).reasons || []).length ? table([["Reden"], ["Aantal", "num"]], (cache.overview?.delivery || a.delivery).reasons.map((r) => `<tr><td>${esc(r.reason)}</td><td class="num">${num(r.n)}</td></tr>`)) : ""}</div>
+    ${(() => { const h = (cache.overview?.delivery || a.delivery || {}).homey; if (!h) return "";
+      return `<div class="card"><h2>${t("Homey-wekker")}<small>${EN ? "every hour" : "elk uur"}</small></h2>
+      <p class="muted">${EN ? "A silent push (no notification) wakes Weekdot on Apple devices linked to Homey, so changed events reach Homey sooner. Apple limits these and skips apps swiped away."
+        : "Een stille push (geen melding) wekt Weekdot op Apple-apparaten die aan Homey gekoppeld zijn, zodat gewijzigde afspraken sneller op Homey staan. Apple beperkt dit en slaat apps over die zijn weggeveegd."}</p>
+      <div class="grid" style="margin:0">${tile("Apparaten", h.devices)}${tile("Gelukt", h.lastOk, h.lastRun ? new Date(h.lastRun * 1000).toLocaleString(EN ? "en-GB" : "nl-NL", { hour: "2-digit", minute: "2-digit" }) : "–")}${tile("Mislukt", h.lastFailed)}</div></div>`; })()}
     <div class="card"><h2>${t("Meldingen")}</h2>${table([["Soort"], ["Platform"], ["Versie"], ["Ontvangers", "num"], ["Gelukt", "num"], ["Mislukt", "num"]],
       a.runs.map((r) => `<tr><td>${esc(r.kind)} <span class="muted">${new Date(r.at * 1000).toLocaleString(EN ? "en-GB" : "nl-NL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></td>
         <td>${esc(name[r.platform] || r.platform)}</td><td>${esc(r.version)} ${r.build ? `(${r.build})` : ""}</td><td class="num">${num(r.recipients)}</td><td class="num">${num(r.ok)}</td><td class="num">${num(r.failed)}</td></tr>`))}</div>

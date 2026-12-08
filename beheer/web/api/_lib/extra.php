@@ -395,7 +395,58 @@ function wdDelivery(): array {
         'reasons' => array_map(fn($r) => ['reason' => $r['reason'] ?? 'onbekend', 'n' => (int)$r['n']],
             wdAll('SELECT reason, COUNT(*) AS n FROM push_log WHERE ok = 0 AND at >= ? GROUP BY reason ORDER BY n DESC', [$since])),
         'disabled' => (int)wdOne('SELECT COUNT(*) FROM apple_devices WHERE enabled = 0'), 'cleaned' => (int)(kvGet('devices_cleaned') ?? 0),
-        'lastClean' => kvAt('devices_cleaned') ?: null];
+        'lastClean' => kvAt('devices_cleaned') ?: null, 'homey' => wdHomeyWakeStats()];
+}
+
+// ------------------------------------------------------------------ (1.1.1) Homey-wekker: stille push
+
+const WD_HOMEY_WAKE_EVERY = 3600;
+
+/**
+ * Elk uur een stille push (content-available, geen melding) naar Apple-apparaten waarop Weekdot aan Homey gekoppeld is,
+ * zodat Weekdot op de achtergrond zijn agenda naar Homey stuurt (Weekdot slaat dat over als er niets veranderd is).
+ * Apple beperkt stille pushes zelf en levert ze niet aan een app die uit de app-kiezer is geveegd.
+ */
+function wdHomeyWake(bool $force = false): array {
+    if (!$force && wdNow() - kvAt('homey_wake') < WD_HOMEY_WAKE_EVERY - 120) return ['skipped' => 'te vroeg'];
+    if (!wdApnsConfigured()) return ['skipped' => 'APNs niet ingesteld'];
+    kvSet('homey_wake', (string)wdNow());
+    $rows = wdAll('SELECT d.token, d.env, d.platform FROM homey_devices h JOIN apple_devices d ON d.token = h.token
+        WHERE d.enabled = 1 ORDER BY h.last_push LIMIT 500');
+    $ok = 0; $failed = 0;
+    $curl = function_exists('curl_init') ? curl_init() : null;
+    foreach ($rows as $d) {
+        $r = wdApnsSend($d, ['aps' => ['content-available' => 1], 'wd' => 'homey'], '', $curl, '', true);
+        if ($r['ok']) {
+            $ok++;
+            db()->prepare('UPDATE homey_devices SET last_push = ?, ok = ok + 1 WHERE token = ?')->execute([wdNow(), $d['token']]);
+        } else {
+            $failed++;
+            db()->prepare('UPDATE homey_devices SET last_push = ?, failed = failed + 1 WHERE token = ?')->execute([wdNow(), $d['token']]);
+            if (wdDeadToken($r)) {
+                db()->prepare('UPDATE apple_devices SET enabled = 0 WHERE token = ?')->execute([$d['token']]);
+                db()->prepare('DELETE FROM homey_devices WHERE token = ?')->execute([$d['token']]);
+            }
+        }
+    }
+    $res = ['devices' => count($rows), 'ok' => $ok, 'failed' => $failed, 'at' => wdNow()];
+    kvSet('homey_wake_result', wdJson($res));
+    return $res;
+}
+function wdHomeyWakeStats(): array {
+    $last = kvJson('homey_wake_result') ?: null;
+    return ['devices' => (int)wdOne('SELECT COUNT(*) FROM homey_devices h JOIN apple_devices d ON d.token = h.token WHERE d.enabled = 1'),
+        'lastRun' => $last['at'] ?? null, 'lastOk' => (int)($last['ok'] ?? 0), 'lastFailed' => (int)($last['failed'] ?? 0)];
+}
+
+/** POST /api/ci/tick: GitHub Actions (beheer-tick.yml, main, OIDC) laat het beheer elke 15 minuten tikken, ook zonder bezoek. */
+function wdCiTick(): array {
+    $auth = (string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
+    if (!preg_match('/^Bearer\s+(\S+)$/i', $auth, $m)) throw new HttpError(401, 'Token ontbreekt');
+    wdVerifyGithubOidc($m[1], ['beheer-tick.yml']);
+    @set_time_limit(120);
+    $out = wdTick();
+    return ['ok' => true, 'homey' => $out['homey'] ?? null, 'skipped' => $out['skipped'] ?? null];
 }
 /** Apparaten die Apple als verwijderd/ongeldig meldde (uitgeschakeld) na 30 dagen weghalen. */
 function wdCleanDevices(): int {
