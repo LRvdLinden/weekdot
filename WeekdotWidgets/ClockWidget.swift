@@ -102,13 +102,19 @@ struct LiveClockText: View {
     }
 
     /// The last two digits of a timer that counts up from this minute.
+    ///
+    /// The box is the size of "00". The running timer ("0:00" … "0:59") gets a fixed frame that is much wider than
+    /// it will ever be, with the text right-aligned in it, laid over that box from the right; everything left of the
+    /// last two digits is clipped. No .fixedSize(): on the Home Screen WidgetKit lays out a running timer itself,
+    /// and with an "ideal size" it ended up outside the box, so the seconds were empty (Weekdot 1.0.7–1.0.9).
     private var seconds: some View {
         Text(verbatim: "00")
             .hidden()
             .overlay(alignment: .trailing) {
                 Text(minute, style: .timer)
                     .multilineTextAlignment(.trailing)
-                    .fixedSize()
+                    .lineLimit(1)
+                    .frame(width: size * 5, alignment: .trailing)
             }
             .clipped()
     }
