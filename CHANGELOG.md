@@ -1,3 +1,7 @@
+## 1.0.10 (build 106) — Seconds in the Date & Clock widget
+
+- Date & Clock widget: the seconds were empty on the Home Screen and Lock Screen (only "20:37:" was shown). The running seconds now show again in every size.
+
 ## 1.0.9 (build 105) — Homey in the background
 
 - Linked to Homey: beheer.weekdot.com sends a silent push about once an hour (no notification), so Weekdot sends changed events to Homey in the background, also when it is not opened. The Weekdot Homey app 1.1.1 uses this for its new "event added / changed / deleted" triggers. Apple limits silent pushes and skips them when Weekdot was swiped away; the background refresh still syncs too.
