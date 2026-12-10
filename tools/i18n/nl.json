@@ -1226,6 +1226,24 @@
   "f22.s1": "Je dag",
   "f22.s2": "Print of bewaar als pdf",
   "x.next": "Volgende",
-  "x.siri": "“Lunch met Sam morgen om 1 uur”"
+  "x.siri": "“Lunch met Sam morgen om 1 uur”",
+  "hf2.t1.a": "De eerste afspraak van de dag in",
+  "hf2.t1.cal": "Werk",
+  "hf2.t1.b": "begint over",
+  "hf2.t1.c": "minuten",
+  "hf2.c1.a": "Er is geen afspraak in",
+  "hf2.c1.cal": "Vakantie",
+  "hf2.c1.b": "vandaag",
+  "hf2.a1.a": "Haal de agenda van",
+  "hf2.a1.day": "vandaag",
+  "hf2.a1.b": "op",
+  "hf2.a2.a": "Zet",
+  "hf2.a2.title": "Opruimen",
+  "hf2.a2.b": "op",
+  "hf2.a2.date": "morgen",
+  "hf2.a2.c": "om",
+  "hf2.a2.d": "voor",
+  "hf2.a2.e": "min in",
+  "hf2.a2.cal": "Thuis"
  }
 }
