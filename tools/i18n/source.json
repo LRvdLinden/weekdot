@@ -1235,6 +1235,24 @@
   "f22.s1": "Your Day",
   "f22.s2": "Print or Save as PDF",
   "x.next": "Next",
-  "x.siri": "“Lunch with Sam tomorrow at 1”"
+  "x.siri": "“Lunch with Sam tomorrow at 1”",
+  "hf2.t1.a": "The first event of the day in",
+  "hf2.t1.cal": "Work",
+  "hf2.t1.b": "starts in",
+  "hf2.t1.c": "minutes",
+  "hf2.c1.a": "There is no event in",
+  "hf2.c1.cal": "Holiday",
+  "hf2.c1.b": "today",
+  "hf2.a1.a": "Get the agenda of",
+  "hf2.a1.day": "today",
+  "hf2.a2.a": "Add",
+  "hf2.a2.title": "Tidy up",
+  "hf2.a2.b": "on",
+  "hf2.a2.date": "tomorrow",
+  "hf2.a2.c": "at",
+  "hf2.a2.d": "for",
+  "hf2.a2.e": "min to",
+  "hf2.a2.cal": "Home",
+  "hf2.a1.b": ""
  }
 }
