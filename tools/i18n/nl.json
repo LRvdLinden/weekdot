@@ -1214,6 +1214,18 @@
   "ad.more": "Meer hulp bij Weekdot op Android",
   "ad.ogalt": "Weekdot voor Android: je week in één oogopslag. Gratis agenda-app voor Android-telefoons, download de APK via weekdot.com",
   "og.home.alt": "Weekdot: je week in één oogopslag. Gratis agenda voor iPhone, iPad, Mac, Apple Watch en Android, met de week- en lijstweergave op iPhone",
-  "og.support.alt": "Hulp bij Weekdot: antwoorden over agenda's, meldingen, widgets, synchronisatie, Android en Homey, met de afspraak- en lijstweergave op iPhone"
+  "og.support.alt": "Hulp bij Weekdot: antwoorden over agenda's, meldingen, widgets, synchronisatie, Android en Homey, met de afspraak- en lijstweergave op iPhone",
+  "f19.t": "Siri en Opdrachten",
+  "f19.d": "“Hé Siri, voeg in Weekdot lunch met Sam morgen om 1 uur toe.” Vraag je volgende afspraak of wat er vandaag staat, en gebruik Weekdot in de Opdrachten-app. Op Android: snelkoppelingen op het app-icoon.",
+  "f20.t": "Live Activity",
+  "f20.d": "Je huidige of volgende afspraak op het toegangsscherm en in het Dynamic Island, met aftellen en een Deelnemen-knop voor videogesprekken. Op Android: een stille melding met aftellen.",
+  "f21.t": "Bedieningspaneel, focus en menubalk",
+  "f21.d": "Nieuwe afspraak en Vandaag in het bedieningspaneel en op de actieknop. Met een focusfilter zie je op je werk alleen je werkagenda’s. Op de Mac een minikalender in de menubalk; op Android tegels in Snelle instellingen.",
+  "f22.t": "Dagoverzicht en printen",
+  "f22.d": "Elke ochtend een stille melding met je dag. Vink herinneringen direct in de widget af, en print je week of maand of bewaar hem als pdf.",
+  "f22.s1": "Je dag",
+  "f22.s2": "Print of bewaar als pdf",
+  "x.next": "Volgende",
+  "x.siri": "“Lunch met Sam morgen om 1 uur”"
  }
 }

@@ -96,7 +96,7 @@ private fun AddButton(context: Context) {
     val intent = Intent(context, MainActivity::class.java).setAction(nl.lrvdlinden.weekdot.sync.Shortcuts.ACTION_NEW)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     Box(
-        GlanceModifier.size(26.dp).cornerRadius(13.dp).background(Widgets.red).clickable(actionStartActivity(intent)),
+        GlanceModifier.size(26.dp).cornerRadius(13.dp).background(Widgets.red).clickable(androidx.glance.appwidget.action.actionStartActivity(intent)),
         contentAlignment = Alignment.Center,
     ) {
         Text("+", style = TextStyle(color = ColorProvider(Color.White), fontSize = 18.sp, fontWeight = FontWeight.Bold))
