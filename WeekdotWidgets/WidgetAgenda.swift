@@ -185,6 +185,7 @@ enum WidgetLink {
     }
 
     static let today = URL(string: "weekdot://today")!
+    static let newEvent = URL(string: "weekdot://new")!
     static let month = URL(string: "weekdot://month")!
 }
 
@@ -241,7 +242,7 @@ struct WidgetEventRow: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(item.displayTitle)
                     .font(.system(size: 13, weight: .semibold))
-                    .strikethrough(item.isDeclined)
+                    .strikethrough(item.isDeclined || item.isCompleted)
                     .lineLimit(1)
                 Text(subtitle)
                     .font(.system(size: 12))
@@ -255,6 +256,20 @@ struct WidgetEventRow: View {
         }
         .padding(.vertical, 1.5)
         .frame(height: AgendaMetrics.event, alignment: .leading)
+    }
+}
+
+/// "+" that opens a new event in Weekdot (1.1.0).
+struct WidgetAddButton: View {
+    var body: some View {
+        Link(destination: WidgetLink.newEvent) {
+            Image(systemName: "plus.circle.fill")
+                .font(.system(size: 22))
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(.white, Color.weekdotRed)
+                .widgetAccentable()
+                .accessibilityLabel(Text("New Event"))
+        }
     }
 }
 
@@ -390,7 +405,21 @@ struct WidgetAgendaList: View {
                 case .header(let d):
                     WidgetDayHeader(day: d, today: today, cal: cal)
                 case .event(let e):
-                    if let c = e.item.conference, !e.item.isAllDay, e.day == today {
+                    if e.item.isReminder {
+                        // tick off right in the widget (1.1.0)
+                        HStack(spacing: 4) {
+                            Button(intent: ToggleReminderIntent(identifier: e.item.eventIdentifier)) {
+                                Image(systemName: e.item.isCompleted ? "checkmark.circle.fill" : "circle")
+                                    .font(.system(size: 15))
+                                    .foregroundStyle(e.item.widgetColor)
+                                    .widgetAccentable()
+                            }
+                            .buttonStyle(.plain)
+                            Link(destination: WidgetLink.event(e)) {
+                                WidgetEventRow(item: e.item)
+                            }
+                        }
+                    } else if let c = e.item.conference, !e.item.isAllDay, e.day == today {
                         // separate tap targets: the event, and Join
                         HStack(spacing: 4) {
                             Link(destination: WidgetLink.event(e)) {

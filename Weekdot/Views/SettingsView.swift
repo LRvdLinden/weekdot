@@ -11,6 +11,17 @@ struct SettingsView: View {
 
     private var s: Binding<AppSettings> { $synced.settings }
 
+    /// Time of the daily overview, as minutes after midnight.
+    private var dailyTime: Binding<Date> {
+        Binding(get: {
+            let cal = Calendar.current
+            return cal.date(byAdding: .minute, value: synced.settings.dailyOverviewMinutes, to: cal.startOfDay(for: Date())) ?? Date()
+        }, set: { d in
+            let c = Calendar.current.dateComponents([.hour, .minute], from: d)
+            synced.settings.dailyOverviewMinutes = (c.hour ?? 7) * 60 + (c.minute ?? 30)
+        })
+    }
+
     var body: some View {
         NavigationStack {
             TabView {
@@ -182,6 +193,31 @@ struct SettingsView: View {
                 } footer: {
                     Text("Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.")
                 }
+
+                Section {
+                    Toggle("Daily Overview", isOn: s.dailyOverview)
+                    if synced.settings.dailyOverview {
+                        DatePicker("Time", selection: dailyTime, displayedComponents: .hourAndMinute)
+                    }
+                } footer: {
+                    Text("Every morning a quiet notification with what's planned for your day.")
+                }
+
+                #if os(iOS)
+                Section {
+                    Toggle("Live Activity", isOn: s.liveActivities)
+                } footer: {
+                    Text("Your current or next event on the Lock Screen and in the Dynamic Island, from an hour before it starts. It starts when you open Weekdot.")
+                }
+                #endif
+
+                #if os(macOS)
+                Section {
+                    Toggle("Show in Menu Bar", isOn: s.menuBarExtra)
+                } footer: {
+                    Text("A mini calendar with your next events in the menu bar.")
+                }
+                #endif
 
                 Section {
                     NavigationLink { TemplatesView() } label: {

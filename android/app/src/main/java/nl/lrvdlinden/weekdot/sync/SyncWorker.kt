@@ -37,6 +37,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         runCatching { App.homey.sync() }
         runCatching { App.weather.refresh() }
         runCatching { Widgets.updateAll(applicationContext) }
+        runCatching { NowNext.update(applicationContext) }
         runCatching { nl.lrvdlinden.weekdot.update.UpdateChecker.maybeCheck(applicationContext) }
         return Result.success()
     }

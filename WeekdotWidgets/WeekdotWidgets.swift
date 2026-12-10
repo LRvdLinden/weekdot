@@ -12,6 +12,14 @@ struct WeekdotWidgetsBundle: WidgetBundle {
         ListWidget()
         MonthWidget()
         WeekWidget()
+        #if os(iOS)
+        WeekdotLiveActivityWidget()
+        if #available(iOSApplicationExtension 18.0, *) {
+            NewEventControl()
+            QuickAddControl()
+            TodayControl()
+        }
+        #endif
     }
 }
 
@@ -34,7 +42,7 @@ enum WidgetData {
         var items = (snap?.items ?? []).filter { $0.end > start && $0.start < end }
         // Apple events are read live when possible (fresher); Weekdot's own events come from the snapshot.
         if EventFetcher.hasFullAccess && (snap?.appleEnabled ?? settings.useAppleCalendar) {
-            items = items.filter { $0.isLocal }
+            items = items.filter { $0.isLocal || $0.isReminder }
             let store = EKEventStore()
             items += EventFetcher.fetch(store: store, from: start, to: end,
                                         hidden: EventFetcher.hiddenCalendars(store: store, settings: settings),
@@ -427,9 +435,13 @@ struct TodayEventsView: View {
         Group {
             if family == .systemMedium {
                 HStack(alignment: .top, spacing: 12) {
-                    Link(destination: WidgetLink.today) {
-                        WidgetDateHeader(date: entry.date, numberSize: 34)
-                            .frame(width: 74, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Link(destination: WidgetLink.today) {
+                            WidgetDateHeader(date: entry.date, numberSize: 34)
+                                .frame(width: 74, alignment: .leading)
+                        }
+                        Spacer(minLength: 0)
+                        WidgetAddButton()
                     }
                     WidgetAgendaList(entry: entry, kind: TodayEventsWidget.kind, headerForToday: false, todayOnly: true)
                 }
@@ -446,6 +458,7 @@ struct TodayEventsView: View {
                             Spacer(minLength: 0)
                         }
                     }
+                    .overlay(alignment: .topTrailing) { WidgetAddButton() }
                     WidgetAgendaList(entry: entry, kind: TodayEventsWidget.kind, headerForToday: false, todayOnly: true)
                 }
             }

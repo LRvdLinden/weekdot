@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weekdot</string>
+    <string name="tile_new_event">新增行程</string>
+    <string name="tile_today">今天</string>
     <string name="widget_today">今天</string>
     <string name="widget_today_desc">今天的所有行程。</string>
     <string name="widget_upnext">即將到來</string>

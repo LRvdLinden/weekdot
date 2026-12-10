@@ -158,6 +158,27 @@ fun SettingsScreen(s: AppSettings) {
                 Row(t("Notifications"), chevron = true, onClick = {
                     context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
                 })
+                Divider()
+                // 1.1.0: Android's Live Activity: an ongoing notification with a countdown
+                ToggleRow(t("Now & Next"), s.nowNotification, t("Your current or next event with a countdown, from an hour before it starts.")) { v ->
+                    set { it.copy(nowNotification = v) }
+                    nl.lrvdlinden.weekdot.sync.NowNext.update(context)
+                }
+                Divider()
+                ToggleRow(t("Daily Overview"), s.dailyOverview, t("Every morning a quiet notification with what's planned for your day.")) { v ->
+                    set { it.copy(dailyOverview = v) }
+                    nl.lrvdlinden.weekdot.sync.DailyOverview.schedule(context)
+                }
+                if (s.dailyOverview) {
+                    Divider()
+                    val h = s.dailyOverviewMinutes / 60; val m = s.dailyOverviewMinutes % 60
+                    Row(t("Time"), value = Fmt.time(java.time.LocalTime.of(h, m)), chevron = true, onClick = {
+                        android.app.TimePickerDialog(context, { _, hh, mm ->
+                            set { it.copy(dailyOverviewMinutes = hh * 60 + mm) }
+                            nl.lrvdlinden.weekdot.sync.DailyOverview.schedule(context)
+                        }, h, m, android.text.format.DateFormat.is24HourFormat(context)).show()
+                    })
+                }
             }
         }
         item {

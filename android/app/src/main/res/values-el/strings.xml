@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weekdot</string>
+    <string name="tile_new_event">Νέο συμβάν</string>
+    <string name="tile_today">Σήμερα</string>
     <string name="widget_today">Σήμερα</string>
     <string name="widget_today_desc">Όλα τα σημερινά συμβάντα.</string>
     <string name="widget_upnext">Επόμενα</string>

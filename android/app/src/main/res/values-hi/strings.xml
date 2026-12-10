@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weekdot</string>
+    <string name="tile_new_event">नया इवेंट</string>
+    <string name="tile_today">आज</string>
     <string name="widget_today">आज</string>
     <string name="widget_today_desc">आज के सभी इवेंट।</string>
     <string name="widget_upnext">आगे</string>

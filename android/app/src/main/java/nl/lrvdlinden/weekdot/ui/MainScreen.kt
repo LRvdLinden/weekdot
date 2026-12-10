@@ -185,6 +185,17 @@ private fun BottomBar(view: ViewMode, modifier: Modifier) {
                             onClick = { menu = false; setView(v) },
                         )
                     }
+                    androidx.compose.material3.HorizontalDivider()
+                    // 1.1.0: print the week or month, or save it as a PDF
+                    val activity = LocalContext.current as? android.app.Activity
+                    DropdownMenuItem(
+                        text = { Text(t("Print or Save as PDF…") + " · " + t("Week")) },
+                        onClick = { menu = false; activity?.let { nl.lrvdlinden.weekdot.sync.Printing.print(it, false, Nav.anchor.value) } },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(t("Print or Save as PDF…") + " · " + t("Month")) },
+                        onClick = { menu = false; activity?.let { nl.lrvdlinden.weekdot.sync.Printing.print(it, true, Nav.anchor.value) } },
+                    )
                 }
             }
             Box(

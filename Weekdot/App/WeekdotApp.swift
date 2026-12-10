@@ -15,7 +15,25 @@ struct WeekdotApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
-        WindowGroup {
+        mainWindow
+        #if os(macOS)
+        // Mini calendar with the next events in the menu bar (1.1.0, Settings › Show in Menu Bar).
+        MenuBarExtra(isInserted: menuBarBinding) {
+            MenuBarView()
+                .environmentObject(synced)
+                .environment(\.locale, TimeStyle.locale(for: synced.settings.timeFormat))
+                .environmentObject(store)
+                .environmentObject(state)
+                .tint(Color(hex: synced.settings.accentHex) ?? Color.weekdotRed)
+        } label: {
+            Image(systemName: "calendar")
+        }
+        .menuBarExtraStyle(.window)
+        #endif
+    }
+
+    private var mainWindow: some Scene {
+        WindowGroup(id: "main") {
             RootView()
                 .environmentObject(synced)
                 .environment(\.locale, TimeStyle.locale(for: synced.settings.timeFormat))
@@ -26,6 +44,15 @@ struct WeekdotApp: App {
                 .tint(Color(hex: synced.settings.accentHex) ?? Color.weekdotRed)
                 .preferredColorScheme(colorScheme)
                 .onOpenURL { url in handle(url) }
+                // Siri, Shortcuts, Control Center and the Action button (OpenWeekdotIntent) open links here.
+                .onReceive(IntentRouter.shared.$pending.compactMap { $0 }) { url in
+                    handle(url)
+                    IntentRouter.shared.pending = nil
+                }
+                // A Focus with a Weekdot filter started or ended: show the calendar set of that Focus.
+                .onReceive(NotificationCenter.default.publisher(for: FocusOverride.changed)) { _ in
+                    store.invalidate()
+                }
                 .onAppear {
                     if ScreenshotMode.isActive { prepareScreenshot() }
                     else { ReviewPrompter.markFirstUse() }
@@ -70,6 +97,9 @@ struct WeekdotApp: App {
                 store.invalidate()
                 Task {
                     await NotificationScheduler.reschedule(store: store)
+                    #if os(iOS)
+                    await LiveActivityManager.update(store: store)
+                    #endif
                     await feedSubscriptions.refreshIfNeeded(store: store)
                     await HomeyService.shared.sync(store: store)
                 }
@@ -82,6 +112,8 @@ struct WeekdotApp: App {
             let deadline = Date().addingTimeInterval(26)
             await NotificationScheduler.scheduleBackgroundRefresh()
             await NotificationScheduler.reschedule()
+            // update or end the Live Activity (iOS does not allow starting one in the background)
+            await LiveActivityManager.update(store: store)
             // The same registered refresh task also checks Weekdot-managed ICS
             // subscriptions. Do the alert work first and leave a bounded
             // amount of time for feeds (iOS may end the task at any point).
@@ -105,6 +137,13 @@ struct WeekdotApp: App {
         .commands { WeekdotCommands(state: state) }
         #endif
     }
+
+    #if os(macOS)
+    private var menuBarBinding: Binding<Bool> {
+        Binding(get: { synced.settings.menuBarExtra && !ScreenshotMode.isActive },
+                set: { synced.settings.menuBarExtra = $0 })
+    }
+    #endif
 
     /// Time Zone Override (like Apple Calendar): all times are shown in the chosen zone.
     /// Screenshot/demo mode (see ScreenshotMode): sample data, no permission prompts, open the requested screen.
@@ -198,7 +237,14 @@ struct WeekdotApp: App {
         let comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
         switch url.host {
         case "new":
+            state.sheet = nil
             state.editor = EditorRequest(start: state.suggestedStart(settings: synced.settings))
+        case "quickadd":
+            state.editor = nil
+            state.sheet = .quickAdd
+        case "today":
+            state.sheet = nil
+            state.date = Date()
         case "day":
             if let t = comps?.queryItems?.first(where: { $0.name == "d" })?.value, let v = Double(t) {
                 state.date = Date(timeIntervalSince1970: v)
@@ -243,6 +289,10 @@ struct WeekdotCommands: Commands {
                 .keyboardShortcut("t", modifiers: [.command])
             Button("Search") { state.sheet = .search }
                 .keyboardShortcut("f", modifiers: [.command])
+        }
+        CommandGroup(replacing: .printItem) {
+            Button("Print or Save as PDF…") { state.sheet = .print }
+                .keyboardShortcut("p", modifiers: [.command])
         }
         CommandGroup(before: .toolbar) {
             ForEach(Array(CalendarViewMode.allCases.enumerated()), id: \.element) { idx, mode in

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weekdot</string>
+    <string name="tile_new_event">Nieuwe activiteit</string>
+    <string name="tile_today">Vandaag</string>
     <string name="widget_today">Vandaag</string>
     <string name="widget_today_desc">Alle afspraken van vandaag.</string>
     <string name="widget_upnext">Hierna</string>

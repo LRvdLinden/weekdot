@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weekdot</string>
+    <string name="tile_new_event">新規イベント</string>
+    <string name="tile_today">今日</string>
     <string name="widget_today">今日</string>
     <string name="widget_today_desc">今日のすべての予定。</string>
     <string name="widget_upnext">次の予定</string>
