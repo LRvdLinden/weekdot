@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weekdot 1.1.0: long-press the app icon (also usable by Google Assistant: "open New Event in Weekdot"). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_event"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutShortLabel="@string/tile_new_event">
+        <intent
+            android:action="nl.lrvdlinden.weekdot.NEW_EVENT"
+            android:targetPackage="nl.lrvdlinden.weekdot"
+            android:targetClass="nl.lrvdlinden.weekdot.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="today"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_today"
+        android:shortcutShortLabel="@string/tile_today">
+        <intent
+            android:action="nl.lrvdlinden.weekdot.TODAY"
+            android:targetPackage="nl.lrvdlinden.weekdot"
+            android:targetClass="nl.lrvdlinden.weekdot.MainActivity" />
+    </shortcut>
+</shortcuts>

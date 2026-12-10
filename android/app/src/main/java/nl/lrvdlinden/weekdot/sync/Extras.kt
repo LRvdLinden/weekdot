@@ -1,0 +1,274 @@
+package nl.lrvdlinden.weekdot.sync
+
+import android.app.Activity
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.print.PrintAttributes
+import android.print.PrintManager
+import android.service.quicksettings.TileService
+import android.text.Html
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.work.CoroutineWorker
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
+import nl.lrvdlinden.weekdot.App
+import nl.lrvdlinden.weekdot.MainActivity
+import nl.lrvdlinden.weekdot.R
+import nl.lrvdlinden.weekdot.core.Dates
+import nl.lrvdlinden.weekdot.core.EventItem
+import nl.lrvdlinden.weekdot.core.Fmt
+import nl.lrvdlinden.weekdot.core.L
+import nl.lrvdlinden.weekdot.core.t
+import java.time.Duration
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.util.concurrent.TimeUnit
+
+/**
+ * Weekdot 1.1.0 on Android: the alternatives for the new Apple features.
+ * - Siri & Shortcuts, Control Center, Action button → launcher shortcuts (long-press the icon) and Quick Settings tiles
+ * - Live Activity → an ongoing notification with a countdown for the current or next event
+ * - Daily overview → a morning notification, scheduled with WorkManager
+ * - Print or PDF → Android's print dialog (also "Save as PDF")
+ */
+object Shortcuts {
+    const val ACTION_NEW = "nl.lrvdlinden.weekdot.NEW_EVENT"
+    const val ACTION_TODAY = "nl.lrvdlinden.weekdot.TODAY"
+    const val ACTION_DAY = "nl.lrvdlinden.weekdot.DAY"
+
+    fun open(context: Context, action: String): Intent =
+        Intent(context, MainActivity::class.java).setAction(action)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+}
+
+/** Quick Settings tiles: "New Event" and "Today". */
+abstract class OpenTile(private val action: String) : TileService() {
+    override fun onClick() {
+        super.onClick()
+        val intent = Shortcuts.open(this, action)
+        if (Build.VERSION.SDK_INT >= 34) {
+            startActivityAndCollapse(PendingIntent.getActivity(this, action.hashCode(), intent,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+        } else {
+            @Suppress("DEPRECATION")
+            startActivityAndCollapse(intent)
+        }
+    }
+}
+
+class NewEventTile : OpenTile(Shortcuts.ACTION_NEW)
+class TodayTile : OpenTile(Shortcuts.ACTION_TODAY)
+
+/** Ongoing notification for the event that is on, or starts within the hour, with a countdown (Settings › Now & Next). */
+object NowNext {
+    const val CHANNEL = "now"
+    private const val ID = 7001
+    private const val LEAD = 60 * 60 * 1000L
+
+    fun channel(context: Context) {
+        val nm = context.getSystemService(NotificationManager::class.java)
+        val ch = NotificationChannel(CHANNEL, t("Now & Next"), NotificationManager.IMPORTANCE_LOW)
+        ch.description = t("Your current or next event with a countdown, from an hour before it starts.")
+        ch.setShowBadge(false)
+        nm.createNotificationChannel(ch)
+    }
+
+    fun update(context: Context) {
+        App.init(context)
+        val nm = NotificationManagerCompat.from(context)
+        val s = App.settings.value
+        if (!s.nowNotification || !App.repo.hasPermission() || !nm.areNotificationsEnabled()) { nm.cancel(ID); return }
+        val now = System.currentTimeMillis()
+        val list = App.repo.events(Dates.today(), Dates.today().plusDays(1))
+            .filter { !it.isAllDay && !it.isDeclined && !it.availabilityFree && it.end > now && it.start <= now + LEAD }
+        val e = list.filter { it.start <= now }.maxByOrNull { it.start } ?: list.filter { it.start > now }.minByOrNull { it.start }
+        if (e == null) { nm.cancel(ID); return }
+        val on = e.start <= now
+        val open = PendingIntent.getActivity(
+            context, ID,
+            Intent(context, MainActivity::class.java).setAction("open-event").putExtra("eventId", e.eventId).putExtra("begin", e.start)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val text = listOfNotNull(Fmt.time(e.start) + " – " + Fmt.time(e.end), e.location?.takeIf { it.isNotBlank() }).joinToString(" · ")
+        val b = NotificationCompat.Builder(context, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_weekdot)
+            .setContentTitle(e.displayTitle)
+            .setContentText(text)
+            .setSubText(t(if (on) "Now" else "Next"))
+            .setColor(e.color)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
+            .setCategory(NotificationCompat.CATEGORY_EVENT)
+            .setUsesChronometer(true)
+            .setChronometerCountDown(true)
+            .setWhen(if (on) e.end else e.start)
+            .setShowWhen(true)
+            .setTimeoutAfter((e.end - now).coerceAtLeast(60_000L))
+            .setContentIntent(open)
+        e.conference?.let { conf ->
+            val join = PendingIntent.getActivity(context, ID + 1, Intent(Intent.ACTION_VIEW, android.net.Uri.parse(conf.url)), PendingIntent.FLAG_IMMUTABLE)
+            b.addAction(0, t("Join"), join)
+        }
+        runCatching { nm.notify(ID, b.build()) }
+        // look again when the event starts (the countdown then goes to the end)
+        if (!on) {
+            val req = OneTimeWorkRequestBuilder<NowNextWorker>().setInitialDelay(e.start - now + 1000, TimeUnit.MILLISECONDS).build()
+            WorkManager.getInstance(context).enqueueUniqueWork("weekdot-now", ExistingWorkPolicy.REPLACE, req)
+        }
+    }
+}
+
+class NowNextWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        runCatching { NowNext.update(applicationContext) }
+        return Result.success()
+    }
+}
+
+/** Morning notification with the day's events (Settings › Daily Overview). */
+object DailyOverview {
+    const val CHANNEL = "daily"
+    private const val ID = 7002
+
+    fun channel(context: Context) {
+        val nm = context.getSystemService(NotificationManager::class.java)
+        val ch = NotificationChannel(CHANNEL, t("Daily Overview"), NotificationManager.IMPORTANCE_DEFAULT)
+        ch.description = t("Every morning a quiet notification with what's planned for your day.")
+        ch.setSound(null, null)
+        nm.createNotificationChannel(ch)
+    }
+
+    /** Plans the next morning (or cancels when it is off). */
+    fun schedule(context: Context) {
+        val s = App.settings.value
+        val wm = WorkManager.getInstance(context)
+        if (!s.dailyOverview) { wm.cancelUniqueWork("weekdot-daily"); return }
+        val now = LocalDateTime.now()
+        var next = LocalDate.now().atStartOfDay().plusMinutes(s.dailyOverviewMinutes.toLong())
+        if (!next.isAfter(now)) next = next.plusDays(1)
+        val delay = Duration.between(now, next).toMillis()
+        val req = OneTimeWorkRequestBuilder<DailyWorker>().setInitialDelay(delay, TimeUnit.MILLISECONDS).build()
+        wm.enqueueUniqueWork("weekdot-daily", ExistingWorkPolicy.REPLACE, req)
+    }
+
+    fun show(context: Context) {
+        App.init(context)
+        val nm = NotificationManagerCompat.from(context)
+        if (!App.repo.hasPermission() || !nm.areNotificationsEnabled()) return
+        val today = Dates.today()
+        val list = App.repo.events(today, today.plusDays(1)).filter { !it.isDeclined }
+            .sortedWith(compareBy<EventItem>({ !it.isAllDay }, { it.start }))
+        val lines = list.take(6).map { (if (it.isAllDay) t("all-day") else Fmt.time(it.start)) + "  " + it.displayTitle }.toMutableList()
+        if (list.size > 6) lines += t("+%lld more", (list.size - 6).toString())
+        val body = if (lines.isEmpty()) t("Nothing planned for this day.") else lines.joinToString("\n")
+        val open = PendingIntent.getActivity(context, ID, Shortcuts.open(context, Shortcuts.ACTION_TODAY),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val b = NotificationCompat.Builder(context, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_weekdot)
+            .setContentTitle(t("Your Day") + " · " + Fmt.weekdayDayMonth(today))
+            .setContentText(lines.firstOrNull() ?: body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setColor(0xFFE8352F.toInt())
+            .setSilent(true)
+            .setAutoCancel(true)
+            .setContentIntent(open)
+        runCatching { nm.notify(ID, b.build()) }
+    }
+}
+
+class DailyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        App.init(applicationContext)
+        runCatching { DailyOverview.show(applicationContext) }
+        runCatching { DailyOverview.schedule(applicationContext) }
+        return Result.success()
+    }
+}
+
+/** Print the week or month, or save it as a PDF, with Android's print dialog. */
+object Printing {
+    private var webView: WebView? = null
+
+    fun print(activity: Activity, month: Boolean, anchor: LocalDate) {
+        App.init(activity)
+        val s = App.settings.value
+        val (title, html) = if (month) monthHtml(YearMonth.from(anchor), s.weekStart) else weekHtml(Dates.startOfWeek(anchor, s.weekStart))
+        val wv = WebView(activity)
+        webView = wv
+        wv.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String?) {
+                val pm = activity.getSystemService(PrintManager::class.java)
+                val attrs = PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape()).build()
+                pm.print("Weekdot $title", view.createPrintDocumentAdapter("Weekdot $title"), attrs)
+                webView = null
+            }
+        }
+        wv.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
+    }
+
+    private fun esc(s: String) = Html.escapeHtml(s)
+
+    private fun line(e: EventItem) =
+        "<div class=e><i style='background:${e.colorHex}'></i>${esc((if (e.isAllDay) "" else Fmt.time(e.start) + " ") + e.displayTitle)}</div>"
+
+    private fun page(title: String, body: String) = """
+        <html><head><meta charset=utf-8><style>
+        @page { size: A4 landscape; margin: 12mm }
+        body { font-family: sans-serif; color: #111; margin: 0 }
+        h1 { font-size: 18px; margin: 0 0 8px; display: flex; justify-content: space-between }
+        h1 small { color: #E8352F; font-size: 11px }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed }
+        td, th { border: 0.5px solid #ccc; vertical-align: top; padding: 4px; font-size: 9px }
+        th { text-align: left; font-size: 10px }
+        .d { font-weight: bold; font-size: 10px; margin-bottom: 3px } .t { color: #E8352F } .o { color: #aaa }
+        .e { margin: 1px 0; overflow: hidden } .e i { display: inline-block; width: 6px; height: 6px; border-radius: 3px; margin-right: 3px }
+        </style></head><body><h1>${esc(title)}<small>Weekdot</small></h1>$body</body></html>
+    """.trimIndent()
+
+    private fun weekHtml(start: LocalDate): Pair<String, String> {
+        val end = start.plusDays(6)
+        val title = t("Week %@", Dates.weekNumber(start).toString()) + " · " +
+            start.format(DateTimeFormatter.ofPattern("d MMM", L.locale)) + " – " + end.format(DateTimeFormatter.ofPattern("d MMM yyyy", L.locale))
+        val byDay = App.repo.eventsByDay(start, 7)
+        val cells = (0..6).joinToString("") { i ->
+            val d = start.plusDays(i.toLong())
+            val cls = if (d == Dates.today()) "d t" else "d"
+            val events = byDay[d].orEmpty().filter { !it.isDeclined }.sortedWith(compareBy<EventItem>({ !it.isAllDay }, { it.start }))
+            "<td style='height:150mm'><div class='$cls'>${esc(d.dayOfWeek.getDisplayName(TextStyle.FULL, L.locale))} ${d.dayOfMonth}</div>${events.take(18).joinToString("") { line(it) }}</td>"
+        }
+        return title to page(title, "<table><tr>$cells</tr></table>")
+    }
+
+    private fun monthHtml(month: YearMonth, first: java.time.DayOfWeek): Pair<String, String> {
+        val title = month.atDay(1).format(DateTimeFormatter.ofPattern("LLLL yyyy", L.locale)).replaceFirstChar { it.titlecase(L.locale) }
+        val start = Dates.startOfWeek(month.atDay(1), first)
+        val weeks = ((java.time.temporal.ChronoUnit.DAYS.between(start, month.atEndOfMonth()) / 7) + 1).toInt()
+        val byDay = App.repo.eventsByDay(start, weeks * 7)
+        val head = (0..6).joinToString("") { "<th>${esc(start.plusDays(it.toLong()).dayOfWeek.getDisplayName(TextStyle.SHORT, L.locale))}</th>" }
+        val rows = (0 until weeks).joinToString("") { w ->
+            "<tr>" + (0..6).joinToString("") { i ->
+                val d = start.plusDays((w * 7 + i).toLong())
+                val inMonth = YearMonth.from(d) == month
+                val cls = when { d == Dates.today() -> "d t"; !inMonth -> "d o"; else -> "d" }
+                val events = if (inMonth) byDay[d].orEmpty().filter { !it.isDeclined }.sortedWith(compareBy<EventItem>({ !it.isAllDay }, { it.start })) else emptyList()
+                val more = if (events.size > 4) "<div class=o>" + esc(t("+%lld more", (events.size - 4).toString())) + "</div>" else ""
+                "<td style='height:${(150 / weeks)}mm'><div class='$cls'>${d.dayOfMonth}</div>${events.take(4).joinToString("") { line(it) }}$more</td>"
+            } + "</tr>"
+        }
+        return title to page(title, "<table><tr>$head</tr>$rows</table>")
+    }
+}

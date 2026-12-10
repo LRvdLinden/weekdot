@@ -138,6 +138,13 @@ struct AppSettings: Codable, Equatable {
     var timeFormat: TimeFormat = .system
     /// Calendars (Weekdot or Apple) that Weekdot does NOT alert for. Everything else, also every new calendar, alerts.
     var mutedAlertCalendarIDs: [String] = []
+    /// 1.1.0: a morning notification with the day's events ("Daily overview"), at this many minutes after midnight.
+    var dailyOverview: Bool = false
+    var dailyOverviewMinutes: Int = 450
+    /// 1.1.0: Live Activity on the Lock Screen and in the Dynamic Island for the current or next event (iPhone).
+    var liveActivities: Bool = true
+    /// 1.1.0: mini calendar with the next events in the Mac menu bar.
+    var menuBarExtra: Bool = true
 
     init() {}
 
@@ -147,7 +154,7 @@ struct AppSettings: Codable, Equatable {
              eventStyle, textScale, showWeather, temperatureUnit, snapMinutes, showDeclined, showYearHeatmap,
              autofillFromHistory, accentHex, activeSetID, useAppleCalendar, onboardingDone, timeZoneOverride,
              alternateCalendar, showReminders, defaultAllDayAlarmMinutes, birthdayAlarmMinutes, locationSuggestions,
-             showBirthdays, timeFormat, mutedAlertCalendarIDs
+             showBirthdays, timeFormat, mutedAlertCalendarIDs, dailyOverview, dailyOverviewMinutes, liveActivities, menuBarExtra
         // New key name so the old "off" default from build 7 doesn't stick: alerts are on for everyone.
         case alertsForAllCalendars = "alertsForAllCalendarsOn"
     }
@@ -193,6 +200,10 @@ struct AppSettings: Codable, Equatable {
         showBirthdays = (try? c.decode(Bool.self, forKey: .showBirthdays)) ?? d.showBirthdays
         timeFormat = (try? c.decode(TimeFormat.self, forKey: .timeFormat)) ?? d.timeFormat
         mutedAlertCalendarIDs = (try? c.decode([String].self, forKey: .mutedAlertCalendarIDs)) ?? d.mutedAlertCalendarIDs
+        dailyOverview = (try? c.decode(Bool.self, forKey: .dailyOverview)) ?? d.dailyOverview
+        dailyOverviewMinutes = (try? c.decode(Int.self, forKey: .dailyOverviewMinutes)) ?? d.dailyOverviewMinutes
+        liveActivities = (try? c.decode(Bool.self, forKey: .liveActivities)) ?? d.liveActivities
+        menuBarExtra = (try? c.decode(Bool.self, forKey: .menuBarExtra)) ?? d.menuBarExtra
     }
 
     /// Does Weekdot alert for events in this calendar? (Before 1.0.9 there was one switch for all Apple calendars:
@@ -362,6 +373,15 @@ struct WidgetSnapshot: Codable {
         let dec = JSONDecoder()
         dec.dateDecodingStrategy = .secondsSince1970
         return try? dec.decode(WidgetSnapshot.self, from: data)
+    }
+
+    /// After ticking off a reminder in a widget: show it right away, before Weekdot writes a new snapshot.
+    static func setReminder(_ identifier: String, completed: Bool) {
+        guard var snap = load() else { return }
+        for i in snap.items.indices where snap.items[i].isReminder && snap.items[i].eventIdentifier == identifier {
+            snap.items[i].isCompleted = completed
+        }
+        snap.save()
     }
 
     func save() {

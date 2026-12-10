@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weekdot</string>
+    <string name="tile_new_event">Nouvel événement</string>
+    <string name="tile_today">Aujourd’hui</string>
     <string name="widget_today">Aujourd’hui</string>
     <string name="widget_today_desc">Tous les événements d’aujourd’hui.</string>
     <string name="widget_upnext">À venir</string>

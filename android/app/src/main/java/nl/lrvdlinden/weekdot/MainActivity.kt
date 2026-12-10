@@ -47,6 +47,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         App.repo.start()
         App.repo.invalidate()
+        lifecycleScope.launch { runCatching { nl.lrvdlinden.weekdot.sync.NowNext.update(this@MainActivity) } }
     }
 
     override fun onStop() {
@@ -65,6 +66,13 @@ class MainActivity : ComponentActivity() {
             data?.scheme == "webcal" -> {
                 Nav.clear(); Nav.push(Screen.Calendars)
                 nl.lrvdlinden.weekdot.ui.CalendarsState.pendingUrl.value = data.toString()
+            }
+            // 1.1.0: launcher shortcuts, Quick Settings tiles and the "+" in the widget
+            intent.action == nl.lrvdlinden.weekdot.sync.Shortcuts.ACTION_NEW -> {
+                Nav.clear(); Nav.push(Screen.Editor(start = nl.lrvdlinden.weekdot.ui.defaultStart(Dates.today())))
+            }
+            intent.action == nl.lrvdlinden.weekdot.sync.Shortcuts.ACTION_TODAY -> {
+                Nav.clear(); Nav.anchor.value = Dates.today()
             }
             intent.action == "open-event" -> {
                 val id = intent.getLongExtra("eventId", -1); val begin = intent.getLongExtra("begin", 0)

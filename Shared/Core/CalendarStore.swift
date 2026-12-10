@@ -126,6 +126,10 @@ final class CalendarStore: ObservableObject {
         if !synced.settings.showBirthdays {
             for c in calendars where c.type == .birthday { h.insert(c.calendarIdentifier) }
         }
+        // Focus filter (1.1.0): only the calendars of the set chosen for the current Focus
+        if FocusOverride.calendarIDs != nil {
+            h = FocusOverride.hidden(h, allCalendarIDs: allChoices.map(\.id))
+        }
         return h
     }
 
@@ -656,6 +660,8 @@ final class CalendarStore: ObservableObject {
             items += EventFetcher.fetch(store: eventStore, from: start, to: end, hidden: hiddenCalendarIDs,
                                         book: styleBook, showDeclined: synced.settings.showDeclined)
         }
+        // reminders too, so they can be ticked off in the widgets (1.1.0)
+        items += reminders(from: start, to: end)
         items.sort { $0.start < $1.start }
         WidgetSnapshot(generated: Date(), firstWeekday: cal.firstWeekday, items: items,
                        appleEnabled: appleEnabled).save()

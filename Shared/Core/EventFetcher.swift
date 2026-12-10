@@ -104,6 +104,8 @@ enum EventFetcher {
         if !settings.showBirthdays {
             for c in store.calendars(for: .event) where c.type == .birthday { h.insert(c.calendarIdentifier) }
         }
+        // Focus filter (1.1.0): the widgets show the same calendars as the app
+        h = FocusOverride.hidden(h, allCalendarIDs: store.calendars(for: .event).map(\.calendarIdentifier))
         return h
     }
 

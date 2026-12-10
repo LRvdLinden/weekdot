@@ -29,7 +29,7 @@ struct UndoAction: Identifiable {
 }
 
 enum AppSheet: String, Identifiable {
-    case calendars, search, settings, templates, rules, quickAdd, goToDate
+    case calendars, search, settings, templates, rules, quickAdd, goToDate, print
     var id: String { rawValue }
 }
 

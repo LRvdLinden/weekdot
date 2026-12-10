@@ -117,6 +117,11 @@ data class AppSettings(
     val homeyMonths: Int = 1,
     val homeyHideDetails: Boolean = false,
     val homeyExcluded: List<Long> = emptyList(),
+    /** 1.1.0: morning notification with the day's events, at this many minutes after midnight. */
+    val dailyOverview: Boolean = false,
+    val dailyOverviewMinutes: Int = 450,
+    /** 1.1.0: ongoing notification with a countdown for the current or next event (Android's Live Activity). */
+    val nowNotification: Boolean = true,
 ) {
     /** Does Weekdot alert for this calendar? Before 1.0.9 one switch covered all non-Weekdot calendars. */
     fun alerts(calendarId: Long, isWeekdot: Boolean): Boolean =

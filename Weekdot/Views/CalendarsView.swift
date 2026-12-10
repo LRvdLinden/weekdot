@@ -60,7 +60,19 @@ struct CalendarsView: View {
                 } header: {
                     Text("Calendar Sets")
                 } footer: {
-                    Text("Switch quickly between groups of calendars, for example Work and Family.")
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Switch quickly between groups of calendars, for example Work and Family.")
+                        if let name = FocusOverride.setName {
+                            Label {
+                                Text("Focus on: only “\(name)” is shown.")
+                            } icon: {
+                                Image(systemName: "moon.fill")
+                            }
+                            .foregroundStyle(Color.accentColor)
+                        } else {
+                            Text("Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.")
+                        }
+                    }
                 }
 
                 Section {

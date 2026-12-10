@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weekdot</string>
+    <string name="tile_new_event">Нова подія</string>
+    <string name="tile_today">Сьогодні</string>
     <string name="widget_today">Сьогодні</string>
     <string name="widget_today_desc">Усі події на сьогодні.</string>
     <string name="widget_upnext">Далі</string>

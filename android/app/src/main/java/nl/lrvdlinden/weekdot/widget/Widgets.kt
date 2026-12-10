@@ -90,6 +90,19 @@ private fun EventLine(e: EventItem, showDay: Boolean = false) {
 
 private val openApp = actionStartActivity<MainActivity>()
 
+/** "+" in the widget: a new event in Weekdot (1.1.0). */
+@Composable
+private fun AddButton(context: Context) {
+    val intent = Intent(context, MainActivity::class.java).setAction(nl.lrvdlinden.weekdot.sync.Shortcuts.ACTION_NEW)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+    Box(
+        GlanceModifier.size(26.dp).cornerRadius(13.dp).background(Widgets.red).clickable(androidx.glance.appwidget.action.actionStartActivity(intent)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("+", style = TextStyle(color = ColorProvider(Color.White), fontSize = 18.sp, fontWeight = FontWeight.Bold))
+    }
+}
+
 /** Today (and tomorrow when there is room). */
 class TodayWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
@@ -98,9 +111,11 @@ class TodayWidget : GlanceAppWidget() {
         val byDay = if (App.repo.hasPermission()) App.repo.eventsByDay(today, 2) else emptyMap()
         provideContent {
             Column(GlanceModifier.fillMaxSize().background(Widgets.background).padding(12.dp).clickable(openApp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(t("Today").uppercase(L.locale), style = TextStyle(color = Widgets.red, fontSize = 12.sp, fontWeight = FontWeight.Bold))
                     Text("  " + Fmt.weekdayDayMonth(today), style = TextStyle(color = Widgets.secondary, fontSize = 12.sp, fontWeight = FontWeight.Medium))
+                    Spacer(GlanceModifier.defaultWeight())
+                    AddButton(context)
                 }
                 Spacer(GlanceModifier.height(6.dp))
                 val list = byDay[today].orEmpty()

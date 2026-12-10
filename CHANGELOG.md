@@ -1,3 +1,21 @@
+## 1.1.0 (build 107) — Siri, Live Activity, Control Center and more
+
+iPhone, iPad and Mac:
+- **Siri & Shortcuts**: “Add to Weekdot” (say what and when, like Quick Add), “What's my next event in Weekdot”, “What's on today in Weekdot” and “Open … in Weekdot” (today, new event, Quick Add, week, month). All actions are in the Shortcuts app too.
+- **Live Activity** (iPhone): the current event, or the next one within the hour, on the Lock Screen and in the Dynamic Island, with a countdown, progress and a Join button for video calls. Starts when Weekdot is opened (an iOS rule); Settings › Live Activity.
+- **Control Center and Action button** (iOS 18): New Event, Quick Add and Today.
+- **Focus filter**: Settings › Focus › Add Filter › Weekdot › a calendar set. While that Focus is on, Weekdot and its widgets show only those calendars (kept on this device, not synced).
+- **Menu bar on the Mac**: a mini month with busy days, the next events (with Join) and New Event; Settings › Show in Menu Bar.
+- **Widgets**: tick off reminders right in the list widgets; “+” for a new event in the Today widget.
+- **Daily overview**: every morning (time of your choice) a quiet notification with the day's events; Settings › Notifications.
+- **Print or save as PDF**: the week or the month on an A4 landscape page (Views menu, ⌘P on the Mac).
+
+Android (same version):
+- Launcher shortcuts (long-press the icon) and Quick Settings tiles for New Event and Today.
+- “Now & Next”: an ongoing notification with a countdown for the current or next event (Android's alternative for the Live Activity).
+- Daily overview notification, “+” in the Today widget, and print or save the week or month as a PDF.
+- Not on Android: Siri, Focus filters and the menu bar have no Android equivalent for apps.
+
 ## 1.0.10 (build 106) — Seconds in the Date & Clock widget
 
 - Date & Clock widget: the seconds were empty on the Home Screen and Lock Screen (only "20:37:" was shown). The running seconds now show again in every size.

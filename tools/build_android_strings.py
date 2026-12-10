@@ -22,6 +22,8 @@ QUALIFIER = {"he": "iw", "id": "in", "pt-BR": "pt-rBR", "pt-PT": "pt-rPT", "zh-H
 # resource name -> English key (the same key as in the app strings)
 RESOURCES = {
     "app_name": "Weekdot",
+    "tile_new_event": "New Event",
+    "tile_today": "Today",
     "widget_today": "Today",
     "widget_today_desc": "All of today's events.",
     "widget_upnext": "Up Next",

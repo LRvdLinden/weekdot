@@ -38,7 +38,11 @@
 
 **Everywhere**
 - **iCloud sync** of Weekdot's own data (settings, templates, sets, rules, colours, emoji) — events sync through your accounts
-- **Widgets**: Today (live day and date), Up Next, Week; lock-screen widgets on iPhone
+- **Widgets**: Today (live day and date), Up Next, Week; lock-screen widgets on iPhone; tick off reminders and "+" for a new event in the widgets (1.1.0)
+- **Siri & Shortcuts** (1.1.0): add an event by voice, ask for the next event or today's agenda, open a view
+- **Live Activity** (1.1.0): current or next event on the Lock Screen and in the Dynamic Island
+- **Control Center / Action button** (iOS 18) and **Focus filters** with calendar sets (1.1.0)
+- **Mac menu bar** mini calendar, **daily overview** notification and **print / PDF** of the week or month (1.1.0)
 - **Apple Watch** app: your day with a 7-day strip, and the coming week
 - **Mac**: native app with keyboard shortcuts (⌘N, ⌘T, ⌘F, ⌘1–5, ⌘←/→)
 - **34 language locales**, following the device language (per-app language on iPhone/iPad). Older UI is translated; recently added subscription/discovery strings have Dutch translations and English fallback in other locales until their translation review is finished.

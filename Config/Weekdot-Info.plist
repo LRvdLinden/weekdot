@@ -26,6 +26,8 @@
 	<array>
 		<string>nl.lrvdlinden.weekdot.refresh</string>
 	</array>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>CFBundleAllowMixedLocalizations</key>
 	<true/>
 	<key>CFBundleURLTypes</key>

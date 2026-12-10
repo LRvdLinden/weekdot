@@ -143,9 +143,9 @@ enum NotificationScheduler {
         // 1. Build every request first (travel-time lookups can take a moment). The alerts that are already
         //    scheduled stay in place meanwhile, so nothing is missing while Weekdot works or is sent to the
         //    background halfway (before build 62 they were removed first, which could drop alerts).
-        var requests: [UNNotificationRequest] = []
+        var requests: [UNNotificationRequest] = dailyOverview(store: store, settings: settings, now: now)
         var travelLookups = 0
-        for a in list.filter({ $0.fire > Date() }).sorted(by: { $0.fire < $1.fire }).prefix(maxPending) {
+        for a in list.filter({ $0.fire > Date() }).sorted(by: { $0.fire < $1.fire }).prefix(maxPending - requests.count) {
             var travel: Int?
             if let loc = a.item.location, !loc.isEmpty, !a.item.isAllDay, travelLookups < 6,
                a.fire.timeIntervalSince(now) < 24 * 3600, TravelService.shared.canUseLocation {
@@ -169,6 +169,41 @@ enum NotificationScheduler {
                 NSLog("[Weekdot Alerts] Unable to schedule alert: %@", error.localizedDescription)
             }
         }
+    }
+
+    /// Daily overview (1.1.0): every morning a notification with the day's events, for the coming 7 days.
+    /// The text is made now and renewed whenever Weekdot reschedules (changes, opening, background refresh).
+    private static func dailyOverview(store: CalendarStore, settings: AppSettings, now: Date) -> [UNNotificationRequest] {
+        guard settings.dailyOverview else { return [] }
+        let cal = settings.calendar
+        let today = cal.startOfDay(for: now)
+        var out: [UNNotificationRequest] = []
+        for offset in 0..<7 {
+            let day = cal.addingDays(offset, to: today)
+            let fire = day.addingTimeInterval(TimeInterval(settings.dailyOverviewMinutes * 60))
+            guard fire > now else { continue }
+            let items = store.events(from: day, to: cal.addingDays(1, to: day))
+                .filter { !$0.isDeclined && !($0.isReminder && $0.isCompleted) }
+                .sorted { ($0.isAllDay ? 0 : 1, $0.start) < ($1.isAllDay ? 0 : 1, $1.start) }
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "Your Day") + " · " + day.formatted(.dateTime.weekday(.wide).day().month(.wide))
+            if items.isEmpty {
+                content.body = String(localized: "Nothing planned for this day.")
+            } else {
+                var lines = items.prefix(6).map { e in
+                    (e.isAllDay ? String(localized: "all-day") : Fmt.time(e.start)) + "  " + e.displayTitle
+                }
+                if items.count > 6 { lines.append(String(localized: "+\(items.count - 6) more")) }
+                content.body = lines.joined(separator: "\n")
+            }
+            content.sound = nil
+            content.threadIdentifier = "wd.daily"
+            content.userInfo = ["start": day.timeIntervalSince1970]
+            if #available(iOS 15.0, macOS 12.0, *) { content.interruptionLevel = .passive }
+            let key = String(Int(day.timeIntervalSince1970))
+            out.append(UNNotificationRequest(identifier: prefix + "daily." + key, content: content, trigger: trigger(for: fire)))
+        }
+        return out
     }
 
     /// Fires at the exact moment, independent of Weekdot's time-zone override or calendar settings:

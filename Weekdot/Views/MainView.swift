@@ -34,6 +34,7 @@ struct MainView: View {
                 case .rules: NavigationStack { RulesView() }
                 case .quickAdd: QuickAddView().presentationDetents([.medium])
                 case .goToDate: GoToDateView().presentationDetents([.medium, .large])
+                case .print: PrintView()
                 }
             }
             .environmentObject(synced).environmentObject(store).environmentObject(state).environmentObject(weather)
@@ -55,6 +56,9 @@ struct MainView: View {
             try? await Task.sleep(nanoseconds: 1_500_000_000)
             guard !Task.isCancelled else { return }
             await NotificationScheduler.reschedule(store: store)
+            #if os(iOS)
+            await LiveActivityManager.update(store: store)
+            #endif
             HomeyService.shared.syncSoon(store: store)
         }
         .alert("Something went wrong", isPresented: errorBinding) {
@@ -294,6 +298,10 @@ struct MainView: View {
         HStack(spacing: 4) {
             Menu {
                 viewModeButtons
+                Divider()
+                Button { state.sheet = .print } label: {
+                    Label("Print or Save as PDF…", systemImage: "printer")
+                }
             } label: {
                 navigationLabel("Views", symbol: "rectangle.3.group")
                     .foregroundStyle(Color.accentColor)

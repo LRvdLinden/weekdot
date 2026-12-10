@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weekdot</string>
+    <string name="tile_new_event">Nová událost</string>
+    <string name="tile_today">Dnes</string>
     <string name="widget_today">Dnes</string>
     <string name="widget_today_desc">Všechny dnešní události.</string>
     <string name="widget_upnext">Následuje</string>

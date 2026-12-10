@@ -428,3 +428,18 @@
     if (top) window.addEventListener("scroll", function () { top.classList.toggle("scrolled", window.scrollY > 8); }, { passive: true });
   });
 })();
+
+/* 1.1.0: Live Activity countdown in the feature tile */
+(function () {
+  var a = document.getElementById("x-timer"), b = document.getElementById("x-timer2");
+  if (!a || !b) return;
+  var left = 12 * 60;
+  function draw() {
+    var s = left % 60, m = Math.floor(left / 60);
+    var v = m + ":" + (s < 10 ? "0" : "") + s;
+    a.textContent = v; b.textContent = v;
+  }
+  draw();
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(function () { left = left > 0 ? left - 1 : 12 * 60; draw(); }, 1000);
+})();

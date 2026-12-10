@@ -57,6 +57,7 @@ class WeekdotApplication : Application() {
         App.init(this)
         createChannels()
         SyncWorker.schedule(this)
+        nl.lrvdlinden.weekdot.sync.DailyOverview.schedule(this)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -72,5 +73,7 @@ class WeekdotApplication : Application() {
         val up = NotificationChannel(nl.lrvdlinden.weekdot.update.UpdateChecker.CHANNEL, getString(R.string.channel_updates), NotificationManager.IMPORTANCE_DEFAULT)
         up.description = getString(R.string.channel_updates_desc)
         nm.createNotificationChannel(up)
+        nl.lrvdlinden.weekdot.sync.NowNext.channel(this)
+        nl.lrvdlinden.weekdot.sync.DailyOverview.channel(this)
     }
 }
