@@ -138,12 +138,47 @@ class Outbox {
     return item;
   }
 
-  /** Items for a device to add (not taken by another device in the last 5 minutes). Marks them as taken. */
-  claim(device) {
+  /**
+   * 1.1.3: events to delete. Weekdot deletes the events in the calendar (or any calendar with '*') whose title
+   * contains the text, on the given day or, without a day, from today through the coming 3 months.
+   */
+  addDelete({ calendarId, calendar, title, date }) {
+    const t = this.homey.__.bind(this.homey);
+    const name = String(title || '').trim().slice(0, 300);
+    if (!name) throw new Error(t('errors.no_title'));
+    let day = '';
+    if (String(date || '').trim()) {
+      const d = this.parseDate(date);
+      if (!d) throw new Error(t('errors.bad_date', { value: String(date || '') }));
+      day = d.day;
+    }
+    const list = this.items;
+    if (list.length >= MAX_ITEMS) throw new Error(t('errors.outbox_full', { max: MAX_ITEMS }));
+    const item = {
+      id: crypto.randomUUID(),
+      kind: 'delete',
+      calendarId: String(calendarId || '*').slice(0, 200),
+      calendar: String(calendar || '').slice(0, 120),
+      title: name,
+      day,
+      timeZone: this.homey.clock.getTimezone(),
+      createdAt: new Date().toISOString(),
+    };
+    list.push(item);
+    this.save(list);
+    return item;
+  }
+
+  /**
+   * Items for a device to handle (not taken by another device in the last 5 minutes). Marks them as taken.
+   * Delete items only go to a Weekdot that can delete (version >= 2), so an older Weekdot never adds them as events.
+   */
+  claim(device, version = 1) {
     const now = Date.now();
     const list = this.items;
     const out = [];
     for (const it of list) {
+      if (it.kind === 'delete' && !(version >= 2)) continue;
       const taken = it.claimedAt && now - Date.parse(it.claimedAt) < LEASE && it.claimedBy !== device;
       if (taken) continue;
       it.claimedAt = new Date(now).toISOString();
@@ -162,7 +197,10 @@ class Outbox {
     const keep = [];
     for (const it of list) {
       const r = byId.get(it.id);
-      if (r) done.push({ item: it, ok: r.ok === true, error: typeof r.error === 'string' ? r.error.slice(0, 300) : '' });
+      if (r) {
+        done.push({ item: it, ok: r.ok === true, error: typeof r.error === 'string' ? r.error.slice(0, 300) : '',
+          count: Number.isFinite(Number(r.count)) ? Math.max(0, Math.round(Number(r.count))) : 0 });
+      }
       else keep.push(it);
     }
     if (done.length) this.save(keep);

@@ -716,7 +716,9 @@
   "Add Shortcut": "添加快捷指令",
   "Open Shortcuts": "打开快捷指令",
   "Update Homey on a Schedule": "按计划更新 Homey",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS 决定 Weekdot 何时可以在后台运行。轻点一下即可添加快捷指令“更新 Homey”，然后在“快捷指令”App 中通过个人自动化在固定时间运行它，并设为立即运行。"
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS 决定 Weekdot 何时可以在后台运行。轻点一下即可添加快捷指令“更新 Homey”，然后在“快捷指令”App 中通过个人自动化在固定时间运行它，并设为立即运行。",
+  "Deleted from Homey: %@ (%lld)": "已从 Homey 删除：%@（%lld）",
+  "Weekdot could not delete the events.": "Weekdot 无法删除这些日程。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 会显示、创建和编辑你日历中的日程。",

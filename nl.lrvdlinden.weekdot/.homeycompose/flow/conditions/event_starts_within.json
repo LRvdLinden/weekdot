@@ -1,0 +1,140 @@
+{
+  "title": {
+    "en": "An event starts within … minutes",
+    "nl": "Een afspraak begint binnen … minuten",
+    "de": "Ein Termin beginnt innerhalb von … Minuten",
+    "fr": "Un événement commence dans moins de … minutes",
+    "it": "Un evento inizia entro … minuti",
+    "sv": "En händelse börjar inom … minuter",
+    "no": "En avtale starter innen … minutter",
+    "es": "Un evento empieza dentro de … minutos",
+    "da": "En begivenhed starter inden for … minutter",
+    "ru": "Событие начнётся в течение … минут",
+    "pl": "Wydarzenie zaczyna się w ciągu … minut",
+    "ko": "… 분 이내에 일정이 시작됨",
+    "ar": "يبدأ موعد خلال … دقائق"
+  },
+  "titleFormatted": {
+    "en": "An event [[keyword]] in [[calendar]] !{{starts|doesn't start}} within [[minutes]] minutes",
+    "nl": "Een afspraak [[keyword]] in [[calendar]] begint !{{wel|niet}} binnen [[minutes]] minuten",
+    "de": "Ein Termin [[keyword]] in [[calendar]] !{{beginnt|beginnt nicht}} innerhalb von [[minutes]] Minuten",
+    "fr": "Un événement [[keyword]] dans [[calendar]] !{{commence|ne commence pas}} dans moins de [[minutes]] minutes",
+    "it": "Un evento [[keyword]] in [[calendar]] !{{inizia|non inizia}} entro [[minutes]] minuti",
+    "sv": "En händelse [[keyword]] i [[calendar]] !{{börjar|börjar inte}} inom [[minutes]] minuter",
+    "no": "En avtale [[keyword]] i [[calendar]] !{{starter|starter ikke}} innen [[minutes]] minutter",
+    "es": "Un evento [[keyword]] en [[calendar]] !{{empieza|no empieza}} dentro de [[minutes]] minutos",
+    "da": "En begivenhed [[keyword]] i [[calendar]] !{{starter|starter ikke}} inden for [[minutes]] minutter",
+    "ru": "Событие [[keyword]] в [[calendar]] !{{начнётся|не начнётся}} в течение [[minutes]] минут",
+    "pl": "Wydarzenie [[keyword]] w [[calendar]] !{{zaczyna się|nie zaczyna się}} w ciągu [[minutes]] minut",
+    "ko": "[[calendar]]의 일정 [[keyword]]이(가) [[minutes]]분 이내에 !{{시작됨|시작되지 않음}}",
+    "ar": "موعد [[keyword]] في [[calendar]] !{{يبدأ|لا يبدأ}} خلال [[minutes]] دقائق"
+  },
+  "args": [
+    {
+      "name": "keyword",
+      "type": "text",
+      "required": false,
+      "title": {
+        "en": "Title contains (optional)",
+        "nl": "Titel bevat (optioneel)",
+        "de": "Titel enthält (optional)",
+        "fr": "Le titre contient (facultatif)",
+        "it": "Il titolo contiene (facoltativo)",
+        "sv": "Titeln innehåller (valfritt)",
+        "no": "Tittelen inneholder (valgfritt)",
+        "es": "El título contiene (opcional)",
+        "da": "Titlen indeholder (valgfrit)",
+        "ru": "Название содержит (необязательно)",
+        "pl": "Tytuł zawiera (opcjonalnie)",
+        "ko": "제목에 포함(선택)",
+        "ar": "العنوان يحتوي على (اختياري)"
+      },
+      "placeholder": {
+        "en": "with any title",
+        "nl": "met elke titel",
+        "de": "mit beliebigem Titel",
+        "fr": "avec n'importe quel titre",
+        "it": "con qualsiasi titolo",
+        "sv": "med valfri titel",
+        "no": "med hvilken som helst tittel",
+        "es": "con cualquier título",
+        "da": "med enhver titel",
+        "ru": "с любым названием",
+        "pl": "z dowolnym tytułem",
+        "ko": "모든 제목",
+        "ar": "بأي عنوان"
+      }
+    },
+    {
+      "name": "calendar",
+      "type": "autocomplete",
+      "title": {
+        "en": "Calendar",
+        "nl": "Agenda",
+        "de": "Kalender",
+        "fr": "Calendrier",
+        "it": "Calendario",
+        "sv": "Kalender",
+        "no": "Kalender",
+        "es": "Calendario",
+        "da": "Kalender",
+        "ru": "Календарь",
+        "pl": "Kalendarz",
+        "ko": "캘린더",
+        "ar": "التقويم"
+      },
+      "placeholder": {
+        "en": "Any calendar",
+        "nl": "Elke agenda",
+        "de": "Jeder Kalender",
+        "fr": "N'importe quel calendrier",
+        "it": "Qualsiasi calendario",
+        "sv": "Valfri kalender",
+        "no": "Hvilken som helst kalender",
+        "es": "Cualquier calendario",
+        "da": "Enhver kalender",
+        "ru": "Любой календарь",
+        "pl": "Dowolny kalendarz",
+        "ko": "모든 캘린더",
+        "ar": "أي تقويم"
+      }
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "min": 1,
+      "max": 1440,
+      "step": 1,
+      "title": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "de": "Minuten",
+        "fr": "Minutes",
+        "it": "Minuti",
+        "sv": "Minuter",
+        "no": "Minutter",
+        "es": "Minutos",
+        "da": "Minutter",
+        "ru": "Минуты",
+        "pl": "Minuty",
+        "ko": "분",
+        "ar": "الدقائق"
+      },
+      "placeholder": {
+        "en": "15",
+        "nl": "15",
+        "de": "15",
+        "fr": "15",
+        "it": "15",
+        "sv": "15",
+        "no": "15",
+        "es": "15",
+        "da": "15",
+        "ru": "15",
+        "pl": "15",
+        "ko": "15",
+        "ar": "15"
+      }
+    }
+  ]
+}

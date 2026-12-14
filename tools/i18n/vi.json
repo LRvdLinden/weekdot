@@ -716,7 +716,9 @@
   "Add Shortcut": "Thêm phím tắt",
   "Open Shortcuts": "Mở Phím tắt",
   "Update Homey on a Schedule": "Cập nhật Homey theo lịch",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS quyết định khi nào Weekdot được chạy nền. Thêm phím tắt “Cập nhật Homey” chỉ với một lần chạm và chạy nó vào các giờ cố định từ một mục tự động hóa cá nhân trong ứng dụng Phím tắt, đặt ở chế độ chạy ngay."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS quyết định khi nào Weekdot được chạy nền. Thêm phím tắt “Cập nhật Homey” chỉ với một lần chạm và chạy nó vào các giờ cố định từ một mục tự động hóa cá nhân trong ứng dụng Phím tắt, đặt ở chế độ chạy ngay.",
+  "Deleted from Homey: %@ (%lld)": "Đã xóa từ Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot không thể xóa các sự kiện."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",

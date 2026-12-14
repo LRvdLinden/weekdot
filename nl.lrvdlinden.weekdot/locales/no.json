@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "Neste avtale",
     "next_time": "Neste avtale (tid)",
-    "today_count": "Avtaler i dag"
+    "today_count": "Avtaler i dag",
+    "next_end": "Neste avtale: sluttid",
+    "next_date": "Neste avtale: dato",
+    "next_duration": "Neste avtale: varighet (minutter)",
+    "next_calendar": "Neste avtale: kalender",
+    "next_location": "Neste avtale: sted",
+    "next_in": "Neste avtale: starter om (minutter)",
+    "today_summary": "Dagens avtaler",
+    "tomorrow_count": "Antall avtaler i morgen",
+    "tomorrow_summary": "Morgendagens avtaler",
+    "week": "Ukenummer",
+    "cal_next_title": "Neste avtale i __calendar__",
+    "cal_next_time": "Neste avtale i __calendar__: tid",
+    "cal_today_count": "Avtaler i dag i __calendar__"
   },
   "calendar": {
     "any": "Hvilken som helst kalender"
@@ -25,7 +38,11 @@
     "bad_time": "Klokkeslettet «__value__» kunne ikke leses. Bruk f.eks. 18:30, 6:30 pm eller nå.",
     "outbox_full": "Det venter allerede __max__ avtaler på Weekdot. Åpne Weekdot på telefonen, iPad, Mac eller Android for å legge dem til.",
     "expired": "Ingen iPhone, iPad, Mac eller Android med Weekdot hentet avtalen innen 2 dager.",
-    "not_added": "Weekdot kunne ikke legge til avtalen."
+    "not_added": "Weekdot kunne ikke legge til avtalen.",
+    "update_weekdot_delete": "Oppdater Weekdot på iPhone, iPad, Mac eller Android-telefon til nyeste versjon for å slette avtaler fra Homey.",
+    "none_deleted": "Fant ingen passende avtaler.",
+    "not_deleted": "Weekdot kunne ikke slette avtalene.",
+    "wake_failed": "Weekdot kan ikke nås akkurat nå. Den oppdateres ved neste sjekk."
   },
   "settings": {
     "subtitle": "Weekdot-kalenderen din i Homey.",
@@ -95,5 +112,9 @@
     "end": "slutt",
     "allDay": "hele dagen",
     "calendarId": "kalender"
+  },
+  "status": {
+    "device_name": "Weekdot-status",
+    "never": "Aldri"
   }
 }

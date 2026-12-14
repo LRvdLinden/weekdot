@@ -716,7 +716,9 @@
   "Add Shortcut": "Додати швидку команду",
   "Open Shortcuts": "Відкрити Швидкі команди",
   "Update Homey on a Schedule": "Оновлювати Homey за розкладом",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS вирішує, коли Weekdot може працювати у фоні. Додайте швидку команду «Оновити Homey» одним дотиком і запускайте її у визначений час з особистої автоматизації в програмі «Швидкі команди» з негайним запуском."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS вирішує, коли Weekdot може працювати у фоні. Додайте швидку команду «Оновити Homey» одним дотиком і запускайте її у визначений час з особистої автоматизації в програмі «Швидкі команди» з негайним запуском.",
+  "Deleted from Homey: %@ (%lld)": "Видалено з Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot не вдалося видалити події."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot показує, створює й редагує події у ваших календарях.",

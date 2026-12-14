@@ -716,7 +716,9 @@
   "Add Shortcut": "Kurzbefehl hinzufügen",
   "Open Shortcuts": "Kurzbefehle öffnen",
   "Update Homey on a Schedule": "Homey nach Zeitplan aktualisieren",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS entscheidet, wann Weekdot im Hintergrund laufen darf. Füge den Kurzbefehl „Homey aktualisieren“ mit einem Tippen hinzu und starte ihn zu festen Zeiten über eine persönliche Automation in der App „Kurzbefehle“, eingestellt auf „Sofort ausführen“."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS entscheidet, wann Weekdot im Hintergrund laufen darf. Füge den Kurzbefehl „Homey aktualisieren“ mit einem Tippen hinzu und starte ihn zu festen Zeiten über eine persönliche Automation in der App „Kurzbefehle“, eingestellt auf „Sofort ausführen“.",
+  "Deleted from Homey: %@ (%lld)": "Aus Homey gelöscht: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot konnte die Termine nicht löschen."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zeigt, erstellt und bearbeitet die Ereignisse in deinen Kalendern.",

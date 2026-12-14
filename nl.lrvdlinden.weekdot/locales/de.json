@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "Nächster Termin",
     "next_time": "Nächster Termin (Uhrzeit)",
-    "today_count": "Termine heute"
+    "today_count": "Termine heute",
+    "next_end": "Nächster Termin: Endzeit",
+    "next_date": "Nächster Termin: Datum",
+    "next_duration": "Nächster Termin: Dauer (Minuten)",
+    "next_calendar": "Nächster Termin: Kalender",
+    "next_location": "Nächster Termin: Ort",
+    "next_in": "Nächster Termin: beginnt in (Minuten)",
+    "today_summary": "Termine heute",
+    "tomorrow_count": "Anzahl Termine morgen",
+    "tomorrow_summary": "Termine morgen",
+    "week": "Kalenderwoche",
+    "cal_next_title": "Nächster Termin in __calendar__",
+    "cal_next_time": "Nächster Termin in __calendar__: Uhrzeit",
+    "cal_today_count": "Termine heute in __calendar__"
   },
   "calendar": {
     "any": "Jeder Kalender"
@@ -25,7 +38,11 @@
     "bad_time": "Die Uhrzeit „__value__“ konnte nicht gelesen werden. Verwende z. B. 18:30, 6:30 pm oder jetzt.",
     "outbox_full": "Es warten bereits __max__ Termine auf Weekdot. Öffne Weekdot auf deinem Handy, iPad, Mac oder Android-Gerät, um sie einzutragen.",
     "expired": "Kein iPhone, iPad, Mac oder Android-Gerät mit Weekdot hat den Termin innerhalb von 2 Tagen abgeholt.",
-    "not_added": "Weekdot konnte den Termin nicht eintragen."
+    "not_added": "Weekdot konnte den Termin nicht eintragen.",
+    "update_weekdot_delete": "Aktualisiere Weekdot auf deinem iPhone, iPad, Mac oder Android-Telefon auf die neueste Version, um Termine aus Homey zu löschen.",
+    "none_deleted": "Keine passenden Termine gefunden.",
+    "not_deleted": "Weekdot konnte die Termine nicht löschen.",
+    "wake_failed": "Weekdot ist gerade nicht erreichbar. Es aktualisiert bei der nächsten Prüfung."
   },
   "settings": {
     "subtitle": "Dein Weekdot-Kalender in Homey.",
@@ -95,5 +112,9 @@
     "end": "Ende",
     "allDay": "ganztägig",
     "calendarId": "Kalender"
+  },
+  "status": {
+    "device_name": "Weekdot-Status",
+    "never": "Nie"
   }
 }

@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Waiting for Weekdot",
+    "nl": "Wachten op Weekdot",
+    "de": "Warten auf Weekdot",
+    "fr": "En attente de Weekdot",
+    "it": "In attesa di Weekdot",
+    "sv": "Väntar på Weekdot",
+    "no": "Venter på Weekdot",
+    "es": "Esperando a Weekdot",
+    "da": "Venter på Weekdot",
+    "ru": "Ожидают Weekdot",
+    "pl": "Czeka na Weekdot",
+    "ko": "Weekdot 대기 중",
+    "ar": "بانتظار Weekdot"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "decimals": 0
+}

@@ -716,7 +716,9 @@
   "Add Shortcut": "Dodaj prečac",
   "Open Shortcuts": "Otvori Prečace",
   "Update Homey on a Schedule": "Ažuriraj Homey po rasporedu",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS odlučuje kada Weekdot smije raditi u pozadini. Dodajte prečac „Ažuriraj Homey” jednim dodirom i pokrećite ga u zadano vrijeme iz osobne automatizacije u aplikaciji Prečaci, postavljene da se odmah izvrši."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS odlučuje kada Weekdot smije raditi u pozadini. Dodajte prečac „Ažuriraj Homey” jednim dodirom i pokrećite ga u zadano vrijeme iz osobne automatizacije u aplikaciji Prečaci, postavljene da se odmah izvrši.",
+  "Deleted from Homey: %@ (%lld)": "Izbrisano s Homeyja: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot nije mogao izbrisati događaje."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot prikazuje, stvara i uređuje događaje u vašim kalendarima.",

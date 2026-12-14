@@ -1,0 +1,137 @@
+{
+  "title": {
+    "en": "Delete events from a calendar",
+    "nl": "Afspraken uit een agenda verwijderen",
+    "de": "Termine aus einem Kalender löschen",
+    "fr": "Supprimer des événements d'un calendrier",
+    "it": "Elimina eventi da un calendario",
+    "sv": "Ta bort händelser från en kalender",
+    "no": "Slett avtaler fra en kalender",
+    "es": "Eliminar eventos de un calendario",
+    "da": "Slet begivenheder fra en kalender",
+    "ru": "Удалить события из календаря",
+    "pl": "Usuń wydarzenia z kalendarza",
+    "ko": "캘린더에서 일정 삭제",
+    "ar": "حذف مواعيد من تقويم"
+  },
+  "titleFormatted": {
+    "en": "Delete events whose title contains [[title]] from [[calendar]] on [[date]]",
+    "nl": "Verwijder afspraken waarvan de titel [[title]] bevat uit [[calendar]] op [[date]]",
+    "de": "Termine, deren Titel [[title]] enthält, aus [[calendar]] am [[date]] löschen",
+    "fr": "Supprimer les événements dont le titre contient [[title]] de [[calendar]] le [[date]]",
+    "it": "Elimina gli eventi il cui titolo contiene [[title]] da [[calendar]] il [[date]]",
+    "sv": "Ta bort händelser vars titel innehåller [[title]] från [[calendar]] den [[date]]",
+    "no": "Slett avtaler der tittelen inneholder [[title]] fra [[calendar]] den [[date]]",
+    "es": "Eliminar los eventos cuyo título contiene [[title]] de [[calendar]] el [[date]]",
+    "da": "Slet begivenheder, hvor titlen indeholder [[title]], fra [[calendar]] den [[date]]",
+    "ru": "Удалить события, название которых содержит [[title]], из [[calendar]] на [[date]]",
+    "pl": "Usuń wydarzenia, których tytuł zawiera [[title]], z [[calendar]] w dniu [[date]]",
+    "ko": "[[date]]에 [[calendar]]에서 제목에 [[title]]이(가) 포함된 일정 삭제",
+    "ar": "حذف المواعيد التي يحتوي عنوانها على [[title]] من [[calendar]] في [[date]]"
+  },
+  "args": [
+    {
+      "name": "calendar",
+      "type": "autocomplete",
+      "title": {
+        "en": "Calendar",
+        "nl": "Agenda",
+        "de": "Kalender",
+        "fr": "Calendrier",
+        "it": "Calendario",
+        "sv": "Kalender",
+        "no": "Kalender",
+        "es": "Calendario",
+        "da": "Kalender",
+        "ru": "Календарь",
+        "pl": "Kalendarz",
+        "ko": "캘린더",
+        "ar": "التقويم"
+      },
+      "placeholder": {
+        "en": "Any calendar",
+        "nl": "Elke agenda",
+        "de": "Jeder Kalender",
+        "fr": "N'importe quel calendrier",
+        "it": "Qualsiasi calendario",
+        "sv": "Valfri kalender",
+        "no": "Hvilken som helst kalender",
+        "es": "Cualquier calendario",
+        "da": "Enhver kalender",
+        "ru": "Любой календарь",
+        "pl": "Dowolny kalendarz",
+        "ko": "모든 캘린더",
+        "ar": "أي تقويم"
+      }
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "title": {
+        "en": "Title contains",
+        "nl": "Titel bevat",
+        "de": "Titel enthält",
+        "fr": "Le titre contient",
+        "it": "Il titolo contiene",
+        "sv": "Titeln innehåller",
+        "no": "Tittelen inneholder",
+        "es": "El título contiene",
+        "da": "Titlen indeholder",
+        "ru": "Название содержит",
+        "pl": "Tytuł zawiera",
+        "ko": "제목에 포함",
+        "ar": "العنوان يحتوي على"
+      },
+      "placeholder": {
+        "en": "Cleaning",
+        "nl": "Schoonmaak",
+        "de": "Putzen",
+        "fr": "Ménage",
+        "it": "Pulizie",
+        "sv": "Städning",
+        "no": "Rengjøring",
+        "es": "Limpieza",
+        "da": "Rengøring",
+        "ru": "Уборка",
+        "pl": "Sprzątanie",
+        "ko": "청소",
+        "ar": "تنظيف"
+      }
+    },
+    {
+      "name": "date",
+      "type": "text",
+      "required": false,
+      "title": {
+        "en": "Date (empty: the coming 3 months)",
+        "nl": "Datum (leeg: de komende 3 maanden)",
+        "de": "Datum (leer: die nächsten 3 Monate)",
+        "fr": "Date (vide : les 3 prochains mois)",
+        "it": "Data (vuoto: i prossimi 3 mesi)",
+        "sv": "Datum (tomt: de kommande 3 månaderna)",
+        "no": "Dato (tom: de neste 3 månedene)",
+        "es": "Fecha (vacío: los próximos 3 meses)",
+        "da": "Dato (tom: de næste 3 måneder)",
+        "ru": "Дата (пусто: ближайшие 3 месяца)",
+        "pl": "Data (puste: najbliższe 3 miesiące)",
+        "ko": "날짜(비우면 앞으로 3개월)",
+        "ar": "التاريخ (فارغ: الأشهر الثلاثة القادمة)"
+      },
+      "placeholder": {
+        "en": "tomorrow",
+        "nl": "morgen",
+        "de": "morgen",
+        "fr": "demain",
+        "it": "domani",
+        "sv": "imorgon",
+        "no": "i morgen",
+        "es": "mañana",
+        "da": "i morgen",
+        "ru": "завтра",
+        "pl": "jutro",
+        "ko": "내일",
+        "ar": "غدا"
+      }
+    }
+  ]
+}

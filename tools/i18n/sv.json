@@ -716,7 +716,9 @@
   "Add Shortcut": "Lägg till genväg",
   "Open Shortcuts": "Öppna Genvägar",
   "Update Homey on a Schedule": "Uppdatera Homey enligt schema",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS bestämmer när Weekdot får köras i bakgrunden. Lägg till genvägen ”Uppdatera Homey” med ett tryck och kör den vid fasta tider från en personlig automation i appen Genvägar, inställd på att köras direkt."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS bestämmer när Weekdot får köras i bakgrunden. Lägg till genvägen ”Uppdatera Homey” med ett tryck och kör den vid fasta tider från en personlig automation i appen Genvägar, inställd på att köras direkt.",
+  "Deleted from Homey: %@ (%lld)": "Borttaget från Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot kunde inte ta bort händelserna."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot visar, skapar och redigerar händelserna i dina kalendrar.",

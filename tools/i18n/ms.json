@@ -716,7 +716,9 @@
   "Add Shortcut": "Tambah Pintasan",
   "Open Shortcuts": "Buka Pintasan",
   "Update Homey on a Schedule": "Kemas kini Homey mengikut jadual",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS menentukan bila Weekdot boleh berjalan di latar belakang. Tambah pintasan “Kemas kini Homey” dengan satu ketikan dan jalankannya pada waktu tertentu daripada automasi peribadi dalam app Pintasan, ditetapkan untuk berjalan serta-merta."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS menentukan bila Weekdot boleh berjalan di latar belakang. Tambah pintasan “Kemas kini Homey” dengan satu ketikan dan jalankannya pada waktu tertentu daripada automasi peribadi dalam app Pintasan, ditetapkan untuk berjalan serta-merta.",
+  "Deleted from Homey: %@ (%lld)": "Dipadam dari Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot tidak dapat memadam acara."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot menunjukkan, mencipta dan mengedit acara dalam kalendar anda.",

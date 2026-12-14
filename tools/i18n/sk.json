@@ -716,7 +716,9 @@
   "Add Shortcut": "Pridať skratku",
   "Open Shortcuts": "Otvoriť Skratky",
   "Update Homey on a Schedule": "Aktualizovať Homey podľa plánu",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS rozhoduje, kedy môže Weekdot bežať na pozadí. Pridajte skratku „Aktualizovať Homey“ jedným ťuknutím a spúšťajte ju v pevných časoch z osobnej automatizácie v aplikácii Skratky, nastavenej na okamžité spustenie."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS rozhoduje, kedy môže Weekdot bežať na pozadí. Pridajte skratku „Aktualizovať Homey“ jedným ťuknutím a spúšťajte ju v pevných časoch z osobnej automatizácie v aplikácii Skratky, nastavenej na okamžité spustenie.",
+  "Deleted from Homey: %@ (%lld)": "Odstránené z Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot nemohol odstrániť udalosti."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytvára a upravuje udalosti vo vašich kalendároch.",

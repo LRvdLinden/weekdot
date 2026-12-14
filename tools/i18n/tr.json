@@ -716,7 +716,9 @@
   "Add Shortcut": "Kestirme ekle",
   "Open Shortcuts": "Kestirmeler'i aç",
   "Update Homey on a Schedule": "Homey'i zamanlamayla güncelle",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Weekdot'un arka planda ne zaman çalışabileceğine iOS karar verir. “Homey'i güncelle” kestirmesini tek dokunuşla ekleyin ve Kestirmeler uygulamasındaki kişisel bir otomasyondan, hemen çalışacak şekilde ayarlayarak belirli saatlerde çalıştırın."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Weekdot'un arka planda ne zaman çalışabileceğine iOS karar verir. “Homey'i güncelle” kestirmesini tek dokunuşla ekleyin ve Kestirmeler uygulamasındaki kişisel bir otomasyondan, hemen çalışacak şekilde ayarlayarak belirli saatlerde çalıştırın.",
+  "Deleted from Homey: %@ (%lld)": "Homey'den silindi: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot etkinlikleri silemedi."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",

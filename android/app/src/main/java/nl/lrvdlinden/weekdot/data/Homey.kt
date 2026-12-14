@@ -237,7 +237,7 @@ class HomeyService(private val context: Context, private val repo: CalendarRepo,
             "device" to JsonPrimitive(deviceName), "sentAt" to JsonPrimitive(iso.format(Instant.now())),
             "timeZone" to JsonPrimitive(zone.id), "language" to JsonPrimitive(L.code.substringBefore('-')),
             "from" to JsonPrimitive(iso.format(from.atStartOfDay(zone).toInstant())), "to" to JsonPrimitive(iso.format(to.atStartOfDay(zone).toInstant())),
-            "calendars" to calendars, "events" to events, "outbox" to JsonPrimitive(1),
+            "calendars" to calendars, "events" to events, "outbox" to JsonPrimitive(2),   // 2: also deletes events (Homey app 1.1.3+)
         )
     }
 
@@ -247,7 +247,7 @@ class HomeyService(private val context: Context, private val repo: CalendarRepo,
         val key = linkKey()
         if (key.isEmpty()) return
         val items = try {
-            val res = json.parseToJsonElement(publicRequest("POST", "/outbox", buildJsonObject { put("key", key); put("device", deviceName) })).jsonObject
+            val res = json.parseToJsonElement(publicRequest("POST", "/outbox", buildJsonObject { put("key", key); put("device", deviceName); put("v", 2) })).jsonObject
             res["items"]?.jsonArray ?: return
         } catch (e: Exception) { return }
         if (items.isEmpty()) return
@@ -257,6 +257,19 @@ class HomeyService(private val context: Context, private val repo: CalendarRepo,
                 val item = el as? JsonObject ?: continue
                 val id = item.str("id") ?: continue
                 if (id in done) { add(buildJsonObject { put("id", id); put("ok", true) }); continue }
+                // 1.1.1: "Delete events from a calendar" (Homey app 1.1.3)
+                if (item.str("kind") == "delete") {
+                    val (count, delErr) = deleteOutboxEvents(item)
+                    if (delErr == null) {
+                        done += id
+                        step("✓ " + t("Deleted from Homey: %@ (%lld)", item.str("title") ?: "", count))
+                        add(buildJsonObject { put("id", id); put("ok", true); put("count", count) })
+                    } else {
+                        step("✗ $delErr")
+                        add(buildJsonObject { put("id", id); put("ok", false); put("error", delErr) })
+                    }
+                    continue
+                }
                 val err = addOutboxEvent(item)
                 if (err == null) {
                     done += id
@@ -270,6 +283,29 @@ class HomeyService(private val context: Context, private val repo: CalendarRepo,
         }
         prefs.edit().putStringSet("outboxDone", done.toList().takeLast(200).toSet()).apply()
         runCatching { publicRequest("POST", "/outbox/done", buildJsonObject { put("key", key); put("results", results) }) }
+    }
+
+    /**
+     * 1.1.1: deletes the events whose title contains the text, in the chosen calendar ("*" = any), on the given day or,
+     * without a day, from today through the coming 3 months. Read-only calendars are skipped; a repeating event loses
+     * only the occurrences in that period. Returns the number deleted, or an error.
+     */
+    private fun deleteOutboxEvents(item: JsonObject): Pair<Int, String?> {
+        val word = item.str("title")?.trim()?.lowercase().orEmpty()
+        if (word.isEmpty()) return 0 to t("Weekdot could not delete the events.")
+        val calId = item.str("calendarId")
+        val day = item.str("day")?.takeIf { it.isNotBlank() }?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+        val from = day ?: LocalDate.now()
+        val until = day?.plusDays(1) ?: from.plusMonths(3)
+        val matches = repo.events(from, until).filter {
+            it.writable && (calId == null || calId == "*" || it.calendarId.toString() == calId)
+                && it.title.lowercase().contains(word)
+                && !it.startDay().isBefore(from) && it.startDay().isBefore(until)
+        }
+        var count = 0
+        for (e in matches) if (repo.delete(e)) count++
+        if (count == 0 && matches.isNotEmpty()) return 0 to (repo.lastError ?: t("Weekdot could not delete the events."))
+        return count to null
     }
 
     private fun addOutboxEvent(item: JsonObject): String? {

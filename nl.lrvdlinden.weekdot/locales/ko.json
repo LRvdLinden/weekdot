@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "다음 일정",
     "next_time": "다음 일정(시간)",
-    "today_count": "오늘 일정"
+    "today_count": "오늘 일정",
+    "next_end": "다음 일정: 종료 시간",
+    "next_date": "다음 일정: 날짜",
+    "next_duration": "다음 일정: 기간(분)",
+    "next_calendar": "다음 일정: 캘린더",
+    "next_location": "다음 일정: 장소",
+    "next_in": "다음 일정: 시작까지(분)",
+    "today_summary": "오늘 일정",
+    "tomorrow_count": "내일 일정 수",
+    "tomorrow_summary": "내일 일정",
+    "week": "주 번호",
+    "cal_next_title": "__calendar__의 다음 일정",
+    "cal_next_time": "__calendar__의 다음 일정: 시간",
+    "cal_today_count": "오늘 __calendar__ 일정 수"
   },
   "calendar": {
     "any": "모든 캘린더"
@@ -25,7 +38,11 @@
     "bad_time": "시간 \"__value__\"을(를) 읽을 수 없습니다. 예: 18:30, 6:30 pm 또는 지금.",
     "outbox_full": "Weekdot를 기다리는 일정이 이미 __max__개 있습니다. iPhone, iPad, Mac 또는 Android에서 Weekdot를 열어 추가하세요.",
     "expired": "Weekdot가 설치된 iPhone, iPad, Mac 또는 Android이 2일 안에 일정을 가져가지 않았습니다.",
-    "not_added": "Weekdot가 일정을 추가하지 못했습니다."
+    "not_added": "Weekdot가 일정을 추가하지 못했습니다.",
+    "update_weekdot_delete": "Homey에서 일정을 삭제하려면 iPhone, iPad, Mac 또는 Android 휴대폰의 Weekdot를 최신 버전으로 업데이트하세요.",
+    "none_deleted": "일치하는 일정이 없습니다.",
+    "not_deleted": "Weekdot가 일정을 삭제하지 못했습니다.",
+    "wake_failed": "지금은 Weekdot에 연결할 수 없습니다. 다음 확인 때 업데이트됩니다."
   },
   "settings": {
     "subtitle": "Homey의 Weekdot 캘린더.",
@@ -95,5 +112,9 @@
     "end": "종료",
     "allDay": "하루 종일",
     "calendarId": "캘린더"
+  },
+  "status": {
+    "device_name": "Weekdot 상태",
+    "never": "없음"
   }
 }

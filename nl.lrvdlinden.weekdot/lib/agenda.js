@@ -63,7 +63,8 @@ class Agenda {
       device: str(body.device, 120) || 'Weekdot',
       appVersion: str(body.appVersion, 20),
       // Weekdot 1.0.6+ fetches events made in Flows ("Create an event") and adds them to the calendar
-      outbox: body.outbox === 1 ? 1 : 0,
+      // 1 = adds events from Flows; 2 (Weekdot 1.1.1 build 112 and later) = also deletes events
+      outbox: Number.isInteger(body.outbox) && body.outbox > 0 ? Math.min(body.outbox, 9) : 0,
       from: str(body.from, 40),
       to: str(body.to, 40),
       calendars,
@@ -205,7 +206,33 @@ class Agenda {
       call_link: e.callUrl || '',
       travel_minutes: e.travelMinutes || 0,
       leave_time: this.leaveTime(e),
+      // 1.1.3
+      duration: this.duration(e),
+      busy: this.isBusy(e),
     };
+  }
+
+  /** Length of an event in minutes (all-day: whole days). */
+  duration(e) {
+    return Math.max(0, Math.round((Date.parse(e.end) - Date.parse(e.start)) / 60000));
+  }
+
+  /** ISO week number of a date in Homey's time zone. */
+  weekNumber(date = new Date()) {
+    const [y, m, d] = this.dayKey(date).split('-').map(Number);
+    const t = new Date(Date.UTC(y, m - 1, d));
+    const dow = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - dow);
+    const yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil(((t - yearStart) / 86400000 + 1) / 7);
+  }
+
+  /** 1.1.3: does an event's title, location or calendar contain the text (case-insensitive)? */
+  propertyContains(e, property, value) {
+    const v = String(value || '').trim().toLowerCase();
+    if (!v) return false;
+    const field = property === 'location' ? e.location : property === 'calendar' ? e.calendar : `${e.title} ${e.emoji}`;
+    return String(field || '').toLowerCase().includes(v);
   }
 
   agendaTokens(list) {

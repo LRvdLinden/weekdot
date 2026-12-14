@@ -1,0 +1,22 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Sent by",
+    "nl": "Gestuurd door",
+    "de": "Gesendet von",
+    "fr": "Envoyé par",
+    "it": "Inviato da",
+    "sv": "Skickat av",
+    "no": "Sendt av",
+    "es": "Enviado por",
+    "da": "Sendt af",
+    "ru": "Отправлено с",
+    "pl": "Wysłane przez",
+    "ko": "보낸 기기",
+    "ar": "أُرسل من"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false
+}

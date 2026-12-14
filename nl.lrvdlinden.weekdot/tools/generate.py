@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from strings import L, S, C, R, W, TAGS, README, CHANGELOG  # noqa: E402
 
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 
 
 def write(path, data):
@@ -45,6 +45,9 @@ EVENT_TOKENS = [
     tok("call_link", "string", "tok_call_link", {l: "https://meet.google.com/abc-defg-hij" for l in L}),
     tok("travel_minutes", "number", "tok_travel", 15),
     tok("leave_time", "string", "tok_leave_time", {l: "12:15" for l in L}),
+    # 1.1.3
+    tok("duration", "number", "tok_duration", 60),
+    tok("busy", "boolean", "tok_busy", True),
 ]
 CREATED_TOKENS = [
     tok("title", "string", "tok_title", {l: "Lunch" for l in L}),
@@ -63,6 +66,9 @@ CHANGE_TOKENS = [
     tok("end_time", "string", "tok_end", {l: "13:30" for l in L}),
     tok("all_day", "boolean", "tok_allday", False),
     tok("device", "string", "tok_device", {l: "iPhone" for l in L}),
+    # 1.1.3
+    tok("duration", "number", "tok_duration", 60),
+    tok("busy", "boolean", "tok_busy", True),
 ]
 CHANGED_TOKENS = CHANGE_TOKENS + [
     tok("changes", "string", "tok_changes", {l: "start, end" for l in L}),
@@ -159,6 +165,21 @@ def main():
         "event_added": card("event_added", [keyword_arg(), calendar_arg()], CHANGE_TOKENS),
         "event_changed": card("event_changed", [keyword_arg(), calendar_arg()], CHANGED_TOKENS),
         "event_deleted": card("event_deleted", [keyword_arg(), calendar_arg()], CHANGE_TOKENS),
+        # 1.1.3
+        "event_ends_in": card("event_ends_in", [keyword_arg(), calendar_arg(), minutes], EVENT_TOKENS),
+        "event_deleted_by_flow": card("event_deleted_by_flow", None, [
+            tok("title", "string", "tok_title", {l: "Lunch" for l in L}),
+            tok("calendar", "string", "tok_calendar", S["tok_calendar"]),
+            tok("count", "number", "tok_deleted_count", 2)]),
+        "event_delete_failed": card("event_delete_failed", None, [
+            tok("title", "string", "tok_title", {l: "Lunch" for l in L}),
+            tok("calendar", "string", "tok_calendar", S["tok_calendar"]),
+            tok("reason", "string", "tok_reason", {l: "…" for l in L})]),
+        "sync_overdue": card("sync_overdue", [{"name": "hours", "type": "number", "min": 1, "max": 168, "step": 1,
+                                               "title": S["arg_hours"], "placeholder": {l: "6" for l in L}}], [
+            tok("hours", "number", "tok_hours", 6),
+            tok("last_sync", "string", "tok_last_sync", {l: "2026-12-14 09:30" for l in L}),
+            tok("device", "string", "tok_device", {l: "iPhone" for l in L})]),
         "schedule_received": card("schedule_received", None,
                                   [tok("count", "number", "tok_count", 12), tok("device", "string", "tok_device", {l: "iPhone" for l in L})]),
     }
@@ -166,6 +187,18 @@ def main():
     conditions["event_in_days"] = card("event_in_days", [keyword_arg(), calendar_arg(), days_arg])
     conditions["in_call"] = card("in_call", [keyword_arg(), calendar_arg()])
     conditions["busy_now"] = card("busy_now", [calendar_arg()])
+    # 1.1.3
+    conditions["event_starts_within"] = card("event_starts_within", [keyword_arg(), calendar_arg(), minutes])
+    conditions["event_ends_within"] = card("event_ends_within", [keyword_arg(), calendar_arg(), minutes])
+    conditions["event_property"] = card("event_property", [
+        {"name": "property", "type": "dropdown", "title": S["arg_property"], "values": [
+            {"id": "title", "title": S["prop_title"]}, {"id": "location", "title": S["prop_location"]},
+            {"id": "calendar", "title": S["prop_calendar"]}]},
+        {"name": "value", "type": "text", "title": S["arg_value"], "placeholder": S["arg_value_ph"]},
+        {"name": "period", "type": "dropdown", "title": S["arg_period"], "values": [
+            {"id": "now", "title": S["period_now"]}, {"id": "today", "title": S["period_today"]},
+            {"id": "tomorrow", "title": S["period_tomorrow"]}, {"id": "week", "title": S["period_week"]}]},
+    ])
     next_tokens = [tok("found", "boolean", "tok_found", True)] + EVENT_TOKENS[:5] + [
         tok("date", "string", "tok_date", {l: "2026-10-30" for l in L}),
         tok("minutes_until", "number", "tok_minutes_until", 45)]
@@ -184,6 +217,13 @@ def main():
         "get_next_event": card("get_next_event", [keyword_arg(), calendar_arg()], next_tokens),
         "get_agenda": card("get_agenda", [day_arg], AGENDA_TOKENS),
         "create_event": card("create_event", create_args),
+        # 1.1.3
+        "delete_event": card("delete_event", [
+            {"name": "calendar", "type": "autocomplete", "title": S["arg_any_calendar"], "placeholder": S["arg_calendar_ph"]},
+            {"name": "title", "type": "text", "title": S["arg_delete_title"], "placeholder": S["arg_delete_title_ph"]},
+            {"name": "date", "type": "text", "required": False, "title": S["arg_delete_date"], "placeholder": S["arg_delete_date_ph"]},
+        ]),
+        "request_update": card("request_update", None),
     }
     for kind, cards in (("triggers", triggers), ("conditions", conditions), ("actions", actions)):
         for cid, c in cards.items():
@@ -208,9 +248,42 @@ def main():
     from widgets import write_widgets
     write_widgets(S, W)
 
+    # 1.1.3: status device (one per Homey) with custom capabilities
+    caps = {
+        "weekdot_events": ("number", S["cap_events"]),
+        "weekdot_today": ("number", S["cap_today"]),
+        "weekdot_waiting": ("number", S["cap_waiting"]),
+        "weekdot_last_sync": ("string", S["cap_last_sync"]),
+        "weekdot_device": ("string", S["cap_device"]),
+    }
+    for cid, (typ, title) in caps.items():
+        c = {"type": typ, "title": title, "getable": True, "setable": False, "uiComponent": "sensor", "insights": typ == "number"}
+        if typ == "number":
+            c["decimals"] = 0
+        write(f".homeycompose/capabilities/{cid}.json", c)
+    write("drivers/status/driver.compose.json", {
+        "name": S["drv_name"],
+        "class": "other",
+        "capabilities": list(caps.keys()) + ["alarm_generic"],
+        "capabilitiesOptions": {"alarm_generic": {"title": S["cap_overdue"]}},
+        "platforms": ["local"],
+        "connectivity": [],
+        "images": {"small": "{{driverAssetsPath}}/images/small.png", "large": "{{driverAssetsPath}}/images/large.png",
+                   "xlarge": "{{driverAssetsPath}}/images/xlarge.png"},
+        "pair": [{"id": "list_devices", "template": "list_devices", "navigation": {"next": "add_devices"}},
+                 {"id": "add_devices", "template": "add_devices"}],
+    })
+
     # locales
     for i, l in enumerate(L):
-        out = {"tokens": {"next_title": S["g_next_title"][l], "next_time": S["g_next_time"][l], "today_count": S["g_today_count"][l]}}
+        out = {"tokens": {"next_title": S["g_next_title"][l], "next_time": S["g_next_time"][l], "today_count": S["g_today_count"][l],
+                          # 1.1.3
+                          "next_end": S["g_next_end"][l], "next_date": S["g_next_date"][l], "next_duration": S["g_next_duration"][l],
+                          "next_calendar": S["g_next_calendar"][l], "next_location": S["g_next_location"][l], "next_in": S["g_next_in"][l],
+                          "today_summary": S["g_today_summary"][l], "tomorrow_count": S["g_tomorrow_count"][l],
+                          "tomorrow_summary": S["g_tomorrow_summary"][l], "week": S["g_week"][l],
+                          "cal_next_title": S["g_cal_next_title"][l], "cal_next_time": S["g_cal_next_time"][l],
+                          "cal_today_count": S["g_cal_today_count"][l]}}
         for key, val in R.items():
             node = out
             parts = key.split(".")

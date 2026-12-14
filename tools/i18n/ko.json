@@ -716,7 +716,9 @@
   "Add Shortcut": "단축어 추가",
   "Open Shortcuts": "단축어 열기",
   "Update Homey on a Schedule": "일정에 따라 Homey 업데이트",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Weekdot가 백그라운드에서 언제 실행될지는 iOS가 결정합니다. 한 번의 탭으로 'Homey 업데이트' 단축어를 추가하고, 단축어 앱의 개인용 자동화에서 정해진 시간에 즉시 실행되도록 설정하세요."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Weekdot가 백그라운드에서 언제 실행될지는 iOS가 결정합니다. 한 번의 탭으로 'Homey 업데이트' 단축어를 추가하고, 단축어 앱의 개인용 자동화에서 정해진 시간에 즉시 실행되도록 설정하세요.",
+  "Deleted from Homey: %@ (%lld)": "Homey에서 삭제됨: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot가 일정을 삭제하지 못했습니다."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot은 캘린더의 이벤트를 표시, 생성 및 편집합니다.",

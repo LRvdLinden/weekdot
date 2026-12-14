@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Events",
+    "nl": "Afspraken",
+    "de": "Termine",
+    "fr": "Événements",
+    "it": "Eventi",
+    "sv": "Händelser",
+    "no": "Avtaler",
+    "es": "Eventos",
+    "da": "Begivenheder",
+    "ru": "События",
+    "pl": "Wydarzenia",
+    "ko": "일정",
+    "ar": "المواعيد"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "decimals": 0
+}

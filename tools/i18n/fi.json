@@ -716,7 +716,9 @@
   "Add Shortcut": "Lisää pikakomento",
   "Open Shortcuts": "Avaa Pikakomennot",
   "Update Homey on a Schedule": "Päivitä Homey aikataulun mukaan",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS päättää, milloin Weekdot saa toimia taustalla. Lisää pikakomento ”Päivitä Homey” yhdellä napautuksella ja suorita se kiinteinä aikoina henkilökohtaisesta automaatiosta Pikakomennot-apissa, asetettuna suoritettavaksi heti."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS päättää, milloin Weekdot saa toimia taustalla. Lisää pikakomento ”Päivitä Homey” yhdellä napautuksella ja suorita se kiinteinä aikoina henkilökohtaisesta automaatiosta Pikakomennot-apissa, asetettuna suoritettavaksi heti.",
+  "Deleted from Homey: %@ (%lld)": "Poistettu Homeysta: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot ei voinut poistaa tapahtumia."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot näyttää, luo ja muokkaa kalentereidesi tapahtumia.",
