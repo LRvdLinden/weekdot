@@ -443,3 +443,19 @@
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   setInterval(function () { left = left > 0 ? left - 1 : 12 * 60; draw(); }, 1000);
 })();
+
+/* 1.1.1: day order tile, weekday names in the language of the page */
+(function () {
+  var cells = document.querySelectorAll(".x-og [data-d]");
+  if (!cells.length) return;
+  var lang = (window.WeekdotLang && window.WeekdotLang.lang) || "en";
+  var now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
+  function name(i) {
+    try { return new Intl.DateTimeFormat(lang, { weekday: "short" }).format(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)).replace(/\./g, ""); }
+    catch (e) { return ""; }
+  }
+  Array.prototype.forEach.call(cells, function (c) {
+    var i = +c.getAttribute("data-d"), v = i === 5 ? name(5) + "–" + name(6) : name(i);
+    if (name(0)) c.textContent = v;
+  });
+})();

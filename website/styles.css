@@ -766,5 +766,19 @@ html:not(.motion) .vc-join { transition: none; }
 .x-paper svg { width: 52px; height: 52px; }
 @media (prefers-reduced-motion: reduce) { .x-orb { animation: none; } }
 
+/* 1.1.1 and 1.1.2 tiles: Insights, Quick Add, day order, Homey */
+.x-ins { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 330px; }
+.x-ins-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink); }
+.x-ins-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.x-ins-row i { display: block; height: 12px; border-radius: 6px; }
+.x-ins-sum { margin-top: 4px; padding: 10px 14px; border-radius: 16px; font-size: 14px; font-weight: 600; color: var(--ink); border: 2px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box, conic-gradient(from 0deg, #ff2d55, #af52de, #0a84ff, #34c759, #ff9f0a, #ff2d55) border-box; }
+.x-order { display: flex; gap: 22px; align-items: flex-start; }
+.x-order small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 8px; text-align: center; }
+.x-og { display: grid; grid-template-columns: repeat(2, 58px); gap: 6px; }
+.x-og span { background: var(--bg-2, #f4f4f6); border: 1px solid var(--line); border-radius: 8px; padding: 9px 4px; font-size: 12px; font-weight: 700; text-align: center; color: var(--ink); white-space: nowrap; }
+.x-og span[data-d="0"] { background: var(--red); border-color: transparent; color: #fff; }
+.x-hflow { width: 100%; max-width: 340px; }
+
 /* Homey card arguments (real Weekdot cards, 1.1.0) */
 .hct .harg { font-weight: 700; }
