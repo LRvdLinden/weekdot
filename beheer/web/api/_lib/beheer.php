@@ -145,7 +145,7 @@ function wdStatus(): array {
         'lastTick' => kvAt('tick') ?: null, 'lastSalesSync' => kvAt('asc_sync') ?: null,
         'salesLastDay' => wdOne('SELECT MAX(day) FROM asc_sales') ?: null, 'salesErrors' => $sales['errors'] ?? [],
         'lastAppleCheck' => kvAt('apple_check') ?: null, 'autoPush' => wdAutoPush(),
-        'cron' => setting('CRON_SECRET') !== '' ? 'secret' : 'auto'];
+        'cron' => setting('CRON_SECRET') !== '' ? 'secret' : 'auto', 'stats' => wdStatsStatus()];
 }
 
 function wdLiveInfo(): array {
@@ -219,7 +219,8 @@ function wdTick(bool $force = false): array {
     foreach (['apple' => fn() => wdAppleCheck($force), 'queue' => fn() => wdDrainQueue(25), 'sales' => fn() => wdSyncSales($force),
                  'android' => function () use ($force) { $r = wdAndroidRemote($force) ? 'ok' : 'geen android.json'; wdAndroidWatch(); return $r; },
                  'feedback' => fn() => wdSyncFeedback($force), 'reviews' => fn() => wdSyncReviews($force),
-                 'testflight' => fn() => isset(wdTestflight($force)['error']) ? 'fout' : 'ok', 'report' => fn() => wdMaybeWeekReport(), 'homey' => fn() => wdHomeyWake()] as $k => $fn) {
+                 'testflight' => fn() => isset(wdTestflight($force)['error']) ? 'fout' : 'ok', 'report' => fn() => wdMaybeWeekReport(), 'homey' => fn() => wdHomeyWake(),
+                 'stats' => fn() => wdStatsMigrate()] as $k => $fn) {
         try { $out[$k] = $fn(); } catch (Throwable $e) { $out[$k] = ['error' => $e->getMessage()]; }
         $err = is_array($out[$k]) ? ($out[$k]['error'] ?? null) : null;
         if (is_string($err)) wdNotifyError($k, $err);

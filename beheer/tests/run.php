@@ -8,7 +8,7 @@ $key = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPE
 openssl_pkey_export($key, $pem);
 $GLOBALS['WD_TEST_CONFIG'] = ['BEHEER_USER' => 'tester', 'BEHEER_PASSWORD' => 'geheim123', 'APN_KEY_ID' => 'APNKEY1234', 'APN_P8_CERT' => str_replace("\n", '\n', $pem),
     'TEAM_ID' => 'EU3UY476T6', 'KEY_ID_APPSTORE_CONNECT' => 'ASCKEY1234', 'ISSUER_ID_APPSTORE_CONNECT' => '00000000-0000-0000-0000-000000000000',
-    'APPSTORE_CONNECT_P8' => $pem, 'VENDOR_APPSTORE_CONNECT' => '80000000'];
+    'APPSTORE_CONNECT_P8' => $pem, 'VENDOR_APPSTORE_CONNECT' => '80000000', 'STATS_FORWARD' => '0'];
 require __DIR__ . '/../web/api/_lib/beheer.php';
 
 $fail = 0; $n = 0;
@@ -251,6 +251,34 @@ throwsStatus(fn() => wdCiTick(), 401, 'ci/tick zonder token');
 $GLOBALS['WD_TEST_CONFIG']['DB_DSN'] = 'mysql:host=x';
 ok(str_contains(wdUpsertSql('kv', ['k', 'v'], ['k']), 'ON DUPLICATE KEY UPDATE v = VALUES(v)'), 'MySQL-upsert');
 unset($GLOBALS['WD_TEST_CONFIG']['DB_DSN']);
+
+// --- doorsturen naar stats.lrvdlinden.app
+$GLOBALS['WD_TEST_CONFIG']['STATS_FORWARD'] = '1';
+$statsCalls = [];
+$prevMock = $GLOBALS['WD_HTTP_MOCK'];
+$GLOBALS['WD_HTTP_MOCK'] = function ($method, $url, $headers, $body) use (&$statsCalls, $prevMock) {
+    if (!str_starts_with($url, WD_STATS_API)) return $prevMock($method, $url, $headers, $body);
+    $statsCalls[] = [$url, json_decode((string)$body, true), $headers];
+    if (str_ends_with($url, '/beheer/login')) return ['status' => 200, 'error' => null, 'body' => json_encode(['token' => 'tok'])];
+    return ['status' => 200, 'error' => null, 'body' => '{"ok":true}'];
+};
+wdStatsForward('/ping', ['install' => 'x', 'platform' => 'android']);
+ok(str_ends_with($statsCalls[0][0], '/ping?app=weekdot') && $statsCalls[0][1]['app'] === 'weekdot' && $statsCalls[0][1]['install'] === 'x', 'doorsturen met app=weekdot');
+$statsCalls = [];
+$m = wdStatsMigrate(true);
+$tables = array_values(array_unique(array_map(fn($c) => $c[1]['table'] ?? null, array_filter($statsCalls, fn($c) => str_contains($c[0], '/beheer/import')))));
+ok(isset($m['done']) && kvGet('stats_migrated') !== null && in_array('installs', $tables, true) && in_array('apple_devices', $tables, true), 'bestaande gegevens overgezet');
+ok(in_array('authorization: Bearer tok', end($statsCalls)[2], true), 'overzetten met de beheer-inlog van stats');
+ok(isset(wdStatsMigrate()['skipped']), 'overzetten maar één keer');
+$n0 = count($apns);
+$live['IOS'] = ['2.0.0', '300'];
+$r = wdAppleCheck(true);
+ok(($r['ios']['via'] ?? '') === 'stats' && count($apns) === $n0 && (int)wdOne('SELECT COUNT(*) FROM push_queue') === 0, 'met stats: geen eigen update-melding');
+wdAdminRegister(['token' => str_repeat('f', 64), 'topic' => 'app.lrvdlinden.weekbeheer', 'env' => 'production']);
+$n0 = count($apns);
+wdAdminNotify('report', 'x');
+ok(count($apns) === $n0 + 1 && in_array('apns-topic: app.lrvdlinden.weekbeheer', end($apns)['headers'], true), 'met stats: alleen WeekBeheer krijgt nog meldingen van hier');
+$GLOBALS['WD_HTTP_MOCK'] = $prevMock;
 
 array_map('unlink', glob("$tmp/*")); @rmdir($tmp);
 echo $fail ? "$fail van $n tests mislukt\n" : "Alle $n tests geslaagd\n";

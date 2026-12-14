@@ -45,6 +45,15 @@ Meldingen voor de beheerder (WeekBeheer `app.lrvdlinden.weekbeheer` en LRbeheer 
 app): `{aps, lrenv:"weekdot", url:"https://beheer.weekdot.com/#<onderdeel>", kind}` met soorten `feedback`, `review`, `live`,
 `android`, `error` en `report`, per apparaat aan of uit.
 
+## Doorsturen naar stats.lrvdlinden.app
+Sinds 14-12-2026 staan de cijfers van Weekdot in LRbeheer via **stats.lrvdlinden.app** (repo `LRvdLinden/app.lrvdlinden.stats`,
+cijfers van alle apps). Dit beheer blijft het adres voor de Weekdot-app en weekdot.com (`track`, `ping`, `android/latest`,
+`apple/register`) en stuurt elk binnenkomend `track`, `ping` en `apple/register` na het antwoord door met `app=weekdot`.
+Eén keer zet de tik de bestaande installaties, kliks, paginaweergaven en Apple-apparaten over (`POST /api/beheer/import`,
+met de gedeelde beheer-inlog). Zolang dit aan staat verstuurt stats de update-meldingen aan gebruikers en de meldingen aan
+LRbeheer; dit beheer doet dat dan niet meer (WeekBeheer krijgt zijn meldingen nog van hier, de Homey-wekker blijft hier).
+Code: `web/api/_lib/stats.php`, status in `/api/beheer/overview` → `status.stats`. Uitzetten: `'STATS_FORWARD' => '0'` in config.php.
+
 ## Achtergrondwerk
 Elke 15 min: live versie per platform (App Store Connect `appStoreVersions`, IOS en MAC_OS apart; READY_FOR_SALE /
 READY_FOR_DISTRIBUTION) → bij een nieuwe versie één APNs-melding naar de apparaten van dát platform met een oudere build

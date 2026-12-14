@@ -221,6 +221,8 @@ function wdAppleCheck(bool $force = false): array {
         $pushed = kvGet("apple_pushed:$pf");
         if ($pushed === $key) { $out[$pf] = ['live' => $key, 'new' => false]; continue; }
         if ($pushed === null) { kvSet("apple_pushed:$pf", $key); $out[$pf] = ['live' => $key, 'baseline' => true]; continue; }
+        // stats.lrvdlinden.app verstuurt de update-melding (en meldt LRbeheer); hier alleen bijhouden.
+        if (function_exists('wdStatsOn') && wdStatsOn()) { kvSet("apple_pushed:$pf", $key); kvDel("apple_pending:$pf"); $out[$pf] = ['live' => $key, 'via' => 'stats']; continue; }
         if (!wdAutoPush() || !wdApnsConfigured()) {
             if (kvGet("apple_pending:$pf") !== $key && function_exists('wdAdminNotify'))
                 wdAdminNotify('live', ($pf === 'macos' ? 'Mac' : 'iPhone/iPad') . " $key is live", 'De update-melding staat klaar om te versturen.', 'updates');

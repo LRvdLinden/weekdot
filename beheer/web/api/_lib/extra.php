@@ -253,6 +253,8 @@ function wdAdminNotify(string $kind, string $title, string $body = '', string $s
     if (!wdApnsConfigured()) return ['skipped' => 'APNs niet ingesteld'];
     $sent = 0; $failed = 0;
     foreach (wdAll('SELECT token, topic, env, kinds FROM admin_devices WHERE enabled = 1') as $d) {
+        // LRbeheer krijgt zijn Weekdot-meldingen van stats.lrvdlinden.app (geen dubbele meldingen)
+        if ($d['topic'] === 'app.lrvdlinden.lrbeheer' && function_exists('wdStatsOn') && wdStatsOn()) continue;
         $k = json_decode((string)$d['kinds'], true) ?: [];
         if (($k[$kind] ?? true) !== true) continue;
         $payload = ['aps' => ['alert' => ['title' => $title, 'body' => $body], 'sound' => 'default', 'thread-id' => "weekdot-$kind"],

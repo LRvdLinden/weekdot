@@ -12,6 +12,7 @@ require_once __DIR__ . '/core.php';
 require_once __DIR__ . '/apple.php';
 require_once __DIR__ . '/extra.php';
 require_once __DIR__ . '/setup.php';
+require_once __DIR__ . '/stats.php';
 
 const WD_TRACK_EVENTS = ['download_click', 'store_click', 'testflight_click', 'pageview'];
 

@@ -29,17 +29,18 @@ header('X-Robots-Tag: noindex');
 if ($method === 'OPTIONS') { wdRespond(204, null, ['Access-Control-Max-Age: 86400']); exit; }
 
 $tick = false;
+$forward = null; // [pad, body]: na het antwoord doorsturen naar stats.lrvdlinden.app (zie _lib/stats.php)
 try {
     $route = "$method $path";
     switch (true) {
-        case $route === 'POST /track': wdTrack(wdBody()); wdRespond(204); $tick = true; break;
-        case $route === 'POST /ping': wdRespond(200, wdPing(wdBody())); $tick = true; break;
+        case $route === 'POST /track': $fb = wdBody(); wdTrack($fb); wdRespond(204); $tick = true; $forward = ['/track', $fb]; break;
+        case $route === 'POST /ping': $fb = wdBody(); wdRespond(200, wdPing($fb)); $tick = true; $forward = ['/ping', $fb]; break;
         case $route === 'GET /android/latest':
             $l = wdAndroidLatest(); unset($l['source']);
             if (empty($l['versionCode'])) throw new HttpError(404, 'Nog geen Android-versie');
             http_response_code(200); header('content-type: application/json; charset=utf-8'); header('cache-control: public, max-age=300');
             echo wdJson($l); $tick = true; break;
-        case $route === 'POST /apple/register': wdRespond(200, wdAppleRegister(wdBody())); $tick = true; break;
+        case $route === 'POST /apple/register': $fb = wdBody(); wdRespond(200, wdAppleRegister($fb)); $tick = true; $forward = ['/apple/register', $fb]; break;
         case $route === 'GET /health': wdRespond(200, wdHealth()); break;
         case $route === 'POST /setup': wdRespond(200, wdSetup(wdBody())); break;
         case $route === 'POST /ci/notify': wdRespond(200, wdCiNotify(wdBody())); break;
@@ -96,5 +97,9 @@ try {
 } catch (Throwable $e) {
     error_log('[weekdot-beheer] ' . $e->getMessage());
     wdRespond(500, ['error' => str_contains($e->getMessage(), 'SQLSTATE') ? 'Databasefout' : 'Serverfout']);
+}
+if ($forward) {
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    wdStatsForward($forward[0], $forward[1]);
 }
 if ($tick && setting('CRON_SECRET') === '') wdMaybeTick();
