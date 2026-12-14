@@ -1,3 +1,7 @@
+## 1.1.1 (build 109) — Mac launch fix
+
+- Mac: Weekdot crashed right at launch. The menu bar item wrote the settings back while macOS was still building the windows, which looped. Fixed.
+
 ## 1.1.1 (build 108) — Day panel in the month view, day order in the week grid
 
 iPhone:
