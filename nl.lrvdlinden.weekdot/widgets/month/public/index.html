@@ -38,6 +38,8 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:1px;border-radi
 .er.open .x{display:block}
 .er .x b{color:var(--text);font-weight:600}
 .more{font-size:12px;color:var(--sec);padding-top:6px}
+.er.past{opacity:.45}
+.sel-h.past{opacity:.55}
 
 .m{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:2px}
 .wd{font-size:10px;font-weight:700;color:var(--sec);text-transform:uppercase;padding-bottom:3px}
@@ -47,6 +49,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:1px;border-radi
 .c.on .n{background:var(--sec);color:#fff;font-weight:700}
 .c.on .n.t{background:var(--red);color:#fff}
 .o .n{color:var(--sec);opacity:.55}
+.c.past .n{opacity:.5}
 .dots{display:flex;gap:2px;height:5px;margin-top:1px}
 .dots i{width:4px;height:4px;border-radius:50%}
 </style>
@@ -58,7 +61,7 @@ function render(d, t) {
   const first = d.days.find(x => x.inMonth).day;
   const sel = d.days.some(x => x.day === SEL) ? SEL : (d.days.some(x => x.day === d.today && x.inMonth) ? d.today : first);
   const heads = d.days.slice(0, 7).map(x => `<div class="wd">${esc(fmtDay(x.day, { weekday: 'narrow' }))}</div>`).join('');
-  const cells = d.days.map(x => `<button class="c${x.inMonth ? '' : ' o'}${x.day === sel ? ' on' : ''}" data-day="${x.day}" aria-pressed="${x.day === sel}" aria-label="${esc(fmtDay(x.day, { weekday: 'long', day: 'numeric', month: 'long' }))}">`
+  const cells = d.days.map(x => `<button class="c${x.inMonth ? '' : ' o'}${x.day < d.today ? ' past' : ''}${x.day === sel ? ' on' : ''}" data-day="${x.day}" aria-pressed="${x.day === sel}" aria-label="${esc(fmtDay(x.day, { weekday: 'long', day: 'numeric', month: 'long' }))}">`
     + `<div class="n${x.today ? ' t' : ''}">${Number(x.day.slice(8))}</div>`
     + `<div class="dots">${x.colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div></button>`).join('');
   const day = d.days.find(x => x.day === sel);
@@ -90,7 +93,7 @@ function evRows(list, t, key) {
   return list.map((e, i) => {
     const k = key + '|' + i, open = OPEN === k;
     const when = e.allDay ? t('all_day') : `${e.start} – ${e.end}`;
-    return `<button class="er${open ? ' open' : ''}" data-ev="${esc(k)}" aria-expanded="${open}">`
+    return `<button class="er${open ? ' open' : ''}${e.past ? ' past' : ''}" data-ev="${esc(k)}" aria-expanded="${open}">`
       + `<div class="r"><i class="b" style="background:${esc(e.color || '#8e8e93')}"></i>`
       + `<span class="tm">${esc(e.allDay ? t('all_day') : e.start)}</span>`
       + `<span class="ti ell">${e.emoji ? esc(e.emoji) + ' ' : ''}${esc(e.title)}</span><span class="ch">›</span></div>`
@@ -114,6 +117,8 @@ function onHomeyReady(Homey) {
     if (MOFF) p.set('offset', String(MOFF));
     if (settings.keyword) p.set('keyword', settings.keyword);
     if (settings.weekStart) p.set('weekStart', settings.weekStart);
+    if (settings.past) p.set('past', 'true');           // 1.1.6: week/month overview with past days
+    if (settings.mode) p.set('mode', settings.mode);    // 1.1.6: countdown "next" or "last"
     return '/?' + p.toString();
   };
   let last = null;

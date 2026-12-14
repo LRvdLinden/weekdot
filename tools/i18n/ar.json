@@ -753,7 +753,9 @@
   "No events in this period.": "لا توجد أحداث في هذه الفترة.",
   "%@ of events, busiest on %@.": "%1$@ من الأحداث، وأكثر الأيام انشغالًا %2$@.",
   "Your longest free block is %@.": "أطول وقت فراغ لديك هو %@.",
-  "Printed on %@": "طُبع في %@"
+  "Printed on %@": "طُبع في %@",
+  "History on Homey": "السجل على Homey",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "تبقى المواعيد الماضية على لوحة Homey باللون الرمادي لهذا العدد من الأيام. تُحذف الأقدم تلقائيًا."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "يعرض Weekdot الأحداث في تقويماتك وينشئها ويعدّلها.",

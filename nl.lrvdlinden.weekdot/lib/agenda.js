@@ -67,19 +67,76 @@ class Agenda {
       outbox: Number.isInteger(body.outbox) && body.outbox > 0 ? Math.min(body.outbox, 9) : 0,
       from: str(body.from, 40),
       to: str(body.to, 40),
+      // 1.1.6 (Weekdot 1.1.2 build 115+): days of history Weekdot sends (0, 7, 14 or 30), chosen in Weekdot
+      historyDays: Number.isInteger(body.historyDays) ? Math.max(0, Math.min(30, body.historyDays)) : 0,
       calendars,
       events: events.sort((a, b) => Date.parse(a.start) - Date.parse(b.start)),
     };
+    this._split = null;
+    this.prune();
     this.homey.settings.set('schedule', this.data);
     return events.length;
   }
 
   clear() {
     this.data = null;
+    this._split = null;
     this.homey.settings.unset('schedule');
   }
 
-  get events() { return (this.data && this.data.events) || []; }
+  /** Last day (yyyy-mm-dd) an event is on. */
+  lastDayOf(e) {
+    if (e.allDay) {
+      const [y, m, d] = String(e.endDay || e.startDay).split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+    }
+    return this.dayKey(new Date(Math.max(Date.parse(e.start), Date.parse(e.end) - 1)));
+  }
+
+  /** Days of history kept on Homey (0 = none, like before 1.1.6). */
+  get historyDays() { return (this.data && this.data.historyDays) || 0; }
+
+  /** First day (yyyy-mm-dd) with known events: today minus the history days. */
+  get firstDay() {
+    const today = this.dayKey(new Date());
+    const [y, m, d] = today.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d - this.historyDays)).toISOString().slice(0, 10);
+  }
+
+  /**
+   * 1.1.6: removes what is older than the chosen history, also when Weekdot has not sent anything for a while.
+   * Returns true when something was removed.
+   */
+  prune() {
+    if (!this.data || !Array.isArray(this.data.events)) return false;
+    const first = this.firstDay;
+    const before = this.data.events.length;
+    this.data.events = this.data.events.filter(e => this.lastDayOf(e) >= first);
+    this._split = null;
+    return this.data.events.length !== before;
+  }
+
+  /** Splits the events in history (ended before today) and current ones; cached per day and schedule. */
+  _parts() {
+    const today = this.dayKey(new Date());
+    const all = (this.data && this.data.events) || [];
+    if (this._split && this._split.today === today && this._split.all === all) return this._split;
+    const first = this.firstDay;
+    const current = [], history = [];
+    for (const e of all) {
+      const last = this.lastDayOf(e);
+      if (last >= today) current.push(e);
+      else if (last >= first) history.push(e);
+    }
+    this._split = { today, all, current, history, kept: history.concat(current) };
+    return this._split;
+  }
+
+  /** Events from today on (also the ones of today that are over), like before 1.1.6: Flows, tokens, timers. */
+  get events() { return this._parts().current; }
+
+  /** 1.1.6: the history plus the events from today on, for the dashboard widgets. */
+  get allEvents() { return this._parts().kept; }
   get calendars() {
     const list = (this.data && this.data.calendars) || [];
     if (list.length) return list;

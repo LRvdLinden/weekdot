@@ -57888,6 +57888,209 @@
         }
       }
     },
+    "History on Homey": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السجل على Homey"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial a Homey"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historie na Homey"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historik på Homey"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf auf Homey"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ιστορικό στο Homey"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial en Homey"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia Homeyssa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique sur Homey"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היסטוריה ב-Homey"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey पर इतिहास"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povijest na Homeyju"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Előzmények a Homeyn"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat di Homey"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cronologia su Homey"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homeyの履歴"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey 기록"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sejarah pada Homey"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historikk på Homey"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschiedenis op Homey"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia na Homey"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histórico no Homey"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histórico no Homey"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Istoric pe Homey"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История на Homey"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "História na Homey"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historik på Homey"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ประวัติบน Homey"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey'de geçmiş"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Історія на Homey"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lịch sử trên Homey"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey 上的历史记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey 上的歷史記錄"
+          }
+        }
+      }
+    },
     "Hockey": {
       "extractionState": "manual",
       "localizations": {
@@ -88061,6 +88264,209 @@
           "stringUnit": {
             "state": "translated",
             "value": "概覽"
+          }
+        }
+      }
+    },
+    "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى المواعيد الماضية على لوحة Homey باللون الرمادي لهذا العدد من الأيام. تُحذف الأقدم تلقائيًا."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els esdeveniments passats es queden al tauler de Homey, en gris, durant aquests dies. Els més antics s'eliminen automàticament."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minulé události zůstanou na nástěnce Homey šedě po tento počet dní. Starší se odstraní automaticky."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidligere begivenheder bliver på Homeys dashboard, grå, i så mange dage. Ældre fjernes automatisk."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergangene Termine bleiben so viele Tage grau auf dem Homey-Dashboard. Ältere werden automatisch entfernt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τα περασμένα συμβάντα μένουν γκρι στον πίνακα του Homey για τόσες ημέρες. Τα παλαιότερα αφαιρούνται αυτόματα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los eventos pasados se quedan en gris en el panel de Homey durante estos días. Los más antiguos se eliminan solos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menneet tapahtumat pysyvät harmaina Homeyn kojelaudalla näin monta päivää. Vanhemmat poistetaan automaattisesti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les événements passés restent en gris sur le tableau de bord Homey pendant ce nombre de jours. Les plus anciens sont supprimés automatiquement."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אירועים שעברו נשארים באפור בלוח הבקרה של Homey למשך מספר ימים זה. ישנים יותר נמחקים אוטומטית."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बीते इवेंट इतने दिनों तक Homey डैशबोर्ड पर स्लेटी रंग में रहते हैं। पुराने अपने-आप हट जाते हैं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prošli događaji ostaju sivi na Homeyjevoj ploči toliko dana. Stariji se automatski uklanjaju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A korábbi események ennyi napig szürkén maradnak a Homey irányítópultján. A régebbiek automatikusan törlődnek."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acara yang sudah lewat tetap tampil abu-abu di dasbor Homey selama sekian hari. Yang lebih lama dihapus otomatis."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli eventi passati restano in grigio sulla dashboard di Homey per questo numero di giorni. Quelli più vecchi vengono rimossi automaticamente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去の予定はこの日数だけHomeyのダッシュボードにグレーで残ります。それより古いものは自動的に削除されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지난 일정은 이 기간 동안 Homey 대시보드에 회색으로 남습니다. 더 오래된 일정은 자동으로 삭제됩니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acara yang telah berlalu kekal kelabu pada papan pemuka Homey selama bilangan hari ini. Yang lebih lama dibuang secara automatik."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidligere avtaler blir værende grå på Homeys dashbord i så mange dager. Eldre fjernes automatisk."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorbije afspraken blijven zo veel dagen grijs op het dashboard van Homey staan. Oudere verdwijnen vanzelf."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minione wydarzenia pozostają szare na pulpicie Homey przez tyle dni. Starsze są usuwane automatycznie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os eventos passados ficam em cinza no painel do Homey por essa quantidade de dias. Os mais antigos são removidos automaticamente."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os eventos passados ficam a cinzento no painel do Homey durante esse número de dias. Os mais antigos são removidos automaticamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evenimentele trecute rămân gri pe panoul Homey atâtea zile. Cele mai vechi sunt eliminate automat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прошедшие события остаются серыми на панели Homey столько дней. Более старые удаляются автоматически."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minulé udalosti zostanú na nástenke Homey sivé počas tohto počtu dní. Staršie sa odstránia automaticky."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidigare händelser ligger kvar gråa på Homeys instrumentpanel så många dagar. Äldre tas bort automatiskt."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กิจกรรมที่ผ่านไปแล้วจะแสดงเป็นสีเทาบนแดชบอร์ด Homey ตามจำนวนวันนี้ ส่วนที่เก่ากว่าจะถูกลบโดยอัตโนมัติ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş etkinlikler bu kadar gün boyunca Homey panosunda gri olarak kalır. Daha eskileri otomatik olarak kaldırılır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Минулі події залишаються сірими на панелі Homey стільки днів. Старіші видаляються автоматично."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sự kiện đã qua vẫn hiển thị màu xám trên bảng điều khiển Homey trong số ngày này. Sự kiện cũ hơn tự động bị xóa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去的日程会以灰色在 Homey 仪表板上保留这么多天。更早的会自动删除。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去的行程會以灰色在 Homey 儀表板上保留這麼多天。更早的會自動刪除。"
           }
         }
       }

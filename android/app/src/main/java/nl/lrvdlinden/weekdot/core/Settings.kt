@@ -118,6 +118,8 @@ data class AppSettings(
     val subscriptions: List<Subscription> = emptyList(),
     /** Months ahead sent to Homey (1, 2 or 3). */
     val homeyMonths: Int = 1,
+    /** 1.1.2 (115): days of history sent to Homey (0, 7, 14 or 30), like on iPhone. */
+    val homeyHistory: Int = 7,
     val homeyHideDetails: Boolean = false,
     val homeyExcluded: List<Long> = emptyList(),
     /** 1.1.0: morning notification with the day's events, at this many minutes after midnight. */

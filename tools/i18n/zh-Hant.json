@@ -753,7 +753,9 @@
   "No events in this period.": "此時段沒有行程。",
   "%@ of events, busiest on %@.": "行程共 %1$@，最忙的是%2$@。",
   "Your longest free block is %@.": "你最長的空閒時段是%@。",
-  "Printed on %@": "列印於 %@"
+  "Printed on %@": "列印於 %@",
+  "History on Homey": "Homey 上的歷史記錄",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "過去的行程會以灰色在 Homey 儀表板上保留這麼多天。更早的會自動刪除。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 會顯示、建立和編輯你行事曆中的行程。",

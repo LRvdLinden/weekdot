@@ -840,7 +840,9 @@
   "No events in this period.",
   "%@ of events, busiest on %@.",
   "Your longest free block is %@.",
-  "Printed on %@"
+  "Printed on %@",
+  "History on Homey",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically."
  ],
  "plist": [
   "Weekdot shows, creates and edits the events in your calendars.",

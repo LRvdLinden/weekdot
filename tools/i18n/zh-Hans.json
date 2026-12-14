@@ -753,7 +753,9 @@
   "No events in this period.": "此时段没有日程。",
   "%@ of events, busiest on %@.": "日程共 %1$@，最忙的是%2$@。",
   "Your longest free block is %@.": "你最长的空闲时段是%@。",
-  "Printed on %@": "打印于 %@"
+  "Printed on %@": "打印于 %@",
+  "History on Homey": "Homey 上的历史记录",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "过去的日程会以灰色在 Homey 仪表板上保留这么多天。更早的会自动删除。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 会显示、创建和编辑你日历中的日程。",

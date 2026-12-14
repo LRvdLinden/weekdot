@@ -699,3 +699,7 @@ README = {l: (lambda t: t.replace("\n\n", " " + _README_CHANGES[l] + "\n\n", 1) 
 # 1.1.3
 from strings_113 import extend as _extend_113  # noqa: E402
 _extend_113(S, C, R, T, CHANGELOG)
+
+# 1.1.6
+from strings_116 import extend as _extend_116  # noqa: E402
+_extend_116(S, C, R, W, T, CHANGELOG)

@@ -96,7 +96,11 @@
     "more": "+__n__개 더",
     "prev_month": "이전 달",
     "next_month": "다음 달",
-    "no_data_month": "이 달에는 표시할 일정이 없습니다. Weekdot는 오늘부터 1, 2 또는 3개월을 Homey로 보냅니다."
+    "no_data_month": "이 달에는 표시할 일정이 없습니다. Weekdot는 오늘부터 1, 2 또는 3개월을 Homey로 보냅니다.",
+    "since_title": "__title__ 이후",
+    "last_none": "최근 __n__일 동안 “__word__” 없음",
+    "next_on": "다음: __date__",
+    "no_history": "지난 일정을 보려면 Weekdot에서 Homey 기록을 켜세요(설정 › Homey)."
   },
   "more_apps": {
     "section": "둘러보기",

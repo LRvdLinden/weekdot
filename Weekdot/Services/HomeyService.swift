@@ -22,6 +22,8 @@ import AppKit
 final class HomeyService: NSObject, ObservableObject {
     /// Months of events sent to Homey (1, 2 or 3), chosen in Settings › Homey.
     static let monthChoices = [1, 2, 3]
+    /// 1.1.2 (115): days of history sent to Homey, so past events stay (grey) on the dashboard. 0 = none.
+    static let historyChoices = [0, 7, 14, 30]
     static let shared = HomeyService()
 
     static let homeyAppID = "nl.lrvdlinden.weekdot"
@@ -87,6 +89,9 @@ final class HomeyService: NSObject, ObservableObject {
     @Published var monthsAhead: Int {
         didSet { defaults.set(monthsAhead, forKey: Key.months); forceNextSync() }
     }
+    @Published var historyDays: Int {
+        didSet { defaults.set(historyDays, forKey: Key.history); forceNextSync() }
+    }
     /// Calendars that are not sent to Homey.
     @Published var excludedCalendarIDs: Set<String> {
         didSet { defaults.set(Array(excludedCalendarIDs), forKey: Key.excluded); forceNextSync() }
@@ -99,6 +104,7 @@ final class HomeyService: NSObject, ObservableObject {
         static let hideDetails = "weekdot.homey.hideDetails"
         static let excluded = "weekdot.homey.excluded"
         static let months = "weekdot.homey.months"
+        static let history = "weekdot.homey.historyDays"
         static let tokens = "homey.tokens"
     }
 
@@ -115,6 +121,8 @@ final class HomeyService: NSObject, ObservableObject {
         excludedCalendarIDs = Set(UserDefaults.standard.stringArray(forKey: Key.excluded) ?? [])
         let months = UserDefaults.standard.integer(forKey: Key.months)
         monthsAhead = Self.monthChoices.contains(months) ? months : 1
+        let history = UserDefaults.standard.object(forKey: Key.history) as? Int ?? 7
+        historyDays = Self.historyChoices.contains(history) ? history : 7
         super.init()
         tokens = Keychain.read(Key.tokens).flatMap { try? JSONDecoder().decode(Tokens.self, from: $0) }
         // property observers don't run inside init, so set the signed-in state here too
@@ -424,9 +432,11 @@ final class HomeyService: NSObject, ObservableObject {
 
     private func makePayload(store: CalendarStore) -> [String: Any] {
         let cal = store.synced.settings.calendar
-        let from = cal.startOfDay(for: Date())
+        let today = cal.startOfDay(for: Date())
+        // 1.1.2 (115): the chosen days of history first, so past events stay on Homey's dashboard
+        let from = cal.addingDays(-historyDays, to: today)
         // today plus the chosen number of months (the day of the month itself included)
-        let to = cal.addingDays(1, to: cal.date(byAdding: .month, value: monthsAhead, to: from) ?? cal.addingDays(31 * monthsAhead, to: from))
+        let to = cal.addingDays(1, to: cal.date(byAdding: .month, value: monthsAhead, to: today) ?? cal.addingDays(31 * monthsAhead, to: today))
         let iso = ISO8601DateFormatter()
         let day = DateFormatter()
         day.calendar = Calendar(identifier: .gregorian)
@@ -485,6 +495,8 @@ final class HomeyService: NSObject, ObservableObject {
             "events": events,
             // Weekdot fetches the events made in Homey Flows (Homey app 1.0.8+); 2 = also deletes events (Homey app 1.1.3+)
             "outbox": 2,
+            // days of history in this schedule (Homey app 1.1.6+ keeps them, grey, and removes older ones)
+            "historyDays": historyDays,
         ]
     }
 
