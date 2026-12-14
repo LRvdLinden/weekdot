@@ -1,3 +1,7 @@
+## 1.1.1 (build 110) — Privacy manifest
+
+- Privacy manifest: the push token for update notifications is declared as Device ID (not linked, no tracking).
+
 ## 1.1.1 (build 109) — Mac launch fix
 
 - Mac: Weekdot crashed right at launch. The menu bar item wrote the settings back while macOS was still building the windows, which looped. Fixed.
