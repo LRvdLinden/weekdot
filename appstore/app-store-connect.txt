@@ -6,7 +6,14 @@ ALGEMEEN
   Leeftijdsclassificatie: 4+ (alle vragen "Nee"; geen webbrowser, geen gebruikersinhoud, geen gokken)
 
 APP-PRIVACY ("Data used to track you" / "Data linked to you")
-  Antwoord: "Nee, we verzamelen geen gegevens van deze app" (Data Not Collected).
+  Antwoord: "Ja, we verzamelen gegevens van deze app" (sinds 1.0.9, vanwege de updatemeldingen).
+  Aanvinken: Identifiers > Device ID (de pushtoken). Niets anders.
+    - Doeleinden: App Functionality (updatemeldingen en de stille push voor Homey) en Analytics (aantal actieve
+      toestellen per versie in beheer).
+    - Gekoppeld aan de gebruiker (Linked to you): Nee. Weekdot heeft geen accounts; de token hoort bij het toestel.
+    - Gebruikt voor tracking: Nee.
+  Wat Weekdot naar beheer.weekdot.com stuurt: pushtoken, platform, versie en build, app-taal en of Homey gekoppeld is.
+  Alleen als meldingen zijn toegestaan. Staat in het privacybeleid (weekdot.com/privacy) en in PrivacyInfo.xcprivacy.
   Toelichting: afspraken blijven in de agenda-accounts van de gebruiker en in diens privé-iCloud (CloudKit, private database).
   Locatie wordt alleen op het apparaat gebruikt (weer, reistijd) en niet naar een server van ons gestuurd.
   Privacybeleid-URL: https://weekdot.com/privacy/   (de app bevat ook PrivacyInfo.xcprivacy)
