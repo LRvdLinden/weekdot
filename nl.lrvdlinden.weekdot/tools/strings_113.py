@@ -132,3 +132,17 @@ def extend(S, C, R, T, CHANGELOG):
         "Urządzenie Status Weekdot ma teraz własne ikony: kalendarz dla wydarzeń, zaznaczony dzisiejszy dzień dla wydarzeń dzisiaj, klepsydrę dla oczekujących, dwie strzałki dla ostatniej aktualizacji i telefon dla urządzenia, które je wysłało.",
         "Weekdot 상태 기기에 이제 고유 아이콘이 표시됩니다: 일정에는 캘린더, 오늘 일정에는 오늘이 표시된 캘린더, 대기 중인 항목에는 모래시계, 마지막 업데이트에는 두 화살표, 보낸 기기에는 휴대폰.",
         "يعرض جهاز حالة Weekdot الآن أيقوناته الخاصة: تقويم للمواعيد، واليوم مُعلَّم لمواعيد اليوم، وساعة رملية لما ينتظر، وسهمان لآخر تحديث، وهاتف للجهاز الذي أرسلها.")
+    CHANGELOG["1.1.5"] = T(
+        "The Weekdot status device has its own icon and pictures: a status display with the week and today's events, instead of the app icon.",
+        "Het apparaat Weekdot-status heeft een eigen icoon en eigen afbeeldingen: een statusscherm met de week en de afspraken van vandaag, in plaats van het app-icoon.",
+        "Das Gerät Weekdot-Status hat ein eigenes Symbol und eigene Bilder: ein Statusdisplay mit der Woche und den heutigen Terminen statt des App-Symbols.",
+        "L'appareil Statut Weekdot a sa propre icône et ses propres images : un écran d'état avec la semaine et les événements du jour, au lieu de l'icône de l'app.",
+        "Il dispositivo Stato Weekdot ha un'icona e immagini proprie: un display di stato con la settimana e gli eventi di oggi, invece dell'icona dell'app.",
+        "Enheten Weekdot-status har en egen ikon och egna bilder: en statusskärm med veckan och dagens händelser i stället för appikonen.",
+        "Enheten Weekdot-status har eget ikon og egne bilder: en statusskjerm med uken og dagens avtaler i stedet for appikonet.",
+        "El dispositivo Estado de Weekdot tiene su propio icono e imágenes: una pantalla de estado con la semana y los eventos de hoy, en lugar del icono de la app.",
+        "Enheden Weekdot-status har sit eget ikon og egne billeder: en statusskærm med ugen og dagens begivenheder i stedet for appikonet.",
+        "У устройства «Статус Weekdot» теперь свой значок и изображения: экран статуса с неделей и событиями сегодня вместо значка приложения.",
+        "Urządzenie Status Weekdot ma własną ikonę i obrazy: ekran stanu z tygodniem i dzisiejszymi wydarzeniami zamiast ikony aplikacji.",
+        "Weekdot 상태 기기에 앱 아이콘 대신 고유 아이콘과 이미지가 생겼습니다: 한 주와 오늘 일정이 표시된 상태 화면.",
+        "أصبح لجهاز حالة Weekdot أيقونة وصور خاصة به: شاشة حالة تعرض الأسبوع ومواعيد اليوم بدلًا من أيقونة التطبيق.")
