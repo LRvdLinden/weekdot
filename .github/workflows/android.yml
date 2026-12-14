@@ -251,8 +251,9 @@ jobs:
           path: android/app/build/screens/
           if-no-files-found: ignore
 
+      # also when the FTPS upload failed, so the signed APK can be uploaded by hand
       - uses: actions/upload-artifact@v4
-        if: steps.key.outputs.signed == 'true'
+        if: always() && steps.key.outputs.signed == 'true'
         with:
           name: weekdot-android-${{ steps.version.outputs.name }}
           path: |
