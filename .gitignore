@@ -9,3 +9,4 @@ build/
 # Homey app
 nl.lrvdlinden.weekdot/node_modules/
 nl.lrvdlinden.weekdot/.homeybuild/
+__pycache__/
