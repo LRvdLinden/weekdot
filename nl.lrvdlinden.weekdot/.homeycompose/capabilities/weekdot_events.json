@@ -19,5 +19,6 @@
   "setable": false,
   "uiComponent": "sensor",
   "insights": true,
+  "icon": "/assets/capabilities/weekdot_events.svg",
   "decimals": 0
 }
