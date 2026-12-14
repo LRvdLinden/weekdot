@@ -705,7 +705,10 @@
   "Print": "พิมพ์",
   "Share or Save as PDF": "แชร์หรือบันทึกเป็น PDF",
   "Focus on: only “%@” is shown.": "โฟกัสเปิดอยู่: แสดงเฉพาะ “%@”",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "เคล็ดลับ: ในการตั้งค่า › โฟกัส ให้เพิ่มตัวกรอง Weekdot เพื่อแสดงเพียงชุดเดียวขณะโฟกัสเปิดอยู่"
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "เคล็ดลับ: ในการตั้งค่า › โฟกัส ให้เพิ่มตัวกรอง Weekdot เพื่อแสดงเพียงชุดเดียวขณะโฟกัสเปิดอยู่",
+  "Day Order": "ลำดับวัน",
+  "Top to Bottom": "บนลงล่าง",
+  "Left to Right": "ซ้ายไปขวา"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot แสดง สร้าง และแก้ไขเหตุการณ์ในปฏิทินของคุณ",

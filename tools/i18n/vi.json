@@ -705,7 +705,10 @@
   "Print": "In",
   "Share or Save as PDF": "Chia sẻ hoặc lưu dưới dạng PDF",
   "Focus on: only “%@” is shown.": "Tập trung đang bật: chỉ hiện “%@”.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Mẹo: trong Cài đặt › Tập trung, thêm bộ lọc Weekdot để chỉ hiện một bộ khi Tập trung đang bật."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Mẹo: trong Cài đặt › Tập trung, thêm bộ lọc Weekdot để chỉ hiện một bộ khi Tập trung đang bật.",
+  "Day Order": "Thứ tự ngày",
+  "Top to Bottom": "Từ trên xuống dưới",
+  "Left to Right": "Từ trái sang phải"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",

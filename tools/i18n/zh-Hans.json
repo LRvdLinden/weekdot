@@ -705,7 +705,10 @@
   "Print": "打印",
   "Share or Save as PDF": "共享或存储为 PDF",
   "Focus on: only “%@” is shown.": "专注模式已开启：仅显示“%@”。",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "提示：在“设置”›“专注模式”中添加 Weekdot 过滤条件，即可在专注模式开启时只显示一个组。"
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "提示：在“设置”›“专注模式”中添加 Weekdot 过滤条件，即可在专注模式开启时只显示一个组。",
+  "Day Order": "日期顺序",
+  "Top to Bottom": "从上到下",
+  "Left to Right": "从左到右"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 会显示、创建和编辑你日历中的日程。",

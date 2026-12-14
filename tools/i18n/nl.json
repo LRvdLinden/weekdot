@@ -782,7 +782,10 @@
   "Print": "Print",
   "Share or Save as PDF": "Deel of bewaar als pdf",
   "Focus on: only “%@” is shown.": "Focus aan: alleen “%@” wordt getoond.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tip: voeg bij Instellingen › Focus een Weekdot-filter toe om tijdens een focus maar één set te tonen."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tip: voeg bij Instellingen › Focus een Weekdot-filter toe om tijdens een focus maar één set te tonen.",
+  "Day Order": "Volgorde van dagen",
+  "Top to Bottom": "Van boven naar onder",
+  "Left to Right": "Van links naar rechts"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot toont, maakt en wijzigt de activiteiten in je agenda's.",

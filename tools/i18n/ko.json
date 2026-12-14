@@ -705,7 +705,10 @@
   "Print": "프린트",
   "Share or Save as PDF": "공유 또는 PDF로 저장",
   "Focus on: only “%@” is shown.": "집중 모드 켬: “%@”만 표시됩니다.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "팁: 설정 › 집중 모드에서 Weekdot 필터를 추가하면 집중 모드 중에는 한 세트만 표시됩니다."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "팁: 설정 › 집중 모드에서 Weekdot 필터를 추가하면 집중 모드 중에는 한 세트만 표시됩니다.",
+  "Day Order": "요일 순서",
+  "Top to Bottom": "위에서 아래로",
+  "Left to Right": "왼쪽에서 오른쪽으로"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot은 캘린더의 이벤트를 표시, 생성 및 편집합니다.",

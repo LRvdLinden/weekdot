@@ -61,6 +61,7 @@ import nl.lrvdlinden.weekdot.core.Fmt
 import nl.lrvdlinden.weekdot.core.TemperatureUnit
 import nl.lrvdlinden.weekdot.core.TimeFormat
 import nl.lrvdlinden.weekdot.core.ViewMode
+import nl.lrvdlinden.weekdot.core.WeekGridOrder
 import nl.lrvdlinden.weekdot.core.WeekLayout
 import nl.lrvdlinden.weekdot.core.t
 import nl.lrvdlinden.weekdot.data.HomeyService
@@ -84,6 +85,9 @@ fun SettingsScreen(s: AppSettings) {
                 PickerRow(t("Start View"), ViewMode.entries, s.defaultView, { t(it.titleKey) }) { v -> set { it.copy(defaultView = v, lastView = v) } }
                 Divider()
                 PickerRow(t("Week Layout"), WeekLayout.entries, s.weekLayout, { t(it.titleKey) }) { v -> set { it.copy(weekLayout = v) } }
+                if (s.weekLayout == WeekLayout.GRID) {
+                    PickerRow(t("Day Order"), WeekGridOrder.entries, s.weekGridOrder, { t(it.titleKey) }) { v -> set { it.copy(weekGridOrder = v) } }
+                }
                 Divider()
                 PickerRow(t("Week Starts On"), listOf(0, 2, 7, 1), s.firstWeekday, {
                     when (it) { 0 -> t("Automatic"); 1 -> Fmt.weekdayLong(java.time.LocalDate.of(2024, 1, 7)); 2 -> Fmt.weekdayLong(java.time.LocalDate.of(2024, 1, 1)); else -> Fmt.weekdayLong(java.time.LocalDate.of(2024, 1, 6)) }

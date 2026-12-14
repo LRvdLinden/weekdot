@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// Week view as a grid of day boxes: Mon–Wed on the left, Thu–Fri on the right and the
-/// weekend sharing the last box. Each box lists its events (all-day as bars, timed with a
+/// weekend sharing the last box. With "Left to Right" (1.1.1) the days run per row instead:
+/// Mon Tue / Wed Thu / Fri Sat-Sun. Each box lists its events (all-day as bars, timed with a
 /// coloured time label).
 struct WeekGridView: View {
     let days: [Date]
@@ -10,6 +11,7 @@ struct WeekGridView: View {
     @EnvironmentObject private var store: CalendarStore
 
     private var cal: Calendar { synced.settings.calendar }
+    private var across: Bool { synced.settings.weekGridOrder == .rows }
 
     var body: some View {
         let start = days.first.map { cal.startOfDay(for: $0) } ?? cal.startOfDay(for: Date())
@@ -18,19 +20,22 @@ struct WeekGridView: View {
         GeometryReader { geo in
             if days.count == 7 {
                 let rowH = geo.size.height / 3
+                // left column: 3 full boxes; right column: 2 full boxes + the weekend split in two
+                let left = across ? [0, 2, 4] : [0, 1, 2]
+                let right = across ? [1, 3, 5, 6] : [3, 4, 5, 6]
                 HStack(spacing: 0) {
                     VStack(spacing: 0) {
-                        ForEach(0..<3, id: \.self) { i in
+                        ForEach(left, id: \.self) { i in
                             cell(days[i], byDay: byDay, height: rowH)
                         }
                     }
                     .frame(width: geo.size.width / 2)
                     separatorV
                     VStack(spacing: 0) {
-                        cell(days[3], byDay: byDay, height: rowH)
-                        cell(days[4], byDay: byDay, height: rowH)
-                        cell(days[5], byDay: byDay, height: rowH / 2)
-                        cell(days[6], byDay: byDay, height: rowH / 2)
+                        cell(days[right[0]], byDay: byDay, height: rowH)
+                        cell(days[right[1]], byDay: byDay, height: rowH)
+                        cell(days[right[2]], byDay: byDay, height: rowH / 2)
+                        cell(days[right[3]], byDay: byDay, height: rowH / 2)
                     }
                     .frame(width: geo.size.width / 2)
                 }
@@ -41,7 +46,7 @@ struct WeekGridView: View {
                 HStack(spacing: 0) {
                     ForEach(0..<(days.count > 1 ? 2 : 1), id: \.self) { col in
                         VStack(spacing: 0) {
-                            ForEach(Array(days.enumerated()).filter { $0.offset / perColumn == col }, id: \.offset) { _, day in
+                            ForEach(Array(days.enumerated()).filter { (across && days.count > 1 ? $0.offset % 2 : $0.offset / perColumn) == col }, id: \.offset) { _, day in
                                 cell(day, byDay: byDay, height: rowH)
                             }
                             Spacer(minLength: 0)

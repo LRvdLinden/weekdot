@@ -705,7 +705,10 @@
   "Print": "Drucken",
   "Share or Save as PDF": "Teilen oder als PDF sichern",
   "Focus on: only “%@” is shown.": "Fokus aktiv: Nur „%@“ wird angezeigt.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tipp: Füge unter Einstellungen › Fokus einen Weekdot-Filter hinzu, um während eines Fokus nur ein Set zu zeigen."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tipp: Füge unter Einstellungen › Fokus einen Weekdot-Filter hinzu, um während eines Fokus nur ein Set zu zeigen.",
+  "Day Order": "Reihenfolge der Tage",
+  "Top to Bottom": "Von oben nach unten",
+  "Left to Right": "Von links nach rechts"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zeigt, erstellt und bearbeitet die Ereignisse in deinen Kalendern.",

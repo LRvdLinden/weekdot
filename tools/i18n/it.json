@@ -705,7 +705,10 @@
   "Print": "Stampa",
   "Share or Save as PDF": "Condividi o salva come PDF",
   "Focus on: only “%@” is shown.": "Full immersion attiva: viene mostrato solo «%@».",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Suggerimento: in Impostazioni › Full immersion, aggiungi un filtro Weekdot per mostrare un solo set mentre è attiva."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Suggerimento: in Impostazioni › Full immersion, aggiungi un filtro Weekdot per mostrare un solo set mentre è attiva.",
+  "Day Order": "Ordine dei giorni",
+  "Top to Bottom": "Dall'alto in basso",
+  "Left to Right": "Da sinistra a destra"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot mostra, crea e modifica gli eventi nei tuoi calendari.",

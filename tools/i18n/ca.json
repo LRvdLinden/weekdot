@@ -705,7 +705,10 @@
   "Print": "Imprimeix",
   "Share or Save as PDF": "Comparteix o desa com a PDF",
   "Focus on: only “%@” is shown.": "Concentració activada: només es mostra «%@».",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Consell: a Configuració › Concentració, afegeix un filtre de Weekdot per mostrar només un conjunt mentre la concentració està activada."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Consell: a Configuració › Concentració, afegeix un filtre de Weekdot per mostrar només un conjunt mentre la concentració està activada.",
+  "Day Order": "Ordre dels dies",
+  "Top to Bottom": "De dalt a baix",
+  "Left to Right": "D'esquerra a dreta"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "El Weekdot mostra, crea i edita els esdeveniments dels teus calendaris.",

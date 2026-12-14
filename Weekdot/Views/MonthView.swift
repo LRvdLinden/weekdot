@@ -7,8 +7,24 @@ struct MonthView: View {
     @EnvironmentObject private var store: CalendarStore
     @EnvironmentObject private var state: AppState
 
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
+    /// 1.1.1: on iPhone a tap on a day opens this day in a panel from the bottom.
+    @State private var peekDay: DayPeek?
+
     private var settings: AppSettings { synced.settings }
     private var cal: Calendar { settings.calendar }
+
+    /// iPhone (compact width): the day boxes are too small to aim at a single event, so a tap
+    /// anywhere in a box opens the day panel. iPad and Mac keep opening the event directly.
+    private var usesDayPanel: Bool {
+        #if os(iOS)
+        return horizontalSizeClass == .compact
+        #else
+        return false
+        #endif
+    }
 
     var body: some View {
         let grid = cal.monthGrid(for: month)
@@ -48,7 +64,8 @@ struct MonthView: View {
                             }
                             ForEach(week, id: \.self) { day in
                                 MonthCell(day: day, inMonth: cal.isDate(day, equalTo: month, toGranularity: .month),
-                                          items: byDay[cal.startOfDay(for: day)] ?? [], height: rowHeight)
+                                          items: byDay[cal.startOfDay(for: day)] ?? [], height: rowHeight,
+                                          peek: usesDayPanel ? { peekDay = DayPeek(day: $0) } : nil)
                             }
                         }
                         .frame(height: rowHeight)
@@ -57,6 +74,12 @@ struct MonthView: View {
                 }
             }
         }
+        .sheet(item: $peekDay) { peek in
+            DayPeekSheet(day: peek.day)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+        .onChange(of: month) { _, _ in peekDay = nil }
     }
 }
 
@@ -65,6 +88,8 @@ private struct MonthCell: View {
     let inMonth: Bool
     let items: [EventItem]
     let height: CGFloat
+    /// Set on iPhone: a tap (also on an event) picks the day and opens the day panel.
+    var peek: ((Date) -> Void)? = nil
 
     @EnvironmentObject private var synced: SyncedStore
     @EnvironmentObject private var store: CalendarStore
@@ -105,7 +130,7 @@ private struct MonthCell: View {
             }
             ForEach(items.prefix(shown)) { item in
                 EventChip(item: item, compact: true, showTime: true)
-                    .onTapGesture { state.detail = item }
+                    .onTapGesture { if let peek { peek(day) } else { state.detail = item } }
                     .draggable(item.id)
                     .contextMenu { EventContextMenu(item: item) }
             }
@@ -131,6 +156,8 @@ private struct MonthCell: View {
                 if store.copy(clip, toStart: cal.date(on: day, minutes: minutes)) {
                     state.showToast(String(localized: "Pasted"))
                 }
+            } else if let peek {
+                peek(day)
             } else {
                 state.open(day: day)
             }
@@ -164,6 +191,82 @@ private struct MonthCell: View {
         guard let first = grid.first else { return nil }
         let all = store.events(from: first, to: cal.addingDays(grid.count, to: first))
         return all.first { $0.id == id }
+    }
+}
+
+struct DayPeek: Identifiable {
+    let day: Date
+    var id: Date { day }
+}
+
+/// 1.1.1: the day panel of the month view on iPhone. Shows the day's events in readable rows,
+/// with Open Day and a + for a new event. A tap on a row opens the event.
+struct DayPeekSheet: View {
+    let day: Date
+
+    @EnvironmentObject private var synced: SyncedStore
+    @EnvironmentObject private var store: CalendarStore
+    @EnvironmentObject private var state: AppState
+    @Environment(\.dismiss) private var dismiss
+
+    private var cal: Calendar { synced.settings.calendar }
+
+    var body: some View {
+        let start = cal.startOfDay(for: day)
+        let _ = store.revision
+        let entries = store.eventsByDay(from: start, days: 1, calendar: cal)[start] ?? []
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Text(Fmt.dayTitle(day))
+                    .font(.headline)
+                    .foregroundStyle(cal.isDateInToday(day) ? Color.weekdotRed : Color.primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Spacer()
+                Button { after { state.open(day: day) } } label: {
+                    Label("Open Day", systemImage: "arrow.up.right.square")
+                        .font(.subheadline)
+                }
+                Button { after { state.editor = EditorRequest(start: cal.date(on: day, minutes: 9 * 60)) } } label: {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.title2)
+                        .symbolRenderingMode(.hierarchical)
+                }
+                .accessibilityLabel(Text("New Event"))
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 20)
+            .padding(.bottom, 10)
+            Divider()
+            if entries.isEmpty {
+                ContentUnavailableView("No events", systemImage: "calendar",
+                                       description: Text("Nothing planned for this day."))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(entries) { event in
+                            Button { after { state.detail = event } } label: {
+                                EventRow(item: event)
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 8)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu { EventContextMenu(item: event) }
+                            Divider().padding(.leading, 30)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Close the panel first: the event, editor and day view are presented by the main view,
+    /// which can't show a second sheet while this one is still up.
+    private func after(_ action: @escaping () -> Void) {
+        dismiss()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35, execute: action)
     }
 }
 

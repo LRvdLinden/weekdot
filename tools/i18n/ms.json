@@ -705,7 +705,10 @@
   "Print": "Cetak",
   "Share or Save as PDF": "Kongsi atau Simpan sebagai PDF",
   "Focus on: only “%@” is shown.": "Fokus aktif: hanya “%@” ditunjukkan.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Petua: dalam Seting › Fokus, tambah penapis Weekdot untuk menunjukkan satu set sahaja semasa Fokus aktif."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Petua: dalam Seting › Fokus, tambah penapis Weekdot untuk menunjukkan satu set sahaja semasa Fokus aktif.",
+  "Day Order": "Susunan hari",
+  "Top to Bottom": "Atas ke bawah",
+  "Left to Right": "Kiri ke kanan"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot menunjukkan, mencipta dan mengedit acara dalam kalendar anda.",

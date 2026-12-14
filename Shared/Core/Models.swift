@@ -64,6 +64,14 @@ enum WeekLayout: String, Codable, CaseIterable, Identifiable {
     var titleKey: String { self == .grid ? "Grid" : "Timeline" }
 }
 
+/// 1.1.1: order of the days in the week grid. Columns = Mon–Wed down the left, Thu–Sun down the right.
+/// Rows = left to right per row: Mon Tue / Wed Thu / Fri Sat-Sun.
+enum WeekGridOrder: String, Codable, CaseIterable, Identifiable {
+    case columns, rows
+    var id: String { rawValue }
+    var titleKey: String { self == .columns ? "Top to Bottom" : "Left to Right" }
+}
+
 enum TemperatureUnit: String, Codable, CaseIterable, Identifiable {
     case system, celsius, fahrenheit
     var id: String { rawValue }
@@ -99,6 +107,8 @@ struct AppSettings: Codable, Equatable {
     var defaultView: CalendarViewMode = .week
     /// Week view as day boxes (grid, default) or as a time line.
     var weekLayout: WeekLayout = .grid
+    /// 1.1.1: day order in the week grid.
+    var weekGridOrder: WeekGridOrder = .columns
     var hourHeight: Double = 52
     var dayStartHour: Int = 7
     var showWeekNumbers: Bool = true
@@ -154,7 +164,8 @@ struct AppSettings: Codable, Equatable {
              eventStyle, textScale, showWeather, temperatureUnit, snapMinutes, showDeclined, showYearHeatmap,
              autofillFromHistory, accentHex, activeSetID, useAppleCalendar, onboardingDone, timeZoneOverride,
              alternateCalendar, showReminders, defaultAllDayAlarmMinutes, birthdayAlarmMinutes, locationSuggestions,
-             showBirthdays, timeFormat, mutedAlertCalendarIDs, dailyOverview, dailyOverviewMinutes, liveActivities, menuBarExtra
+             showBirthdays, timeFormat, mutedAlertCalendarIDs, dailyOverview, dailyOverviewMinutes, liveActivities, menuBarExtra,
+             weekGridOrder
         // New key name so the old "off" default from build 7 doesn't stick: alerts are on for everyone.
         case alertsForAllCalendars = "alertsForAllCalendarsOn"
     }
@@ -204,6 +215,7 @@ struct AppSettings: Codable, Equatable {
         dailyOverviewMinutes = (try? c.decode(Int.self, forKey: .dailyOverviewMinutes)) ?? d.dailyOverviewMinutes
         liveActivities = (try? c.decode(Bool.self, forKey: .liveActivities)) ?? d.liveActivities
         menuBarExtra = (try? c.decode(Bool.self, forKey: .menuBarExtra)) ?? d.menuBarExtra
+        weekGridOrder = (try? c.decode(WeekGridOrder.self, forKey: .weekGridOrder)) ?? d.weekGridOrder
     }
 
     /// Does Weekdot alert for events in this calendar? (Before 1.0.9 there was one switch for all Apple calendars:

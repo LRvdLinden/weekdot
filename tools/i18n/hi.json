@@ -705,7 +705,10 @@
   "Print": "प्रिंट करें",
   "Share or Save as PDF": "शेयर करें या PDF के रूप में सहेजें",
   "Focus on: only “%@” is shown.": "फ़ोकस चालू: केवल “%@” दिखाया जा रहा है।",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "सुझाव: सेटिंग्स › फ़ोकस में Weekdot फ़िल्टर जोड़ें, ताकि फ़ोकस चालू रहने पर केवल एक सेट दिखे।"
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "सुझाव: सेटिंग्स › फ़ोकस में Weekdot फ़िल्टर जोड़ें, ताकि फ़ोकस चालू रहने पर केवल एक सेट दिखे।",
+  "Day Order": "दिनों का क्रम",
+  "Top to Bottom": "ऊपर से नीचे",
+  "Left to Right": "बाएँ से दाएँ"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot आपके कैलेंडर में इवेंट दिखाता, बनाता और संपादित करता है।",
