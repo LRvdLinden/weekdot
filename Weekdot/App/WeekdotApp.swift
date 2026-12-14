@@ -141,7 +141,14 @@ struct WeekdotApp: App {
     #if os(macOS)
     private var menuBarBinding: Binding<Bool> {
         Binding(get: { synced.settings.menuBarExtra && !ScreenshotMode.isActive },
-                set: { synced.settings.menuBarExtra = $0 })
+                set: { value in
+                    // 1.1.1 (109): macOS calls this setter while it builds the scenes at launch. Writing the
+                    // settings there republishes SyncedStore inside the scene update ("Publishing changes from
+                    // within view updates"), which loops and crashed the Mac app at launch. Only store a real
+                    // change (the user removed the item from the menu bar), and do it after the update.
+                    guard value != synced.settings.menuBarExtra, !ScreenshotMode.isActive else { return }
+                    DispatchQueue.main.async { synced.settings.menuBarExtra = value }
+                })
     }
     #endif
 
