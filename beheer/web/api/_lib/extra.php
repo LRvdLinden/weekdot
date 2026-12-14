@@ -438,7 +438,9 @@ function wdHomeyWake(bool $force = false): array {
 function wdHomeyWakeStats(): array {
     $last = kvJson('homey_wake_result') ?: null;
     return ['devices' => (int)wdOne('SELECT COUNT(*) FROM homey_devices h JOIN apple_devices d ON d.token = h.token WHERE d.enabled = 1'),
-        'lastRun' => $last['at'] ?? null, 'lastOk' => (int)($last['ok'] ?? 0), 'lastFailed' => (int)($last['failed'] ?? 0)];
+        'lastRun' => $last['at'] ?? null, 'lastOk' => (int)($last['ok'] ?? 0), 'lastFailed' => (int)($last['failed'] ?? 0),
+        // 1.1.1: directe pushes op verzoek van de Homey-app (vandaag, UTC)
+        'directToday' => (function () { $t = kvJson('homey_direct_total'); return $t && $t['day'] === gmdate('Y-m-d', wdNow()) ? (int)$t['n'] : 0; })()];
 }
 
 /** POST /api/ci/tick: GitHub Actions (beheer-tick.yml, main, OIDC) laat het beheer elke 15 minuten tikken, ook zonder bezoek. */

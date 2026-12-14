@@ -194,5 +194,7 @@
   "minVersionCode": "minVersionCode",
   "verlopen": "expired",
   "versionCode": "versionCode",
-  "versionName": "versionName"
+  "versionName": "versionName",
+  "Direct op verzoek van Homey (vandaag)": "Direct, requested by Homey (today)",
+  "Directe Homey-wekker: zet een Homey-Flow een afspraak klaar, dan krijgt de iPhone meteen een stille push. Het aantal van vandaag staat bij de Homey-wekker": "Direct Homey wake-up: when a Homey Flow queues an event, the iPhone gets a silent push right away. Today's count is shown with the Homey wake-up"
 }

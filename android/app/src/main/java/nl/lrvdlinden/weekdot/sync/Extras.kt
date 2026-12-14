@@ -43,6 +43,38 @@ import java.util.concurrent.TimeUnit
  * - Daily overview → a morning notification, scheduled with WorkManager
  * - Print or PDF → Android's print dialog (also "Save as PDF")
  */
+/**
+ * 1.1.1: "Update Homey" without opening Weekdot (launcher shortcut, or pinned on the home screen from the Homey settings).
+ * Shows a short toast and lets HomeyWorker do the work.
+ */
+class HomeyUpdateActivity : android.app.Activity() {
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        App.init(applicationContext)
+        val msg = if (App.homey.isLinked) {
+            HomeyWorker.now(applicationContext)
+            nl.lrvdlinden.weekdot.core.t("Updating Homey…")
+        } else nl.lrvdlinden.weekdot.core.t("Weekdot is not linked to Homey.")
+        android.widget.Toast.makeText(applicationContext, msg, android.widget.Toast.LENGTH_SHORT).show()
+        finish()
+    }
+
+    companion object {
+        const val ACTION = "nl.lrvdlinden.weekdot.UPDATE_HOMEY"
+
+        /** Asks the launcher to pin "Update Homey" on the home screen. False when the launcher can't. */
+        fun pin(context: Context): Boolean {
+            if (!androidx.core.content.pm.ShortcutManagerCompat.isRequestPinShortcutSupported(context)) return false
+            val info = androidx.core.content.pm.ShortcutInfoCompat.Builder(context, "update_homey_pin")
+                .setShortLabel(context.getString(R.string.tile_update_homey))
+                .setIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(context, R.drawable.ic_shortcut_homey))
+                .setIntent(Intent(context, HomeyUpdateActivity::class.java).setAction(ACTION))
+                .build()
+            return androidx.core.content.pm.ShortcutManagerCompat.requestPinShortcut(context, info, null)
+        }
+    }
+}
+
 object Shortcuts {
     const val ACTION_NEW = "nl.lrvdlinden.weekdot.NEW_EVENT"
     const val ACTION_TODAY = "nl.lrvdlinden.weekdot.TODAY"

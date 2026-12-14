@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "İpucu: Ayarlar › Odak bölümünde bir Weekdot filtresi ekleyerek Odak açıkken yalnızca bir seti gösterin.",
   "Day Order": "Gün sırası",
   "Top to Bottom": "Yukarıdan aşağı",
-  "Left to Right": "Soldan sağa"
+  "Left to Right": "Soldan sağa",
+  "Update Homey": "Homey'i güncelle",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "Etkinliklerinizi Homey'e gönderir ve Homey Flow'larında oluşturulan etkinlikleri ekler.",
+  "Weekdot is not linked to Homey.": "Weekdot, Homey'e bağlı değil.",
+  "Homey is up to date.": "Homey güncel.",
+  "Add Shortcut": "Kestirme ekle",
+  "Open Shortcuts": "Kestirmeler'i aç",
+  "Update Homey on a Schedule": "Homey'i zamanlamayla güncelle",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Weekdot'un arka planda ne zaman çalışabileceğine iOS karar verir. “Homey'i güncelle” kestirmesini tek dokunuşla ekleyin ve Kestirmeler uygulamasındaki kişisel bir otomasyondan, hemen çalışacak şekilde ayarlayarak belirli saatlerde çalıştırın."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",

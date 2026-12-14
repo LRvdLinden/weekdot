@@ -20,7 +20,7 @@ function wdBody(): array {
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $path = '/' . trim(explode('?', (string)($_SERVER['REQUEST_URI'] ?? '/'), 2)[0], '/');
 $path = preg_replace('#^/api#', '', $path) ?: '/';
-$public = in_array($path, ['/track', '/ping', '/android/latest', '/apple/register', '/health', '/setup', '/ci/notify', '/ci/tick'], true);
+$public = in_array($path, ['/track', '/ping', '/android/latest', '/apple/register', '/homey/wake', '/health', '/setup', '/ci/notify', '/ci/tick'], true);
 
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
@@ -40,6 +40,7 @@ try {
             if (empty($l['versionCode'])) throw new HttpError(404, 'Nog geen Android-versie');
             http_response_code(200); header('content-type: application/json; charset=utf-8'); header('cache-control: public, max-age=300');
             echo wdJson($l); $tick = true; break;
+        case $route === 'POST /homey/wake': wdRespond(200, wdHomeyWakeLink(wdBody())); break;
         case $route === 'POST /apple/register': $fb = wdBody(); wdRespond(200, wdAppleRegister($fb)); $tick = true; $forward = ['/apple/register', $fb]; break;
         case $route === 'GET /health': wdRespond(200, wdHealth()); break;
         case $route === 'POST /setup': wdRespond(200, wdSetup(wdBody())); break;

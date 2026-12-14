@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "팁: 설정 › 집중 모드에서 Weekdot 필터를 추가하면 집중 모드 중에는 한 세트만 표시됩니다.",
   "Day Order": "요일 순서",
   "Top to Bottom": "위에서 아래로",
-  "Left to Right": "왼쪽에서 오른쪽으로"
+  "Left to Right": "왼쪽에서 오른쪽으로",
+  "Update Homey": "Homey 업데이트",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "일정을 Homey로 보내고 Homey Flow에서 만든 일정을 추가합니다.",
+  "Weekdot is not linked to Homey.": "Weekdot가 Homey에 연결되어 있지 않습니다.",
+  "Homey is up to date.": "Homey가 최신 상태입니다.",
+  "Add Shortcut": "단축어 추가",
+  "Open Shortcuts": "단축어 열기",
+  "Update Homey on a Schedule": "일정에 따라 Homey 업데이트",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Weekdot가 백그라운드에서 언제 실행될지는 iOS가 결정합니다. 한 번의 탭으로 'Homey 업데이트' 단축어를 추가하고, 단축어 앱의 개인용 자동화에서 정해진 시간에 즉시 실행되도록 설정하세요."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot은 캘린더의 이벤트를 표시, 생성 및 편집합니다.",

@@ -17,7 +17,7 @@ const T_EN = {
   "Notities (NL)": "Notes (NL)", "Notities (EN)": "Notes (EN)", "Downloadkliks per dag": "Download clicks per day", "Pagina": "Page", "Taal": "Language",
   "Kliks": "Clicks", "Platform": "Platform", "Automatisch versturen": "Send automatically", "Nu controleren": "Check now",
   "Versturen naar": "Send to", "Testmelding": "Test notification", "Apparaten": "Devices", "Laatst gezien": "Last seen", "Meldingen": "Notifications",
-  "Ontvangers": "Recipients", "Gelukt": "Delivered", "Mislukt": "Failed", "Soort": "Kind", "Server": "Server", "Database": "Database",
+  "Ontvangers": "Recipients", "Gelukt": "Delivered", "Mislukt": "Failed", "Direct vandaag": "Direct today", "Soort": "Kind", "Server": "Server", "Database": "Database",
   "Nooit": "Never", "nog niet": "not yet", "Nu ophalen": "Fetch now", "Opgeslagen": "Saved", "Verstuurd": "Sent", "Klaar": "Done",
   "Geen gegevens in deze periode.": "No data in this period.", "Laatste dag uit App Store Connect": "Last day from App Store Connect",
   "Gemeld": "Notified", "Tijd": "Time", "Wacht op versturen": "Waiting to be sent", "Omgeving": "Environment", "Antwoord van Apple": "Apple's response",
@@ -369,7 +369,7 @@ async function viewUpdates() {
       return `<div class="card"><h2>${t("Homey-wekker")}<small>${EN ? "every hour" : "elk uur"}</small></h2>
       <p class="muted">${EN ? "A silent push (no notification) wakes Weekdot on Apple devices linked to Homey, so changed events reach Homey sooner. Apple limits these and skips apps swiped away."
         : "Een stille push (geen melding) wekt Weekdot op Apple-apparaten die aan Homey gekoppeld zijn, zodat gewijzigde afspraken sneller op Homey staan. Apple beperkt dit en slaat apps over die zijn weggeveegd."}</p>
-      <div class="grid" style="margin:0">${tile("Apparaten", h.devices)}${tile("Gelukt", h.lastOk, h.lastRun ? new Date(h.lastRun * 1000).toLocaleString(EN ? "en-GB" : "nl-NL", { hour: "2-digit", minute: "2-digit" }) : "–")}${tile("Mislukt", h.lastFailed)}</div></div>`; })()}
+      <div class="grid" style="margin:0">${tile("Apparaten", h.devices)}${tile("Gelukt", h.lastOk, h.lastRun ? new Date(h.lastRun * 1000).toLocaleString(EN ? "en-GB" : "nl-NL", { hour: "2-digit", minute: "2-digit" }) : "–")}${tile("Mislukt", h.lastFailed)}${tile("Direct vandaag", h.directToday ?? 0)}</div></div>`; })()}
     <div class="card"><h2>${t("Meldingen")}</h2>${table([["Soort"], ["Platform"], ["Versie"], ["Ontvangers", "num"], ["Gelukt", "num"], ["Mislukt", "num"]],
       a.runs.map((r) => `<tr><td>${esc(r.kind)} <span class="muted">${new Date(r.at * 1000).toLocaleString(EN ? "en-GB" : "nl-NL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></td>
         <td>${esc(name[r.platform] || r.platform)}</td><td>${esc(r.version)} ${r.build ? `(${r.build})` : ""}</td><td class="num">${num(r.recipients)}</td><td class="num">${num(r.ok)}</td><td class="num">${num(r.failed)}</td></tr>`))}</div>

@@ -1,3 +1,15 @@
+## 1.1.1 (build 111) — Homey: sooner and more reliable
+
+iPhone, iPad and Mac:
+- **Update Homey** action for Shortcuts and Siri ("Update Homey in Weekdot"): sends your events to Homey and adds the events made in Homey Flows, in the background. Settings › Homey › Add Shortcut installs the ready-made shortcut with one tap (weekdot.com/shortcut/homey); run it from a personal automation at set times.
+- **Homey wakes Weekdot right away**: Weekdot sends a fingerprint (SHA-256) of its Homey link to beheer.weekdot.com. When a Flow queues an event, the Weekdot Homey app (1.1.2) asks for a silent push to this device straight away, instead of waiting for the hourly one.
+- **Local address**: when the local Homey address can't be reached (for example a DNS filter that blocks homeylocal.com), Weekdot goes straight to Homey's cloud address for 3 hours, with a clear line in Details instead of an error.
+
+Android:
+- Weekdot updates Homey every 15 minutes in the background (was 30) once linked.
+- **Update Homey** as a launcher shortcut (long-press the icon) and with one tap on the home screen (Settings › Homey › Add to Home Screen), without opening Weekdot.
+- Same handling of an unreachable local address.
+
 ## 1.1.1 (build 110) — Privacy manifest
 
 - Privacy manifest: the push token for update notifications is declared as Device ID (not linked, no tracking).

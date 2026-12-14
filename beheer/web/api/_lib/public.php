@@ -123,7 +123,55 @@ function wdAppleRegister(array $b): array {
             db()->prepare('DELETE FROM homey_devices WHERE token = ?')->execute([$token]);
         }
     }
+    // Weekdot 1.1.1 (111)+: SHA-256 van de Homey-koppelsleutel, zodat de Homey-app dit apparaat direct kan wekken
+    if (array_key_exists('homeyLink', $b)) {
+        $link = strtolower((string)$b['homeyLink']);
+        if ($b['homey'] === true && $enabled && preg_match('/^[0-9a-f]{64}$/', $link)) {
+            wdUpsert('homey_links', ['token' => $token, 'link' => $link, 'since' => $now], ['token']);
+        } else {
+            db()->prepare('DELETE FROM homey_links WHERE token = ?')->execute([$token]);
+        }
+    }
     return ['ok' => true, 'enabled' => $enabled];
+}
+
+const WD_HOMEY_DIRECT_GAP = 60;      // seconden tussen twee directe pushes per koppeling
+const WD_HOMEY_DIRECT_PER_DAY = 200; // en hoogstens zoveel per koppeling per dag
+
+/**
+ * POST /api/homey/wake {"link": SHA-256 van de koppelsleutel} (publiek): de Weekdot-app op Homey vraagt dit zodra een
+ * Flow een afspraak klaarzet. Beheer stuurt dan meteen een stille push naar de Apple-apparaten met die koppeling, zodat
+ * Weekdot de afspraak ophaalt (en niet wacht op de wekker van elk uur). Alleen wie de sleutel kent, kent de hash.
+ */
+function wdHomeyWakeLink(array $b): array {
+    $link = strtolower((string)($b['link'] ?? ''));
+    if (!preg_match('/^[0-9a-f]{64}$/', $link)) throw new HttpError(400, 'Ongeldige koppeling');
+    if (!wdApnsConfigured()) return ['ok' => true, 'sent' => 0, 'skipped' => 'APNs niet ingesteld'];
+    $k = 'homey_direct_' . substr($link, 0, 24);
+    $st = kvJson($k) ?: ['at' => 0, 'day' => '', 'n' => 0];
+    $day = gmdate('Y-m-d', wdNow());
+    if ($st['day'] !== $day) { $st['day'] = $day; $st['n'] = 0; }
+    if (wdNow() - (int)$st['at'] < WD_HOMEY_DIRECT_GAP) return ['ok' => true, 'sent' => 0, 'skipped' => 'te snel'];
+    if ((int)$st['n'] >= WD_HOMEY_DIRECT_PER_DAY) return ['ok' => true, 'sent' => 0, 'skipped' => 'daglimiet'];
+    $rows = wdAll('SELECT d.token, d.env, d.platform FROM homey_links l JOIN apple_devices d ON d.token = l.token
+        WHERE l.link = ? AND d.enabled = 1 LIMIT 10', [$link]);
+    $st['at'] = wdNow(); $st['n'] = (int)$st['n'] + 1;
+    kvSet($k, wdJson($st));
+    $sent = 0;
+    $curl = function_exists('curl_init') ? curl_init() : null;
+    foreach ($rows as $d) {
+        $r = wdApnsSend($d, ['aps' => ['content-available' => 1], 'wd' => 'homey'], '', $curl, '', true);
+        if ($r['ok']) $sent++;
+        elseif (wdDeadToken($r)) {
+            db()->prepare('UPDATE apple_devices SET enabled = 0 WHERE token = ?')->execute([$d['token']]);
+            db()->prepare('DELETE FROM homey_links WHERE token = ?')->execute([$d['token']]);
+        }
+    }
+    $tot = kvJson('homey_direct_total') ?: ['day' => $day, 'n' => 0];
+    if ($tot['day'] !== $day) $tot = ['day' => $day, 'n' => 0];
+    $tot['n'] += $sent;
+    kvSet('homey_direct_total', wdJson($tot));
+    return ['ok' => true, 'sent' => $sent];
 }
 
 function wdHealth(): array {

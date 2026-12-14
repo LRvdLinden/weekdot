@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Consell: a Configuració › Concentració, afegeix un filtre de Weekdot per mostrar només un conjunt mentre la concentració està activada.",
   "Day Order": "Ordre dels dies",
   "Top to Bottom": "De dalt a baix",
-  "Left to Right": "D'esquerra a dreta"
+  "Left to Right": "D'esquerra a dreta",
+  "Update Homey": "Actualitza Homey",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "Envia els teus esdeveniments a Homey i afegeix els esdeveniments creats en fluxos de Homey.",
+  "Weekdot is not linked to Homey.": "Weekdot no està enllaçat amb Homey.",
+  "Homey is up to date.": "Homey està actualitzat.",
+  "Add Shortcut": "Afegeix la drecera",
+  "Open Shortcuts": "Obre Dreceres",
+  "Update Homey on a Schedule": "Actualitza Homey amb una programació",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS decideix quan Weekdot pot funcionar en segon pla. Afegeix la drecera «Actualitza Homey» amb un toc i executa-la a hores fixes des d'una automatització personal a l'app Dreceres, configurada per executar-se immediatament."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "El Weekdot mostra, crea i edita els esdeveniments dels teus calendaris.",

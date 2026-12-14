@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">Nou esdeveniment</string>
     <string name="tile_today">Avui</string>
+    <string name="tile_update_homey">Actualitza Homey</string>
     <string name="widget_today">Avui</string>
     <string name="widget_today_desc">Tots els esdeveniments d’avui.</string>
     <string name="widget_upnext">A continuació</string>

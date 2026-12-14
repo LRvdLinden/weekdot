@@ -786,6 +786,38 @@
         }
       }
     },
+    "Direct op verzoek van Homey (vandaag)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct, requested by Homey (today)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct op verzoek van Homey (vandaag)"
+          }
+        }
+      }
+    },
+    "Directe Homey-wekker: zet een Homey-Flow een afspraak klaar, dan krijgt de iPhone meteen een stille push. Het aantal van vandaag staat bij de Homey-wekker": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct Homey wake-up: when a Homey Flow queues an event, the iPhone gets a silent push right away. Today's count is shown with the Homey wake-up"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Directe Homey-wekker: zet een Homey-Flow een afspraak klaar, dan krijgt de iPhone meteen een stille push. Het aantal van vandaag staat bij de Homey-wekker"
+          }
+        }
+      }
+    },
     "Donker": {
       "localizations": {
         "en": {

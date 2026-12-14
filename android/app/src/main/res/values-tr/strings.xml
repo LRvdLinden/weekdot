@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">Yeni Etkinlik</string>
     <string name="tile_today">Bugün</string>
+    <string name="tile_update_homey">Homey\'i güncelle</string>
     <string name="widget_today">Bugün</string>
     <string name="widget_today_desc">Bugünün tüm etkinlikleri.</string>
     <string name="widget_upnext">Sıradaki</string>

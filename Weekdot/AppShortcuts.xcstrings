@@ -176,6 +176,41 @@
         }
       }
     },
+    "Sync ${applicationName} with Homey": {
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniseer ${applicationName} met Homey"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} mit Homey synchronisieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser ${applicationName} avec Homey"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar ${applicationName} con Homey"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizza ${applicationName} con Homey"
+          }
+        }
+      }
+    },
     "Today in ${applicationName}": {
       "extractionState": "manual",
       "localizations": {
@@ -207,6 +242,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vandaag in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Update Homey in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werk Homey bij in ${applicationName}"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey in ${applicationName} aktualisieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour Homey dans ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar Homey en ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna Homey in ${applicationName}"
           }
         }
       }

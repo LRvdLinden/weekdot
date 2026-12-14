@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Petua: dalam Seting › Fokus, tambah penapis Weekdot untuk menunjukkan satu set sahaja semasa Fokus aktif.",
   "Day Order": "Susunan hari",
   "Top to Bottom": "Atas ke bawah",
-  "Left to Right": "Kiri ke kanan"
+  "Left to Right": "Kiri ke kanan",
+  "Update Homey": "Kemas kini Homey",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "Menghantar acara anda ke Homey dan menambah acara yang dibuat dalam Flow Homey.",
+  "Weekdot is not linked to Homey.": "Weekdot tidak dipautkan ke Homey.",
+  "Homey is up to date.": "Homey sudah dikemas kini.",
+  "Add Shortcut": "Tambah Pintasan",
+  "Open Shortcuts": "Buka Pintasan",
+  "Update Homey on a Schedule": "Kemas kini Homey mengikut jadual",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS menentukan bila Weekdot boleh berjalan di latar belakang. Tambah pintasan “Kemas kini Homey” dengan satu ketikan dan jalankannya pada waktu tertentu daripada automasi peribadi dalam app Pintasan, ditetapkan untuk berjalan serta-merta."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot menunjukkan, mencipta dan mengedit acara dalam kalendar anda.",

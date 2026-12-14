@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">Nová udalosť</string>
     <string name="tile_today">Dnes</string>
+    <string name="tile_update_homey">Aktualizovať Homey</string>
     <string name="widget_today">Dnes</string>
     <string name="widget_today_desc">Všetky dnešné udalosti.</string>
     <string name="widget_upnext">Nasleduje</string>

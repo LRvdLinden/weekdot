@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tipp: a Beállítások › Fókusz menüben adj hozzá egy Weekdot-szűrőt, hogy fókusz közben csak egy készlet látszódjon.",
   "Day Order": "Napok sorrendje",
   "Top to Bottom": "Fentről lefelé",
-  "Left to Right": "Balról jobbra"
+  "Left to Right": "Balról jobbra",
+  "Update Homey": "Homey frissítése",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "Elküldi az eseményeidet a Homey-nak, és hozzáadja a Homey Flow-kban létrehozott eseményeket.",
+  "Weekdot is not linked to Homey.": "A Weekdot nincs összekapcsolva a Homey-val.",
+  "Homey is up to date.": "A Homey naprakész.",
+  "Add Shortcut": "Parancs hozzáadása",
+  "Open Shortcuts": "Parancsok megnyitása",
+  "Update Homey on a Schedule": "Homey frissítése ütemezetten",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Az iOS dönti el, mikor futhat a Weekdot a háttérben. Add hozzá a „Homey frissítése” parancsot egy koppintással, és futtasd meghatározott időpontokban egy személyes automatizálásból a Parancsok appban, azonnali futtatásra állítva."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",

@@ -21,4 +21,15 @@
             android:targetPackage="nl.lrvdlinden.weekdot"
             android:targetClass="nl.lrvdlinden.weekdot.MainActivity" />
     </shortcut>
+    <!-- 1.1.1: send the schedule to Homey and fetch events made in Homey Flows, without opening Weekdot -->
+    <shortcut
+        android:shortcutId="update_homey"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_homey"
+        android:shortcutShortLabel="@string/tile_update_homey">
+        <intent
+            android:action="nl.lrvdlinden.weekdot.UPDATE_HOMEY"
+            android:targetPackage="nl.lrvdlinden.weekdot"
+            android:targetClass="nl.lrvdlinden.weekdot.sync.HomeyUpdateActivity" />
+    </shortcut>
 </shortcuts>

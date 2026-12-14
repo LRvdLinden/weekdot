@@ -44,14 +44,39 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 
     companion object {
         fun schedule(context: Context) {
-            val req = PeriodicWorkRequestBuilder<SyncWorker>(30, TimeUnit.MINUTES).build()
-            WorkManager.getInstance(context).enqueueUniquePeriodicWork("weekdot-sync", ExistingPeriodicWorkPolicy.KEEP, req)
+            // 1.1.1: every 15 minutes (Android's shortest) when linked to Homey, so Flows see changes sooner
+            // and events made in Homey Flows arrive sooner; otherwise every 30 minutes
+            App.init(context)
+            val minutes = if (App.homey.isLinked) 15L else 30L
+            val req = PeriodicWorkRequestBuilder<SyncWorker>(minutes, TimeUnit.MINUTES).build()
+            val wm = WorkManager.getInstance(context)
+            val prefs = context.getSharedPreferences("sync", Context.MODE_PRIVATE)
+            val policy = if (prefs.getLong("period", 0L) == minutes) ExistingPeriodicWorkPolicy.KEEP else ExistingPeriodicWorkPolicy.UPDATE
+            wm.enqueueUniquePeriodicWork("weekdot-sync", policy, req)
+            prefs.edit().putLong("period", minutes).apply()
         }
 
         /** Runs the work soon (after a change in the app). */
         fun soon(context: Context) {
             val req = OneTimeWorkRequestBuilder<SyncWorker>().setInitialDelay(8, TimeUnit.SECONDS).build()
             WorkManager.getInstance(context).enqueueUniqueWork("weekdot-sync-soon", ExistingWorkPolicy.REPLACE, req)
+        }
+    }
+}
+
+/** 1.1.1: "Update Homey" (launcher shortcut or pinned on the home screen): sends the schedule and fetches Flow events. */
+class HomeyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        App.init(applicationContext)
+        runCatching { App.homey.sync(force = true) }
+        runCatching { Widgets.updateAll(applicationContext) }
+        return Result.success()
+    }
+
+    companion object {
+        fun now(context: Context) {
+            val req = OneTimeWorkRequestBuilder<HomeyWorker>().build()
+            WorkManager.getInstance(context).enqueueUniqueWork("weekdot-homey-now", ExistingWorkPolicy.REPLACE, req)
         }
     }
 }

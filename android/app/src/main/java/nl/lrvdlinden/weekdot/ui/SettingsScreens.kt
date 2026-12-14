@@ -381,7 +381,10 @@ fun HomeyScreen(s: AppSettings) {
     val lastCount by h.lastCount.collectAsState()
     val steps by h.steps.collectAsState()
     var showSteps by remember { mutableStateOf(false) }
-    LaunchedEffect(signedIn) { if (signedIn) runCatching { h.loadHomeys(); if (h.isLinked) h.checkApp() } }
+    LaunchedEffect(signedIn) {
+        if (signedIn) runCatching { h.loadHomeys(); if (h.isLinked) h.checkApp() }
+        nl.lrvdlinden.weekdot.sync.SyncWorker.schedule(context)   // 15 minutes once linked
+    }
 
     Page(t("Homey"), onBack = { Nav.pop() }) {
         item {
@@ -438,6 +441,15 @@ fun HomeyScreen(s: AppSettings) {
                     }
                 }
                 SectionFooter(t("The Weekdot app on Homey links to one phone at a time. If your iPhone is already linked, unlink it in the Homey app first."))
+                // 1.1.1: "Update Homey" with one tap from the home screen
+                SectionHeader(t("Update Homey"))
+                Card {
+                    Row(t("Add to Home Screen"), titleColor = c.accent, onClick = {
+                        if (!nl.lrvdlinden.weekdot.sync.HomeyUpdateActivity.pin(context))
+                            android.widget.Toast.makeText(context, t("Your launcher can't add shortcuts. Long-press the Weekdot icon and drag Update Homey to your home screen."), android.widget.Toast.LENGTH_LONG).show()
+                    })
+                }
+                SectionFooter(t("Weekdot updates Homey about every 15 minutes in the background, when Android allows it. With Update Homey on your home screen you update it with one tap, without opening Weekdot."))
             }
             item {
                 Spacer(Modifier.height(18.dp))

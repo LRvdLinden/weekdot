@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">Ny hendelse</string>
     <string name="tile_today">I dag</string>
+    <string name="tile_update_homey">Oppdater Homey</string>
     <string name="widget_today">I dag</string>
     <string name="widget_today_desc">Alle dagens hendelser.</string>
     <string name="widget_upnext">Neste</string>
