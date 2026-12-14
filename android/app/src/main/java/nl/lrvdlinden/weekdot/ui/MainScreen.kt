@@ -23,6 +23,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ViewAgenda
@@ -186,6 +188,12 @@ private fun BottomBar(view: ViewMode, modifier: Modifier) {
                         )
                     }
                     androidx.compose.material3.HorizontalDivider()
+                    // 1.1.2: insights in the week, month or year
+                    DropdownMenuItem(
+                        text = { Text(t("Insights")) },
+                        leadingIcon = { Icon(Icons.Filled.Insights, null, tint = c.accent) },
+                        onClick = { menu = false; Nav.push(Screen.Insights) },
+                    )
                     // 1.1.0: print the week or month, or save it as a PDF
                     val activity = LocalContext.current as? android.app.Activity
                     DropdownMenuItem(
@@ -202,6 +210,10 @@ private fun BottomBar(view: ViewMode, modifier: Modifier) {
                 Modifier.size(48.dp).clip(CircleShape).background(c.accent).clickable { Nav.push(Screen.Editor(start = defaultStart(Nav.anchor.value))) },
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Filled.Add, t("New Event"), tint = Color.White, modifier = Modifier.size(28.dp)) }
+            // 1.1.2: Quick Add — type a sentence or paste a message
+            Box(
+                Modifier.clip(RoundedCornerShape(50)).clickable { Nav.push(Screen.QuickAdd) }.padding(12.dp),
+            ) { Icon(Icons.Filled.EditNote, t("Quick Add"), tint = c.accent) }
             Box(
                 Modifier.clip(RoundedCornerShape(50)).clickable { Nav.push(Screen.Search) }.padding(12.dp),
             ) { Icon(Icons.Filled.Search, t("Search"), tint = c.accent) }

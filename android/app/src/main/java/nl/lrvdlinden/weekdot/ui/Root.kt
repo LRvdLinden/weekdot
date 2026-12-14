@@ -128,6 +128,8 @@ private fun ScreenHost(s: Screen, settings: AppSettings) {
         Screen.Hidden -> HiddenScreen(settings)
         Screen.About -> AboutScreen()
         Screen.Search -> SearchScreen(settings)
+        Screen.QuickAdd -> QuickAddScreen(settings)
+        Screen.Insights -> InsightsScreen(settings)
     }
 }
 

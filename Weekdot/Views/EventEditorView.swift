@@ -413,6 +413,15 @@ struct EventEditorView: View {
                 d.alarms = [defaults.defaultAlarmMinutes]
             }
             d.recurrence = nil // A newly created appointment must never repeat by default.
+            if let p = request.prefill {
+                d.title = p.title
+                d.location = p.location
+                d.notes = p.notes
+                d.emoji = p.emoji
+                d.isAllDay = p.isAllDay
+                d.start = p.start
+                d.end = p.end
+            }
             draft = d
             calendarID = store.defaultCalendarID
         }

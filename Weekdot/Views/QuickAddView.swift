@@ -16,51 +16,63 @@ extension CalendarStore {
     }
 }
 
-/// Quick Add: type a sentence like "Lunch with Sam tomorrow at 1 pm" and Weekdot finds the date.
+/// Quick Add: type a sentence like "Lunch with Sam tomorrow at 1 pm", or paste a message from a group chat, and
+/// Weekdot finds the date, time, place and notes (1.1.2). With Apple Intelligence it also reads long messages.
 struct QuickAddView: View {
     @EnvironmentObject private var synced: SyncedStore
     @EnvironmentObject private var store: CalendarStore
     @EnvironmentObject private var state: AppState
     @Environment(\.dismiss) private var dismiss
     @State private var text = ""
+    @State private var ai: QuickAddResult?
+    @State private var aiFor = ""
+    @State private var reading = false
     @FocusState private var focused: Bool
 
-    private var parsed: (title: String, start: Date, end: Date, allDay: Bool) {
-        QuickAddParser.parse(text, fallback: state.suggestedStart(settings: synced.settings),
-                             duration: synced.settings.defaultDurationMinutes, calendar: synced.settings.calendar)
+    private var rules: QuickAddResult {
+        QuickAddParser.parseFull(text, fallback: state.suggestedStart(settings: synced.settings),
+                                 duration: synced.settings.defaultDurationMinutes, calendar: synced.settings.calendar)
     }
+
+    /// The AI reading when it belongs to the current text, otherwise the rules.
+    private var parsed: QuickAddResult {
+        if let ai, aiFor == text { return ai }
+        return rules
+    }
+
+    private var isEmpty: Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
                     TextField("Lunch with Sam tomorrow at 1 pm", text: $text, axis: .vertical)
+                        .lineLimit(1...8)
                         .focused($focused)
                         .submitLabel(.done)
                         .onSubmit(add)
                 } footer: {
-                    Text("Type what and when. Weekdot recognises dates and times.")
+                    if WeekdotAI.isAvailable {
+                        Text("Type what and when, or paste a message. Apple Intelligence helps to read longer messages.")
+                    } else {
+                        Text("Type what and when, or paste a message. Weekdot recognises dates, times and places.")
+                    }
                 }
-                if !text.trimmingCharacters(in: .whitespaces).isEmpty {
+                if !isEmpty {
                     Section {
-                        let p = parsed
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(p.title.isEmpty ? String(localized: "New Event") : p.title).font(.headline)
-                            Text(p.allDay
-                                 ? p.start.formatted(date: .complete, time: .omitted) + " · " + String(localized: "All-day")
-                                 : Fmt.dateTime(p.start, date: .complete))
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                            Text(store.calendarTitle(store.defaultCalendarID))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
+                        preview(parsed)
                         Button("More Options…") {
-                            let p = parsed
+                            let d = eventData(parsed)
                             dismiss()
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                                state.editor = EditorRequest(start: p.start, allDay: p.allDay)
+                                state.editor = EditorRequest(start: d.start, allDay: d.isAllDay, prefill: d)
                             }
+                        }
+                    } footer: {
+                        if parsed.byAI {
+                            Label("Read with Apple Intelligence", systemImage: "sparkles")
+                        } else if reading {
+                            Label("Apple Intelligence is reading the message…", systemImage: "sparkles")
                         }
                     }
                 }
@@ -73,29 +85,93 @@ struct QuickAddView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Add", action: add).disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
+                    Button("Add", action: add).disabled(isEmpty)
                 }
             }
             .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { focused = true } }
+            .task(id: text) { await readWithAI() }
         }
         #if os(macOS)
-        .frame(minWidth: 420, minHeight: 300)
+        .frame(minWidth: 440, minHeight: 340)
         #endif
     }
 
-    private func add() {
-        let p = parsed
-        guard !text.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+    @ViewBuilder
+    private func preview(_ p: QuickAddResult) -> some View {
+        let start = p.start ?? Date()
+        VStack(alignment: .leading, spacing: 4) {
+            Text((p.emoji.isEmpty ? "" : p.emoji + " ") + (p.title.isEmpty ? String(localized: "New Event") : p.title))
+                .font(.headline)
+            Text(p.allDay
+                 ? start.formatted(date: .complete, time: .omitted) + " · " + String(localized: "All-day")
+                 : Fmt.dateTime(start, date: .complete) + (p.end.map { " – " + Fmt.time($0) } ?? ""))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            if !p.location.isEmpty {
+                Label(p.location, systemImage: "mappin.and.ellipse")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            if !p.notes.isEmpty {
+                Label(p.notes, systemImage: "note.text")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(3)
+            }
+            Text(store.calendarTitle(store.defaultCalendarID))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 2)
+        .overlay {
+            if p.byAI {
+                RoundedRectangle(cornerRadius: 10)
+                    .strokeBorder(AngularGradient(colors: [.pink, .orange, .yellow, .mint, .cyan, .purple, .pink],
+                                                  center: .center), lineWidth: 1.5)
+                    .padding(-6)
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+
+    /// Long or multi-line text (a pasted message): let Apple Intelligence read it, after a short pause in typing.
+    private func readWithAI() async {
+        let current = text
+        let looksLikeMessage = current.count >= 60 || current.contains("\n")
+            || current.split(whereSeparator: { ".!?".contains($0) }).count >= 2
+        guard WeekdotAI.isAvailable, looksLikeMessage else { reading = false; return }
+        try? await Task.sleep(nanoseconds: 800_000_000)
+        guard !Task.isCancelled, current == text else { return }
+        reading = true
+        let s = synced.settings
+        let result = await WeekdotAI.event(from: current, rules: rules, now: Date(), calendar: s.calendar,
+                                           durationMinutes: s.defaultDurationMinutes)
+        guard !Task.isCancelled, current == text else { return }
+        reading = false
+        if let result { ai = result; aiFor = current }
+    }
+
+    private func eventData(_ p: QuickAddResult) -> LocalEventData {
+        let s = synced.settings
         var d = LocalEventData()
         d.title = p.title.isEmpty ? String(localized: "New Event") : p.title
+        d.location = p.location
+        d.notes = p.notes
+        d.emoji = p.emoji
         d.isAllDay = p.allDay
-        d.start = p.start
-        d.end = p.allDay ? p.start : p.end
-        let s = synced.settings
+        let start = p.start ?? state.suggestedStart(settings: s)
+        d.start = p.allDay ? s.calendar.startOfDay(for: start) : start
+        d.end = p.allDay ? d.start : (p.end ?? start.addingTimeInterval(TimeInterval(s.defaultDurationMinutes * 60)))
         if p.allDay { d.alarms = s.defaultAllDayAlarmMinutes.map { [$0] } ?? [] }
         else if s.defaultAlarmMinutes >= 0 { d.alarms = [s.defaultAlarmMinutes] }
+        return d
+    }
+
+    private func add() {
+        guard !isEmpty else { return }
+        let d = eventData(parsed)
         if store.saveEvent(d, calendarID: store.defaultCalendarID, existing: nil, span: .thisEvent) {
-            state.date = p.start
+            state.date = d.start
             state.showToast(String(localized: "Event added"))
             dismiss()
         }
@@ -103,6 +179,27 @@ struct QuickAddView: View {
 }
 
 enum QuickAddParser {
+    /// Weekdot's own rules first (Dutch, English, German, French, Spanish), then the system's date detector for the
+    /// other languages. Without any date or time the event starts at `fallback`.
+    static func parseFull(_ text: String, fallback: Date, duration: Int, calendar: Calendar) -> QuickAddResult {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        var r = QuickParse.parse(trimmed, now: Date(), durationMinutes: duration, calendar: calendar,
+                                 monthFirst: Locale.current.region?.identifier == "US")
+        if r.found { return r }
+        let old = parse(trimmed, fallback: fallback, duration: duration, calendar: calendar)
+        if old.title != trimmed {   // the system's date detector found a date
+            r.title = old.title
+            r.location = ""
+            r.notes = ""
+        }
+        r.start = old.start
+        r.end = old.allDay ? old.start : old.end
+        r.allDay = old.allDay
+        if r.title.isEmpty { r.title = old.title }
+        return r
+    }
+
+    /// The system's date detector (NSDataDetector), as before 1.1.2.
     static func parse(_ text: String, fallback: Date, duration: Int, calendar: Calendar)
         -> (title: String, start: Date, end: Date, allDay: Bool) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)

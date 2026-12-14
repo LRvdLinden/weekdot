@@ -12,6 +12,8 @@ struct EditorRequest: Identifiable {
     var template: EventTemplate? = nil
     /// Prefill a new event as a copy of this one.
     var duplicateOf: EventItem? = nil
+    /// 1.1.2: what Quick Add found (title, place, notes, emoji, time), for "More Options…".
+    var prefill: LocalEventData? = nil
 }
 
 /// A drag/drop change waiting for "this event / future events" on a repeating event.
@@ -29,7 +31,7 @@ struct UndoAction: Identifiable {
 }
 
 enum AppSheet: String, Identifiable {
-    case calendars, search, settings, templates, rules, quickAdd, goToDate, print
+    case calendars, search, settings, templates, rules, quickAdd, goToDate, print, insights
     var id: String { rawValue }
 }
 
