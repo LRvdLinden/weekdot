@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update Homey shortcut | Weekdot</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#e8352f">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script>
+// The "Add Shortcut" button in Weekdot (Settings > Homey) opens this page. When the iCloud link of the ready-made
+// shortcut "Update Homey" is set below, this page forwards to it straight away; until then it shows the steps.
+var ICLOUD = "";
+if (ICLOUD) location.replace(ICLOUD);
+</script>
+<style>
+  :root { color-scheme: light dark; --red: #e8352f; --ink: #1b1f2a; --paper: #f5f6f8; --muted: #5d6472; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f5f6f8; --paper: #14161c; --muted: #a2a8b4; } }
+  body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); }
+  main { max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 .75rem; }
+  p { margin: 0 0 1rem; }
+  ol { padding-left: 1.3rem; margin: 0 0 1.5rem; }
+  li { margin-bottom: .6rem; }
+  .mark { width: 44px; height: 44px; border-radius: 12px; background: var(--red); display: block; margin-bottom: 1.25rem; }
+  .muted { color: var(--muted); font-size: .92rem; }
+  a.button { display: inline-block; background: var(--red); color: #fff; text-decoration: none; padding: .7rem 1.1rem; border-radius: 12px; font-weight: 600; }
+  a.button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <span class="mark" aria-hidden="true"></span>
+  <section lang="en" id="en">
+    <h1>Update Homey with a shortcut</h1>
+    <p>Weekdot's "Update Homey" action sends your events to Homey and picks up the events made in Homey Flows, in the background.</p>
+    <ol>
+      <li>Open the Shortcuts app and tap +.</li>
+      <li>Search for Weekdot and add the action "Update Homey". Name the shortcut "Update Homey".</li>
+      <li>Go to Automation, tap +, choose Time of Day, pick a time, Daily and Run Immediately, and choose the shortcut. Make one for each time you want Homey updated.</li>
+    </ol>
+    <p><a class="button" href="shortcuts://">Open Shortcuts</a></p>
+    <p class="muted">Needs Weekdot 1.1.1 or later, linked to Homey (Weekdot › Settings › Homey).</p>
+  </section>
+  <section lang="nl" id="nl" hidden>
+    <h1>Homey bijwerken met een opdracht</h1>
+    <p>De actie "Werk Homey bij" van Weekdot stuurt je afspraken naar Homey en haalt de afspraken op die in Homey-Flows zijn gemaakt, op de achtergrond.</p>
+    <ol>
+      <li>Open de app Opdrachten en tik op +.</li>
+      <li>Zoek op Weekdot en voeg de actie "Werk Homey bij" toe. Noem de opdracht "Werk Homey bij".</li>
+      <li>Ga naar Automatisering, tik op +, kies Tijdstip, kies een tijd, Dagelijks en Voer direct uit, en kies de opdracht. Maak er een voor elk moment waarop Homey bijgewerkt moet worden.</li>
+    </ol>
+    <p><a class="button" href="shortcuts://">Open Opdrachten</a></p>
+    <p class="muted">Werkt met Weekdot 1.1.1 of nieuwer, gekoppeld aan Homey (Weekdot › Instellingen › Homey).</p>
+  </section>
+</main>
+<script>
+  if (/^nl\b/i.test(navigator.language || "")) {
+    document.getElementById("en").hidden = true;
+    document.getElementById("nl").hidden = false;
+    document.documentElement.lang = "nl";
+    document.title = "Opdracht Werk Homey bij | Weekdot";
+  }
+</script>
+</body>
+</html>

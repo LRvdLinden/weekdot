@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "提示：在“设置”›“专注模式”中添加 Weekdot 过滤条件，即可在专注模式开启时只显示一个组。",
   "Day Order": "日期顺序",
   "Top to Bottom": "从上到下",
-  "Left to Right": "从左到右"
+  "Left to Right": "从左到右",
+  "Update Homey": "更新 Homey",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "将你的日程发送到 Homey，并添加在 Homey Flow 中创建的日程。",
+  "Weekdot is not linked to Homey.": "Weekdot 未与 Homey 关联。",
+  "Homey is up to date.": "Homey 已是最新。",
+  "Add Shortcut": "添加快捷指令",
+  "Open Shortcuts": "打开快捷指令",
+  "Update Homey on a Schedule": "按计划更新 Homey",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS 决定 Weekdot 何时可以在后台运行。轻点一下即可添加快捷指令“更新 Homey”，然后在“快捷指令”App 中通过个人自动化在固定时间运行它，并设为立即运行。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 会显示、创建和编辑你日历中的日程。",

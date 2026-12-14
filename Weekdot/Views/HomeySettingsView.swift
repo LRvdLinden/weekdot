@@ -138,6 +138,25 @@ struct HomeySettingsView: View {
                     Text("Calendars Sent to Homey")
                 }
 
+                #if os(iOS)
+                Section {
+                    Button {
+                        openURL(HomeyService.shortcutInstallURL)
+                    } label: {
+                        Label("Add Shortcut", systemImage: "square.and.arrow.down.fill")
+                    }
+                    Button {
+                        if let url = URL(string: "shortcuts://") { openURL(url) }
+                    } label: {
+                        Label("Open Shortcuts", systemImage: "arrow.up.forward.app.fill")
+                    }
+                } header: {
+                    Text("Update Homey on a Schedule")
+                } footer: {
+                    Text("iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.")
+                }
+                #endif
+
                 Section {
                     Button("Sign Out of Homey", role: .destructive) { homey.signOut() }
                 }

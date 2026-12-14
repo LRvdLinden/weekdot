@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">새로운 이벤트</string>
     <string name="tile_today">오늘</string>
+    <string name="tile_update_homey">Homey 업데이트</string>
     <string name="widget_today">오늘</string>
     <string name="widget_today_desc">오늘의 모든 이벤트.</string>
     <string name="widget_upnext">다음 일정</string>

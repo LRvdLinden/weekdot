@@ -7161,6 +7161,209 @@
         }
       }
     },
+    "Add Shortcut": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة الاختصار"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afegeix la drecera"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidat zkratku"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilføj genvej"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzbefehl hinzufügen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προσθήκη συντόμευσης"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir atajo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisää pikakomento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter le raccourci"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת קיצור"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शॉर्टकट जोड़ें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj prečac"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parancs hozzáadása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan Pintasan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi comando rapido"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカットを追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단축어 추가"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambah Pintasan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legg til snarvei"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdracht toevoegen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj skrót"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar atalho"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar atalho"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă scurtătura"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить быструю команду"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pridať skratku"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till genväg"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพิ่มคำสั่งลัด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirme ekle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додати швидку команду"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm phím tắt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加快捷指令"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入捷徑"
+          }
+        }
+      }
+    },
     "Add Video Call": {
       "extractionState": "manual",
       "localizations": {
@@ -57279,6 +57482,209 @@
         }
       }
     },
+    "Homey is up to date.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey محدَّث."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey està actualitzat."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey je aktuální."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey er opdateret."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey ist auf dem neuesten Stand."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Homey είναι ενημερωμένο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey está al día."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey on ajan tasalla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey est à jour."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey מעודכן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey अप टू डेट है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey je ažuran."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Homey naprakész."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey sudah terbaru."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey è aggiornato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homeyは最新です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey가 최신 상태입니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey sudah dikemas kini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey er oppdatert."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey is bijgewerkt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey jest aktualny."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Homey está atualizado."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Homey está atualizado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey este actualizat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey обновлён."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey je aktuálny."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey är uppdaterad."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey เป็นปัจจุบันแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey güncel."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey оновлено."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey đã được cập nhật."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey 已是最新。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey 已是最新。"
+          }
+        }
+      }
+    },
     "Homey sent an unexpected answer. Try again later.": {
       "extractionState": "manual",
       "localizations": {
@@ -80340,6 +80746,209 @@
         }
       }
     },
+    "Open Shortcuts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الاختصارات"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obre Dreceres"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít Zkratky"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn Genveje"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzbefehle öffnen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άνοιγμα Συντομεύσεων"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Atajos"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa Pikakomennot"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Raccourcis"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת קיצורים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शॉर्टकट खोलें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvori Prečace"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parancsok megnyitása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Pintasan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Comandi rapidi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカットを開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단축어 열기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Pintasan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne Snarveier"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Opdrachten"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz Skróty"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Atalhos"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Atalhos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide Scurtături"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть Быстрые команды"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvoriť Skratky"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna Genvägar"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดคำสั่งลัด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kestirmeler'i aç"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити Швидкі команди"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Phím tắt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开快捷指令"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開捷徑"
+          }
+        }
+      }
+    },
     "Open Week": {
       "extractionState": "manual",
       "localizations": {
@@ -97729,6 +98338,209 @@
           "stringUnit": {
             "state": "translated",
             "value": "只傳送時間，標題為「忙碌」，不含地點或表情符號。"
+          }
+        }
+      }
+    },
+    "Sends your events to Homey and adds the events made in Homey Flows.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يرسل أحداثك إلى Homey ويضيف الأحداث التي أُنشئت في تدفقات Homey."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envia els teus esdeveniments a Homey i afegeix els esdeveniments creats en fluxos de Homey."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odešle vaše události do Homey a přidá události vytvořené ve Flows v Homey."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sender dine begivenheder til Homey og tilføjer begivenheder oprettet i Homey-flows."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendet deine Termine an Homey und fügt die in Homey-Flows erstellten Termine hinzu."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Στέλνει τα συμβάντα σας στο Homey και προσθέτει τα συμβάντα που δημιουργήθηκαν σε Flows του Homey."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envía tus eventos a Homey y añade los eventos creados en flujos de Homey."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähettää tapahtumasi Homeyhin ja lisää Homey-flowissa luodut tapahtumat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoie vos événements à Homey et ajoute les événements créés dans les Flows Homey."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שולח את האירועים שלך ל-Homey ומוסיף את האירועים שנוצרו בזרימות של Homey."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके इवेंट Homey को भेजता है और Homey Flows में बने इवेंट जोड़ता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šalje vaše događaje na Homey i dodaje događaje stvorene u Homey Flowovima."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elküldi az eseményeidet a Homey-nak, és hozzáadja a Homey Flow-kban létrehozott eseményeket."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengirim acara Anda ke Homey dan menambahkan acara yang dibuat di Flow Homey."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia i tuoi eventi a Homey e aggiunge gli eventi creati nei Flow di Homey."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予定をHomeyに送信し、HomeyのFlowで作成された予定を追加します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정을 Homey로 보내고 Homey Flow에서 만든 일정을 추가합니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menghantar acara anda ke Homey dan menambah acara yang dibuat dalam Flow Homey."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sender hendelsene dine til Homey og legger til hendelser som er laget i Homey-flows."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuurt je afspraken naar Homey en voegt de afspraken toe die in Homey-Flows zijn gemaakt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyła Twoje wydarzenia do Homey i dodaje wydarzenia utworzone we Flow Homey."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envia seus eventos ao Homey e adiciona os eventos criados nos Flows do Homey."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envia os seus eventos para o Homey e adiciona os eventos criados nos Flows do Homey."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite evenimentele tale la Homey și adaugă evenimentele create în Flow-urile Homey."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправляет ваши события в Homey и добавляет события, созданные во Flow Homey."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odošle vaše udalosti do Homey a pridá udalosti vytvorené vo Flows v Homey."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skickar dina händelser till Homey och lägger till händelser som skapats i Homey-flöden."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งกิจกรรมของคุณไปยัง Homey และเพิ่มกิจกรรมที่สร้างใน Flow ของ Homey"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkinliklerinizi Homey'e gönderir ve Homey Flow'larında oluşturulan etkinlikleri ekler."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Надсилає ваші події в Homey і додає події, створені у Flow Homey."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi sự kiện của bạn đến Homey và thêm các sự kiện được tạo trong Flow của Homey."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将你的日程发送到 Homey，并添加在 Homey Flow 中创建的日程。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將你的行程傳送到 Homey，並加入在 Homey Flow 中建立的行程。"
           }
         }
       }
@@ -125224,6 +126036,412 @@
         }
       }
     },
+    "Update Homey": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديث Homey"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualitza Homey"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizovat Homey"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdater Homey"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey aktualisieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ενημέρωση Homey"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar Homey"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Päivitä Homey"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour Homey"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון Homey"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey अपडेट करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ažuriraj Homey"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey frissítése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perbarui Homey"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna Homey"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homeyを更新"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey 업데이트"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kemas kini Homey"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oppdater Homey"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werk Homey bij"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizuj Homey"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar Homey"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar Homey"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizează Homey"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновить Homey"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizovať Homey"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uppdatera Homey"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัปเดต Homey"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey'i güncelle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оновити Homey"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cập nhật Homey"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新 Homey"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新 Homey"
+          }
+        }
+      }
+    },
+    "Update Homey on a Schedule": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديث Homey وفق جدول"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualitza Homey amb una programació"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizovat Homey podle plánu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opdater Homey efter en tidsplan"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey nach Zeitplan aktualisieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ενημέρωση Homey με χρονοδιάγραμμα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar Homey según un horario"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Päivitä Homey aikataulun mukaan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour Homey selon un horaire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכון Homey לפי לוח זמנים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेड्यूल पर Homey अपडेट करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ažuriraj Homey po rasporedu"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey frissítése ütemezetten"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perbarui Homey sesuai jadwal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna Homey a orari fissi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スケジュールでHomeyを更新"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정에 따라 Homey 업데이트"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kemas kini Homey mengikut jadual"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oppdater Homey etter en tidsplan"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey op vaste tijden bijwerken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizuj Homey według harmonogramu"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar o Homey em horários definidos"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar o Homey em horários definidos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizează Homey după un program"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновлять Homey по расписанию"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizovať Homey podľa plánu"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uppdatera Homey enligt schema"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัปเดต Homey ตามกำหนดเวลา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey'i zamanlamayla güncelle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оновлювати Homey за розкладом"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cập nhật Homey theo lịch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按计划更新 Homey"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按排程更新 Homey"
+          }
+        }
+      }
+    },
     "Update Now": {
       "extractionState": "manual",
       "localizations": {
@@ -136252,6 +137470,209 @@
         }
       }
     },
+    "Weekdot is not linked to Homey.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot غير مرتبط بـ Homey."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot no està enllaçat amb Homey."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot není propojen s Homey."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot er ikke forbundet med Homey."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot ist nicht mit Homey verbunden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Weekdot δεν είναι συνδεδεμένο με το Homey."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot no está vinculado a Homey."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot ei ole yhdistetty Homeyhin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot n'est pas lié à Homey."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot לא מקושר ל-Homey."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot, Homey से लिंक नहीं है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot nije povezan s Homeyjem."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Weekdot nincs összekapcsolva a Homey-val."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot tidak tertaut ke Homey."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot non è collegato a Homey."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WeekdotはHomeyにリンクされていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot가 Homey에 연결되어 있지 않습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot tidak dipautkan ke Homey."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot er ikke koblet til Homey."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot is niet aan Homey gekoppeld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot nie jest połączony z Homey."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Weekdot não está vinculado ao Homey."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Weekdot não está ligado ao Homey."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot nu este conectat la Homey."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot не связан с Homey."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot nie je prepojený s Homey."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot är inte kopplad till Homey."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot ไม่ได้เชื่อมโยงกับ Homey"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot, Homey'e bağlı değil."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot не пов'язаний з Homey."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot chưa được liên kết với Homey."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot 未与 Homey 关联。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot 未與 Homey 連結。"
+          }
+        }
+      }
+    },
     "Weekdot only uses these accounts to create a meeting link when you add a video call to an event. The sign-in stays on this device. Teams meetings need a work or school account.": {
       "extractionState": "manual",
       "localizations": {
@@ -143375,6 +144796,209 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekdot 的 iCloud 儲存空間已滿。已刪除個別行程最舊的顏色和表情符號，讓同步恢復正常。"
+          }
+        }
+      }
+    },
+    "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرر iOS متى يمكن لـ Weekdot العمل في الخلفية. أضف الاختصار «تحديث Homey» بلمسة واحدة وشغّله في أوقات محددة من خلال أتمتة شخصية في تطبيق الاختصارات، مع ضبطها على التشغيل فورًا."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS decideix quan Weekdot pot funcionar en segon pla. Afegeix la drecera «Actualitza Homey» amb un toc i executa-la a hores fixes des d'una automatització personal a l'app Dreceres, configurada per executar-se immediatament."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS rozhoduje, kdy může Weekdot běžet na pozadí. Přidejte zkratku „Aktualizovat Homey“ jedním klepnutím a spouštějte ji v pevné časy z osobní automatizace v aplikaci Zkratky, nastavené na okamžité spuštění."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS bestemmer, hvornår Weekdot må køre i baggrunden. Tilføj genvejen “Opdater Homey” med ét tryk, og kør den på faste tidspunkter fra en personlig automatisering i appen Genveje, indstillet til at køre med det samme."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS entscheidet, wann Weekdot im Hintergrund laufen darf. Füge den Kurzbefehl „Homey aktualisieren“ mit einem Tippen hinzu und starte ihn zu festen Zeiten über eine persönliche Automation in der App „Kurzbefehle“, eingestellt auf „Sofort ausführen“."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το iOS αποφασίζει πότε το Weekdot μπορεί να εκτελείται στο παρασκήνιο. Προσθέστε τη συντόμευση «Ενημέρωση Homey» με ένα άγγιγμα και εκτελέστε τη σε σταθερές ώρες από έναν προσωπικό αυτοματισμό στην εφαρμογή Συντομεύσεις, ρυθμισμένο να εκτελείται αμέσως."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS decide cuándo Weekdot puede funcionar en segundo plano. Añade el atajo «Actualizar Homey» con un toque y ejecútalo a horas fijas desde una automatización personal en la app Atajos, configurada para ejecutarse de inmediato."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS päättää, milloin Weekdot saa toimia taustalla. Lisää pikakomento ”Päivitä Homey” yhdellä napautuksella ja suorita se kiinteinä aikoina henkilökohtaisesta automaatiosta Pikakomennot-apissa, asetettuna suoritettavaksi heti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS décide quand Weekdot peut s'exécuter en arrière-plan. Ajoutez le raccourci « Mettre à jour Homey » d'un seul toucher et lancez-le à heures fixes depuis une automatisation personnelle dans l'app Raccourcis, réglée pour s'exécuter immédiatement."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS מחליט מתי Weekdot יכול לפעול ברקע. הוסיפו את הקיצור „עדכון Homey” בהקשה אחת והפעילו אותו בשעות קבועות מאוטומציה אישית ביישום קיצורים, מוגדרת להפעלה מיידית."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS तय करता है कि Weekdot बैकग्राउंड में कब चल सकता है। एक टैप में “Homey अपडेट करें” शॉर्टकट जोड़ें और इसे शॉर्टकट ऐप में किसी व्यक्तिगत ऑटोमेशन से तय समय पर चलाएँ, तुरंत चलने के लिए सेट करके।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS odlučuje kada Weekdot smije raditi u pozadini. Dodajte prečac „Ažuriraj Homey” jednim dodirom i pokrećite ga u zadano vrijeme iz osobne automatizacije u aplikaciji Prečaci, postavljene da se odmah izvrši."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az iOS dönti el, mikor futhat a Weekdot a háttérben. Add hozzá a „Homey frissítése” parancsot egy koppintással, és futtasd meghatározott időpontokban egy személyes automatizálásból a Parancsok appban, azonnali futtatásra állítva."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS menentukan kapan Weekdot boleh berjalan di latar belakang. Tambahkan pintasan “Perbarui Homey” dengan satu ketukan dan jalankan pada waktu tertentu dari otomatisasi pribadi di app Pintasan, diatur untuk langsung berjalan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS decide quando Weekdot può funzionare in background. Aggiungi il comando rapido «Aggiorna Homey» con un tocco ed eseguilo a orari fissi da un'automazione personale nell'app Comandi rapidi, impostata per l'esecuzione immediata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdotがいつバックグラウンドで動作できるかはiOSが決めます。ワンタップでショートカット「Homeyを更新」を追加し、ショートカットAppの個人用オートメーションで決まった時刻に、すぐに実行する設定で実行してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot가 백그라운드에서 언제 실행될지는 iOS가 결정합니다. 한 번의 탭으로 'Homey 업데이트' 단축어를 추가하고, 단축어 앱의 개인용 자동화에서 정해진 시간에 즉시 실행되도록 설정하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS menentukan bila Weekdot boleh berjalan di latar belakang. Tambah pintasan “Kemas kini Homey” dengan satu ketikan dan jalankannya pada waktu tertentu daripada automasi peribadi dalam app Pintasan, ditetapkan untuk berjalan serta-merta."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS bestemmer når Weekdot får kjøre i bakgrunnen. Legg til snarveien «Oppdater Homey» med ett trykk, og kjør den til faste tider fra en personlig automatisering i Snarveier-appen, satt til å kjøre umiddelbart."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS bepaalt wanneer Weekdot op de achtergrond mag draaien. Voeg de opdracht ‘Werk Homey bij’ met één tik toe en laat hem op vaste tijden draaien vanuit een persoonlijke automatisering in de app Opdrachten, ingesteld op direct uitvoeren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS decyduje, kiedy Weekdot może działać w tle. Dodaj skrót „Aktualizuj Homey” jednym stuknięciem i uruchamiaj go o stałych porach z osobistej automatyzacji w aplikacji Skróty, ustawionej na natychmiastowe uruchamianie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iOS decide quando o Weekdot pode funcionar em segundo plano. Adicione o atalho “Atualizar Homey” com um toque e execute-o em horários definidos a partir de uma automação pessoal no app Atalhos, configurada para executar imediatamente."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iOS decide quando o Weekdot pode funcionar em segundo plano. Adicione o atalho “Atualizar Homey” com um toque e execute-o em horários definidos a partir de uma automatização pessoal na app Atalhos, configurada para executar imediatamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS decide când poate rula Weekdot în fundal. Adaugă scurtătura „Actualizează Homey” cu o atingere și rulează-o la ore fixe dintr-o automatizare personală în aplicația Scurtături, setată să ruleze imediat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS решает, когда Weekdot может работать в фоне. Добавьте быструю команду «Обновить Homey» одним касанием и запускайте её в заданное время из личной автоматизации в приложении «Быстрые команды» с немедленным запуском."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS rozhoduje, kedy môže Weekdot bežať na pozadí. Pridajte skratku „Aktualizovať Homey“ jedným ťuknutím a spúšťajte ju v pevných časoch z osobnej automatizácie v aplikácii Skratky, nastavenej na okamžité spustenie."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS bestämmer när Weekdot får köras i bakgrunden. Lägg till genvägen ”Uppdatera Homey” med ett tryck och kör den vid fasta tider från en personlig automation i appen Genvägar, inställd på att köras direkt."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS เป็นผู้กำหนดว่า Weekdot จะทำงานเบื้องหลังได้เมื่อใด เพิ่มคำสั่งลัด “อัปเดต Homey” ด้วยการแตะครั้งเดียว แล้วเรียกใช้ตามเวลาที่กำหนดจากการทำงานอัตโนมัติส่วนตัวในแอปคำสั่งลัด โดยตั้งให้ทำงานทันที"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot'un arka planda ne zaman çalışabileceğine iOS karar verir. “Homey'i güncelle” kestirmesini tek dokunuşla ekleyin ve Kestirmeler uygulamasındaki kişisel bir otomasyondan, hemen çalışacak şekilde ayarlayarak belirli saatlerde çalıştırın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS вирішує, коли Weekdot може працювати у фоні. Додайте швидку команду «Оновити Homey» одним дотиком і запускайте її у визначений час з особистої автоматизації в програмі «Швидкі команди» з негайним запуском."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS quyết định khi nào Weekdot được chạy nền. Thêm phím tắt “Cập nhật Homey” chỉ với một lần chạm và chạy nó vào các giờ cố định từ một mục tự động hóa cá nhân trong ứng dụng Phím tắt, đặt ở chế độ chạy ngay."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 决定 Weekdot 何时可以在后台运行。轻点一下即可添加快捷指令“更新 Homey”，然后在“快捷指令”App 中通过个人自动化在固定时间运行它，并设为立即运行。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 會決定 Weekdot 何時可以在背景執行。點一下即可加入捷徑「更新 Homey」，然後在「捷徑」App 中透過個人自動化在固定時間執行它，並設為立即執行。"
           }
         }
       }

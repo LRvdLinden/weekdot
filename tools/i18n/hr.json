@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Savjet: u Postavkama › Fokus dodajte Weekdot filtar kako bi se tijekom fokusa prikazivao samo jedan skup.",
   "Day Order": "Redoslijed dana",
   "Top to Bottom": "Odozgo prema dolje",
-  "Left to Right": "Slijeva nadesno"
+  "Left to Right": "Slijeva nadesno",
+  "Update Homey": "Ažuriraj Homey",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "Šalje vaše događaje na Homey i dodaje događaje stvorene u Homey Flowovima.",
+  "Weekdot is not linked to Homey.": "Weekdot nije povezan s Homeyjem.",
+  "Homey is up to date.": "Homey je ažuran.",
+  "Add Shortcut": "Dodaj prečac",
+  "Open Shortcuts": "Otvori Prečace",
+  "Update Homey on a Schedule": "Ažuriraj Homey po rasporedu",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS odlučuje kada Weekdot smije raditi u pozadini. Dodajte prečac „Ažuriraj Homey” jednim dodirom i pokrećite ga u zadano vrijeme iz osobne automatizacije u aplikaciji Prečaci, postavljene da se odmah izvrši."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot prikazuje, stvara i uređuje događaje u vašim kalendarima.",

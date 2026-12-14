@@ -24,6 +24,7 @@ RESOURCES = {
     "app_name": "Weekdot",
     "tile_new_event": "New Event",
     "tile_today": "Today",
+    "tile_update_homey": "Update Homey",
     "widget_today": "Today",
     "widget_today_desc": "All of today's events.",
     "widget_upnext": "Up Next",

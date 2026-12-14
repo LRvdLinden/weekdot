@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "تلميح: في الإعدادات › التركيز، أضف عامل تصفية Weekdot لإظهار مجموعة واحدة فقط أثناء تشغيل التركيز.",
   "Day Order": "ترتيب الأيام",
   "Top to Bottom": "من الأعلى إلى الأسفل",
-  "Left to Right": "من اليسار إلى اليمين"
+  "Left to Right": "من اليسار إلى اليمين",
+  "Update Homey": "تحديث Homey",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "يرسل أحداثك إلى Homey ويضيف الأحداث التي أُنشئت في تدفقات Homey.",
+  "Weekdot is not linked to Homey.": "Weekdot غير مرتبط بـ Homey.",
+  "Homey is up to date.": "Homey محدَّث.",
+  "Add Shortcut": "إضافة الاختصار",
+  "Open Shortcuts": "فتح الاختصارات",
+  "Update Homey on a Schedule": "تحديث Homey وفق جدول",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "يقرر iOS متى يمكن لـ Weekdot العمل في الخلفية. أضف الاختصار «تحديث Homey» بلمسة واحدة وشغّله في أوقات محددة من خلال أتمتة شخصية في تطبيق الاختصارات، مع ضبطها على التشغيل فورًا."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "يعرض Weekdot الأحداث في تقويماتك وينشئها ويعدّلها.",

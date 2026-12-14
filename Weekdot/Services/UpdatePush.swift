@@ -48,7 +48,8 @@ enum UpdatePush {
         let version = info?["CFBundleShortVersionString"] as? String ?? ""
         let build = info?["CFBundleVersion"] as? String ?? ""
         let homey = HomeyService.shared.isLinked
-        let signature = "\(token)|\(version)|\(build)|\(homey)"
+        let homeyLink = HomeyService.shared.linkHash ?? ""
+        let signature = "\(token)|\(version)|\(build)|\(homey)|\(homeyLink)"
         let defaults = UserDefaults.standard
         if defaults.string(forKey: sentKey + ".sig") == signature,
            Date().timeIntervalSince1970 - defaults.double(forKey: sentKey + ".at") < 86_400 { return }
@@ -57,6 +58,8 @@ enum UpdatePush {
             "token": token, "platform": platform, "env": environment,
             "version": version, "build": build, "locale": Locale.current.identifier.replacingOccurrences(of: "_", with: "-"),
             "homey": homey,
+            // 1.1.1 (111): SHA-256 of the Homey link key, so the Weekdot Homey app can wake this device right away
+            "homeyLink": homeyLink,
         ]
         let url = registerURL
         let key = sentKey

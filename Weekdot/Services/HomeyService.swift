@@ -25,6 +25,8 @@ final class HomeyService: NSObject, ObservableObject {
     static let shared = HomeyService()
 
     static let homeyAppID = "nl.lrvdlinden.weekdot"
+    /// 1.1.1 (111): the ready-made shortcut "Update Homey" (weekdot.com forwards to its iCloud link).
+    static let shortcutInstallURL = URL(string: "https://weekdot.com/shortcut/homey")!
     static let homeyAppStoreURL = URL(string: "https://homey.app/en-nl/app/nl.lrvdlinden.weekdot/Weekdot/test/")!
     static let redirectURI = "https://weekdot.com/homey/callback/"
     private static let callbackScheme = "weekdot"
@@ -327,6 +329,30 @@ final class HomeyService: NSObject, ObservableObject {
     // POST /pair (the first key wins; "Unlink" in the Homey app settings clears it), and every schedule is sent
     // with that key. The key is shared through iCloud Keychain, so iPhone, iPad and Mac use the same link.
 
+    /// SHA-256 of the link key (never the key itself): beheer.weekdot.com keeps it with this device's push token, so
+    /// the Weekdot Homey app can ask for a silent push to this device as soon as a Flow adds an event (1.1.1, 111).
+    var linkHash: String? {
+        guard isLinked, let h = selected,
+              let d = Keychain.read("homey.link." + h.id, synchronizable: true), !d.isEmpty else { return nil }
+        return SHA256.hash(data: d).map { String(format: "%02x", $0) }.joined()
+    }
+
+    // 1.1.1 (111): when the local address can't be reached (for example a DNS filter that blocks homeylocal.com),
+    // Weekdot goes straight to Homey's cloud address for a few hours instead of waiting 4 seconds every time.
+    private static let localDownKey = "homey.localDownUntil"
+    private static let localDownFor: TimeInterval = 3 * 3600
+
+    private func localIsDown(_ id: String) -> Bool {
+        let until = (defaults.dictionary(forKey: Self.localDownKey) as? [String: Double])?[id] ?? 0
+        return Date().timeIntervalSince1970 < until
+    }
+
+    private func setLocalDown(_ id: String, _ down: Bool) {
+        var map = (defaults.dictionary(forKey: Self.localDownKey) as? [String: Double]) ?? [:]
+        if down { map[id] = Date().timeIntervalSince1970 + Self.localDownFor } else { map.removeValue(forKey: id) }
+        defaults.set(map, forKey: Self.localDownKey)
+    }
+
     private func linkKey() -> String {
         guard let h = selected else { return "" }
         let account = "homey.link." + h.id
@@ -341,8 +367,15 @@ final class HomeyService: NSObject, ObservableObject {
     /// Public endpoint of the Weekdot Homey app (no Homey token): local address first, then Homey's cloud address.
     private func publicRequest(_ method: String, _ path: String, json: [String: Any]? = nil) async throws -> Data {
         guard let h = selected else { throw HomeyError.noHomey }
-        var bases = [h.localUrlSecure, h.remoteUrl].compactMap { $0 }.compactMap(URL.init(string:))
+        let local = h.localUrlSecure.flatMap(URL.init(string:))
+        let remote = h.remoteUrl.flatMap(URL.init(string:))
+        var bases = [local, remote].compactMap { $0 }
         if bases.isEmpty, let u = URL(string: "https://\(h.id).connect.athom.com") { bases = [u] }
+        // local address failed recently and there is a cloud address: skip the local one for now
+        if bases.count > 1, local != nil, localIsDown(h.id) {
+            bases.removeFirst()
+            step("→ via Homey Cloud (local address not reachable)")
+        }
         var lastError: Error = HomeyError.server(0)
         for (i, base) in bases.enumerated() {
             var req = URLRequest(url: base.appendingPathComponent("api/app/\(Self.homeyAppID)" + path))
@@ -352,8 +385,10 @@ final class HomeyService: NSObject, ObservableObject {
                 req.httpBody = try JSONSerialization.data(withJSONObject: json, options: [.sortedKeys])
                 req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             }
+            let isLocal = base == local && bases.count > 1
             do {
                 let (data, response) = try await URLSession.shared.data(for: req)
+                if isLocal { setLocalDown(h.id, false) }
                 let code = (response as? HTTPURLResponse)?.statusCode ?? 0
                 if (200..<300).contains(code) { return data }
                 if code == 404 { throw HomeyError.appMissing }
@@ -365,7 +400,13 @@ final class HomeyService: NSObject, ObservableObject {
             } catch let e as HomeyError {
                 throw e   // Homey answered: don't try the other address
             } catch {
-                step("… \(base.host ?? "Homey"): \(error.localizedDescription)")
+                if isLocal {
+                    // not an error: Weekdot tries Homey's cloud address next
+                    setLocalDown(h.id, true)
+                    step("… local address not reachable (\(error.localizedDescription)), trying Homey Cloud")
+                } else {
+                    step("… \(base.host ?? "Homey"): \(error.localizedDescription)")
+                }
                 lastError = error
             }
         }

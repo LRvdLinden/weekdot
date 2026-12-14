@@ -312,11 +312,19 @@ class HomeyService(private val context: Context, private val repo: CalendarRepo,
         val h = selected.value ?: throw HomeyError(t("Choose your Homey first."))
         var bases = listOfNotNull(h.localUrlSecure, h.remoteUrl)
         if (bases.isEmpty()) bases = listOf("https://${h.id}.connect.athom.com")
+        // 1.1.1: local address failed recently (e.g. a DNS filter blocks homeylocal.com)? Go straight to the cloud.
+        val downKey = "localDownUntil.${h.id}"
+        if (bases.size > 1 && h.localUrlSecure != null && System.currentTimeMillis() < prefs.getLong(downKey, 0)) {
+            bases = bases.drop(1)
+            step("→ via Homey Cloud (local address not reachable)")
+        }
         var last: Exception = IOException(t("Homey could not be reached (%@). Try again later.", "0"))
         for ((i, base) in bases.withIndex()) {
+            val isLocal = base == h.localUrlSecure && bases.size > 1
             try {
                 val (code, text) = http(method, base.trimEnd('/') + "/api/app/$APP_ID$path", body?.toString(), "application/json", null,
                     if (i == 0 && bases.size > 1) 4000 else 25000)
+                if (isLocal) prefs.edit().remove(downKey).apply()
                 if (code in 200..299) return text
                 if (code == 404) throw HomeyError(t("Install the Weekdot app on your Homey first."), "missing")
                 val msg = runCatching { json.parseToJsonElement(text).let { el -> (el as? JsonObject)?.let { it.str("error") ?: it.str("message") } ?: (el as? JsonPrimitive)?.contentOrNull } }.getOrNull() ?: text.take(200)
@@ -325,7 +333,13 @@ class HomeyService(private val context: Context, private val repo: CalendarRepo,
             } catch (e: HomeyError) {
                 throw e
             } catch (e: Exception) {
-                step("… " + (runCatching { URL(base).host }.getOrNull() ?: "Homey") + ": " + e.message)
+                if (isLocal) {
+                    // not an error: the cloud address is tried next; skip the local one for 3 hours
+                    prefs.edit().putLong(downKey, System.currentTimeMillis() + 3 * 3600_000L).apply()
+                    step("… local address not reachable (" + e.message + "), trying Homey Cloud")
+                } else {
+                    step("… " + (runCatching { URL(base).host }.getOrNull() ?: "Homey") + ": " + e.message)
+                }
                 last = e
             }
         }

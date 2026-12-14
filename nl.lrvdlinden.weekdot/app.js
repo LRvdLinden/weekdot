@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const Homey = require('homey');
 const Agenda = require('./lib/agenda');
 const Outbox = require('./lib/outbox');
+const { wake } = require('./lib/wake');
 const Changes = require('./lib/changes');
 
 const TICK = 30 * 1000;
@@ -263,6 +264,10 @@ class WeekdotApp extends Homey.App {
     });
     this.log('Queued event for', cal.title, item.day, item.time || 'all day');
     this.homey.api.realtime('outbox', { count: this.outbox.items.length });
+    // 1.1.2: wake Weekdot on the iPhone right away (silent push via beheer.weekdot.com), don't wait for the hour
+    wake(this.homey.settings.get('pairingKey'))
+      .then(r => this.log('Wake-up for Weekdot:', r.sent != null ? `${r.sent} device(s)` : (r.skipped || r.error || r.status)))
+      .catch(() => {});
     return true;
   }
 

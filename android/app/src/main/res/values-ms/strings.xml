@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">Acara Baharu</string>
     <string name="tile_today">Hari Ini</string>
+    <string name="tile_update_homey">Kemas kini Homey</string>
     <string name="widget_today">Hari Ini</string>
     <string name="widget_today_desc">Semua acara hari ini.</string>
     <string name="widget_upnext">Seterusnya</string>

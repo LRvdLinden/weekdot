@@ -75,6 +75,16 @@
             </intent-filter>
         </receiver>
 
+        <!-- 1.1.1: "Update Homey" without opening Weekdot (launcher shortcut and pinned shortcut) -->
+        <activity android:name=".sync.HomeyUpdateActivity" android:exported="true" android:label="@string/tile_update_homey"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true"
+            android:taskAffinity="" android:noHistory="true">
+            <intent-filter>
+                <action android:name="nl.lrvdlinden.weekdot.UPDATE_HOMEY" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- 1.1.0: Quick Settings tiles -->
         <service android:name=".sync.NewEventTile" android:exported="true" android:label="@string/tile_new_event"
             android:icon="@drawable/ic_stat_weekdot" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">

@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tip: v Nastaveniach › Sústredenie pridajte filter Weekdotu, aby sa počas sústredenia zobrazoval iba jeden súbor.",
   "Day Order": "Poradie dní",
   "Top to Bottom": "Zhora nadol",
-  "Left to Right": "Zľava doprava"
+  "Left to Right": "Zľava doprava",
+  "Update Homey": "Aktualizovať Homey",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "Odošle vaše udalosti do Homey a pridá udalosti vytvorené vo Flows v Homey.",
+  "Weekdot is not linked to Homey.": "Weekdot nie je prepojený s Homey.",
+  "Homey is up to date.": "Homey je aktuálny.",
+  "Add Shortcut": "Pridať skratku",
+  "Open Shortcuts": "Otvoriť Skratky",
+  "Update Homey on a Schedule": "Aktualizovať Homey podľa plánu",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS rozhoduje, kedy môže Weekdot bežať na pozadí. Pridajte skratku „Aktualizovať Homey“ jedným ťuknutím a spúšťajte ju v pevných časoch z osobnej automatizácie v aplikácii Skratky, nastavenej na okamžité spustenie."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytvára a upravuje udalosti vo vašich kalendároch.",

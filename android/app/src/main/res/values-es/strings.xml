@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">Nuevo evento</string>
     <string name="tile_today">Hoy</string>
+    <string name="tile_update_homey">Actualizar Homey</string>
     <string name="widget_today">Hoy</string>
     <string name="widget_today_desc">Todos los eventos de hoy.</string>
     <string name="widget_upnext">A continuación</string>

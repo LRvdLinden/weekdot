@@ -124,6 +124,33 @@ struct TodayEventsIntent: AppIntent {
     }
 }
 
+/// 1.1.1 (111): sends the schedule to Homey and adds the events made in Homey Flows, in the background (Weekdot does
+/// not open). Meant for personal automations at set times (Shortcuts › Automation › Time of Day), because iOS decides
+/// itself when Weekdot may run in the background. The ready-made shortcut is at weekdot.com/shortcut/homey.
+struct UpdateHomeyIntent: AppIntent {
+    static var title: LocalizedStringResource { "Update Homey" }
+    static var description: IntentDescription? {
+        IntentDescription("Sends your events to Homey and adds the events made in Homey Flows.")
+    }
+    static var openAppWhenRun: Bool { false }
+
+    init() {}
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<String> {
+        let homey = HomeyService.shared
+        guard homey.isLinked else {
+            let msg = String(localized: "Weekdot is not linked to Homey.")
+            return .result(value: msg, dialog: IntentDialog(stringLiteral: msg))
+        }
+        let store = IntentStore.store
+        store.reload()
+        await homey.sync(store: store, force: true)
+        let msg = homey.lastError ?? String(localized: "Homey is up to date.")
+        return .result(value: msg, dialog: IntentDialog(stringLiteral: msg))
+    }
+}
+
 struct WeekdotShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: AddEventIntent(),
@@ -142,6 +169,10 @@ struct WeekdotShortcuts: AppShortcutsProvider {
         AppShortcut(intent: OpenWeekdotIntent(),
                     phrases: ["Open \(\.$destination) in \(.applicationName)"],
                     shortTitle: "Open in Weekdot", systemImageName: "arrow.up.forward.app")
+        AppShortcut(intent: UpdateHomeyIntent(),
+                    phrases: ["Update Homey in \(.applicationName)",
+                              "Sync \(.applicationName) with Homey"],
+                    shortTitle: "Update Homey", systemImageName: "arrow.triangle.2.circlepath")
     }
 }
 

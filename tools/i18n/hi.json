@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "सुझाव: सेटिंग्स › फ़ोकस में Weekdot फ़िल्टर जोड़ें, ताकि फ़ोकस चालू रहने पर केवल एक सेट दिखे।",
   "Day Order": "दिनों का क्रम",
   "Top to Bottom": "ऊपर से नीचे",
-  "Left to Right": "बाएँ से दाएँ"
+  "Left to Right": "बाएँ से दाएँ",
+  "Update Homey": "Homey अपडेट करें",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "आपके इवेंट Homey को भेजता है और Homey Flows में बने इवेंट जोड़ता है।",
+  "Weekdot is not linked to Homey.": "Weekdot, Homey से लिंक नहीं है।",
+  "Homey is up to date.": "Homey अप टू डेट है।",
+  "Add Shortcut": "शॉर्टकट जोड़ें",
+  "Open Shortcuts": "शॉर्टकट खोलें",
+  "Update Homey on a Schedule": "शेड्यूल पर Homey अपडेट करें",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS तय करता है कि Weekdot बैकग्राउंड में कब चल सकता है। एक टैप में “Homey अपडेट करें” शॉर्टकट जोड़ें और इसे शॉर्टकट ऐप में किसी व्यक्तिगत ऑटोमेशन से तय समय पर चलाएँ, तुरंत चलने के लिए सेट करके।"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot आपके कैलेंडर में इवेंट दिखाता, बनाता और संपादित करता है।",

@@ -244,6 +244,21 @@ ok(isset(wdHomeyWake()['skipped']), 'niet vaker dan elk uur');
 ok(wdDelivery()['homey']['devices'] === 1 && wdDelivery()['homey']['lastOk'] === 1, 'wekker in de aflevering');
 wdAppleRegister(['token' => $tok('e'), 'platform' => 'ios', 'env' => 'production', 'version' => '1.0.9', 'build' => '105', 'homey' => false]);
 ok((int)wdOne('SELECT COUNT(*) FROM homey_devices') === 0, 'ontkoppeld: uit de wekker');
+// 1.1.1 (111): koppel-hash en directe push op verzoek van de Homey-app
+$hl = str_repeat('ab', 32);
+wdAppleRegister(['token' => $tok('e'), 'platform' => 'ios', 'env' => 'production', 'version' => '1.1.1', 'build' => '111', 'homey' => true, 'homeyLink' => $hl]);
+ok(wdOne('SELECT link FROM homey_links WHERE token = ?', [$tok('e')]) === $hl, 'koppel-hash opgeslagen');
+$before = count($apns);
+$r = wdHomeyWakeLink(['link' => $hl]);
+ok($r['sent'] === 1 && count($apns) === $before + 1, 'directe push naar het gekoppelde apparaat');
+$lastW = end($apns);
+ok($lastW['body']['aps']['content-available'] === 1 && $lastW['body']['wd'] === 'homey', 'directe push is stil');
+ok(wdHomeyWakeLink(['link' => $hl])['skipped'] === 'te snel', 'directe push: niet vaker dan eens per minuut');
+ok(wdHomeyWakeLink(['link' => str_repeat('cd', 32)])['sent'] === 0, 'onbekende koppeling: niets verstuurd');
+throwsStatus(fn() => wdHomeyWakeLink(['link' => 'kort']), 400, 'ongeldige koppeling');
+ok(wdHomeyWakeStats()['directToday'] === 1, 'directe pushes in de statistiek');
+wdAppleRegister(['token' => $tok('e'), 'platform' => 'ios', 'env' => 'production', 'version' => '1.1.1', 'build' => '111', 'homey' => false, 'homeyLink' => '']);
+ok((int)wdOne('SELECT COUNT(*) FROM homey_links') === 0, 'ontkoppeld: koppel-hash weg');
 unset($_SERVER['HTTP_AUTHORIZATION'], $_SERVER['REDIRECT_HTTP_AUTHORIZATION']);
 throwsStatus(fn() => wdCiTick(), 401, 'ci/tick zonder token');
 

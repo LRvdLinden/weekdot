@@ -116,6 +116,9 @@ struct WeekBeheerWhatsNew: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("1.1.0 (4)") {
+                    Label("Directe Homey-wekker: zet een Homey-Flow een afspraak klaar, dan krijgt de iPhone meteen een stille push. Het aantal van vandaag staat bij de Homey-wekker", systemImage: "bolt.horizontal.circle")
+                }
                 Section("1.1.0") {
                     Label("TestFlight-feedback en crashes met screenshots en crashlog, af te vinken; reviews met sterren per land en antwoorden vanuit de app", systemImage: "star.bubble")
                     Label("TestFlight-builds met verloopdatum, testers en groepen; weekoverzicht elke maandag met CSV-export", systemImage: "airplane")

@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">Uusi tapahtuma</string>
     <string name="tile_today">Tänään</string>
+    <string name="tile_update_homey">Päivitä Homey</string>
     <string name="widget_today">Tänään</string>
     <string name="widget_today_desc">Kaikki tämän päivän tapahtumat.</string>
     <string name="widget_upnext">Seuraavaksi</string>

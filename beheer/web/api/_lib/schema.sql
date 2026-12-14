@@ -51,3 +51,6 @@ CREATE TABLE IF NOT EXISTS admin_notices (id {AUTO}, at BIGINT NOT NULL, kind VA
 -- (1.1.1) Apple-apparaten met Weekdot gekoppeld aan Homey: elk uur een stille push zodat Weekdot naar Homey synchroniseert.
 CREATE TABLE IF NOT EXISTS homey_devices (token VARCHAR(200) NOT NULL PRIMARY KEY, since BIGINT NOT NULL, last_push BIGINT NOT NULL DEFAULT 0,
   ok INT NOT NULL DEFAULT 0, failed INT NOT NULL DEFAULT 0);
+-- (1.1.1, build 111) Weekdot gekoppeld aan Homey: SHA-256 van de koppelsleutel per Apple-apparaat. De Weekdot-app op
+-- Homey vraagt met dezelfde hash om een directe stille push als een Flow een afspraak klaarzet.
+CREATE TABLE IF NOT EXISTS homey_links (token VARCHAR(200) NOT NULL PRIMARY KEY, link CHAR(64) NOT NULL, since BIGINT NOT NULL);

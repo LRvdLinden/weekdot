@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Mẹo: trong Cài đặt › Tập trung, thêm bộ lọc Weekdot để chỉ hiện một bộ khi Tập trung đang bật.",
   "Day Order": "Thứ tự ngày",
   "Top to Bottom": "Từ trên xuống dưới",
-  "Left to Right": "Từ trái sang phải"
+  "Left to Right": "Từ trái sang phải",
+  "Update Homey": "Cập nhật Homey",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "Gửi sự kiện của bạn đến Homey và thêm các sự kiện được tạo trong Flow của Homey.",
+  "Weekdot is not linked to Homey.": "Weekdot chưa được liên kết với Homey.",
+  "Homey is up to date.": "Homey đã được cập nhật.",
+  "Add Shortcut": "Thêm phím tắt",
+  "Open Shortcuts": "Mở Phím tắt",
+  "Update Homey on a Schedule": "Cập nhật Homey theo lịch",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS quyết định khi nào Weekdot được chạy nền. Thêm phím tắt “Cập nhật Homey” chỉ với một lần chạm và chạy nó vào các giờ cố định từ một mục tự động hóa cá nhân trong ứng dụng Phím tắt, đặt ở chế độ chạy ngay."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",

@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">Eveniment nou</string>
     <string name="tile_today">Azi</string>
+    <string name="tile_update_homey">Actualizează Homey</string>
     <string name="widget_today">Azi</string>
     <string name="widget_today_desc">Toate evenimentele de azi.</string>
     <string name="widget_upnext">Urmează</string>

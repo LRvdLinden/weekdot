@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "เคล็ดลับ: ในการตั้งค่า › โฟกัส ให้เพิ่มตัวกรอง Weekdot เพื่อแสดงเพียงชุดเดียวขณะโฟกัสเปิดอยู่",
   "Day Order": "ลำดับวัน",
   "Top to Bottom": "บนลงล่าง",
-  "Left to Right": "ซ้ายไปขวา"
+  "Left to Right": "ซ้ายไปขวา",
+  "Update Homey": "อัปเดต Homey",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "ส่งกิจกรรมของคุณไปยัง Homey และเพิ่มกิจกรรมที่สร้างใน Flow ของ Homey",
+  "Weekdot is not linked to Homey.": "Weekdot ไม่ได้เชื่อมโยงกับ Homey",
+  "Homey is up to date.": "Homey เป็นปัจจุบันแล้ว",
+  "Add Shortcut": "เพิ่มคำสั่งลัด",
+  "Open Shortcuts": "เปิดคำสั่งลัด",
+  "Update Homey on a Schedule": "อัปเดต Homey ตามกำหนดเวลา",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS เป็นผู้กำหนดว่า Weekdot จะทำงานเบื้องหลังได้เมื่อใด เพิ่มคำสั่งลัด “อัปเดต Homey” ด้วยการแตะครั้งเดียว แล้วเรียกใช้ตามเวลาที่กำหนดจากการทำงานอัตโนมัติส่วนตัวในแอปคำสั่งลัด โดยตั้งให้ทำงานทันที"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot แสดง สร้าง และแก้ไขเหตุการณ์ในปฏิทินของคุณ",

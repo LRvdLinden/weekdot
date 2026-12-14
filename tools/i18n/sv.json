@@ -708,7 +708,15 @@
   "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tips: Lägg till ett Weekdot-filter i Inställningar › Fokus för att bara visa en uppsättning medan ett fokus är på.",
   "Day Order": "Ordning för dagar",
   "Top to Bottom": "Uppifrån och ned",
-  "Left to Right": "Från vänster till höger"
+  "Left to Right": "Från vänster till höger",
+  "Update Homey": "Uppdatera Homey",
+  "Sends your events to Homey and adds the events made in Homey Flows.": "Skickar dina händelser till Homey och lägger till händelser som skapats i Homey-flöden.",
+  "Weekdot is not linked to Homey.": "Weekdot är inte kopplad till Homey.",
+  "Homey is up to date.": "Homey är uppdaterad.",
+  "Add Shortcut": "Lägg till genväg",
+  "Open Shortcuts": "Öppna Genvägar",
+  "Update Homey on a Schedule": "Uppdatera Homey enligt schema",
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS bestämmer när Weekdot får köras i bakgrunden. Lägg till genvägen ”Uppdatera Homey” med ett tryck och kör den vid fasta tider från en personlig automation i appen Genvägar, inställd på att köras direkt."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot visar, skapar och redigerar händelserna i dina kalendrar.",

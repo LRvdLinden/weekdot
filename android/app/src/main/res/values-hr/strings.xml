@@ -3,6 +3,7 @@
     <string name="app_name">Weekdot</string>
     <string name="tile_new_event">Novi događaj</string>
     <string name="tile_today">Danas</string>
+    <string name="tile_update_homey">Ažuriraj Homey</string>
     <string name="widget_today">Danas</string>
     <string name="widget_today_desc">Svi današnji događaji.</string>
     <string name="widget_upnext">Sljedeće</string>
