@@ -47,8 +47,10 @@ json.dump({"sourceLanguage": "en", "strings": pstrings, "version": "1.0"},
 MOCK = ["Meeting", "Lunch", "Gym", "Dentist", "Birthday", "Flight", "Holiday", "Day", "Week", "Month", "Year", "List", "Today",
         "Calendars", "Color", "Birthdays", "Doctor"]
 web = {"en": dict(src["web"], **{"mock." + w: w for w in MOCK})}
+# weekdot.com is in Dutch and English only (smaller i18n.js, reliable uploads)
+WEB_LANGS = {"nl"}
 for code, d in langs.items():
-    if d.get("web"):
+    if code in WEB_LANGS and d.get("web"):
         web[code] = {k: d["web"].get(k, v) for k, v in src["web"].items()}
         for w in MOCK:
             web[code]["mock." + w] = d.get("app", {}).get(w, w)

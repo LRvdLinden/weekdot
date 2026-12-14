@@ -5,8 +5,8 @@
 // browser session only.  Shared by app.js and consent.js via window.WeekdotLang.
 (function (root) {
   "use strict";
-  var SUPPORTED = ["en", "ar", "ca", "cs", "da", "de", "el", "es", "fi", "fr", "he", "hi", "hr", "hu", "id", "it", "ja", "ko",
-    "ms", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sv", "th", "tr", "uk", "vi", "zh-Hans", "zh-Hant"];
+  // weekdot.com is in Dutch and English only; every other language gets English
+  var SUPPORTED = ["en", "nl"];
   var KEY = "weekdot.lang";
   // time zones of clearly non-English-speaking places (only used for generic en / en-US browsers)
   var TZ = {
