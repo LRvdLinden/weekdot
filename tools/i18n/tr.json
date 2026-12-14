@@ -752,7 +752,8 @@
   "Last year: %@.": "Geçen yıl: %@.",
   "No events in this period.": "Bu dönemde etkinlik yok.",
   "%@ of events, busiest on %@.": "Etkinliklerde %1$@, en yoğun gün %2$@.",
-  "Your longest free block is %@.": "En uzun boş zamanınız %@."
+  "Your longest free block is %@.": "En uzun boş zamanınız %@.",
+  "Printed on %@": "Yazdırılma: %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",

@@ -839,7 +839,8 @@
   "Last year: %@.",
   "No events in this period.",
   "%@ of events, busiest on %@.",
-  "Your longest free block is %@."
+  "Your longest free block is %@.",
+  "Printed on %@"
  ],
  "plist": [
   "Weekdot shows, creates and edits the events in your calendars.",

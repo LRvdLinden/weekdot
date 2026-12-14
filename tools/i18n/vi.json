@@ -752,7 +752,8 @@
   "Last year: %@.": "Năm ngoái: %@.",
   "No events in this period.": "Không có sự kiện nào trong khoảng thời gian này.",
   "%@ of events, busiest on %@.": "%1$@ sự kiện, bận nhất vào %2$@.",
-  "Your longest free block is %@.": "Khoảng trống dài nhất của bạn là %@."
+  "Your longest free block is %@.": "Khoảng trống dài nhất của bạn là %@.",
+  "Printed on %@": "In lúc %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",

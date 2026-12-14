@@ -752,7 +752,8 @@
   "Last year: %@.": "Año pasado: %@.",
   "No events in this period.": "No hay eventos en este periodo.",
   "%@ of events, busiest on %@.": "%1$@ de eventos; el día más ocupado es el %2$@.",
-  "Your longest free block is %@.": "Tu bloque libre más largo es el %@."
+  "Your longest free block is %@.": "Tu bloque libre más largo es el %@.",
+  "Printed on %@": "Impreso el %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot muestra, crea y edita los eventos de tus calendarios.",

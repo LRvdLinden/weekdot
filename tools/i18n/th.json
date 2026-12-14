@@ -752,7 +752,8 @@
   "Last year: %@.": "ปีที่แล้ว: %@",
   "No events in this period.": "ไม่มีกิจกรรมในช่วงเวลานี้",
   "%@ of events, busiest on %@.": "กิจกรรมรวม %1$@ วันที่ยุ่งที่สุดคือ %2$@",
-  "Your longest free block is %@.": "ช่วงว่างที่ยาวที่สุดของคุณคือ %@"
+  "Your longest free block is %@.": "ช่วงว่างที่ยาวที่สุดของคุณคือ %@",
+  "Printed on %@": "พิมพ์เมื่อ %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot แสดง สร้าง และแก้ไขเหตุการณ์ในปฏิทินของคุณ",

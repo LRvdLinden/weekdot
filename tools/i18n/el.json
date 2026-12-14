@@ -752,7 +752,8 @@
   "Last year: %@.": "Προηγούμενο έτος: %@.",
   "No events in this period.": "Δεν υπάρχουν συμβάντα σε αυτή την περίοδο.",
   "%@ of events, busiest on %@.": "%1$@ σε συμβάντα, με πιο φορτωμένη ημέρα: %2$@.",
-  "Your longest free block is %@.": "Το μεγαλύτερο ελεύθερο διάστημά σας είναι %@."
+  "Your longest free block is %@.": "Το μεγαλύτερο ελεύθερο διάστημά σας είναι %@.",
+  "Printed on %@": "Εκτυπώθηκε στις %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",

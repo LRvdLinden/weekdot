@@ -1,3 +1,8 @@
+## 1.1.2 (build 114) — Branded print and PDF
+
+iPhone, iPad, Mac and Android:
+- **Print or Save as PDF** has the Weekdot look: the red band with the seven dots of the logo at the top, a large title (Week 51, 14 December – 20 December 2026), events as small colored chips with the time in bold, today in a red circle, weekends shaded, and a footer with the calendars on the page and when it was printed, plus weekdot.com.
+
 ## 1.1.2 (build 113) — Insights, smarter Quick Add, Move Event
 
 iPhone, iPad and Mac:
