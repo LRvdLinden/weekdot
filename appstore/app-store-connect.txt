@@ -24,4 +24,27 @@ NOTES FOR APP REVIEW (Engels, plak in "Notes")
     are shown only to identify the subscribed calendar.
   - Widgets (Home Screen, Lock Screen) and Apple Watch complications show the user's upcoming events.
   - To test: tap "+" to add an event, set an alert 1 minute ahead, and tap the notification to open the event.
+  - Siri & Shortcuts (App Shortcuts), a Live Activity for the current or next event (starts when the app is
+    opened; Settings › Live Activity), Control Center controls (iOS 18), a Focus filter, and on Mac a menu bar
+    extra (Settings › Show in Menu Bar).
+  - Optional Homey integration (Settings › Homey) needs a Homey hub; everything else works without it.
+  - New in 1.1.1: on iPhone, tap a day in Month view to open a panel with that day's events.
+    Settings › Views › Day Order changes the order of the days in the week grid.
   Contact: leonvanderlinden01@gmail.com
+
+NOTITIES VOOR APP REVIEW — NEDERLANDSE VERTALING (alleen ter referentie, niet plakken)
+  Weekdot is een gratis agenda-app voor iPhone, iPad, Mac en Apple Watch. Er is geen account of inlog nodig.
+  - Bij de eerste start vraagt de app om toegang tot de agenda's (om de bestaande agenda's te tonen en te bewerken) en,
+    optioneel, om meldingen, herinneringen en locatie (weersverwachting en reistijd naar afspraken).
+    Alles werkt ook zonder deze toestemmingen, met de eigen agenda's van Weekdot, gesynchroniseerd via de privé-iCloud.
+  - "Agenda toevoegen" > "Feestdagen" / "Sport" laat gebruikers zich abonneren op openbare iCalendar-feeds (ICS/webcal),
+    zoals feestdagen, schoolvakanties, voetbalcompetities en Formule 1. Dit zijn openbare schema's; logo's van clubs
+    en competities dienen alleen om de agenda te herkennen.
+  - Widgets (beginscherm, toegangsscherm) en complicaties op de Apple Watch tonen de komende afspraken.
+  - Testen: tik op "+" om een afspraak te maken, zet een melding 1 minuut vooruit en tik op de melding om de afspraak te openen.
+  - Siri en Opdrachten (App Shortcuts), een Live Activity voor de huidige of volgende afspraak (start bij het openen van
+    de app; Instellingen › Live Activity), regelaars in het Bedieningspaneel (iOS 18), een focusfilter, en op de Mac
+    een menubalk-item (Instellingen › Toon in menubalk).
+  - Optionele Homey-koppeling (Instellingen › Homey) vraagt een Homey; al het andere werkt zonder.
+  - Nieuw in 1.1.1: tik op de iPhone in de maandweergave op een dag voor een paneel met de afspraken van die dag.
+    Instellingen › Weergaven › Dagvolgorde verandert de volgorde van de dagen in het weekraster.
