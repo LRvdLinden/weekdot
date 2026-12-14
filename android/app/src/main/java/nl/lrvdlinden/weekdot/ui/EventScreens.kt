@@ -244,6 +244,7 @@ fun EditorScreen(s: Screen.Editor, settings: AppSettings) {
         mutableStateOf(
             when {
                 s.existing != null -> App.repo.draft(s.existing)
+                s.draft != null -> s.draft
                 else -> {
                     val start = s.start ?: defaultStart(Nav.anchor.value)
                     val cal = App.repo.defaultCalendar()

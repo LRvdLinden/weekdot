@@ -35,6 +35,7 @@ struct MainView: View {
                 case .quickAdd: QuickAddView().presentationDetents([.medium])
                 case .goToDate: GoToDateView().presentationDetents([.medium, .large])
                 case .print: PrintView()
+                case .insights: InsightsView()
                 }
             }
             .environmentObject(synced).environmentObject(store).environmentObject(state).environmentObject(weather)
@@ -299,6 +300,9 @@ struct MainView: View {
             Menu {
                 viewModeButtons
                 Divider()
+                Button { state.sheet = .insights } label: {
+                    Label("Insights", systemImage: "chart.bar.xaxis")
+                }
                 Button { state.sheet = .print } label: {
                     Label("Print or Save as PDF…", systemImage: "printer")
                 }

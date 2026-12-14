@@ -1,3 +1,14 @@
+## 1.1.2 (build 113) — Insights, smarter Quick Add, Move Event
+
+iPhone, iPad and Mac:
+- **Insights** (Views › Insights, Mac: ⇧⌘I): time in events per calendar, the busiest day, the longest free block (08:00–20:00, from now on), video calls and last week/month/year, for a week, month or year. Weekdot computes every number on the device. With Apple Intelligence on (and speaking the app language) the summary is written by Apple's on-device model, marked with a rainbow border; without it Weekdot writes the summary itself from the same numbers. Nothing leaves the device.
+- **Quick Add reads pasted messages**: new rules for Dutch, English, German, French and Spanish find the date ("zaterdag de 20e", "next Wednesday", "20.12."), the time ("om 3 uur", "half 4", "3-5pm", "van 3 tot 5", "vanavond"), the place (after "bij", "in", "at", "bei", "chez"), the title, the notes and an emoji, and skip greetings. Other languages keep the system's date detector. With Apple Intelligence a long message is also read by the on-device model for the title, place and notes; dates stay with the rules. "More Options…" now takes all of it to the editor. The "Add Event" Siri action uses the same rules.
+- **Move Event** for Siri and Shortcuts ("Move an event in Weekdot"): pick an upcoming event and a new start; the length stays the same. A plain App Intent, so it works with the classic Siri in every country (Siri AI is not available in the EU).
+
+Android:
+- **Insights** in the Views menu, with Weekdot's own summary.
+- **Quick Add** (new button in the bottom bar) with the same rules as iOS (`core/QuickParse.java`; tests in `tools/quickparse`, run with `javac`/`java`).
+
 ## 1.1.1 (build 112) — Delete events from Homey
 
 iPhone, iPad, Mac and Android:

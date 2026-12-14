@@ -307,6 +307,9 @@ struct WeekdotCommands: Commands {
                     .keyboardShortcut(KeyEquivalent(Character(String(idx + 1))), modifiers: [.command])
             }
             Divider()
+            Button("Insights") { state.sheet = .insights }
+                .keyboardShortcut("i", modifiers: [.command, .shift])
+            Divider()
             Button("Previous") { state.pendingStep = -1 }
                 .keyboardShortcut(.leftArrow, modifiers: [.command])
             Button("Next") { state.pendingStep = 1 }

@@ -71,6 +71,41 @@
         }
       }
     },
+    "Move an event in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verplaats een afspraak in ${applicationName}"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einen Termin in ${applicationName} verschieben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacer un événement dans ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover un evento en ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta un evento in ${applicationName}"
+          }
+        }
+      }
+    },
     "New event in ${applicationName}": {
       "extractionState": "manual",
       "localizations": {
@@ -172,6 +207,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open ${destination} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Reschedule an event in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzet een afspraak in ${applicationName}"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einen Termin in ${applicationName} umplanen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprogrammer un événement dans ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprogramar un evento en ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprogramma un evento in ${applicationName}"
           }
         }
       }

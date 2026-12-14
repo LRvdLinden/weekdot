@@ -45,12 +45,17 @@ struct AddEventIntent: AppIntent {
         let cal = s.calendar
         let now = Date()
         let hour = cal.date(from: cal.dateComponents([.year, .month, .day, .hour], from: now)) ?? now
-        let p = QuickAddParser.parse(text, fallback: hour.addingTimeInterval(3600), duration: s.defaultDurationMinutes, calendar: cal)
+        let r = QuickAddParser.parseFull(text, fallback: hour.addingTimeInterval(3600), duration: s.defaultDurationMinutes, calendar: cal)
+        let start = r.start ?? hour.addingTimeInterval(3600)
+        let p = (title: r.title, start: r.allDay ? cal.startOfDay(for: start) : start, allDay: r.allDay)
         var d = LocalEventData()
         d.title = p.title.isEmpty ? String(localized: "New Event") : p.title
+        d.location = r.location
+        d.notes = r.notes
+        d.emoji = r.emoji
         d.isAllDay = p.allDay
         d.start = p.start
-        d.end = p.allDay ? p.start : p.end
+        d.end = p.allDay ? p.start : (r.end ?? p.start.addingTimeInterval(TimeInterval(s.defaultDurationMinutes * 60)))
         if p.allDay { d.alarms = s.defaultAllDayAlarmMinutes.map { [$0] } ?? [] }
         else if s.defaultAlarmMinutes >= 0 { d.alarms = [s.defaultAlarmMinutes] }
         guard store.saveEvent(d, calendarID: store.defaultCalendarID, existing: nil, span: .thisEvent) else {
@@ -151,6 +156,103 @@ struct UpdateHomeyIntent: AppIntent {
     }
 }
 
+// MARK: - Move an event (1.1.2)
+
+/// An upcoming event, for "Move Event" in Siri and Shortcuts.
+struct UpcomingEventEntity: AppEntity {
+    let id: String
+    let title: String
+    let start: Date
+    let allDay: Bool
+
+    static var typeDisplayRepresentation: TypeDisplayRepresentation { TypeDisplayRepresentation(name: "Event") }
+    var displayRepresentation: DisplayRepresentation {
+        let when = allDay ? start.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+                          : start.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())
+        return DisplayRepresentation(title: "\(title)", subtitle: "\(when)")
+    }
+    static var defaultQuery = UpcomingEventQuery()
+
+    init(_ e: EventItem) {
+        id = e.id
+        title = e.displayTitle
+        start = e.start
+        allDay = e.isAllDay
+    }
+}
+
+struct UpcomingEventQuery: EntityStringQuery {
+    init() {}
+
+    /// Events from today up to 60 days ahead that Weekdot may change.
+    @MainActor
+    static func upcoming() -> [EventItem] {
+        let store = IntentStore.store
+        let cal = store.synced.settings.calendar
+        let now = Date()
+        return store.events(from: cal.startOfDay(for: now), to: cal.addingDays(60, to: now))
+            .filter { $0.canEdit && !$0.isReminder && !$0.isDeclined && $0.end >= now }
+            .sorted { $0.start < $1.start }
+    }
+
+    @MainActor
+    func entities(for identifiers: [String]) async throws -> [UpcomingEventEntity] {
+        Self.upcoming().filter { identifiers.contains($0.id) }.map(UpcomingEventEntity.init)
+    }
+
+    @MainActor
+    func entities(matching string: String) async throws -> [UpcomingEventEntity] {
+        let q = string.trimmingCharacters(in: .whitespaces)
+        return Self.upcoming()
+            .filter { q.isEmpty || $0.title.range(of: q, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
+            .prefix(20).map(UpcomingEventEntity.init)
+    }
+
+    @MainActor
+    func suggestedEntities() async throws -> [UpcomingEventEntity] {
+        Self.upcoming().prefix(20).map(UpcomingEventEntity.init)
+    }
+}
+
+/// "Move my dentist to Friday at 10": moves an upcoming event to a new day and time; the length stays the same.
+/// A plain App Intent, so it works with the classic Siri and in the Shortcuts app in every country.
+struct MoveEventIntent: AppIntent {
+    static var title: LocalizedStringResource { "Move Event" }
+    static var description: IntentDescription? {
+        IntentDescription("Moves an upcoming event in Weekdot to another day or time. The length stays the same.")
+    }
+
+    @Parameter(title: "Event", requestValueDialog: IntentDialog("Which event do you want to move?"))
+    var event: UpcomingEventEntity
+
+    @Parameter(title: "New Start", requestValueDialog: IntentDialog("When should it start?"))
+    var newStart: Date
+
+    static var parameterSummary: some ParameterSummary { Summary("Move \(\.$event) to \(\.$newStart)") }
+
+    init() {}
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<String> {
+        let store = IntentStore.store
+        let cal = store.synced.settings.calendar
+        guard let item = UpcomingEventQuery.upcoming().first(where: { $0.id == event.id }) else {
+            let msg = String(localized: "Weekdot could not find this event.")
+            return .result(value: msg, dialog: IntentDialog(stringLiteral: msg))
+        }
+        // an all-day event keeps being all-day: only the day changes
+        let start = item.isAllDay ? cal.startOfDay(for: newStart) : newStart
+        guard store.move(item, toStart: start) else {
+            let msg = String(localized: "Weekdot could not move the event.")
+            return .result(value: msg, dialog: IntentDialog(stringLiteral: msg))
+        }
+        let when = item.isAllDay ? start.formatted(.dateTime.weekday(.wide).day().month(.wide))
+                                 : Fmt.dateTime(start, date: .complete)
+        let msg = String(localized: "Moved “\(item.displayTitle)” to \(when).")
+        return .result(value: msg, dialog: IntentDialog(stringLiteral: msg))
+    }
+}
+
 struct WeekdotShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: AddEventIntent(),
@@ -169,6 +271,10 @@ struct WeekdotShortcuts: AppShortcutsProvider {
         AppShortcut(intent: OpenWeekdotIntent(),
                     phrases: ["Open \(\.$destination) in \(.applicationName)"],
                     shortTitle: "Open in Weekdot", systemImageName: "arrow.up.forward.app")
+        AppShortcut(intent: MoveEventIntent(),
+                    phrases: ["Move an event in \(.applicationName)",
+                              "Reschedule an event in \(.applicationName)"],
+                    shortTitle: "Move Event", systemImageName: "calendar.badge.clock")
         AppShortcut(intent: UpdateHomeyIntent(),
                     phrases: ["Update Homey in \(.applicationName)",
                               "Sync \(.applicationName) with Homey"],

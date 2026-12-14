@@ -10,7 +10,7 @@ import java.time.LocalDateTime
 sealed interface Screen {
     data class Detail(val event: EventItem) : Screen
     /** New event when [existing] is null; [start] / [allDay] preset the time. */
-    data class Editor(val existing: EventItem? = null, val start: LocalDateTime? = null, val allDay: Boolean = false, val duplicate: Boolean = false, val title: String? = null) : Screen
+    data class Editor(val existing: EventItem? = null, val start: LocalDateTime? = null, val allDay: Boolean = false, val duplicate: Boolean = false, val title: String? = null, val draft: nl.lrvdlinden.weekdot.core.EventDraft? = null) : Screen
     data object Calendars : Screen
     data object Discover : Screen
     data object Settings : Screen
@@ -21,6 +21,8 @@ sealed interface Screen {
     data object Hidden : Screen
     data object About : Screen
     data object Search : Screen
+    data object QuickAdd : Screen
+    data object Insights : Screen
 }
 
 object Nav {
