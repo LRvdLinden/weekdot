@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from strings import L, S, C, R, W, TAGS, README, CHANGELOG  # noqa: E402
 
-VERSION = "1.1.3"
+VERSION = "1.1.4"
 
 
 def write(path, data):
@@ -257,7 +257,8 @@ def main():
         "weekdot_device": ("string", S["cap_device"]),
     }
     for cid, (typ, title) in caps.items():
-        c = {"type": typ, "title": title, "getable": True, "setable": False, "uiComponent": "sensor", "insights": typ == "number"}
+        c = {"type": typ, "title": title, "getable": True, "setable": False, "uiComponent": "sensor", "insights": typ == "number",
+             "icon": f"/assets/capabilities/{cid}.svg"}   # 1.1.4
         if typ == "number":
             c["decimals"] = 0
         write(f".homeycompose/capabilities/{cid}.json", c)
