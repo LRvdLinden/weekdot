@@ -39,6 +39,8 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:1px;border-radi
 .er.open .x{display:block}
 .er .x b{color:var(--text);font-weight:600}
 .more{font-size:12px;color:var(--sec);padding-top:6px}
+.er.past{opacity:.45}
+.sel-h.past{opacity:.55}
 """
 
 LOGO = ("<svg class=\"logo\" viewBox=\"0 0 64 64\"><defs><clipPath id=\"wdc\"><rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"14\"/></clipPath></defs>"
@@ -66,7 +68,7 @@ function evRows(list, t, key) {
   return list.map((e, i) => {
     const k = key + '|' + i, open = OPEN === k;
     const when = e.allDay ? t('all_day') : `${e.start} – ${e.end}`;
-    return `<button class="er${open ? ' open' : ''}" data-ev="${esc(k)}" aria-expanded="${open}">`
+    return `<button class="er${open ? ' open' : ''}${e.past ? ' past' : ''}" data-ev="${esc(k)}" aria-expanded="${open}">`
       + `<div class="r"><i class="b" style="background:${esc(e.color || '#8e8e93')}"></i>`
       + `<span class="tm">${esc(e.allDay ? t('all_day') : e.start)}</span>`
       + `<span class="ti ell">${e.emoji ? esc(e.emoji) + ' ' : ''}${esc(e.title)}</span><span class="ch">›</span></div>`
@@ -90,6 +92,8 @@ function onHomeyReady(Homey) {
     if (MOFF) p.set('offset', String(MOFF));
     if (settings.keyword) p.set('keyword', settings.keyword);
     if (settings.weekStart) p.set('weekStart', settings.weekStart);
+    if (settings.past) p.set('past', 'true');           // 1.1.6: week/month overview with past days
+    if (settings.mode) p.set('mode', settings.mode);    // 1.1.6: countdown "next" or "last"
     return '/?' + p.toString();
   };
   let last = null;
@@ -214,7 +218,7 @@ function render(d, t) {
     + `<div class="big ell">${esc(big)}</div>${meta ? `<div class="meta ell">${esc(meta)}</div>` : ''}</div></div>`;
 }
 """),
- "countdown": dict(height=120, name="wn_countdown", settings=["keyword_cd", "calendar"], css="""
+ "countdown": dict(height=120, name="wn_countdown", settings=["keyword_cd", "cd_mode", "calendar"], css="""
 .cd{display:flex;align-items:baseline;gap:10px;min-width:0}
 .num{font-size:50px;font-weight:800;line-height:1;color:var(--red);letter-spacing:-1px;font-variant-numeric:tabular-nums}
 .unit{font-size:20px;font-weight:800}
@@ -226,8 +230,25 @@ function unitParts(n) {
     return parts.filter(p => p.type === 'unit').map(p => p.value).join('') || '';
   } catch (e) { return ''; }
 }
+function renderLast(d, t, s) {
+  const e = d.event;
+  const nextLine = d.next ? `<div class="meta ell">${esc(t('next_on', { date: fmtDay(d.next.day, { weekday: 'short', day: 'numeric', month: 'short' }) }))}</div>` : '';
+  if (!e) {
+    const msg = d.historyDays ? t('last_none', { word: d.keyword, n: d.historyDays }) : t('no_history');
+    return header(s.keyword || '') + `<div class="hint">${esc(msg)}</div>` + nextLine;
+  }
+  const title = `${e.emoji ? e.emoji + ' ' : ''}${e.title}`;
+  const date = fmtDay(e.day, { weekday: 'short', day: 'numeric', month: 'short' });
+  if (d.days === 0) {
+    return header(s.keyword || '', date) + `<div class="cd"><div class="num" style="font-size:34px">${esc(t('today'))}</div></div>`
+      + `<div class="meta ell">${esc(title)}${e.allDay ? '' : ' · ' + esc(e.start)}</div>` + nextLine;
+  }
+  return header(s.keyword || '', date) + `<div class="cd"><div class="num">${d.days}</div><div style="min-width:0"><div class="unit">${esc(unitParts(d.days))}</div>`
+    + `<div class="meta ell">${esc(t('since_title', { title }))}</div></div></div>` + nextLine;
+}
 function render(d, t, s) {
   if (d.setup) return header('Weekdot') + `<div class="hint">${esc(t('countdown_setup'))}</div>`;
+  if (d.mode === 'last') return renderLast(d, t, s);
   const e = d.event;
   if (!e) return header(s.keyword || '') + `<div class="hint">${esc(t('countdown_none', { word: d.keyword }))}</div>`;
   const title = `${e.emoji ? e.emoji + ' ' : ''}${e.title}`;
@@ -250,6 +271,7 @@ function render(d, t, s) {
 .dots{display:flex;gap:2px;justify-content:center;height:6px;margin-top:3px}
 .dots i{width:5px;height:5px;border-radius:50%}
 .unk{opacity:.4}
+.dc.past .dn{opacity:.5}
 """, js=r"""
 function isoWeek(day) {
   const d = new Date(day + 'T00:00:00Z'); const n = (d.getUTCDay() + 6) % 7;
@@ -258,7 +280,7 @@ function isoWeek(day) {
 }
 function render(d, t) {
   const sel = d.days.some(x => x.day === SEL) ? SEL : d.today;
-  const cells = d.days.map(x => `<button class="dc${x.known ? '' : ' unk'}${x.day === sel ? ' on' : ''}" data-day="${x.day}" aria-pressed="${x.day === sel}" aria-label="${esc(fmtDay(x.day, { weekday: 'long', day: 'numeric', month: 'long' }))}">`
+  const cells = d.days.map(x => `<button class="dc${x.known ? '' : ' unk'}${x.day < d.today ? ' past' : ''}${x.day === sel ? ' on' : ''}" data-day="${x.day}" aria-pressed="${x.day === sel}" aria-label="${esc(fmtDay(x.day, { weekday: 'long', day: 'numeric', month: 'long' }))}">`
     + `<div class="wd">${esc(fmtDay(x.day, { weekday: 'short' }).replace('.', ''))}</div>`
     + `<div class="dn${x.today ? ' t' : ''}">${Number(x.day.slice(8))}</div>`
     + `<div class="dots">${x.colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div></button>`).join('');
@@ -311,6 +333,7 @@ function render(d, t) {
 .c.on .n{background:var(--sec);color:#fff;font-weight:700}
 .c.on .n.t{background:var(--red);color:#fff}
 .o .n{color:var(--sec);opacity:.55}
+.c.past .n{opacity:.5}
 .dots{display:flex;gap:2px;height:5px;margin-top:1px}
 .dots i{width:4px;height:4px;border-radius:50%}
 """, js=r"""
@@ -318,7 +341,7 @@ function render(d, t) {
   const first = d.days.find(x => x.inMonth).day;
   const sel = d.days.some(x => x.day === SEL) ? SEL : (d.days.some(x => x.day === d.today && x.inMonth) ? d.today : first);
   const heads = d.days.slice(0, 7).map(x => `<div class="wd">${esc(fmtDay(x.day, { weekday: 'narrow' }))}</div>`).join('');
-  const cells = d.days.map(x => `<button class="c${x.inMonth ? '' : ' o'}${x.day === sel ? ' on' : ''}" data-day="${x.day}" aria-pressed="${x.day === sel}" aria-label="${esc(fmtDay(x.day, { weekday: 'long', day: 'numeric', month: 'long' }))}">`
+  const cells = d.days.map(x => `<button class="c${x.inMonth ? '' : ' o'}${x.day < d.today ? ' past' : ''}${x.day === sel ? ' on' : ''}" data-day="${x.day}" aria-pressed="${x.day === sel}" aria-label="${esc(fmtDay(x.day, { weekday: 'long', day: 'numeric', month: 'long' }))}">`
     + `<div class="n${x.today ? ' t' : ''}">${Number(x.day.slice(8))}</div>`
     + `<div class="dots">${x.colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</div></button>`).join('');
   const day = d.days.find(x => x.day === sel);
@@ -332,21 +355,21 @@ function render(d, t) {
   return hdr + `<div class="m">${heads}${cells}</div>` + tail;
 }
 """),
- "week_list": dict(height=260, name="wn_week_list", settings=["calendar", "keyword", "week_start"], css="""
+ "week_list": dict(height=260, name="wn_week_list", settings=["calendar", "keyword", "week_start", "past"], css="""
 .sel-h:first-of-type{margin-top:2px}
 """, js=r"""
 function render(d, t) {
   if (!d.groups.length) return header(t(d.label), d.range) + `<div class="hint">${esc(t(d.empty))}</div>`;
-  const body = d.groups.map(g => `<div class="sel-h"><span class="${g.day === d.today ? 't' : ''}">${esc(dayLabel(g.day, d, t))}</span></div>` + evRows(g.events, t, g.day)).join('');
+  const body = d.groups.map(g => `<div class="sel-h${g.day < d.today ? ' past' : ''}"><span class="${g.day === d.today ? 't' : ''}">${esc(dayLabel(g.day, d, t))}</span></div>` + evRows(g.events, t, g.day)).join('');
   return header(t(d.label), d.range) + body + (d.more ? `<div class="more">${esc(t('more', { n: d.more }))}</div>` : '');
 }
 """),
- "month_list": dict(height=300, name="wn_month_list", settings=["calendar", "keyword"], css="""
+ "month_list": dict(height=300, name="wn_month_list", settings=["calendar", "keyword", "past"], css="""
 .sel-h:first-of-type{margin-top:2px}
 """, js=r"""
 function render(d, t) {
   if (!d.groups.length) return header(t(d.label), d.range) + `<div class="hint">${esc(t(d.empty))}</div>`;
-  const body = d.groups.map(g => `<div class="sel-h"><span class="${g.day === d.today ? 't' : ''}">${esc(dayLabel(g.day, d, t))}</span></div>` + evRows(g.events, t, g.day)).join('');
+  const body = d.groups.map(g => `<div class="sel-h${g.day < d.today ? ' past' : ''}"><span class="${g.day === d.today ? 't' : ''}">${esc(dayLabel(g.day, d, t))}</span></div>` + evRows(g.events, t, g.day)).join('');
   return header(t(d.label), d.range) + body + (d.more ? `<div class="more">${esc(t('more', { n: d.more }))}</div>` : '');
 }
 """),
@@ -379,6 +402,11 @@ def write_widgets(S, W):
             return {"id": "keyword", "type": "text", "title": S["arg_keyword"], "value": ""}
         if kind == "keyword_cd":
             return {"id": "keyword", "type": "text", "title": W["ws_keyword_cd"], "value": ""}
+        if kind == "past":   # 1.1.6
+            return {"id": "past", "type": "checkbox", "title": W["ws_past"], "value": False}
+        if kind == "cd_mode":   # 1.1.6
+            return {"id": "mode", "type": "dropdown", "title": W["ws_cd_mode"], "value": "next",
+                    "values": [{"id": "next", "title": W["ws_cd_next"]}, {"id": "last", "title": W["ws_cd_last"]}]}
         if kind == "week_start":
             return {"id": "weekStart", "type": "dropdown", "title": W["ws_week_start"], "value": "monday",
                     "values": [{"id": "monday", "title": W["ws_monday"]}, {"id": "sunday", "title": W["ws_sunday"]}]}

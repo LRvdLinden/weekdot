@@ -753,7 +753,9 @@
   "No events in this period.": "Ingen begivenheder i denne periode.",
   "%@ of events, busiest on %@.": "%1$@ med begivenheder, travlest %2$@.",
   "Your longest free block is %@.": "Din længste ledige tid er %@.",
-  "Printed on %@": "Udskrevet %@"
+  "Printed on %@": "Udskrevet %@",
+  "History on Homey": "Historik på Homey",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Tidligere begivenheder bliver på Homeys dashboard, grå, i så mange dage. Ældre fjernes automatisk."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot viser, opretter og redigerer begivenhederne i dine kalendere.",

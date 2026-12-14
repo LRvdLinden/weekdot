@@ -753,7 +753,9 @@
   "No events in this period.": "Bu dönemde etkinlik yok.",
   "%@ of events, busiest on %@.": "Etkinliklerde %1$@, en yoğun gün %2$@.",
   "Your longest free block is %@.": "En uzun boş zamanınız %@.",
-  "Printed on %@": "Yazdırılma: %@"
+  "Printed on %@": "Yazdırılma: %@",
+  "History on Homey": "Homey'de geçmiş",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Geçmiş etkinlikler bu kadar gün boyunca Homey panosunda gri olarak kalır. Daha eskileri otomatik olarak kaldırılır."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",

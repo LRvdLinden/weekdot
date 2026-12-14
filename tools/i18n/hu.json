@@ -753,7 +753,9 @@
   "No events in this period.": "Ebben az időszakban nincs esemény.",
   "%@ of events, busiest on %@.": "%1$@ esemény, a legzsúfoltabb nap: %2$@.",
   "Your longest free block is %@.": "A leghosszabb szabad időd: %@.",
-  "Printed on %@": "Nyomtatva: %@"
+  "Printed on %@": "Nyomtatva: %@",
+  "History on Homey": "Előzmények a Homeyn",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "A korábbi események ennyi napig szürkén maradnak a Homey irányítópultján. A régebbiek automatikusan törlődnek."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",

@@ -151,6 +151,26 @@
           }
         }
       ]
+    },
+    {
+      "id": "past",
+      "type": "checkbox",
+      "title": {
+        "en": "Show past days",
+        "nl": "Toon voorbije dagen",
+        "de": "Vergangene Tage anzeigen",
+        "fr": "Afficher les jours passés",
+        "it": "Mostra i giorni passati",
+        "sv": "Visa tidigare dagar",
+        "no": "Vis tidligere dager",
+        "es": "Mostrar días pasados",
+        "da": "Vis tidligere dage",
+        "ru": "Показывать прошедшие дни",
+        "pl": "Pokaż minione dni",
+        "ko": "지난 날짜 표시",
+        "ar": "إظهار الأيام الماضية"
+      },
+      "value": false
     }
   ],
   "api": {

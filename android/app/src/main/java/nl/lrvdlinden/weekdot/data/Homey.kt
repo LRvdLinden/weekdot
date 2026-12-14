@@ -199,8 +199,11 @@ class HomeyService(private val context: Context, private val repo: CalendarRepo,
     private fun payload(): Map<String, JsonElement> {
         val s = settings.value
         val zone = ZoneId.systemDefault()
-        val from = LocalDate.now()
-        val to = from.plusMonths(s.homeyMonths.coerceIn(1, 3).toLong()).plusDays(1)
+        val today = LocalDate.now()
+        // 1.1.2 (115): the chosen days of history first, so past events stay on Homey's dashboard (grey)
+        val history = s.homeyHistory.takeIf { it in listOf(0, 7, 14, 30) } ?: 7
+        val from = today.minusDays(history.toLong())
+        val to = today.plusMonths(s.homeyMonths.coerceIn(1, 3).toLong()).plusDays(1)
         val iso = DateTimeFormatter.ISO_INSTANT
         val excluded = s.homeyExcluded.toSet()
         val items = repo.events(from, to).filter { !it.isDeclined && it.calendarId !in excluded }
@@ -238,6 +241,7 @@ class HomeyService(private val context: Context, private val repo: CalendarRepo,
             "timeZone" to JsonPrimitive(zone.id), "language" to JsonPrimitive(L.code.substringBefore('-')),
             "from" to JsonPrimitive(iso.format(from.atStartOfDay(zone).toInstant())), "to" to JsonPrimitive(iso.format(to.atStartOfDay(zone).toInstant())),
             "calendars" to calendars, "events" to events, "outbox" to JsonPrimitive(2),   // 2: also deletes events (Homey app 1.1.3+)
+            "historyDays" to JsonPrimitive(history),   // Homey app 1.1.6+ keeps these days (grey) and removes older ones
         )
     }
 

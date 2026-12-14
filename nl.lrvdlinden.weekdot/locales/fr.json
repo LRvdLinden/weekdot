@@ -96,7 +96,11 @@
     "more": "+__n__ de plus",
     "prev_month": "Mois précédent",
     "next_month": "Mois suivant",
-    "no_data_month": "Aucun événement disponible pour ce mois. Weekdot envoie aujourd'hui plus 1, 2 ou 3 mois à Homey."
+    "no_data_month": "Aucun événement disponible pour ce mois. Weekdot envoie aujourd'hui plus 1, 2 ou 3 mois à Homey.",
+    "since_title": "depuis __title__",
+    "last_none": "Aucun « __word__ » ces __n__ derniers jours",
+    "next_on": "Prochain : __date__",
+    "no_history": "Activez Historique sur Homey dans Weekdot (Réglages › Homey) pour voir les événements passés."
   },
   "more_apps": {
     "section": "Découvrir",

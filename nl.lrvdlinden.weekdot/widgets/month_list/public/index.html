@@ -38,6 +38,8 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:1px;border-radi
 .er.open .x{display:block}
 .er .x b{color:var(--text);font-weight:600}
 .more{font-size:12px;color:var(--sec);padding-top:6px}
+.er.past{opacity:.45}
+.sel-h.past{opacity:.55}
 
 .sel-h:first-of-type{margin-top:2px}
 </style>
@@ -47,7 +49,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:1px;border-radi
 <script type="text/javascript">
 function render(d, t) {
   if (!d.groups.length) return header(t(d.label), d.range) + `<div class="hint">${esc(t(d.empty))}</div>`;
-  const body = d.groups.map(g => `<div class="sel-h"><span class="${g.day === d.today ? 't' : ''}">${esc(dayLabel(g.day, d, t))}</span></div>` + evRows(g.events, t, g.day)).join('');
+  const body = d.groups.map(g => `<div class="sel-h${g.day < d.today ? ' past' : ''}"><span class="${g.day === d.today ? 't' : ''}">${esc(dayLabel(g.day, d, t))}</span></div>` + evRows(g.events, t, g.day)).join('');
   return header(t(d.label), d.range) + body + (d.more ? `<div class="more">${esc(t('more', { n: d.more }))}</div>` : '');
 }
 
@@ -69,7 +71,7 @@ function evRows(list, t, key) {
   return list.map((e, i) => {
     const k = key + '|' + i, open = OPEN === k;
     const when = e.allDay ? t('all_day') : `${e.start} – ${e.end}`;
-    return `<button class="er${open ? ' open' : ''}" data-ev="${esc(k)}" aria-expanded="${open}">`
+    return `<button class="er${open ? ' open' : ''}${e.past ? ' past' : ''}" data-ev="${esc(k)}" aria-expanded="${open}">`
       + `<div class="r"><i class="b" style="background:${esc(e.color || '#8e8e93')}"></i>`
       + `<span class="tm">${esc(e.allDay ? t('all_day') : e.start)}</span>`
       + `<span class="ti ell">${e.emoji ? esc(e.emoji) + ' ' : ''}${esc(e.title)}</span><span class="ch">›</span></div>`
@@ -93,6 +95,8 @@ function onHomeyReady(Homey) {
     if (MOFF) p.set('offset', String(MOFF));
     if (settings.keyword) p.set('keyword', settings.keyword);
     if (settings.weekStart) p.set('weekStart', settings.weekStart);
+    if (settings.past) p.set('past', 'true');           // 1.1.6: week/month overview with past days
+    if (settings.mode) p.set('mode', settings.mode);    // 1.1.6: countdown "next" or "last"
     return '/?' + p.toString();
   };
   let last = null;

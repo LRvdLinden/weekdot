@@ -753,7 +753,9 @@
   "No events in this period.": "Ei tapahtumia tällä ajanjaksolla.",
   "%@ of events, busiest on %@.": "%1$@ tapahtumia, kiireisin päivä on %2$@.",
   "Your longest free block is %@.": "Pisin vapaa jaksosi on %@.",
-  "Printed on %@": "Tulostettu %@"
+  "Printed on %@": "Tulostettu %@",
+  "History on Homey": "Historia Homeyssa",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Menneet tapahtumat pysyvät harmaina Homeyn kojelaudalla näin monta päivää. Vanhemmat poistetaan automaattisesti."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot näyttää, luo ja muokkaa kalentereidesi tapahtumia.",

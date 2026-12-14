@@ -96,7 +96,11 @@
     "more": "+__n__ mere",
     "prev_month": "Forrige måned",
     "next_month": "Næste måned",
-    "no_data_month": "Ingen begivenheder tilgængelige for denne måned. Weekdot sender i dag plus 1, 2 eller 3 måneder til Homey."
+    "no_data_month": "Ingen begivenheder tilgængelige for denne måned. Weekdot sender i dag plus 1, 2 eller 3 måneder til Homey.",
+    "since_title": "siden __title__",
+    "last_none": "Ingen »__word__« de seneste __n__ dage",
+    "next_on": "Næste: __date__",
+    "no_history": "Slå Historik på Homey til i Weekdot (Indstillinger › Homey) for at se tidligere begivenheder."
   },
   "more_apps": {
     "section": "Opdag",

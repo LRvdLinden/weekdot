@@ -116,6 +116,16 @@ struct HomeySettingsView: View {
                 }
 
                 Section {
+                    Picker("History on Homey", selection: $homey.historyDays) {
+                        ForEach(HomeyService.historyChoices, id: \.self) { n in
+                            if n == 0 { Text("Off").tag(n) } else { Text("\(n) days").tag(n) }
+                        }
+                    }
+                } footer: {
+                    Text("Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.")
+                }
+
+                Section {
                     Toggle("Hide Details", isOn: $homey.hideDetails)
                 } footer: {
                     Text("Sends only the times, with “Busy” as the title, without places or emoji.")

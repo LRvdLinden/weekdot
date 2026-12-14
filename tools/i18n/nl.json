@@ -830,7 +830,9 @@
   "No events in this period.": "Geen afspraken in deze periode.",
   "%@ of events, busiest on %@.": "%1$@ aan afspraken, het drukst op %2$@.",
   "Your longest free block is %@.": "Je langste vrije blok is %@.",
-  "Printed on %@": "Afgedrukt op %@"
+  "Printed on %@": "Afgedrukt op %@",
+  "History on Homey": "Geschiedenis op Homey",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Voorbije afspraken blijven zo veel dagen grijs op het dashboard van Homey staan. Oudere verdwijnen vanzelf."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot toont, maakt en wijzigt de activiteiten in je agenda's.",

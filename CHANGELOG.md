@@ -1,3 +1,11 @@
+## 1.1.2 (build 115) — History on Homey
+
+iPhone, iPad, Mac and Android:
+- **History on Homey** (Settings › Homey): Off, 7, 14 or 30 days (default 7). Weekdot also sends that many past days, so past events stay on Homey's dashboard, grey, instead of disappearing (feedback from Andy on the Homey forum). Sent as `historyDays` in the schedule.
+
+Homey app 1.1.6:
+- Keeps the history (grey) in the widgets; Week and Month overview get "Show past days"; the countdown widget gets "Last time (days ago)". Flows, tags and timers still only see today and later. History older than chosen is removed, also daily on Homey itself when Weekdot is quiet. Tests: `node test/v116.test.js`.
+
 ## 1.1.2 (build 114) — Branded print and PDF
 
 iPhone, iPad, Mac and Android:

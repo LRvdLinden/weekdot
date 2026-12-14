@@ -441,7 +441,8 @@ class WeekdotApp extends Homey.App {
     // one or more calendars, comma separated (1.0.9: up to three per widget); none = all
     const calIds = String(q.calendar || '').split(',').map(x => x.trim()).filter(x => x && x !== '*');
     const args = { calendar: calIds.length === 1 ? { id: calIds[0] } : null, keyword: String(q.keyword || '') };
-    const evs = a.events.filter(e => a.matches(e, args) && (calIds.length < 2 || calIds.includes(e.calendarId)));
+    // 1.1.6: with the history from Weekdot, so past days show their events (grey) in the widgets
+    const evs = a.allEvents.filter(e => a.matches(e, args) && (calIds.length < 2 || calIds.includes(e.calendarId)));
     const addDays = (day, n) => {
       const [y, m, d] = day.split('-').map(Number);
       return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
@@ -463,8 +464,11 @@ class WeekdotApp extends Homey.App {
       title: e.title, emoji: e.emoji || '', color: e.color, allDay: e.allDay,
       start: e.allDay ? '' : a.time(new Date(e.start)), end: e.allDay ? '' : a.time(new Date(e.end)),
       location: e.location || '', calendar: e.calendar || '',
+      // 1.1.6: over (a past day, or today and ended) — shown grey
+      past: day < today || (day === today && !e.allDay && Date.parse(e.end) <= nowMs),
     }));
-    const base = { linked: true, now: nowMs, today, tomorrow: addDays(today, 1), lastDay: a.lastDay };
+    const firstDay = a.firstDay;
+    const base = { linked: true, now: nowMs, today, tomorrow: addDays(today, 1), lastDay: a.lastDay, firstDay, historyDays: a.historyDays };
     // "Dec 7 – 31, 2026", with the year (1.0.9)
     const fmtRange = (from, to) => {
       const lang = this.homey.i18n.getLanguage();
@@ -478,17 +482,20 @@ class WeekdotApp extends Homey.App {
         return from === to ? f(from) : `${f(from)} – ${f(to)}`;
       }
     };
-    // list of the rest of a period (from today), grouped by day, at most 30 events
-    const periodList = (to, label, empty) => {
+    // list of the rest of a period (from today), grouped by day, at most 30 events;
+    // 1.1.6: with "show past days" from the start of the period (as far as the history goes)
+    const showPast = q.past === 'true' || q.past === true;
+    const periodList = (to, label, empty, periodStart = today) => {
       const groups = []; let shown = 0, more = 0;
-      for (let day = today; day <= to; day = addDays(day, 1)) {
+      const from = showPast ? (periodStart > firstDay ? periodStart : firstDay) : today;
+      for (let day = from < today ? from : today; day <= to; day = addDays(day, 1)) {
         const list = eventsOn(day);
         if (!list.length) continue;
         const room = Math.max(0, 30 - shown);
         if (room) groups.push({ day, events: list.slice(0, room) });
         shown += Math.min(room, list.length); more += Math.max(0, list.length - room);
       }
-      return { ...base, label, empty, range: fmtRange(today, to), groups, more };
+      return { ...base, label, empty, range: fmtRange(showPast ? periodStart : today, to), groups, more };
     };
 
     switch (type) {
@@ -521,6 +528,13 @@ class WeekdotApp extends Homey.App {
       case 'countdown': {
         if (!args.keyword.trim()) return { ...base, setup: true };
         const e = evs.find(x => (x.allDay ? x.startDay >= today : Date.parse(x.start) > nowMs));
+        if (q.mode === 'last') {
+          // 1.1.6: "last time" — the latest event with the word that has started, within the history
+          const started = evs.filter(x => (x.allDay ? x.startDay <= today : Date.parse(x.start) <= nowMs));
+          const l = started.length ? started[started.length - 1] : null;
+          return { ...base, mode: 'last', event: view(l), days: l ? dayDiff(startDay(l), today) : null, next: view(e),
+            keyword: args.keyword };
+        }
         return { ...base, event: view(e), days: e ? dayDiff(today, startDay(e)) : null, keyword: args.keyword };
       }
       case 'week': {
@@ -535,12 +549,12 @@ class WeekdotApp extends Homey.App {
       case 'week_list': {
         const first = q.weekStart === 'sunday' ? 0 : 1;
         const start = addDays(today, -((weekday(today) - first + 7) % 7));
-        return periodList(addDays(start, 6), 'this_week', 'nothing_week');
+        return periodList(addDays(start, 6), 'this_week', 'nothing_week', start);
       }
       case 'month_list': {
         const [y, m] = today.split('-').map(Number);
         const last = `${today.slice(0, 8)}${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0')}`;
-        return periodList(last, 'this_month', 'nothing_month');
+        return periodList(last, 'this_month', 'nothing_month', `${today.slice(0, 8)}01`);
       }
       case 'timeline': {
         const list = evs.filter(e => a.onDay(e, today));
@@ -569,7 +583,7 @@ class WeekdotApp extends Homey.App {
         const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
         const monthEnd = `${month}-${String(daysInMonth).padStart(2, '0')}`;
         // no events known for this month: before the data starts, or after the last day Weekdot sent
-        const outside = monthEnd < today || (!!a.lastDay && monthStart > a.lastDay);
+        const outside = monthEnd < firstDay || (!!a.lastDay && monthStart > a.lastDay);
         const cells = Math.ceil(((weekday(monthStart) - first + 7) % 7 + daysInMonth) / 7) * 7;
         const days = Array.from({ length: cells }, (_, i) => {
           const day = addDays(gridStart, i);
@@ -695,6 +709,13 @@ class WeekdotApp extends Homey.App {
     this.lastTick = nowMs;
     const crossed = ms => ms > from && ms <= nowMs;
     const once = key => (this.fired.has(key) ? false : (this.fired.add(key), true));
+
+    // 1.1.6: history older than chosen in Weekdot goes, also when Weekdot has not sent anything for a while
+    const day = this.agenda.dayKey(new Date(nowMs));
+    if (day !== this.prunedDay) {
+      this.prunedDay = day;
+      if (this.agenda.prune()) this.homey.settings.set('schedule', this.agenda.data);
+    }
 
     // events from Flows that no device picked up within 2 days
     for (const item of this.outbox.expire()) {

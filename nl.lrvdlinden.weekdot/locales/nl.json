@@ -96,7 +96,11 @@
     "more": "+__n__ meer",
     "prev_month": "Vorige maand",
     "next_month": "Volgende maand",
-    "no_data_month": "Geen afspraken beschikbaar voor deze maand. Weekdot stuurt vandaag plus 1, 2 of 3 maanden naar Homey."
+    "no_data_month": "Geen afspraken beschikbaar voor deze maand. Weekdot stuurt vandaag plus 1, 2 of 3 maanden naar Homey.",
+    "since_title": "sinds __title__",
+    "last_none": "Geen “__word__” in de afgelopen __n__ dagen",
+    "next_on": "Volgende: __date__",
+    "no_history": "Zet Geschiedenis op Homey aan in Weekdot (Instellingen › Homey) om voorbije afspraken te zien."
   },
   "more_apps": {
     "section": "Ontdekken",

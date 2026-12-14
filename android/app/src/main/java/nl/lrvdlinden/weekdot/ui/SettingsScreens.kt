@@ -432,6 +432,9 @@ fun HomeyScreen(s: AppSettings) {
                 Card {
                     PickerRow(t("Months"), listOf(1, 2, 3), s.homeyMonths, { t("%lld months", it) }) { v -> App.settings.update { it.copy(homeyMonths = v) }; h.forceNext() }
                     Divider()
+                    // 1.1.2 (115): past events stay on Homey's dashboard (grey) for this many days
+                    PickerRow(t("History on Homey"), listOf(0, 7, 14, 30), s.homeyHistory, { if (it == 0) t("Off") else t("%lld days", it) }) { v -> App.settings.update { it.copy(homeyHistory = v) }; h.forceNext() }
+                    Divider()
                     ToggleRow(t("Hide Details"), s.homeyHideDetails) { v -> App.settings.update { it.copy(homeyHideDetails = v) }; h.forceNext() }
                     App.repo.calendars().filter { it.id !in s.hiddenCalendarIds }.forEach { cal ->
                         Divider()
@@ -440,6 +443,7 @@ fun HomeyScreen(s: AppSettings) {
                         }
                     }
                 }
+                SectionFooter(t("Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically."))
                 SectionFooter(t("The Weekdot app on Homey links to one phone at a time. If your iPhone is already linked, unlink it in the Homey app first."))
                 // 1.1.1: "Update Homey" with one tap from the home screen
                 SectionHeader(t("Update Homey"))

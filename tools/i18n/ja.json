@@ -753,7 +753,9 @@
   "No events in this period.": "この期間に予定はありません。",
   "%@ of events, busiest on %@.": "予定は合計%1$@で、最も忙しいのは%2$@です。",
   "Your longest free block is %@.": "最長の空き時間は%@です。",
-  "Printed on %@": "%@に印刷"
+  "Printed on %@": "%@に印刷",
+  "History on Homey": "Homeyの履歴",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "過去の予定はこの日数だけHomeyのダッシュボードにグレーで残ります。それより古いものは自動的に削除されます。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdotはカレンダー内のイベントを表示、作成、編集します。",

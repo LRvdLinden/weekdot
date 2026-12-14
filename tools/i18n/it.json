@@ -753,7 +753,9 @@
   "No events in this period.": "Nessun evento in questo periodo.",
   "%@ of events, busiest on %@.": "%1$@ di eventi, giorno più impegnato: %2$@.",
   "Your longest free block is %@.": "La tua fascia libera più lunga è %@.",
-  "Printed on %@": "Stampato il %@"
+  "Printed on %@": "Stampato il %@",
+  "History on Homey": "Cronologia su Homey",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Gli eventi passati restano in grigio sulla dashboard di Homey per questo numero di giorni. Quelli più vecchi vengono rimossi automaticamente."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot mostra, crea e modifica gli eventi nei tuoi calendari.",

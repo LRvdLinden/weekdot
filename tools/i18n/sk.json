@@ -753,7 +753,9 @@
   "No events in this period.": "V tomto období nie sú žiadne udalosti.",
   "%@ of events, busiest on %@.": "%1$@ udalostí, najrušnejšie v %2$@.",
   "Your longest free block is %@.": "Váš najdlhší voľný blok je %@.",
-  "Printed on %@": "Vytlačené %@"
+  "Printed on %@": "Vytlačené %@",
+  "History on Homey": "História na Homey",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Minulé udalosti zostanú na nástenke Homey sivé počas tohto počtu dní. Staršie sa odstránia automaticky."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytvára a upravuje udalosti vo vašich kalendároch.",

@@ -753,7 +753,9 @@
   "No events in this period.": "Δεν υπάρχουν συμβάντα σε αυτή την περίοδο.",
   "%@ of events, busiest on %@.": "%1$@ σε συμβάντα, με πιο φορτωμένη ημέρα: %2$@.",
   "Your longest free block is %@.": "Το μεγαλύτερο ελεύθερο διάστημά σας είναι %@.",
-  "Printed on %@": "Εκτυπώθηκε στις %@"
+  "Printed on %@": "Εκτυπώθηκε στις %@",
+  "History on Homey": "Ιστορικό στο Homey",
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Τα περασμένα συμβάντα μένουν γκρι στον πίνακα του Homey για τόσες ημέρες. Τα παλαιότερα αφαιρούνται αυτόματα."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",

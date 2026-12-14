@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "nl.lrvdlinden.weekdot",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
@@ -10457,6 +10457,64 @@
           "value": ""
         },
         {
+          "id": "mode",
+          "type": "dropdown",
+          "title": {
+            "en": "Show",
+            "nl": "Toon",
+            "de": "Anzeigen",
+            "fr": "Afficher",
+            "it": "Mostra",
+            "sv": "Visa",
+            "no": "Vis",
+            "es": "Mostrar",
+            "da": "Vis",
+            "ru": "Показывать",
+            "pl": "Pokaż",
+            "ko": "표시",
+            "ar": "عرض"
+          },
+          "value": "next",
+          "values": [
+            {
+              "id": "next",
+              "title": {
+                "en": "Next time (days to go)",
+                "nl": "Volgende keer (dagen te gaan)",
+                "de": "Nächstes Mal (Tage bis dahin)",
+                "fr": "Prochaine fois (jours restants)",
+                "it": "Prossima volta (giorni mancanti)",
+                "sv": "Nästa gång (dagar kvar)",
+                "no": "Neste gang (dager igjen)",
+                "es": "Próxima vez (días que faltan)",
+                "da": "Næste gang (dage tilbage)",
+                "ru": "В следующий раз (дней осталось)",
+                "pl": "Następnym razem (dni do)",
+                "ko": "다음 번(남은 일수)",
+                "ar": "المرة القادمة (الأيام المتبقية)"
+              }
+            },
+            {
+              "id": "last",
+              "title": {
+                "en": "Last time (days ago)",
+                "nl": "Laatste keer (dagen geleden)",
+                "de": "Letztes Mal (Tage her)",
+                "fr": "Dernière fois (il y a … jours)",
+                "it": "Ultima volta (giorni fa)",
+                "sv": "Senaste gången (dagar sedan)",
+                "no": "Siste gang (dager siden)",
+                "es": "Última vez (hace … días)",
+                "da": "Sidste gang (dage siden)",
+                "ru": "В последний раз (дней назад)",
+                "pl": "Ostatnio (dni temu)",
+                "ko": "마지막(며칠 전)",
+                "ar": "آخر مرة (منذ أيام)"
+              }
+            }
+          ]
+        },
+        {
           "id": "calendar",
           "type": "autocomplete",
           "title": {
@@ -10865,6 +10923,26 @@
             "ar": "العنوان يحتوي على (اختياري)"
           },
           "value": ""
+        },
+        {
+          "id": "past",
+          "type": "checkbox",
+          "title": {
+            "en": "Show past days",
+            "nl": "Toon voorbije dagen",
+            "de": "Vergangene Tage anzeigen",
+            "fr": "Afficher les jours passés",
+            "it": "Mostra i giorni passati",
+            "sv": "Visa tidigare dagar",
+            "no": "Vis tidligere dager",
+            "es": "Mostrar días pasados",
+            "da": "Vis tidligere dage",
+            "ru": "Показывать прошедшие дни",
+            "pl": "Pokaż minione dni",
+            "ko": "지난 날짜 표시",
+            "ar": "إظهار الأيام الماضية"
+          },
+          "value": false
         }
       ],
       "api": {
@@ -11486,6 +11564,26 @@
               }
             }
           ]
+        },
+        {
+          "id": "past",
+          "type": "checkbox",
+          "title": {
+            "en": "Show past days",
+            "nl": "Toon voorbije dagen",
+            "de": "Vergangene Tage anzeigen",
+            "fr": "Afficher les jours passés",
+            "it": "Mostra i giorni passati",
+            "sv": "Visa tidigare dagar",
+            "no": "Vis tidligere dager",
+            "es": "Mostrar días pasados",
+            "da": "Vis tidligere dage",
+            "ru": "Показывать прошедшие дни",
+            "pl": "Pokaż minione dni",
+            "ko": "지난 날짜 표시",
+            "ar": "إظهار الأيام الماضية"
+          },
+          "value": false
         }
       ],
       "api": {
