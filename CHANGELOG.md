@@ -1,3 +1,13 @@
+## 1.1.1 (build 108) — Day panel in the month view, day order in the week grid
+
+iPhone:
+- **Month view**: a tap on a day (also on an event in it) now opens that day in a panel from the bottom, with the day's events in readable rows, Open Day and a + for a new event. Pull the panel up for the full height, tap an event to open it. Double-tap still makes a new event, long-press still shows the menu. On iPad and Mac the boxes are big enough, so a tap on an event keeps opening it directly. (Feedback from a tester, like BusyCal.)
+
+iPhone, iPad, Mac and Android:
+- **Day order in the week grid**: Settings › Views › Day Order. "Top to Bottom" (as before: Mon–Wed down the left, Thu–Sun down the right) or "Left to Right": Mon Tue / Wed Thu / Fri Sat-Sun.
+
+Android: the month view already showed the chosen day's events below the month, so it needs no panel.
+
 ## 1.1.0 (build 107) — Siri, Live Activity, Control Center and more
 
 iPhone, iPad and Mac:

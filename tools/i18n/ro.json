@@ -705,7 +705,10 @@
   "Print": "Tipărește",
   "Share or Save as PDF": "Partajează sau salvează ca PDF",
   "Focus on: only “%@” is shown.": "Concentrare activă: se afișează doar „%@”.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Sfat: în Configurări › Concentrare, adaugă un filtru Weekdot ca să afișezi un singur set cât timp e activ un mod."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Sfat: în Configurări › Concentrare, adaugă un filtru Weekdot ca să afișezi un singur set cât timp e activ un mod.",
+  "Day Order": "Ordinea zilelor",
+  "Top to Bottom": "De sus în jos",
+  "Left to Right": "De la stânga la dreapta"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot afișează, creează și editează evenimentele din calendarele dvs.",

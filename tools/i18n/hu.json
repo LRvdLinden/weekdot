@@ -705,7 +705,10 @@
   "Print": "Nyomtatás",
   "Share or Save as PDF": "Megosztás vagy mentés PDF-ként",
   "Focus on: only “%@” is shown.": "Fókusz bekapcsolva: csak a(z) „%@” látszik.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tipp: a Beállítások › Fókusz menüben adj hozzá egy Weekdot-szűrőt, hogy fókusz közben csak egy készlet látszódjon."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tipp: a Beállítások › Fókusz menüben adj hozzá egy Weekdot-szűrőt, hogy fókusz közben csak egy készlet látszódjon.",
+  "Day Order": "Napok sorrendje",
+  "Top to Bottom": "Fentről lefelé",
+  "Left to Right": "Balról jobbra"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",

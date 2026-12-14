@@ -21,6 +21,8 @@ enum class ViewMode(val titleKey: String) {
 @Serializable enum class Appearance(val titleKey: String) { SYSTEM("Automatic"), LIGHT("Light"), DARK("Dark") }
 @Serializable enum class EventStyle(val titleKey: String) { TINTED("Tinted"), FILLED("Filled"), OUTLINED("Outlined") }
 @Serializable enum class WeekLayout(val titleKey: String) { GRID("Grid"), TIMELINE("Timeline") }
+/** 1.1.1: day order in the week grid. COLUMNS = Mon–Wed down the left; ROWS = Mon Tue / Wed Thu / Fri Sat-Sun. */
+@Serializable enum class WeekGridOrder(val titleKey: String) { COLUMNS("Top to Bottom"), ROWS("Left to Right") }
 @Serializable enum class TemperatureUnit(val titleKey: String) { SYSTEM("Automatic"), CELSIUS("Celsius"), FAHRENHEIT("Fahrenheit") }
 @Serializable enum class TimeFormat(val titleKey: String) { SYSTEM("Automatic"), H24("24-Hour"), H12("12-Hour (AM/PM)") }
 
@@ -77,6 +79,7 @@ data class AppSettings(
     val defaultView: ViewMode = ViewMode.WEEK,
     val lastView: ViewMode? = null,
     val weekLayout: WeekLayout = WeekLayout.GRID,
+    val weekGridOrder: WeekGridOrder = WeekGridOrder.COLUMNS,
     val hourHeight: Int = 52,
     val dayStartHour: Int = 7,
     val showWeekNumbers: Boolean = true,

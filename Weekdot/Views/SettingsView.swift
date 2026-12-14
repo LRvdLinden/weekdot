@@ -96,6 +96,11 @@ struct SettingsView: View {
                     Picker("Week Layout", selection: s.weekLayout) {
                         ForEach(WeekLayout.allCases) { Text(LocalizedStringKey($0.titleKey)).tag($0) }
                     }
+                    if synced.settings.weekLayout == .grid {
+                        Picker("Day Order", selection: s.weekGridOrder) {
+                            ForEach(WeekGridOrder.allCases) { Text(LocalizedStringKey($0.titleKey)).tag($0) }
+                        }
+                    }
                     Stepper(value: s.multiDayCount, in: 2...6) {
                         LabeledContent("Days in Multiple Days View", value: "\(synced.settings.clampedMultiDayCount)")
                     }

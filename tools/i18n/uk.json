@@ -705,7 +705,10 @@
   "Print": "Надрукувати",
   "Share or Save as PDF": "Поширити або зберегти як PDF",
   "Focus on: only “%@” is shown.": "Фокус увімкнено: показано лише «%@».",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Порада: у Параметрах › Фокусування додайте фільтр Weekdot, щоб під час фокуса показувати лише один набір."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Порада: у Параметрах › Фокусування додайте фільтр Weekdot, щоб під час фокуса показувати лише один набір.",
+  "Day Order": "Порядок днів",
+  "Top to Bottom": "Згори вниз",
+  "Left to Right": "Зліва направо"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot показує, створює й редагує події у ваших календарях.",

@@ -705,7 +705,10 @@
   "Print": "הדפס",
   "Share or Save as PDF": "שתף או שמור כ-PDF",
   "Focus on: only “%@” is shown.": "מיקוד פועל: מוצג רק ”%@”.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "טיפ: בהגדרות › מיקוד, הוסיפו מסנן Weekdot כדי להציג רק קבוצה אחת כשמצב מיקוד פועל."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "טיפ: בהגדרות › מיקוד, הוסיפו מסנן Weekdot כדי להציג רק קבוצה אחת כשמצב מיקוד פועל.",
+  "Day Order": "סדר הימים",
+  "Top to Bottom": "מלמעלה למטה",
+  "Left to Right": "משמאל לימין"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot מציג, יוצר ועורך את האירועים בלוחות השנה שלך.",

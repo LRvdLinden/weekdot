@@ -705,7 +705,10 @@
   "Print": "Tlačiť",
   "Share or Save as PDF": "Zdieľať alebo uložiť ako PDF",
   "Focus on: only “%@” is shown.": "Sústredenie zapnuté: zobrazuje sa len „%@“.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tip: v Nastaveniach › Sústredenie pridajte filter Weekdotu, aby sa počas sústredenia zobrazoval iba jeden súbor."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tip: v Nastaveniach › Sústredenie pridajte filter Weekdotu, aby sa počas sústredenia zobrazoval iba jeden súbor.",
+  "Day Order": "Poradie dní",
+  "Top to Bottom": "Zhora nadol",
+  "Left to Right": "Zľava doprava"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytvára a upravuje udalosti vo vašich kalendároch.",

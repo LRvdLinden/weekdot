@@ -705,7 +705,10 @@
   "Print": "Skriv ut",
   "Share or Save as PDF": "Dela eller spara som PDF",
   "Focus on: only “%@” is shown.": "Fokus på: bara ”%@” visas.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tips: Lägg till ett Weekdot-filter i Inställningar › Fokus för att bara visa en uppsättning medan ett fokus är på."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Tips: Lägg till ett Weekdot-filter i Inställningar › Fokus för att bara visa en uppsättning medan ett fokus är på.",
+  "Day Order": "Ordning för dagar",
+  "Top to Bottom": "Uppifrån och ned",
+  "Left to Right": "Från vänster till höger"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot visar, skapar och redigerar händelserna i dina kalendrar.",

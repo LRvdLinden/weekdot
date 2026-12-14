@@ -705,7 +705,10 @@
   "Print": "Tulosta",
   "Share or Save as PDF": "Jaa tai tallenna PDF:nä",
   "Focus on: only “%@” is shown.": "Keskittyminen päällä: vain ”%@” näytetään.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Vinkki: Lisää Asetukset › Keskittyminen -kohdassa Weekdot-suodatin, niin keskittymisen aikana näytetään vain yksi joukko."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Vinkki: Lisää Asetukset › Keskittyminen -kohdassa Weekdot-suodatin, niin keskittymisen aikana näytetään vain yksi joukko.",
+  "Day Order": "Päivien järjestys",
+  "Top to Bottom": "Ylhäältä alas",
+  "Left to Right": "Vasemmalta oikealle"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot näyttää, luo ja muokkaa kalentereidesi tapahtumia.",

@@ -705,7 +705,10 @@
   "Print": "طباعة",
   "Share or Save as PDF": "مشاركة أو حفظ كملف PDF",
   "Focus on: only “%@” is shown.": "التركيز مفعّل: تظهر ”%@“ فقط.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "تلميح: في الإعدادات › التركيز، أضف عامل تصفية Weekdot لإظهار مجموعة واحدة فقط أثناء تشغيل التركيز."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "تلميح: في الإعدادات › التركيز، أضف عامل تصفية Weekdot لإظهار مجموعة واحدة فقط أثناء تشغيل التركيز.",
+  "Day Order": "ترتيب الأيام",
+  "Top to Bottom": "من الأعلى إلى الأسفل",
+  "Left to Right": "من اليسار إلى اليمين"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "يعرض Weekdot الأحداث في تقويماتك وينشئها ويعدّلها.",

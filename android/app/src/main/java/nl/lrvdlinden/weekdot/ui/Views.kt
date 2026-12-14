@@ -84,7 +84,7 @@ private fun WeatherBadge(day: LocalDate, weather: Weather, settings: AppSettings
 
 // ---------------------------------------------------------------- Week (grid)
 
-/** WeekCal-style week: three days on the left, two on the right and the weekend sharing the last box. */
+/** WeekCal-style week: three days on the left, two on the right and the weekend sharing the last box (or per row, see WeekGridOrder). */
 @Composable
 fun WeekGrid(anchor: LocalDate, settings: AppSettings, revision: Int, weather: Weather, open: Open, add: Add) {
     val start = Dates.startOfWeek(anchor, settings.weekStart)
@@ -94,11 +94,15 @@ fun WeekGrid(anchor: LocalDate, settings: AppSettings, revision: Int, weather: W
         // the five weekdays in order, the weekend (Saturday and Sunday) shares the last box, whatever the first day of the week
         val work = days.filterNot { Dates.isWeekend(it) }
         val weekend = days.filter { Dates.isWeekend(it) }
+        // 1.1.1 "Left to Right": the weekdays run per row (Mon Tue / Wed Thu / Fri Sat-Sun) instead of per column
+        val across = settings.weekGridOrder == nl.lrvdlinden.weekdot.core.WeekGridOrder.ROWS
+        val left = if (across) work.filterIndexed { i, _ -> i % 2 == 0 } else work.take(3)
+        val right = if (across) work.filterIndexed { i, _ -> i % 2 == 1 } else work.drop(3)
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (d in work.take(3)) DayBox(d, map[d].orEmpty(), settings, weather, open, add, Modifier.weight(1f))
+            for (d in left) DayBox(d, map[d].orEmpty(), settings, weather, open, add, Modifier.weight(1f))
         }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (d in work.drop(3)) DayBox(d, map[d].orEmpty(), settings, weather, open, add, Modifier.weight(1f))
+            for (d in right) DayBox(d, map[d].orEmpty(), settings, weather, open, add, Modifier.weight(1f))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (d in weekend) DayBox(d, map[d].orEmpty(), settings, weather, open, add, Modifier.weight(1f), compact = true)
             }

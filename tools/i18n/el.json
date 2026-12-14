@@ -705,7 +705,10 @@
   "Print": "Εκτύπωση",
   "Share or Save as PDF": "Κοινή χρήση ή αποθήκευση ως PDF",
   "Focus on: only “%@” is shown.": "Εστίαση ενεργή: εμφανίζεται μόνο το «%@».",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Συμβουλή: Στις Ρυθμίσεις › Εστίαση, πρόσθεσε φίλτρο Weekdot για να εμφανίζεται μόνο ένα σύνολο όσο είναι ενεργή μια Εστίαση."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Συμβουλή: Στις Ρυθμίσεις › Εστίαση, πρόσθεσε φίλτρο Weekdot για να εμφανίζεται μόνο ένα σύνολο όσο είναι ενεργή μια Εστίαση.",
+  "Day Order": "Σειρά ημερών",
+  "Top to Bottom": "Από πάνω προς τα κάτω",
+  "Left to Right": "Από αριστερά προς τα δεξιά"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",

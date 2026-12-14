@@ -705,7 +705,10 @@
   "Print": "Ispiši",
   "Share or Save as PDF": "Dijeli ili spremi kao PDF",
   "Focus on: only “%@” is shown.": "Fokus uključen: prikazuje se samo „%@”.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Savjet: u Postavkama › Fokus dodajte Weekdot filtar kako bi se tijekom fokusa prikazivao samo jedan skup."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "Savjet: u Postavkama › Fokus dodajte Weekdot filtar kako bi se tijekom fokusa prikazivao samo jedan skup.",
+  "Day Order": "Redoslijed dana",
+  "Top to Bottom": "Odozgo prema dolje",
+  "Left to Right": "Slijeva nadesno"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot prikazuje, stvara i uređuje događaje u vašim kalendarima.",

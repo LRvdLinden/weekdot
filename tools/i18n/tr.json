@@ -705,7 +705,10 @@
   "Print": "Yazdır",
   "Share or Save as PDF": "Paylaş veya PDF Olarak Kaydet",
   "Focus on: only “%@” is shown.": "Odak açık: yalnızca “%@” gösteriliyor.",
-  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "İpucu: Ayarlar › Odak bölümünde bir Weekdot filtresi ekleyerek Odak açıkken yalnızca bir seti gösterin."
+  "Tip: in Settings › Focus, add a Weekdot filter to show only one set while a Focus is on.": "İpucu: Ayarlar › Odak bölümünde bir Weekdot filtresi ekleyerek Odak açıkken yalnızca bir seti gösterin.",
+  "Day Order": "Gün sırası",
+  "Top to Bottom": "Yukarıdan aşağı",
+  "Left to Right": "Soldan sağa"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",
