@@ -752,7 +752,8 @@
   "Last year: %@.": "Viime vuonna: %@.",
   "No events in this period.": "Ei tapahtumia tällä ajanjaksolla.",
   "%@ of events, busiest on %@.": "%1$@ tapahtumia, kiireisin päivä on %2$@.",
-  "Your longest free block is %@.": "Pisin vapaa jaksosi on %@."
+  "Your longest free block is %@.": "Pisin vapaa jaksosi on %@.",
+  "Printed on %@": "Tulostettu %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot näyttää, luo ja muokkaa kalentereidesi tapahtumia.",

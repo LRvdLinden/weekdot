@@ -752,7 +752,8 @@
   "Last year: %@.": "שנה שעברה: %@.",
   "No events in this period.": "אין אירועים בתקופה הזו.",
   "%@ of events, busiest on %@.": "%1$@ של אירועים, היום העמוס ביותר: %2$@.",
-  "Your longest free block is %@.": "חלון הזמן הפנוי הארוך ביותר שלך: %@."
+  "Your longest free block is %@.": "חלון הזמן הפנוי הארוך ביותר שלך: %@.",
+  "Printed on %@": "הודפס ב-%@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot מציג, יוצר ועורך את האירועים בלוחות השנה שלך.",

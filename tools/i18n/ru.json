@@ -752,7 +752,8 @@
   "Last year: %@.": "Прошлый год: %@.",
   "No events in this period.": "В этот период нет событий.",
   "%@ of events, busiest on %@.": "%1$@ событий, больше всего — в %2$@.",
-  "Your longest free block is %@.": "Самое долгое свободное время — %@."
+  "Your longest free block is %@.": "Самое долгое свободное время — %@.",
+  "Printed on %@": "Напечатано %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot показывает, создает и изменяет события в ваших календарях.",

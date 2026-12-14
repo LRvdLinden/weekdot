@@ -752,7 +752,8 @@
   "Last year: %@.": "Előző év: %@.",
   "No events in this period.": "Ebben az időszakban nincs esemény.",
   "%@ of events, busiest on %@.": "%1$@ esemény, a legzsúfoltabb nap: %2$@.",
-  "Your longest free block is %@.": "A leghosszabb szabad időd: %@."
+  "Your longest free block is %@.": "A leghosszabb szabad időd: %@.",
+  "Printed on %@": "Nyomtatva: %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",

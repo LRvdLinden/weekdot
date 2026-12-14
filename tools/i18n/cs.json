@@ -752,7 +752,8 @@
   "Last year: %@.": "Minulý rok: %@.",
   "No events in this period.": "V tomto období nejsou žádné události.",
   "%@ of events, busiest on %@.": "%1$@ událostí, nejrušněji v %2$@.",
-  "Your longest free block is %@.": "Váš nejdelší volný blok je %@."
+  "Your longest free block is %@.": "Váš nejdelší volný blok je %@.",
+  "Printed on %@": "Vytištěno %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytváří a upravuje události ve vašich kalendářích.",

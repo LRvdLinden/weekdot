@@ -752,7 +752,8 @@
   "Last year: %@.": "Förra året: %@.",
   "No events in this period.": "Inga händelser under perioden.",
   "%@ of events, busiest on %@.": "%1$@ i händelser, mest fullbokat %2$@.",
-  "Your longest free block is %@.": "Din längsta lediga tid är %@."
+  "Your longest free block is %@.": "Din längsta lediga tid är %@.",
+  "Printed on %@": "Utskrivet %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot visar, skapar och redigerar händelserna i dina kalendrar.",

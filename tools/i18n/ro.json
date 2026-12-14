@@ -752,7 +752,8 @@
   "Last year: %@.": "Anul trecut: %@.",
   "No events in this period.": "Niciun eveniment în această perioadă.",
   "%@ of events, busiest on %@.": "%1$@ de evenimente, cea mai aglomerată zi fiind %2$@.",
-  "Your longest free block is %@.": "Cel mai lung interval liber al tău este %@."
+  "Your longest free block is %@.": "Cel mai lung interval liber al tău este %@.",
+  "Printed on %@": "Tipărit pe %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot afișează, creează și editează evenimentele din calendarele dvs.",

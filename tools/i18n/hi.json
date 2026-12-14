@@ -752,7 +752,8 @@
   "Last year: %@.": "पिछला वर्ष: %@।",
   "No events in this period.": "इस अवधि में कोई इवेंट नहीं।",
   "%@ of events, busiest on %@.": "%1$@ के इवेंट, सबसे व्यस्त दिन %2$@।",
-  "Your longest free block is %@.": "आपका सबसे लंबा खाली समय %@ है।"
+  "Your longest free block is %@.": "आपका सबसे लंबा खाली समय %@ है।",
+  "Printed on %@": "%@ को प्रिंट किया गया"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot आपके कैलेंडर में इवेंट दिखाता, बनाता और संपादित करता है।",

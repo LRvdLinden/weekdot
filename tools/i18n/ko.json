@@ -752,7 +752,8 @@
   "Last year: %@.": "작년: %@.",
   "No events in this period.": "이 기간에는 일정이 없습니다.",
   "%@ of events, busiest on %@.": "일정 총 %1$@, 가장 바쁜 날은 %2$@입니다.",
-  "Your longest free block is %@.": "가장 긴 빈 시간은 %@입니다."
+  "Your longest free block is %@.": "가장 긴 빈 시간은 %@입니다.",
+  "Printed on %@": "%@에 인쇄됨"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot은 캘린더의 이벤트를 표시, 생성 및 편집합니다.",

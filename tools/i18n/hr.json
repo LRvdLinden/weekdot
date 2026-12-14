@@ -752,7 +752,8 @@
   "Last year: %@.": "Prošla godina: %@.",
   "No events in this period.": "Nema događaja u ovom razdoblju.",
   "%@ of events, busiest on %@.": "%1$@ događaja, najzauzetiji dan je %2$@.",
-  "Your longest free block is %@.": "Vaš najdulji slobodni blok je %@."
+  "Your longest free block is %@.": "Vaš najdulji slobodni blok je %@.",
+  "Printed on %@": "Ispisano %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot prikazuje, stvara i uređuje događaje u vašim kalendarima.",

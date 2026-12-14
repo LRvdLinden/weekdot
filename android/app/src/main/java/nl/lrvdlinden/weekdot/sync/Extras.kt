@@ -254,35 +254,75 @@ object Printing {
 
     private fun esc(s: String) = Html.escapeHtml(s)
 
-    private fun line(e: EventItem) =
-        "<div class=e><i style='background:${e.colorHex}'></i>${esc((if (e.isAllDay) "" else Fmt.time(e.start) + " ") + e.displayTitle)}</div>"
+    private fun line(e: EventItem): String {
+        val time = if (e.isAllDay) "" else "<b>${esc(Fmt.time(e.start))}</b> "
+        val cls = if (e.isAllDay) "e a" else "e"
+        return "<div class='$cls' style='--c:${e.colorHex}'>$time${esc(e.displayTitle)}</div>"
+    }
 
-    private fun page(title: String, body: String) = """
+    /** 1.1.2 (114): branded page — the red band with the seven dots of the logo, a title row and a footer with the
+     *  calendars on the page and when it was printed. */
+    private fun page(title: String, subtitle: String, body: String, events: List<EventItem>): String {
+        val legend = events.filter { !it.isDeclined && it.calendarTitle.isNotBlank() }.distinctBy { it.calendarTitle }.take(6)
+            .joinToString("") { "<span class=l><i style='background:${it.colorHex}'></i>${esc(it.calendarTitle)}</span>" }
+        val printed = t("Printed on %@", java.time.LocalDateTime.now().format(DateTimeFormatter.ofPattern("d MMMM yyyy HH:mm", L.locale)))
+        val dots = "<i></i>".repeat(7)
+        return """
         <html><head><meta charset=utf-8><style>
-        @page { size: A4 landscape; margin: 12mm }
-        body { font-family: sans-serif; color: #111; margin: 0 }
-        h1 { font-size: 18px; margin: 0 0 8px; display: flex; justify-content: space-between }
-        h1 small { color: #E8352F; font-size: 11px }
-        table { width: 100%; border-collapse: collapse; table-layout: fixed }
-        td, th { border: 0.5px solid #ccc; vertical-align: top; padding: 4px; font-size: 9px }
-        th { text-align: left; font-size: 10px }
-        .d { font-weight: bold; font-size: 10px; margin-bottom: 3px } .t { color: #E8352F } .o { color: #aaa }
-        .e { margin: 1px 0; overflow: hidden } .e i { display: inline-block; width: 6px; height: 6px; border-radius: 3px; margin-right: 3px }
-        </style></head><body><h1>${esc(title)}<small>Weekdot</small></h1>$body</body></html>
-    """.trimIndent()
+        @page { size: A4 landscape; margin: 0 }
+        * { box-sizing: border-box }
+        body { font-family: sans-serif; color: #121214; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+        .band { background: #E8352F; color: #fff; height: 15mm; padding: 0 10mm; display: flex; align-items: center; justify-content: space-between }
+        .band b { font-size: 15px; letter-spacing: .2px; display: flex; align-items: center; gap: 8px }
+        .band b span { width: 9mm; height: 9mm; border-radius: 2mm; background: #fff; display: inline-flex; flex-direction: column; overflow: hidden; border: 1px solid #fff }
+        .band b span::before { content: ''; height: 35%; background: #E8352F }
+        .dots { display: flex; gap: 6px } .dots i { width: 6px; height: 6px; border-radius: 3px; background: #fff; display: block }
+        .main { padding: 5mm 10mm 0 }
+        h1 { font-size: 24px; font-weight: 800; margin: 0 0 4mm; display: flex; align-items: baseline; gap: 10px }
+        h1 small { font-size: 13px; font-weight: 500; color: #737379 }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; border: .75px solid #dcdcde; border-radius: 6px; overflow: hidden }
+        td, th { border-right: .5px solid #e4e4e6; border-bottom: .5px solid #e4e4e6; vertical-align: top; padding: 4px; font-size: 8px }
+        th { text-align: left; font-size: 8px; color: #737379; text-transform: uppercase; letter-spacing: .4px; background: #f8f8f9; font-weight: 600 }
+        .we { background: #f8f8f9 }
+        .d { font-weight: 700; font-size: 11px; margin-bottom: 3px; display: flex; align-items: center; gap: 5px }
+        .d span { font-size: 7.5px; font-weight: 600; color: #737379; text-transform: uppercase; letter-spacing: .4px }
+        .d em { font-style: normal; display: inline-block; min-width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 9px }
+        .t em { background: #E8352F; color: #fff } .t span { color: #E8352F } .o em { color: #b4b4b8 }
+        .e { margin: 1.5px 0; padding: 1.5px 3px 1.5px 5px; border-radius: 2.5px; overflow: hidden; position: relative;
+             background: color-mix(in srgb, var(--c) 10%, white) }
+        .e::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--c) }
+        .e.a { background: color-mix(in srgb, var(--c) 22%, white) } .e.a::before { display: none }
+        .more { color: #737379; font-size: 7px }
+        .foot { margin: 3mm 10mm 0; padding-top: 2mm; border-top: .5px solid #dcdcde; display: flex; align-items: center; gap: 12px; font-size: 7.5px }
+        .l { display: inline-flex; align-items: center; gap: 4px } .l i { width: 6px; height: 6px; border-radius: 3px; display: inline-block }
+        .foot .sp { flex: 1 } .foot .p { color: #737379 } .foot .w { color: #E8352F; font-weight: 600 }
+        </style></head><body>
+        <div class=band><b><span></span>Weekdot</b><div class=dots>$dots</div></div>
+        <div class=main><h1>${esc(title)}<small>${esc(subtitle)}</small></h1>$body</div>
+        <div class=foot>$legend<span class=sp></span><span class=p>${esc(printed)}</span><span class=w>weekdot.com</span></div>
+        </body></html>
+        """.trimIndent()
+    }
+
+    private fun dayCell(d: LocalDate, label: String, inMonth: Boolean = true): String {
+        val cls = when { d == Dates.today() -> "d t"; !inMonth -> "d o"; else -> "d" }
+        return "<div class='$cls'><em>${d.dayOfMonth}</em>${if (label.isEmpty()) "" else "<span>${esc(label)}</span>"}</div>"
+    }
+
+    private fun weekend(d: LocalDate) = d.dayOfWeek == java.time.DayOfWeek.SATURDAY || d.dayOfWeek == java.time.DayOfWeek.SUNDAY
 
     private fun weekHtml(start: LocalDate): Pair<String, String> {
         val end = start.plusDays(6)
-        val title = t("Week %@", Dates.weekNumber(start).toString()) + " · " +
-            start.format(DateTimeFormatter.ofPattern("d MMM", L.locale)) + " – " + end.format(DateTimeFormatter.ofPattern("d MMM yyyy", L.locale))
+        val title = t("Week %@", Dates.weekNumber(start).toString())
+        val subtitle = start.format(DateTimeFormatter.ofPattern("d MMMM", L.locale)) + " – " + end.format(DateTimeFormatter.ofPattern("d MMMM yyyy", L.locale))
         val byDay = App.repo.eventsByDay(start, 7)
         val cells = (0..6).joinToString("") { i ->
             val d = start.plusDays(i.toLong())
-            val cls = if (d == Dates.today()) "d t" else "d"
             val events = byDay[d].orEmpty().filter { !it.isDeclined }.sortedWith(compareBy<EventItem>({ !it.isAllDay }, { it.start }))
-            "<td style='height:150mm'><div class='$cls'>${esc(d.dayOfWeek.getDisplayName(TextStyle.FULL, L.locale))} ${d.dayOfMonth}</div>${events.take(18).joinToString("") { line(it) }}</td>"
+            "<td class='${if (weekend(d)) "we" else ""}' style='height:160mm'>" + dayCell(d, d.dayOfWeek.getDisplayName(TextStyle.FULL, L.locale)) +
+                events.take(16).joinToString("") { line(it) } + "</td>"
         }
-        return title to page(title, "<table><tr>$cells</tr></table>")
+        return "$title · $subtitle" to page(title, subtitle, "<table><tr>$cells</tr></table>", byDay.values.flatten())
     }
 
     private fun monthHtml(month: YearMonth, first: java.time.DayOfWeek): Pair<String, String> {
@@ -290,17 +330,19 @@ object Printing {
         val start = Dates.startOfWeek(month.atDay(1), first)
         val weeks = ((java.time.temporal.ChronoUnit.DAYS.between(start, month.atEndOfMonth()) / 7) + 1).toInt()
         val byDay = App.repo.eventsByDay(start, weeks * 7)
-        val head = (0..6).joinToString("") { "<th>${esc(start.plusDays(it.toLong()).dayOfWeek.getDisplayName(TextStyle.SHORT, L.locale))}</th>" }
+        val head = (0..6).joinToString("") { "<th>${esc(start.plusDays(it.toLong()).dayOfWeek.getDisplayName(TextStyle.SHORT, L.locale).trimEnd('.'))}</th>" }
         val rows = (0 until weeks).joinToString("") { w ->
             "<tr>" + (0..6).joinToString("") { i ->
                 val d = start.plusDays((w * 7 + i).toLong())
                 val inMonth = YearMonth.from(d) == month
-                val cls = when { d == Dates.today() -> "d t"; !inMonth -> "d o"; else -> "d" }
                 val events = if (inMonth) byDay[d].orEmpty().filter { !it.isDeclined }.sortedWith(compareBy<EventItem>({ !it.isAllDay }, { it.start })) else emptyList()
-                val more = if (events.size > 4) "<div class=o>" + esc(t("+%lld more", (events.size - 4).toString())) + "</div>" else ""
-                "<td style='height:${(150 / weeks)}mm'><div class='$cls'>${d.dayOfMonth}</div>${events.take(4).joinToString("") { line(it) }}$more</td>"
+                val more = if (events.size > 4) "<div class=more>" + esc(t("+%lld more", (events.size - 4).toString())) + "</div>" else ""
+                "<td class='${if (weekend(d) || !inMonth) "we" else ""}' style='height:${(150 / weeks)}mm'>" + dayCell(d, "", inMonth) +
+                    events.take(4).joinToString("") { line(it) } + more + "</td>"
             } + "</tr>"
         }
-        return title to page(title, "<table><tr>$head</tr>$rows</table>")
+        val inMonthEvents = byDay.filterKeys { YearMonth.from(it) == month }.values.flatten()
+        return title to page(month.atDay(1).format(DateTimeFormatter.ofPattern("LLLL", L.locale)).replaceFirstChar { it.titlecase(L.locale) },
+            month.year.toString(), "<table><tr>$head</tr>$rows</table>", inMonthEvents)
     }
 }

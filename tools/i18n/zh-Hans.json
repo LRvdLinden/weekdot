@@ -752,7 +752,8 @@
   "Last year: %@.": "去年：%@。",
   "No events in this period.": "此时段没有日程。",
   "%@ of events, busiest on %@.": "日程共 %1$@，最忙的是%2$@。",
-  "Your longest free block is %@.": "你最长的空闲时段是%@。"
+  "Your longest free block is %@.": "你最长的空闲时段是%@。",
+  "Printed on %@": "打印于 %@"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 会显示、创建和编辑你日历中的日程。",
