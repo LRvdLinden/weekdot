@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "Volgende afspraak",
     "next_time": "Volgende afspraak (tijd)",
-    "today_count": "Afspraken vandaag"
+    "today_count": "Afspraken vandaag",
+    "next_end": "Volgende afspraak: eindtijd",
+    "next_date": "Volgende afspraak: datum",
+    "next_duration": "Volgende afspraak: duur (minuten)",
+    "next_calendar": "Volgende afspraak: agenda",
+    "next_location": "Volgende afspraak: locatie",
+    "next_in": "Volgende afspraak: begint over (minuten)",
+    "today_summary": "Afspraken van vandaag",
+    "tomorrow_count": "Aantal afspraken morgen",
+    "tomorrow_summary": "Afspraken van morgen",
+    "week": "Weeknummer",
+    "cal_next_title": "Volgende afspraak in __calendar__",
+    "cal_next_time": "Volgende afspraak in __calendar__: tijd",
+    "cal_today_count": "Afspraken vandaag in __calendar__"
   },
   "calendar": {
     "any": "Elke agenda"
@@ -25,7 +38,11 @@
     "bad_time": "De tijd \"__value__\" kon niet worden gelezen. Gebruik bijvoorbeeld 18:30, 6:30 pm of nu.",
     "outbox_full": "Er wachten al __max__ afspraken op Weekdot. Open Weekdot op je telefoon, iPad, Mac of Android-toestel om ze toe te voegen.",
     "expired": "Geen iPhone, iPad, Mac of Android-toestel met Weekdot heeft de afspraak binnen 2 dagen opgehaald.",
-    "not_added": "Weekdot kon de afspraak niet toevoegen."
+    "not_added": "Weekdot kon de afspraak niet toevoegen.",
+    "update_weekdot_delete": "Werk Weekdot op je iPhone, iPad, Mac of Android-telefoon bij naar de nieuwste versie om afspraken vanuit Homey te verwijderen.",
+    "none_deleted": "Geen passende afspraken gevonden.",
+    "not_deleted": "Weekdot kon de afspraken niet verwijderen.",
+    "wake_failed": "Weekdot is nu niet bereikbaar. Het werkt bij bij de volgende controle."
   },
   "settings": {
     "subtitle": "Je Weekdot-agenda in Homey.",
@@ -95,5 +112,9 @@
     "end": "einde",
     "allDay": "hele dag",
     "calendarId": "agenda"
+  },
+  "status": {
+    "device_name": "Weekdot-status",
+    "never": "Nooit"
   }
 }

@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "Следующее событие",
     "next_time": "Следующее событие (время)",
-    "today_count": "События сегодня"
+    "today_count": "События сегодня",
+    "next_end": "Следующее событие: время окончания",
+    "next_date": "Следующее событие: дата",
+    "next_duration": "Следующее событие: длительность (мин.)",
+    "next_calendar": "Следующее событие: календарь",
+    "next_location": "Следующее событие: место",
+    "next_in": "Следующее событие: начнётся через (мин.)",
+    "today_summary": "События сегодня",
+    "tomorrow_count": "Событий завтра",
+    "tomorrow_summary": "События завтра",
+    "week": "Номер недели",
+    "cal_next_title": "Следующее событие в __calendar__",
+    "cal_next_time": "Следующее событие в __calendar__: время",
+    "cal_today_count": "Событий сегодня в __calendar__"
   },
   "calendar": {
     "any": "Любой календарь"
@@ -25,7 +38,11 @@
     "bad_time": "Не удалось прочитать время «__value__». Используйте, например, 18:30, 6:30 pm или сейчас.",
     "outbox_full": "Уже __max__ событий ждут Weekdot. Откройте Weekdot на телефоне, iPad, Mac или Android, чтобы добавить их.",
     "expired": "Ни один iPhone, iPad, Mac или Android с Weekdot не забрал событие за 2 дня.",
-    "not_added": "Weekdot не удалось добавить событие."
+    "not_added": "Weekdot не удалось добавить событие.",
+    "update_weekdot_delete": "Обновите Weekdot на iPhone, iPad, Mac или Android до последней версии, чтобы удалять события из Homey.",
+    "none_deleted": "Подходящие события не найдены.",
+    "not_deleted": "Weekdot не удалось удалить события.",
+    "wake_failed": "Weekdot сейчас недоступен. Он обновится при следующей проверке."
   },
   "settings": {
     "subtitle": "Ваш календарь Weekdot в Homey.",
@@ -95,5 +112,9 @@
     "end": "окончание",
     "allDay": "весь день",
     "calendarId": "календарь"
+  },
+  "status": {
+    "device_name": "Статус Weekdot",
+    "never": "Никогда"
   }
 }

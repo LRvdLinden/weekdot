@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "Næste begivenhed",
     "next_time": "Næste begivenhed (tid)",
-    "today_count": "Begivenheder i dag"
+    "today_count": "Begivenheder i dag",
+    "next_end": "Næste begivenhed: sluttid",
+    "next_date": "Næste begivenhed: dato",
+    "next_duration": "Næste begivenhed: varighed (minutter)",
+    "next_calendar": "Næste begivenhed: kalender",
+    "next_location": "Næste begivenhed: sted",
+    "next_in": "Næste begivenhed: starter om (minutter)",
+    "today_summary": "Dagens begivenheder",
+    "tomorrow_count": "Antal begivenheder i morgen",
+    "tomorrow_summary": "Morgendagens begivenheder",
+    "week": "Ugenummer",
+    "cal_next_title": "Næste begivenhed i __calendar__",
+    "cal_next_time": "Næste begivenhed i __calendar__: tid",
+    "cal_today_count": "Begivenheder i dag i __calendar__"
   },
   "calendar": {
     "any": "Enhver kalender"
@@ -25,7 +38,11 @@
     "bad_time": "Tidspunktet »__value__« kunne ikke læses. Brug f.eks. 18:30, 6:30 pm eller nu.",
     "outbox_full": "Der venter allerede __max__ begivenheder på Weekdot. Åbn Weekdot på din telefon, iPad, Mac eller Android for at tilføje dem.",
     "expired": "Ingen iPhone, iPad, Mac eller Android med Weekdot hentede begivenheden inden for 2 dage.",
-    "not_added": "Weekdot kunne ikke tilføje begivenheden."
+    "not_added": "Weekdot kunne ikke tilføje begivenheden.",
+    "update_weekdot_delete": "Opdater Weekdot på din iPhone, iPad, Mac eller Android-telefon til den nyeste version for at slette begivenheder fra Homey.",
+    "none_deleted": "Ingen matchende begivenheder fundet.",
+    "not_deleted": "Weekdot kunne ikke slette begivenhederne.",
+    "wake_failed": "Weekdot kan ikke nås lige nu. Den opdateres ved næste tjek."
   },
   "settings": {
     "subtitle": "Din Weekdot-kalender i Homey.",
@@ -95,5 +112,9 @@
     "end": "slut",
     "allDay": "hele dagen",
     "calendarId": "kalender"
+  },
+  "status": {
+    "device_name": "Weekdot-status",
+    "never": "Aldrig"
   }
 }

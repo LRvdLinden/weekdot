@@ -716,7 +716,9 @@
   "Add Shortcut": "शॉर्टकट जोड़ें",
   "Open Shortcuts": "शॉर्टकट खोलें",
   "Update Homey on a Schedule": "शेड्यूल पर Homey अपडेट करें",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS तय करता है कि Weekdot बैकग्राउंड में कब चल सकता है। एक टैप में “Homey अपडेट करें” शॉर्टकट जोड़ें और इसे शॉर्टकट ऐप में किसी व्यक्तिगत ऑटोमेशन से तय समय पर चलाएँ, तुरंत चलने के लिए सेट करके।"
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS तय करता है कि Weekdot बैकग्राउंड में कब चल सकता है। एक टैप में “Homey अपडेट करें” शॉर्टकट जोड़ें और इसे शॉर्टकट ऐप में किसी व्यक्तिगत ऑटोमेशन से तय समय पर चलाएँ, तुरंत चलने के लिए सेट करके।",
+  "Deleted from Homey: %@ (%lld)": "Homey से हटाया गया: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot इवेंट नहीं हटा सका।"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot आपके कैलेंडर में इवेंट दिखाता, बनाता और संपादित करता है।",

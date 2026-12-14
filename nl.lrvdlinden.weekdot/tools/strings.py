@@ -695,3 +695,7 @@ CHANGELOG["1.1.2"] = T(
   "المواعيد التي تضيفها عبر Flow تصل الآن إلى Weekdot على iPhone أو iPad أو Mac بشكل أسرع بكثير: يطلب Homey من Weekdot جلبها فورًا بدلًا من انتظار الفحص كل ساعة. تُرسل بصمة للربط فقط، وليس مفتاح الربط نفسه أبدًا.")
 _README_CHANGES = T("Flows can also start when an event is added, changed or deleted.","Flows kunnen ook starten als een afspraak wordt toegevoegd, gewijzigd of verwijderd.","Flows können auch starten, wenn ein Termin hinzugefügt, geändert oder gelöscht wird.","Les Flows peuvent aussi démarrer quand un événement est ajouté, modifié ou supprimé.","I Flow possono partire anche quando un evento viene aggiunto, modificato o eliminato.","Flöden kan också starta när en händelse läggs till, ändras eller tas bort.","Flows kan også starte når en avtale legges til, endres eller slettes.","Los Flows también pueden iniciarse cuando se añade, modifica o elimina un evento.","Flows kan også starte, når en begivenhed tilføjes, ændres eller slettes.","Flow также могут запускаться, когда событие добавлено, изменено или удалено.","Flow mogą też startować, gdy wydarzenie zostanie dodane, zmienione lub usunięte.","일정이 추가, 변경 또는 삭제될 때도 Flow를 시작할 수 있습니다.","يمكن أن تبدأ التدفقات أيضًا عند إضافة موعد أو تغييره أو حذفه.")
 README = {l: (lambda t: t.replace("\n\n", " " + _README_CHANGES[l] + "\n\n", 1) if "\n\n" in t.strip() else t.strip() + " " + _README_CHANGES[l])(README[l].strip() + "\n") for l in L}
+
+# 1.1.3
+from strings_113 import extend as _extend_113  # noqa: E402
+_extend_113(S, C, R, T, CHANGELOG)

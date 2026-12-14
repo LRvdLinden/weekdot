@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "الموعد التالي",
     "next_time": "الموعد التالي (الوقت)",
-    "today_count": "مواعيد اليوم"
+    "today_count": "مواعيد اليوم",
+    "next_end": "الموعد التالي: وقت الانتهاء",
+    "next_date": "الموعد التالي: التاريخ",
+    "next_duration": "الموعد التالي: المدة (دقائق)",
+    "next_calendar": "الموعد التالي: التقويم",
+    "next_location": "الموعد التالي: الموقع",
+    "next_in": "الموعد التالي: يبدأ بعد (دقائق)",
+    "today_summary": "مواعيد اليوم",
+    "tomorrow_count": "عدد مواعيد الغد",
+    "tomorrow_summary": "مواعيد الغد",
+    "week": "رقم الأسبوع",
+    "cal_next_title": "الموعد التالي في __calendar__",
+    "cal_next_time": "الموعد التالي في __calendar__: الوقت",
+    "cal_today_count": "مواعيد اليوم في __calendar__"
   },
   "calendar": {
     "any": "أي تقويم"
@@ -25,7 +38,11 @@
     "bad_time": "تعذرت قراءة الوقت \"__value__\". استخدم مثلًا 18:30 أو 6:30 pm أو الآن.",
     "outbox_full": "هناك بالفعل __max__ مواعيد بانتظار Weekdot. افتح Weekdot على هاتفك أو iPad أو Mac أو Android لإضافتها.",
     "expired": "لم يستلم أي iPhone أو iPad أو Mac أو Android عليه Weekdot الموعد خلال يومين.",
-    "not_added": "تعذر على Weekdot إضافة الموعد."
+    "not_added": "تعذر على Weekdot إضافة الموعد.",
+    "update_weekdot_delete": "حدّث Weekdot على iPhone أو iPad أو Mac أو هاتف Android إلى أحدث إصدار لحذف مواعيد من Homey.",
+    "none_deleted": "لم يُعثر على مواعيد مطابقة.",
+    "not_deleted": "تعذر على Weekdot حذف المواعيد.",
+    "wake_failed": "تعذر الوصول إلى Weekdot الآن. سيتم التحديث في الفحص التالي."
   },
   "settings": {
     "subtitle": "تقويم Weekdot في Homey.",
@@ -95,5 +112,9 @@
     "end": "الانتهاء",
     "allDay": "طوال اليوم",
     "calendarId": "التقويم"
+  },
+  "status": {
+    "device_name": "حالة Weekdot",
+    "never": "أبدًا"
   }
 }

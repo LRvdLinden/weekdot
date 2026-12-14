@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "Prochain événement",
     "next_time": "Prochain événement (heure)",
-    "today_count": "Événements aujourd'hui"
+    "today_count": "Événements aujourd'hui",
+    "next_end": "Prochain événement : heure de fin",
+    "next_date": "Prochain événement : date",
+    "next_duration": "Prochain événement : durée (minutes)",
+    "next_calendar": "Prochain événement : calendrier",
+    "next_location": "Prochain événement : lieu",
+    "next_in": "Prochain événement : commence dans (minutes)",
+    "today_summary": "Événements d'aujourd'hui",
+    "tomorrow_count": "Nombre d'événements demain",
+    "tomorrow_summary": "Événements de demain",
+    "week": "Numéro de semaine",
+    "cal_next_title": "Prochain événement dans __calendar__",
+    "cal_next_time": "Prochain événement dans __calendar__ : heure",
+    "cal_today_count": "Événements aujourd'hui dans __calendar__"
   },
   "calendar": {
     "any": "N'importe quel calendrier"
@@ -25,7 +38,11 @@
     "bad_time": "Impossible de lire l'heure « __value__ ». Utilisez par exemple 18:30, 6:30 pm ou maintenant.",
     "outbox_full": "__max__ événements attendent déjà Weekdot. Ouvrez Weekdot sur votre téléphone, iPad, Mac ou appareil Android pour les ajouter.",
     "expired": "Aucun iPhone, iPad, Mac ou appareil Android avec Weekdot n'a récupéré l'événement en 2 jours.",
-    "not_added": "Weekdot n'a pas pu ajouter l'événement."
+    "not_added": "Weekdot n'a pas pu ajouter l'événement.",
+    "update_weekdot_delete": "Mettez à jour Weekdot sur votre iPhone, iPad, Mac ou téléphone Android vers la dernière version pour supprimer des événements depuis Homey.",
+    "none_deleted": "Aucun événement correspondant trouvé.",
+    "not_deleted": "Weekdot n'a pas pu supprimer les événements.",
+    "wake_failed": "Weekdot n'est pas joignable pour l'instant. Il se mettra à jour à la prochaine vérification."
   },
   "settings": {
     "subtitle": "Votre calendrier Weekdot dans Homey.",
@@ -95,5 +112,9 @@
     "end": "fin",
     "allDay": "toute la journée",
     "calendarId": "calendrier"
+  },
+  "status": {
+    "device_name": "Statut Weekdot",
+    "never": "Jamais"
   }
 }

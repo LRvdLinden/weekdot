@@ -793,7 +793,9 @@
   "Add Shortcut": "Opdracht toevoegen",
   "Open Shortcuts": "Open Opdrachten",
   "Update Homey on a Schedule": "Homey op vaste tijden bijwerken",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS bepaalt wanneer Weekdot op de achtergrond mag draaien. Voeg de opdracht ‘Werk Homey bij’ met één tik toe en laat hem op vaste tijden draaien vanuit een persoonlijke automatisering in de app Opdrachten, ingesteld op direct uitvoeren."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS bepaalt wanneer Weekdot op de achtergrond mag draaien. Voeg de opdracht ‘Werk Homey bij’ met één tik toe en laat hem op vaste tijden draaien vanuit een persoonlijke automatisering in de app Opdrachten, ingesteld op direct uitvoeren.",
+  "Deleted from Homey: %@ (%lld)": "Verwijderd vanuit Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot kon de afspraken niet verwijderen."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot toont, maakt en wijzigt de activiteiten in je agenda's.",

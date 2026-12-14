@@ -483,8 +483,8 @@ final class HomeyService: NSObject, ObservableObject {
             "to": iso.string(from: to),
             "calendars": calendars,
             "events": events,
-            // Weekdot fetches the events made in Homey Flows (Homey app 1.0.8+)
-            "outbox": 1,
+            // Weekdot fetches the events made in Homey Flows (Homey app 1.0.8+); 2 = also deletes events (Homey app 1.1.3+)
+            "outbox": 2,
         ]
     }
 
@@ -504,15 +504,28 @@ final class HomeyService: NSObject, ObservableObject {
         defer { outboxBusy = false }
         let key = linkKey()
         guard !key.isEmpty,
-              let data = try? await publicRequest("POST", "/outbox", json: ["key": key, "device": Self.deviceName]),
+              let data = try? await publicRequest("POST", "/outbox", json: ["key": key, "device": Self.deviceName, "v": 2]),
               let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let items = obj["items"] as? [[String: Any]], !items.isEmpty else { return }
         var done = Set(defaults.stringArray(forKey: Self.outboxDoneKey) ?? [])
         var results: [[String: Any]] = []
         for item in items {
             guard let id = item["id"] as? String else { continue }
-            if done.contains(id) {   // added earlier, but the report did not reach Homey
+            if done.contains(id) {   // handled earlier, but the report did not reach Homey
                 results.append(["id": id, "ok": true])
+                continue
+            }
+            // 1.1.1 (112): "Delete events from a calendar" (Homey app 1.1.3)
+            if item["kind"] as? String == "delete" {
+                let (count, error) = deleteOutboxEvents(item, store: store)
+                if let error {
+                    results.append(["id": id, "ok": false, "error": error])
+                    step("✗ " + error)
+                } else {
+                    results.append(["id": id, "ok": true, "count": count])
+                    done.insert(id)
+                    step("✓ " + String(localized: "Deleted from Homey: \(item["title"] as? String ?? "") (\(count))"))
+                }
                 continue
             }
             if let error = addOutboxEvent(item, store: store) {
@@ -529,6 +542,35 @@ final class HomeyService: NSObject, ObservableObject {
     }
 
     /// Adds one event; returns an error text, or nil when it was added.
+    /// 1.1.1 (112): deletes the events whose title contains the text, in the chosen calendar ("*" = any), on the given
+    /// day or, without a day, from today through the coming 3 months. Read-only calendars and reminders are skipped;
+    /// a repeating event loses only the occurrences in that period. Returns the number deleted, or an error.
+    private func deleteOutboxEvents(_ item: [String: Any], store: CalendarStore) -> (Int, String?) {
+        let word = (item["title"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !word.isEmpty else { return (0, String(localized: "Weekdot could not delete the events.")) }
+        let calendarID = item["calendarId"] as? String ?? "*"
+        let cal = store.synced.settings.calendar
+        var from = cal.startOfDay(for: Date())
+        var to = cal.date(byAdding: .month, value: 3, to: from) ?? from.addingTimeInterval(92 * 86_400)
+        let parts = (item["day"] as? String ?? "").split(separator: "-").compactMap { Int($0) }
+        if parts.count == 3, let day = cal.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) {
+            from = cal.startOfDay(for: day)
+            to = cal.date(byAdding: .day, value: 1, to: from) ?? from.addingTimeInterval(86_400)
+        }
+        store.reload()
+        let matches = store.events(from: from, to: to).filter { e in
+            !e.isReminder && (e.isLocal || e.canEdit)
+                && (calendarID == "*" || e.calendarID == calendarID)
+                && e.title.lowercased().contains(word)
+                && e.start >= from && e.start < to
+        }
+        var count = 0
+        store.lastError = nil
+        for e in matches where store.delete(e, span: .thisEvent) { count += 1 }
+        if count == 0, !matches.isEmpty { return (0, store.lastError ?? String(localized: "Weekdot could not delete the events.")) }
+        return (count, nil)
+    }
+
     private func addOutboxEvent(_ item: [String: Any], store: CalendarStore) -> String? {
         guard let calendarID = item["calendarId"] as? String,
               store.writableChoices.contains(where: { $0.id == calendarID }) else {

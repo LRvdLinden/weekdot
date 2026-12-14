@@ -716,7 +716,9 @@
   "Add Shortcut": "เพิ่มคำสั่งลัด",
   "Open Shortcuts": "เปิดคำสั่งลัด",
   "Update Homey on a Schedule": "อัปเดต Homey ตามกำหนดเวลา",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS เป็นผู้กำหนดว่า Weekdot จะทำงานเบื้องหลังได้เมื่อใด เพิ่มคำสั่งลัด “อัปเดต Homey” ด้วยการแตะครั้งเดียว แล้วเรียกใช้ตามเวลาที่กำหนดจากการทำงานอัตโนมัติส่วนตัวในแอปคำสั่งลัด โดยตั้งให้ทำงานทันที"
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS เป็นผู้กำหนดว่า Weekdot จะทำงานเบื้องหลังได้เมื่อใด เพิ่มคำสั่งลัด “อัปเดต Homey” ด้วยการแตะครั้งเดียว แล้วเรียกใช้ตามเวลาที่กำหนดจากการทำงานอัตโนมัติส่วนตัวในแอปคำสั่งลัด โดยตั้งให้ทำงานทันที",
+  "Deleted from Homey: %@ (%lld)": "ลบจาก Homey แล้ว: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot ลบกิจกรรมไม่ได้"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot แสดง สร้าง และแก้ไขเหตุการณ์ในปฏิทินของคุณ",

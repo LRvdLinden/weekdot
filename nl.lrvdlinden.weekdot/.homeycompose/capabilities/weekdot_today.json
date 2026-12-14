@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Events today",
+    "nl": "Afspraken vandaag",
+    "de": "Termine heute",
+    "fr": "Événements aujourd'hui",
+    "it": "Eventi oggi",
+    "sv": "Händelser idag",
+    "no": "Avtaler i dag",
+    "es": "Eventos hoy",
+    "da": "Begivenheder i dag",
+    "ru": "События сегодня",
+    "pl": "Wydarzenia dzisiaj",
+    "ko": "오늘 일정",
+    "ar": "مواعيد اليوم"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "decimals": 0
+}

@@ -394,6 +394,46 @@
       }
     },
     {
+      "name": "duration",
+      "type": "number",
+      "title": {
+        "en": "Duration (minutes)",
+        "nl": "Duur (minuten)",
+        "de": "Dauer (Minuten)",
+        "fr": "Durée (minutes)",
+        "it": "Durata (minuti)",
+        "sv": "Längd (minuter)",
+        "no": "Varighet (minutter)",
+        "es": "Duración (minutos)",
+        "da": "Varighed (minutter)",
+        "ru": "Длительность (мин.)",
+        "pl": "Czas trwania (minuty)",
+        "ko": "기간(분)",
+        "ar": "المدة (دقائق)"
+      },
+      "example": 60
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "title": {
+        "en": "Busy",
+        "nl": "Bezet",
+        "de": "Beschäftigt",
+        "fr": "Occupé",
+        "it": "Occupato",
+        "sv": "Upptagen",
+        "no": "Opptatt",
+        "es": "Ocupado",
+        "da": "Optaget",
+        "ru": "Занят",
+        "pl": "Zajęty",
+        "ko": "바쁨",
+        "ar": "مشغول"
+      },
+      "example": true
+    },
+    {
       "name": "changes",
       "type": "string",
       "title": {

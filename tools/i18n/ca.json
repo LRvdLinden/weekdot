@@ -716,7 +716,9 @@
   "Add Shortcut": "Afegeix la drecera",
   "Open Shortcuts": "Obre Dreceres",
   "Update Homey on a Schedule": "Actualitza Homey amb una programació",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS decideix quan Weekdot pot funcionar en segon pla. Afegeix la drecera «Actualitza Homey» amb un toc i executa-la a hores fixes des d'una automatització personal a l'app Dreceres, configurada per executar-se immediatament."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS decideix quan Weekdot pot funcionar en segon pla. Afegeix la drecera «Actualitza Homey» amb un toc i executa-la a hores fixes des d'una automatització personal a l'app Dreceres, configurada per executar-se immediatament.",
+  "Deleted from Homey: %@ (%lld)": "Eliminat des de Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot no ha pogut eliminar els esdeveniments."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "El Weekdot mostra, crea i edita els esdeveniments dels teus calendaris.",

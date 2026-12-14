@@ -1,0 +1,121 @@
+{
+  "title": {
+    "en": "Events from a Flow could not be deleted",
+    "nl": "Afspraken uit een Flow konden niet worden verwijderd",
+    "de": "Termine aus einem Flow konnten nicht gelöscht werden",
+    "fr": "Les événements d'un Flow n'ont pas pu être supprimés",
+    "it": "Non è stato possibile eliminare gli eventi di un Flow",
+    "sv": "Händelser från ett flöde kunde inte tas bort",
+    "no": "Avtaler fra en flow kunne ikke slettes",
+    "es": "No se pudieron eliminar los eventos de un flujo",
+    "da": "Begivenheder fra et flow kunne ikke slettes",
+    "ru": "Не удалось удалить события из Flow",
+    "pl": "Nie udało się usunąć wydarzeń z Flow",
+    "ko": "Flow의 일정을 삭제하지 못함",
+    "ar": "تعذر حذف مواعيد من Flow"
+  },
+  "tokens": [
+    {
+      "name": "title",
+      "type": "string",
+      "title": {
+        "en": "Title",
+        "nl": "Titel",
+        "de": "Titel",
+        "fr": "Titre",
+        "it": "Titolo",
+        "sv": "Titel",
+        "no": "Tittel",
+        "es": "Título",
+        "da": "Titel",
+        "ru": "Название",
+        "pl": "Tytuł",
+        "ko": "제목",
+        "ar": "العنوان"
+      },
+      "example": {
+        "en": "Lunch",
+        "nl": "Lunch",
+        "de": "Lunch",
+        "fr": "Lunch",
+        "it": "Lunch",
+        "sv": "Lunch",
+        "no": "Lunch",
+        "es": "Lunch",
+        "da": "Lunch",
+        "ru": "Lunch",
+        "pl": "Lunch",
+        "ko": "Lunch",
+        "ar": "Lunch"
+      }
+    },
+    {
+      "name": "calendar",
+      "type": "string",
+      "title": {
+        "en": "Calendar",
+        "nl": "Agenda",
+        "de": "Kalender",
+        "fr": "Calendrier",
+        "it": "Calendario",
+        "sv": "Kalender",
+        "no": "Kalender",
+        "es": "Calendario",
+        "da": "Kalender",
+        "ru": "Календарь",
+        "pl": "Kalendarz",
+        "ko": "캘린더",
+        "ar": "التقويم"
+      },
+      "example": {
+        "en": "Calendar",
+        "nl": "Agenda",
+        "de": "Kalender",
+        "fr": "Calendrier",
+        "it": "Calendario",
+        "sv": "Kalender",
+        "no": "Kalender",
+        "es": "Calendario",
+        "da": "Kalender",
+        "ru": "Календарь",
+        "pl": "Kalendarz",
+        "ko": "캘린더",
+        "ar": "التقويم"
+      }
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "title": {
+        "en": "Reason",
+        "nl": "Reden",
+        "de": "Grund",
+        "fr": "Raison",
+        "it": "Motivo",
+        "sv": "Orsak",
+        "no": "Årsak",
+        "es": "Motivo",
+        "da": "Årsag",
+        "ru": "Причина",
+        "pl": "Powód",
+        "ko": "이유",
+        "ar": "السبب"
+      },
+      "example": {
+        "en": "…",
+        "nl": "…",
+        "de": "…",
+        "fr": "…",
+        "it": "…",
+        "sv": "…",
+        "no": "…",
+        "es": "…",
+        "da": "…",
+        "ru": "…",
+        "pl": "…",
+        "ko": "…",
+        "ar": "…"
+      }
+    }
+  ]
+}

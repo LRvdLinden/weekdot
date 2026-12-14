@@ -71,8 +71,23 @@ class WeekdotApp extends Homey.App {
       card.registerArgumentAutocompleteListener('calendar', calendarAutocomplete);
     }
 
+    // 1.1.3: an event ends in … minutes; events from a Flow deleted (or not); Weekdot hasn't sent for … hours
+    this.endsIn = flow.getTriggerCard('event_ends_in');
+    this.endsIn.registerRunListener(async (args, state) => Number(args.minutes) === state.minutes && this.agenda.matches(state.event, args));
+    this.endsIn.registerArgumentAutocompleteListener('calendar', calendarAutocomplete);
+    this.deletedByFlow = flow.getTriggerCard('event_deleted_by_flow');
+    this.deleteFailed = flow.getTriggerCard('event_delete_failed');
+    this.overdue = flow.getTriggerCard('sync_overdue');
+    this.overdue.registerRunListener(async (args, state) => Number(args.hours) === state.hours);
+
     const now = () => new Date();
+    const within = (e, ms, minutes) => ms > now().getTime() && ms <= now().getTime() + Number(minutes) * 60000;
     const conditions = {
+      // 1.1.3
+      event_starts_within: args => this.agenda.events.some(e => !e.allDay && within(e, Date.parse(e.start), args.minutes)
+        && this.agenda.matches(e, args)),
+      event_ends_within: args => this.agenda.events.some(e => !e.allDay && this.agenda.isNow(e, now())
+        && within(e, Date.parse(e.end), args.minutes) && this.agenda.matches(e, args)),
       event_now: args => this.agenda.events.some(e => this.agenda.isNow(e, now()) && this.agenda.matches(e, args)),
       event_today: args => this.agenda.eventsOn(this.agenda.dayKey(now())).some(e => this.agenda.matches(e, args)),
       event_tomorrow: args => this.agenda.eventsOn(this.agenda.dayKey(now(), 1)).some(e => this.agenda.matches(e, args)),
@@ -93,6 +108,19 @@ class WeekdotApp extends Homey.App {
       card.registerRunListener(async args => fn(args));
       card.registerArgumentAutocompleteListener('calendar', calendarAutocomplete);
     }
+    // 1.1.3: an event whose title, location or calendar contains … (now, today, tomorrow or the coming 7 days)
+    flow.getConditionCard('event_property').registerRunListener(async args => {
+      const a = this.agenda;
+      const n = now();
+      let list;
+      if (args.period === 'now') list = a.events.filter(e => a.isNow(e, n));
+      else if (args.period === 'tomorrow') list = a.eventsOn(a.dayKey(n, 1));
+      else if (args.period === 'week') {
+        const days = new Set(Array.from({ length: 7 }, (_, i) => a.dayKey(n, i)));
+        list = a.events.filter(e => [...days].some(d => a.onDay(e, d)) && Date.parse(e.end) > n.getTime());
+      } else list = a.eventsOn(a.dayKey(n));
+      return list.some(e => a.propertyContains(e, args.property, args.value));
+    });
 
     const nextCard = flow.getActionCard('get_next_event');
     nextCard.registerArgumentAutocompleteListener('calendar', calendarAutocomplete);
@@ -115,6 +143,17 @@ class WeekdotApp extends Homey.App {
     createCard.registerArgumentAutocompleteListener('calendar', async query => this.writableCalendarChoices(query));
     createCard.registerRunListener(async args => this.createEvent(args));
 
+    // 1.1.3: delete events (Weekdot deletes them at its next sync) and ask Weekdot to update right away
+    const deleteCard = flow.getActionCard('delete_event');
+    deleteCard.registerArgumentAutocompleteListener('calendar', async query => {
+      const q = (query || '').toLowerCase();
+      return [{ id: '*', name: this.homey.__('calendar.any') }]
+        .concat(this.writableCalendarChoices(''))
+        .filter(c => !q || c.name.toLowerCase().includes(q));
+    });
+    deleteCard.registerRunListener(async args => this.deleteEvents(args));
+    flow.getActionCard('request_update').registerRunListener(async () => this.requestUpdate());
+
     flow.getActionCard('get_agenda').registerRunListener(async args => {
       const day = this.agenda.dayKey(new Date(), args.day === 'tomorrow' ? 1 : 0);
       return this.agenda.agendaTokens(this.agenda.eventsOn(day));
@@ -125,7 +164,19 @@ class WeekdotApp extends Homey.App {
       nextTitle: await flow.createToken('next_title', { type: 'string', title: this.homey.__('tokens.next_title') }),
       nextTime: await flow.createToken('next_time', { type: 'string', title: this.homey.__('tokens.next_time') }),
       todayCount: await flow.createToken('today_count', { type: 'number', title: this.homey.__('tokens.today_count') }),
+      // 1.1.3
+      nextEnd: await flow.createToken('next_end', { type: 'string', title: this.homey.__('tokens.next_end') }),
+      nextDate: await flow.createToken('next_date', { type: 'string', title: this.homey.__('tokens.next_date') }),
+      nextDuration: await flow.createToken('next_duration', { type: 'number', title: this.homey.__('tokens.next_duration') }),
+      nextCalendar: await flow.createToken('next_calendar', { type: 'string', title: this.homey.__('tokens.next_calendar') }),
+      nextLocation: await flow.createToken('next_location', { type: 'string', title: this.homey.__('tokens.next_location') }),
+      nextIn: await flow.createToken('next_in', { type: 'number', title: this.homey.__('tokens.next_in') }),
+      todaySummary: await flow.createToken('today_summary', { type: 'string', title: this.homey.__('tokens.today_summary') }),
+      tomorrowCount: await flow.createToken('tomorrow_count', { type: 'number', title: this.homey.__('tokens.tomorrow_count') }),
+      tomorrowSummary: await flow.createToken('tomorrow_summary', { type: 'string', title: this.homey.__('tokens.tomorrow_summary') }),
+      week: await flow.createToken('week', { type: 'number', title: this.homey.__('tokens.week') }),
     };
+    this.calTokens = new Map();   // calendar id -> { key, title, time, count }
 
     // widgets: choose a calendar in the widget settings
     for (const id of WIDGETS) {
@@ -227,6 +278,9 @@ class WeekdotApp extends Homey.App {
       end_time: e.allDay ? '' : a.time(new Date(e.end)),
       all_day: !!e.allDay,
       device,
+      // 1.1.3
+      duration: a.duration(e),
+      busy: a.isBusy(e),
     };
   }
 
@@ -254,7 +308,7 @@ class WeekdotApp extends Homey.App {
   createEvent(args) {
     const d = this.agenda.data;
     if (!d) throw new Error(this.homey.__('errors.not_linked'));
-    if (d.outbox !== 1) throw new Error(this.homey.__('errors.update_weekdot'));
+    if (!(d.outbox >= 1)) throw new Error(this.homey.__('errors.update_weekdot'));
     const cal = args.calendar && this.agenda.calendars.find(c => c.id === args.calendar.id);
     if (!cal) throw new Error(this.homey.__('errors.no_calendar'));
     if (cal.writable === false) throw new Error(this.homey.__('errors.read_only', { calendar: cal.title }));
@@ -271,6 +325,31 @@ class WeekdotApp extends Homey.App {
     return true;
   }
 
+  /** 1.1.3: queue a delete for Weekdot (needs a Weekdot that can delete: outbox >= 2). */
+  async deleteEvents(args) {
+    const d = this.agenda.data;
+    if (!d) throw new Error(this.homey.__('errors.not_linked'));
+    if (!(d.outbox >= 2)) throw new Error(this.homey.__('errors.update_weekdot_delete'));
+    const id = args.calendar && args.calendar.id ? args.calendar.id : '*';
+    const cal = id === '*' ? null : this.agenda.calendars.find(c => c.id === id);
+    if (id !== '*' && !cal) throw new Error(this.homey.__('errors.no_calendar'));
+    const item = this.outbox.addDelete({ calendarId: id, calendar: cal ? cal.title : '', title: args.title, date: args.date });
+    this.log('Queued delete of', JSON.stringify(item.title), 'in', cal ? cal.title : 'any calendar', item.day || 'coming 3 months');
+    this.homey.api.realtime('outbox', { count: this.outbox.items.length });
+    this.updateStatusDevice().catch(() => {});
+    wake(this.homey.settings.get('pairingKey')).catch(() => {});
+    return true;
+  }
+
+  /** 1.1.3: ask Weekdot to send its events now (silent push via beheer.weekdot.com). */
+  async requestUpdate() {
+    if (!this.homey.settings.get('pairingKey')) throw new Error(this.homey.__('errors.not_linked'));
+    const r = await wake(this.homey.settings.get('pairingKey'));
+    this.log('Update requested:', r.sent != null ? `${r.sent} device(s)` : (r.skipped || r.error || r.status));
+    if (!r.ok) throw new Error(this.homey.__('errors.wake_failed'));
+    return true;
+  }
+
   checkKey(body) {
     if (!body || !this.keyMatches(body.key)) {
       const err = new Error('Invalid pairing key');
@@ -283,10 +362,13 @@ class WeekdotApp extends Homey.App {
   takeOutbox(body) {
     this.checkKey(body);
     const device = String(body.device || 'Weekdot').slice(0, 120);
-    const items = this.outbox.claim(device).map(it => ({
-      id: it.id, calendarId: it.calendarId, title: it.title, day: it.day, time: it.time, allDay: it.allDay,
-      minutes: it.minutes, location: it.location, notes: it.notes, timeZone: it.timeZone,
-    }));
+    const version = Number.isInteger(body.v) ? body.v : 1;   // Weekdot 1.1.1 (112)+: 2 = can delete
+    const items = this.outbox.claim(device, version).map(it => (it.kind === 'delete'
+      ? { id: it.id, kind: 'delete', calendarId: it.calendarId, title: it.title, day: it.day, timeZone: it.timeZone }
+      : {
+        id: it.id, calendarId: it.calendarId, title: it.title, day: it.day, time: it.time, allDay: it.allDay,
+        minutes: it.minutes, location: it.location, notes: it.notes, timeZone: it.timeZone,
+      }));
     return { items };
   }
 
@@ -294,8 +376,10 @@ class WeekdotApp extends Homey.App {
   async outboxDone(body) {
     this.checkKey(body);
     for (const r of this.outbox.complete(body.results)) {
-      await this.reportCreated(r.item, r.ok, r.error);
+      if (r.item.kind === 'delete') await this.reportDeleted(r.item, r.ok, r.error, r.count);
+      else await this.reportCreated(r.item, r.ok, r.error);
     }
+    this.updateStatusDevice().catch(() => {});
     this.homey.api.realtime('outbox', { count: this.outbox.items.length });
     return { ok: true };
   }
@@ -306,6 +390,16 @@ class WeekdotApp extends Homey.App {
       await this.created.trigger(tokens).catch(err => this.error(err));
     } else {
       await this.createFailed.trigger({ ...tokens, reason: reason || this.homey.__('errors.not_added') }).catch(err => this.error(err));
+    }
+  }
+
+  async reportDeleted(item, ok, reason, count) {
+    const calendar = item.calendar || this.homey.__('calendar.any');
+    if (ok && count > 0) {
+      await this.deletedByFlow.trigger({ title: item.title, calendar, count }).catch(err => this.error(err));
+    } else {
+      const why = ok ? this.homey.__('errors.none_deleted') : (reason || this.homey.__('errors.not_deleted'));
+      await this.deleteFailed.trigger({ title: item.title, calendar, reason: why }).catch(err => this.error(err));
     }
   }
 
@@ -504,10 +598,94 @@ class WeekdotApp extends Homey.App {
   }
 
   async updateTokens() {
-    const e = this.agenda.next();
-    await this.tokens.nextTitle.setValue(e ? `${e.emoji ? `${e.emoji} ` : ''}${e.title}` : '');
-    await this.tokens.nextTime.setValue(e ? this.agenda.time(new Date(e.start)) : '');
-    await this.tokens.todayCount.setValue(this.agenda.eventsOn(this.agenda.dayKey(new Date())).length);
+    const a = this.agenda;
+    const now = new Date();
+    const e = a.next();
+    const today = a.eventsOn(a.dayKey(now));
+    const tomorrow = a.eventsOn(a.dayKey(now, 1));
+    const set = (token, value) => token.setValue(value).catch(err => this.error('token', err.message));
+    await set(this.tokens.nextTitle, e ? `${e.emoji ? `${e.emoji} ` : ''}${e.title}` : '');
+    await set(this.tokens.nextTime, e ? a.time(new Date(e.start)) : '');
+    await set(this.tokens.todayCount, today.length);
+    // 1.1.3
+    await set(this.tokens.nextEnd, e ? a.time(new Date(e.end)) : '');
+    await set(this.tokens.nextDate, e ? a.dayKey(new Date(e.start)) : '');
+    await set(this.tokens.nextDuration, e ? a.duration(e) : 0);
+    await set(this.tokens.nextCalendar, e ? e.calendar || '' : '');
+    await set(this.tokens.nextLocation, e ? e.location || '' : '');
+    await set(this.tokens.nextIn, e ? Math.max(0, Math.round((Date.parse(e.start) - now.getTime()) / 60000)) : 0);
+    await set(this.tokens.todaySummary, a.summary(today));
+    await set(this.tokens.tomorrowCount, tomorrow.length);
+    await set(this.tokens.tomorrowSummary, a.summary(tomorrow));
+    await set(this.tokens.week, a.weekNumber(now));
+    await this.updateCalendarTokens(now).catch(err => this.error('calendar tokens', err.message));
+    await this.updateStatusDevice().catch(err => this.error('status device', err.message));
+  }
+
+  /** 1.1.3: per calendar sent by Weekdot: next event, its time, and the number of events today. */
+  async updateCalendarTokens(now) {
+    const a = this.agenda;
+    const flow = this.homey.flow;
+    const wanted = new Map(a.calendars.map(c => [c.id, c]));
+    for (const [id, t] of this.calTokens) {
+      if (!wanted.has(id)) {
+        for (const tok of [t.title, t.time, t.count]) await tok.unregister().catch(() => {});
+        this.calTokens.delete(id);
+      }
+    }
+    const todayKey = a.dayKey(now);
+    for (const [id, c] of wanted) {
+      let t = this.calTokens.get(id);
+      if (!t) {
+        const key = crypto.createHash('sha1').update(id).digest('hex').slice(0, 12);
+        const name = { calendar: c.title };
+        t = {
+          title: await flow.createToken(`cal_${key}_next_title`, { type: 'string', title: this.homey.__('tokens.cal_next_title', name) }),
+          time: await flow.createToken(`cal_${key}_next_time`, { type: 'string', title: this.homey.__('tokens.cal_next_time', name) }),
+          count: await flow.createToken(`cal_${key}_today_count`, { type: 'number', title: this.homey.__('tokens.cal_today_count', name) }),
+        };
+        this.calTokens.set(id, t);
+      }
+      const args = { calendar: { id } };
+      const e = a.next(args, now);
+      await t.title.setValue(e ? `${e.emoji ? `${e.emoji} ` : ''}${e.title}` : '');
+      await t.time.setValue(e ? a.time(new Date(e.start)) : '');
+      await t.count.setValue(a.eventsOn(todayKey).filter(x => x.calendarId === id).length);
+    }
+  }
+
+  /** 1.1.3: the "Weekdot status" device (if added). */
+  async updateStatusDevice() {
+    let devices = [];
+    try { devices = this.homey.drivers.getDriver('status').getDevices(); } catch (err) { return; }
+    if (!devices.length) return;
+    const d = this.agenda.data;
+    const st = this.overdueState();
+    const values = {
+      weekdot_events: this.agenda.events.length,
+      weekdot_today: this.agenda.eventsOn(this.agenda.dayKey(new Date())).length,
+      weekdot_waiting: this.outbox.items.length,
+      weekdot_last_sync: d && d.receivedAt ? this.formatStamp(new Date(d.receivedAt)) : this.homey.__('status.never'),
+      weekdot_device: d ? d.device || '' : '',
+      alarm_generic: st.hours >= 6,
+    };
+    for (const device of devices) {
+      for (const [cap, v] of Object.entries(values)) {
+        if (device.hasCapability(cap) && device.getCapabilityValue(cap) !== v) await device.setCapabilityValue(cap, v).catch(() => {});
+      }
+    }
+  }
+
+  formatStamp(date) {
+    return `${this.agenda.dayKey(date)} ${this.agenda.time(date)}`;
+  }
+
+  /** Whole hours since Weekdot last sent events (0 when it never did). */
+  overdueState() {
+    const d = this.agenda.data;
+    if (!d || !d.receivedAt) return { hours: 0, last: '' };
+    const at = Date.parse(d.receivedAt);
+    return { hours: Math.floor((Date.now() - at) / 3600000), last: this.formatStamp(new Date(at)), at };
   }
 
   /** Every 30 s: fire the triggers whose moment passed since the last tick. */
@@ -520,7 +698,20 @@ class WeekdotApp extends Homey.App {
 
     // events from Flows that no device picked up within 2 days
     for (const item of this.outbox.expire()) {
-      await this.reportCreated(item, false, this.homey.__('errors.expired'));
+      if (item.kind === 'delete') await this.reportDeleted(item, false, this.homey.__('errors.expired'), 0);
+      else await this.reportCreated(item, false, this.homey.__('errors.expired'));
+    }
+
+    // 1.1.3: Weekdot has not sent events for … hours (once per hour value, until Weekdot sends again)
+    const st = this.overdueState();
+    if (st.hours > 0) {
+      const hourValues = new Set((await this.overdue.getArgumentValues()).map(x => Number(x.hours)).filter(h => h >= 1));
+      for (const h of hourValues) {
+        if (st.hours >= h && once(`o|${h}|${st.at}`)) {
+          await this.overdue.trigger({ hours: st.hours, last_sync: st.last, device: (this.agenda.data && this.agenda.data.device) || '' },
+            { hours: h }).catch(err => this.error(err));
+        }
+      }
     }
 
     for (const e of this.agenda.events) {
@@ -581,6 +772,18 @@ class WeekdotApp extends Homey.App {
         const at = Date.parse(e.start) - m * 60000;
         if (crossed(at) && once(`i|${m}|${e.id}|${at}`)) {
           await this.startsIn.trigger(this.agenda.tokens(e), { event: e, minutes: m }).catch(err => this.error(err));
+        }
+      }
+    }
+
+    // 1.1.3: "ends in … minutes"
+    const endValues = new Set((await this.endsIn.getArgumentValues()).map(x => Number(x.minutes)).filter(m => m > 0));
+    for (const m of endValues) {
+      for (const e of this.agenda.events) {
+        if (e.allDay) continue;
+        const at = Date.parse(e.end) - m * 60000;
+        if (crossed(at) && once(`n|${m}|${e.id}|${at}`)) {
+          await this.endsIn.trigger(this.agenda.tokens(e), { event: e, minutes: m }).catch(err => this.error(err));
         }
       }
     }

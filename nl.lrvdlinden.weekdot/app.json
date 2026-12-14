@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "nl.lrvdlinden.weekdot",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
@@ -902,6 +902,46 @@
               "ko": "12:15",
               "ar": "12:15"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "call_ended"
@@ -1354,6 +1394,46 @@
               "ko": "12:15",
               "ar": "12:15"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "call_started"
@@ -1843,6 +1923,46 @@
               "ko": "12:15",
               "ar": "12:15"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "call_starts_in"
@@ -2241,6 +2361,46 @@
               "ko": "iPhone",
               "ar": "iPhone"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "event_added"
@@ -2639,6 +2799,46 @@
               "ko": "iPhone",
               "ar": "iPhone"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           },
           {
             "name": "changes",
@@ -3787,6 +3987,46 @@
             }
           },
           {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
+          },
+          {
             "name": "date",
             "type": "string",
             "title": {
@@ -3842,6 +4082,128 @@
           }
         ],
         "id": "event_days_before"
+      },
+      {
+        "title": {
+          "en": "Events from a Flow could not be deleted",
+          "nl": "Afspraken uit een Flow konden niet worden verwijderd",
+          "de": "Termine aus einem Flow konnten nicht gelöscht werden",
+          "fr": "Les événements d'un Flow n'ont pas pu être supprimés",
+          "it": "Non è stato possibile eliminare gli eventi di un Flow",
+          "sv": "Händelser från ett flöde kunde inte tas bort",
+          "no": "Avtaler fra en flow kunne ikke slettes",
+          "es": "No se pudieron eliminar los eventos de un flujo",
+          "da": "Begivenheder fra et flow kunne ikke slettes",
+          "ru": "Не удалось удалить события из Flow",
+          "pl": "Nie udało się usunąć wydarzeń z Flow",
+          "ko": "Flow의 일정을 삭제하지 못함",
+          "ar": "تعذر حذف مواعيد من Flow"
+        },
+        "tokens": [
+          {
+            "name": "title",
+            "type": "string",
+            "title": {
+              "en": "Title",
+              "nl": "Titel",
+              "de": "Titel",
+              "fr": "Titre",
+              "it": "Titolo",
+              "sv": "Titel",
+              "no": "Tittel",
+              "es": "Título",
+              "da": "Titel",
+              "ru": "Название",
+              "pl": "Tytuł",
+              "ko": "제목",
+              "ar": "العنوان"
+            },
+            "example": {
+              "en": "Lunch",
+              "nl": "Lunch",
+              "de": "Lunch",
+              "fr": "Lunch",
+              "it": "Lunch",
+              "sv": "Lunch",
+              "no": "Lunch",
+              "es": "Lunch",
+              "da": "Lunch",
+              "ru": "Lunch",
+              "pl": "Lunch",
+              "ko": "Lunch",
+              "ar": "Lunch"
+            }
+          },
+          {
+            "name": "calendar",
+            "type": "string",
+            "title": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            },
+            "example": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            }
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "title": {
+              "en": "Reason",
+              "nl": "Reden",
+              "de": "Grund",
+              "fr": "Raison",
+              "it": "Motivo",
+              "sv": "Orsak",
+              "no": "Årsak",
+              "es": "Motivo",
+              "da": "Årsag",
+              "ru": "Причина",
+              "pl": "Powód",
+              "ko": "이유",
+              "ar": "السبب"
+            },
+            "example": {
+              "en": "…",
+              "nl": "…",
+              "de": "…",
+              "fr": "…",
+              "it": "…",
+              "sv": "…",
+              "no": "…",
+              "es": "…",
+              "da": "…",
+              "ru": "…",
+              "pl": "…",
+              "ko": "…",
+              "ar": "…"
+            }
+          }
+        ],
+        "id": "event_delete_failed"
       },
       {
         "title": {
@@ -4237,9 +4599,157 @@
               "ko": "iPhone",
               "ar": "iPhone"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "event_deleted"
+      },
+      {
+        "title": {
+          "en": "Events from a Flow were deleted",
+          "nl": "Afspraken uit een Flow zijn verwijderd",
+          "de": "Termine aus einem Flow wurden gelöscht",
+          "fr": "Des événements d'un Flow ont été supprimés",
+          "it": "Gli eventi di un Flow sono stati eliminati",
+          "sv": "Händelser från ett flöde har tagits bort",
+          "no": "Avtaler fra en flow er slettet",
+          "es": "Se eliminaron eventos de un flujo",
+          "da": "Begivenheder fra et flow er slettet",
+          "ru": "События из Flow удалены",
+          "pl": "Wydarzenia z Flow zostały usunięte",
+          "ko": "Flow의 일정이 삭제됨",
+          "ar": "تم حذف مواعيد من Flow"
+        },
+        "tokens": [
+          {
+            "name": "title",
+            "type": "string",
+            "title": {
+              "en": "Title",
+              "nl": "Titel",
+              "de": "Titel",
+              "fr": "Titre",
+              "it": "Titolo",
+              "sv": "Titel",
+              "no": "Tittel",
+              "es": "Título",
+              "da": "Titel",
+              "ru": "Название",
+              "pl": "Tytuł",
+              "ko": "제목",
+              "ar": "العنوان"
+            },
+            "example": {
+              "en": "Lunch",
+              "nl": "Lunch",
+              "de": "Lunch",
+              "fr": "Lunch",
+              "it": "Lunch",
+              "sv": "Lunch",
+              "no": "Lunch",
+              "es": "Lunch",
+              "da": "Lunch",
+              "ru": "Lunch",
+              "pl": "Lunch",
+              "ko": "Lunch",
+              "ar": "Lunch"
+            }
+          },
+          {
+            "name": "calendar",
+            "type": "string",
+            "title": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            },
+            "example": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            }
+          },
+          {
+            "name": "count",
+            "type": "number",
+            "title": {
+              "en": "Number deleted",
+              "nl": "Aantal verwijderd",
+              "de": "Anzahl gelöscht",
+              "fr": "Nombre supprimé",
+              "it": "Numero eliminati",
+              "sv": "Antal borttagna",
+              "no": "Antall slettet",
+              "es": "Número eliminado",
+              "da": "Antal slettet",
+              "ru": "Удалено",
+              "pl": "Liczba usuniętych",
+              "ko": "삭제된 수",
+              "ar": "عدد المحذوف"
+            },
+            "example": 2
+          }
+        ],
+        "id": "event_deleted_by_flow"
       },
       {
         "title": {
@@ -4689,9 +5199,578 @@
               "ko": "12:15",
               "ar": "12:15"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "event_ended"
+      },
+      {
+        "title": {
+          "en": "An event ends in … minutes",
+          "nl": "Een afspraak eindigt over … minuten",
+          "de": "Ein Termin endet in … Minuten",
+          "fr": "Un événement se termine dans … minutes",
+          "it": "Un evento finisce tra … minuti",
+          "sv": "En händelse slutar om … minuter",
+          "no": "En avtale slutter om … minutter",
+          "es": "Un evento termina en … minutos",
+          "da": "En begivenhed slutter om … minutter",
+          "ru": "Событие закончится через … минут",
+          "pl": "Wydarzenie kończy się za … minut",
+          "ko": "일정이 … 분 후에 끝남",
+          "ar": "ينتهي موعد بعد … دقائق"
+        },
+        "titleFormatted": {
+          "en": "An event [[keyword]] in [[calendar]] ends in [[minutes]] minutes",
+          "nl": "Een afspraak [[keyword]] in [[calendar]] eindigt over [[minutes]] minuten",
+          "de": "Ein Termin [[keyword]] in [[calendar]] endet in [[minutes]] Minuten",
+          "fr": "Un événement [[keyword]] dans [[calendar]] se termine dans [[minutes]] minutes",
+          "it": "Un evento [[keyword]] in [[calendar]] finisce tra [[minutes]] minuti",
+          "sv": "En händelse [[keyword]] i [[calendar]] slutar om [[minutes]] minuter",
+          "no": "En avtale [[keyword]] i [[calendar]] slutter om [[minutes]] minutter",
+          "es": "Un evento [[keyword]] en [[calendar]] termina en [[minutes]] minutos",
+          "da": "En begivenhed [[keyword]] i [[calendar]] slutter om [[minutes]] minutter",
+          "ru": "Событие [[keyword]] в [[calendar]] закончится через [[minutes]] минут",
+          "pl": "Wydarzenie [[keyword]] w [[calendar]] kończy się za [[minutes]] minut",
+          "ko": "[[calendar]]의 일정 [[keyword]]이(가) [[minutes]]분 후에 끝남",
+          "ar": "ينتهي موعد [[keyword]] في [[calendar]] بعد [[minutes]] دقائق"
+        },
+        "args": [
+          {
+            "name": "keyword",
+            "type": "text",
+            "required": false,
+            "title": {
+              "en": "Title contains (optional)",
+              "nl": "Titel bevat (optioneel)",
+              "de": "Titel enthält (optional)",
+              "fr": "Le titre contient (facultatif)",
+              "it": "Il titolo contiene (facoltativo)",
+              "sv": "Titeln innehåller (valfritt)",
+              "no": "Tittelen inneholder (valgfritt)",
+              "es": "El título contiene (opcional)",
+              "da": "Titlen indeholder (valgfrit)",
+              "ru": "Название содержит (необязательно)",
+              "pl": "Tytuł zawiera (opcjonalnie)",
+              "ko": "제목에 포함(선택)",
+              "ar": "العنوان يحتوي على (اختياري)"
+            },
+            "placeholder": {
+              "en": "with any title",
+              "nl": "met elke titel",
+              "de": "mit beliebigem Titel",
+              "fr": "avec n'importe quel titre",
+              "it": "con qualsiasi titolo",
+              "sv": "med valfri titel",
+              "no": "med hvilken som helst tittel",
+              "es": "con cualquier título",
+              "da": "med enhver titel",
+              "ru": "с любым названием",
+              "pl": "z dowolnym tytułem",
+              "ko": "모든 제목",
+              "ar": "بأي عنوان"
+            }
+          },
+          {
+            "name": "calendar",
+            "type": "autocomplete",
+            "title": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            },
+            "placeholder": {
+              "en": "Any calendar",
+              "nl": "Elke agenda",
+              "de": "Jeder Kalender",
+              "fr": "N'importe quel calendrier",
+              "it": "Qualsiasi calendario",
+              "sv": "Valfri kalender",
+              "no": "Hvilken som helst kalender",
+              "es": "Cualquier calendario",
+              "da": "Enhver kalender",
+              "ru": "Любой календарь",
+              "pl": "Dowolny kalendarz",
+              "ko": "모든 캘린더",
+              "ar": "أي تقويم"
+            }
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "min": 1,
+            "max": 1440,
+            "step": 1,
+            "title": {
+              "en": "Minutes",
+              "nl": "Minuten",
+              "de": "Minuten",
+              "fr": "Minutes",
+              "it": "Minuti",
+              "sv": "Minuter",
+              "no": "Minutter",
+              "es": "Minutos",
+              "da": "Minutter",
+              "ru": "Минуты",
+              "pl": "Minuty",
+              "ko": "분",
+              "ar": "الدقائق"
+            },
+            "placeholder": {
+              "en": "15",
+              "nl": "15",
+              "de": "15",
+              "fr": "15",
+              "it": "15",
+              "sv": "15",
+              "no": "15",
+              "es": "15",
+              "da": "15",
+              "ru": "15",
+              "pl": "15",
+              "ko": "15",
+              "ar": "15"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "title",
+            "type": "string",
+            "title": {
+              "en": "Title",
+              "nl": "Titel",
+              "de": "Titel",
+              "fr": "Titre",
+              "it": "Titolo",
+              "sv": "Titel",
+              "no": "Tittel",
+              "es": "Título",
+              "da": "Titel",
+              "ru": "Название",
+              "pl": "Tytuł",
+              "ko": "제목",
+              "ar": "العنوان"
+            },
+            "example": {
+              "en": "Lunch",
+              "nl": "Lunch",
+              "de": "Lunch",
+              "fr": "Lunch",
+              "it": "Lunch",
+              "sv": "Lunch",
+              "no": "Lunch",
+              "es": "Lunch",
+              "da": "Lunch",
+              "ru": "Lunch",
+              "pl": "Lunch",
+              "ko": "Lunch",
+              "ar": "Lunch"
+            }
+          },
+          {
+            "name": "emoji",
+            "type": "string",
+            "title": {
+              "en": "Emoji",
+              "nl": "Emoji",
+              "de": "Emoji",
+              "fr": "Emoji",
+              "it": "Emoji",
+              "sv": "Emoji",
+              "no": "Emoji",
+              "es": "Emoji",
+              "da": "Emoji",
+              "ru": "Эмодзи",
+              "pl": "Emoji",
+              "ko": "이모지",
+              "ar": "رمز تعبيري"
+            },
+            "example": {
+              "en": "🥗",
+              "nl": "🥗",
+              "de": "🥗",
+              "fr": "🥗",
+              "it": "🥗",
+              "sv": "🥗",
+              "no": "🥗",
+              "es": "🥗",
+              "da": "🥗",
+              "ru": "🥗",
+              "pl": "🥗",
+              "ko": "🥗",
+              "ar": "🥗"
+            }
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "title": {
+              "en": "Location",
+              "nl": "Locatie",
+              "de": "Ort",
+              "fr": "Lieu",
+              "it": "Luogo",
+              "sv": "Plats",
+              "no": "Sted",
+              "es": "Ubicación",
+              "da": "Sted",
+              "ru": "Место",
+              "pl": "Miejsce",
+              "ko": "위치",
+              "ar": "الموقع"
+            },
+            "example": {
+              "en": "Café",
+              "nl": "Café",
+              "de": "Café",
+              "fr": "Café",
+              "it": "Café",
+              "sv": "Café",
+              "no": "Café",
+              "es": "Café",
+              "da": "Café",
+              "ru": "Café",
+              "pl": "Café",
+              "ko": "Café",
+              "ar": "Café"
+            }
+          },
+          {
+            "name": "calendar",
+            "type": "string",
+            "title": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            },
+            "example": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            }
+          },
+          {
+            "name": "start_time",
+            "type": "string",
+            "title": {
+              "en": "Start time",
+              "nl": "Begintijd",
+              "de": "Beginn",
+              "fr": "Heure de début",
+              "it": "Ora di inizio",
+              "sv": "Starttid",
+              "no": "Starttid",
+              "es": "Hora de inicio",
+              "da": "Starttid",
+              "ru": "Время начала",
+              "pl": "Godzina rozpoczęcia",
+              "ko": "시작 시간",
+              "ar": "وقت البدء"
+            },
+            "example": {
+              "en": "12:30",
+              "nl": "12:30",
+              "de": "12:30",
+              "fr": "12:30",
+              "it": "12:30",
+              "sv": "12:30",
+              "no": "12:30",
+              "es": "12:30",
+              "da": "12:30",
+              "ru": "12:30",
+              "pl": "12:30",
+              "ko": "12:30",
+              "ar": "12:30"
+            }
+          },
+          {
+            "name": "end_time",
+            "type": "string",
+            "title": {
+              "en": "End time",
+              "nl": "Eindtijd",
+              "de": "Ende",
+              "fr": "Heure de fin",
+              "it": "Ora di fine",
+              "sv": "Sluttid",
+              "no": "Sluttid",
+              "es": "Hora de fin",
+              "da": "Sluttid",
+              "ru": "Время окончания",
+              "pl": "Godzina zakończenia",
+              "ko": "종료 시간",
+              "ar": "وقت الانتهاء"
+            },
+            "example": {
+              "en": "13:30",
+              "nl": "13:30",
+              "de": "13:30",
+              "fr": "13:30",
+              "it": "13:30",
+              "sv": "13:30",
+              "no": "13:30",
+              "es": "13:30",
+              "da": "13:30",
+              "ru": "13:30",
+              "pl": "13:30",
+              "ko": "13:30",
+              "ar": "13:30"
+            }
+          },
+          {
+            "name": "all_day",
+            "type": "boolean",
+            "title": {
+              "en": "All-day",
+              "nl": "Hele dag",
+              "de": "Ganztägig",
+              "fr": "Toute la journée",
+              "it": "Tutto il giorno",
+              "sv": "Heldag",
+              "no": "Hele dagen",
+              "es": "Todo el día",
+              "da": "Hele dagen",
+              "ru": "Весь день",
+              "pl": "Cały dzień",
+              "ko": "하루 종일",
+              "ar": "طوال اليوم"
+            },
+            "example": false
+          },
+          {
+            "name": "call_service",
+            "type": "string",
+            "title": {
+              "en": "Video call service",
+              "nl": "Videogesprekdienst",
+              "de": "Videoanruf-Dienst",
+              "fr": "Service d'appel vidéo",
+              "it": "Servizio di videochiamata",
+              "sv": "Tjänst för videosamtal",
+              "no": "Tjeneste for videosamtale",
+              "es": "Servicio de videollamada",
+              "da": "Tjeneste til videoopkald",
+              "ru": "Сервис видеозвонка",
+              "pl": "Usługa rozmowy wideo",
+              "ko": "영상 통화 서비스",
+              "ar": "خدمة مكالمة الفيديو"
+            },
+            "example": {
+              "en": "Google Meet",
+              "nl": "Google Meet",
+              "de": "Google Meet",
+              "fr": "Google Meet",
+              "it": "Google Meet",
+              "sv": "Google Meet",
+              "no": "Google Meet",
+              "es": "Google Meet",
+              "da": "Google Meet",
+              "ru": "Google Meet",
+              "pl": "Google Meet",
+              "ko": "Google Meet",
+              "ar": "Google Meet"
+            }
+          },
+          {
+            "name": "call_link",
+            "type": "string",
+            "title": {
+              "en": "Video call link",
+              "nl": "Link naar videogesprek",
+              "de": "Link zum Videoanruf",
+              "fr": "Lien de l'appel vidéo",
+              "it": "Link della videochiamata",
+              "sv": "Länk till videosamtal",
+              "no": "Lenke til videosamtale",
+              "es": "Enlace de la videollamada",
+              "da": "Link til videoopkald",
+              "ru": "Ссылка на видеозвонок",
+              "pl": "Link do rozmowy wideo",
+              "ko": "영상 통화 링크",
+              "ar": "رابط مكالمة الفيديو"
+            },
+            "example": {
+              "en": "https://meet.google.com/abc-defg-hij",
+              "nl": "https://meet.google.com/abc-defg-hij",
+              "de": "https://meet.google.com/abc-defg-hij",
+              "fr": "https://meet.google.com/abc-defg-hij",
+              "it": "https://meet.google.com/abc-defg-hij",
+              "sv": "https://meet.google.com/abc-defg-hij",
+              "no": "https://meet.google.com/abc-defg-hij",
+              "es": "https://meet.google.com/abc-defg-hij",
+              "da": "https://meet.google.com/abc-defg-hij",
+              "ru": "https://meet.google.com/abc-defg-hij",
+              "pl": "https://meet.google.com/abc-defg-hij",
+              "ko": "https://meet.google.com/abc-defg-hij",
+              "ar": "https://meet.google.com/abc-defg-hij"
+            }
+          },
+          {
+            "name": "travel_minutes",
+            "type": "number",
+            "title": {
+              "en": "Travel time (minutes)",
+              "nl": "Reistijd (minuten)",
+              "de": "Fahrzeit (Minuten)",
+              "fr": "Temps de trajet (minutes)",
+              "it": "Tempo di viaggio (minuti)",
+              "sv": "Restid (minuter)",
+              "no": "Reisetid (minutter)",
+              "es": "Tiempo de viaje (minutos)",
+              "da": "Rejsetid (minutter)",
+              "ru": "Время в пути (мин.)",
+              "pl": "Czas podróży (minuty)",
+              "ko": "이동 시간(분)",
+              "ar": "وقت التنقل (دقائق)"
+            },
+            "example": 15
+          },
+          {
+            "name": "leave_time",
+            "type": "string",
+            "title": {
+              "en": "Time to leave",
+              "nl": "Vertrektijd",
+              "de": "Abfahrtszeit",
+              "fr": "Heure de départ",
+              "it": "Ora di partenza",
+              "sv": "Avresetid",
+              "no": "Avreisetid",
+              "es": "Hora de salida",
+              "da": "Afrejsetid",
+              "ru": "Время выезда",
+              "pl": "Godzina wyjazdu",
+              "ko": "출발 시간",
+              "ar": "وقت المغادرة"
+            },
+            "example": {
+              "en": "12:15",
+              "nl": "12:15",
+              "de": "12:15",
+              "fr": "12:15",
+              "it": "12:15",
+              "sv": "12:15",
+              "no": "12:15",
+              "es": "12:15",
+              "da": "12:15",
+              "ru": "12:15",
+              "pl": "12:15",
+              "ko": "12:15",
+              "ar": "12:15"
+            }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
+          }
+        ],
+        "id": "event_ends_in"
       },
       {
         "title": {
@@ -5141,6 +6220,46 @@
               "ko": "12:15",
               "ar": "12:15"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "event_started"
@@ -5630,6 +6749,46 @@
               "ko": "12:15",
               "ar": "12:15"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "event_starts_in"
@@ -6119,6 +7278,46 @@
               "ko": "12:15",
               "ar": "12:15"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "first_event_starts_in"
@@ -6196,6 +7395,168 @@
           }
         ],
         "id": "schedule_received"
+      },
+      {
+        "title": {
+          "en": "Weekdot has not sent events for … hours",
+          "nl": "Weekdot heeft al … uur geen afspraken gestuurd",
+          "de": "Weekdot hat seit … Stunden keine Termine gesendet",
+          "fr": "Weekdot n'a pas envoyé d'événements depuis … heures",
+          "it": "Weekdot non invia eventi da … ore",
+          "sv": "Weekdot har inte skickat händelser på … timmar",
+          "no": "Weekdot har ikke sendt avtaler på … timer",
+          "es": "Weekdot no ha enviado eventos en … horas",
+          "da": "Weekdot har ikke sendt begivenheder i … timer",
+          "ru": "Weekdot не отправлял события … часов",
+          "pl": "Weekdot nie wysłał wydarzeń od … godzin",
+          "ko": "Weekdot가 … 시간 동안 일정을 보내지 않음",
+          "ar": "لم يرسل Weekdot مواعيد منذ … ساعات"
+        },
+        "titleFormatted": {
+          "en": "Weekdot has not sent events for [[hours]] hours",
+          "nl": "Weekdot heeft al [[hours]] uur geen afspraken gestuurd",
+          "de": "Weekdot hat seit [[hours]] Stunden keine Termine gesendet",
+          "fr": "Weekdot n'a pas envoyé d'événements depuis [[hours]] heures",
+          "it": "Weekdot non invia eventi da [[hours]] ore",
+          "sv": "Weekdot har inte skickat händelser på [[hours]] timmar",
+          "no": "Weekdot har ikke sendt avtaler på [[hours]] timer",
+          "es": "Weekdot no ha enviado eventos en [[hours]] horas",
+          "da": "Weekdot har ikke sendt begivenheder i [[hours]] timer",
+          "ru": "Weekdot не отправлял события [[hours]] часов",
+          "pl": "Weekdot nie wysłał wydarzeń od [[hours]] godzin",
+          "ko": "Weekdot가 [[hours]]시간 동안 일정을 보내지 않음",
+          "ar": "لم يرسل Weekdot مواعيد منذ [[hours]] ساعات"
+        },
+        "args": [
+          {
+            "name": "hours",
+            "type": "number",
+            "min": 1,
+            "max": 168,
+            "step": 1,
+            "title": {
+              "en": "Hours",
+              "nl": "Uren",
+              "de": "Stunden",
+              "fr": "Heures",
+              "it": "Ore",
+              "sv": "Timmar",
+              "no": "Timer",
+              "es": "Horas",
+              "da": "Timer",
+              "ru": "Часы",
+              "pl": "Godziny",
+              "ko": "시간",
+              "ar": "الساعات"
+            },
+            "placeholder": {
+              "en": "6",
+              "nl": "6",
+              "de": "6",
+              "fr": "6",
+              "it": "6",
+              "sv": "6",
+              "no": "6",
+              "es": "6",
+              "da": "6",
+              "ru": "6",
+              "pl": "6",
+              "ko": "6",
+              "ar": "6"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "hours",
+            "type": "number",
+            "title": {
+              "en": "Hours without update",
+              "nl": "Uren zonder update",
+              "de": "Stunden ohne Aktualisierung",
+              "fr": "Heures sans mise à jour",
+              "it": "Ore senza aggiornamento",
+              "sv": "Timmar utan uppdatering",
+              "no": "Timer uten oppdatering",
+              "es": "Horas sin actualizar",
+              "da": "Timer uden opdatering",
+              "ru": "Часов без обновления",
+              "pl": "Godziny bez aktualizacji",
+              "ko": "업데이트 없는 시간",
+              "ar": "ساعات دون تحديث"
+            },
+            "example": 6
+          },
+          {
+            "name": "last_sync",
+            "type": "string",
+            "title": {
+              "en": "Last update",
+              "nl": "Laatste update",
+              "de": "Letzte Aktualisierung",
+              "fr": "Dernière mise à jour",
+              "it": "Ultimo aggiornamento",
+              "sv": "Senaste uppdatering",
+              "no": "Siste oppdatering",
+              "es": "Última actualización",
+              "da": "Seneste opdatering",
+              "ru": "Последнее обновление",
+              "pl": "Ostatnia aktualizacja",
+              "ko": "마지막 업데이트",
+              "ar": "آخر تحديث"
+            },
+            "example": {
+              "en": "2026-12-14 09:30",
+              "nl": "2026-12-14 09:30",
+              "de": "2026-12-14 09:30",
+              "fr": "2026-12-14 09:30",
+              "it": "2026-12-14 09:30",
+              "sv": "2026-12-14 09:30",
+              "no": "2026-12-14 09:30",
+              "es": "2026-12-14 09:30",
+              "da": "2026-12-14 09:30",
+              "ru": "2026-12-14 09:30",
+              "pl": "2026-12-14 09:30",
+              "ko": "2026-12-14 09:30",
+              "ar": "2026-12-14 09:30"
+            }
+          },
+          {
+            "name": "device",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat",
+              "de": "Gerät",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "sv": "Enhet",
+              "no": "Enhet",
+              "es": "Dispositivo",
+              "da": "Enhed",
+              "ru": "Устройство",
+              "pl": "Urządzenie",
+              "ko": "기기",
+              "ar": "الجهاز"
+            },
+            "example": {
+              "en": "iPhone",
+              "nl": "iPhone",
+              "de": "iPhone",
+              "fr": "iPhone",
+              "it": "iPhone",
+              "sv": "iPhone",
+              "no": "iPhone",
+              "es": "iPhone",
+              "da": "iPhone",
+              "ru": "iPhone",
+              "pl": "iPhone",
+              "ko": "iPhone",
+              "ar": "iPhone"
+            }
+          }
+        ],
+        "id": "sync_overdue"
       },
       {
         "title": {
@@ -6682,6 +8043,46 @@
               "ko": "12:15",
               "ar": "12:15"
             }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (minutes)",
+              "nl": "Duur (minuten)",
+              "de": "Dauer (Minuten)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "sv": "Längd (minuter)",
+              "no": "Varighet (minutter)",
+              "es": "Duración (minutos)",
+              "da": "Varighed (minutter)",
+              "ru": "Длительность (мин.)",
+              "pl": "Czas trwania (minuty)",
+              "ko": "기간(분)",
+              "ar": "المدة (دقائق)"
+            },
+            "example": 60
+          },
+          {
+            "name": "busy",
+            "type": "boolean",
+            "title": {
+              "en": "Busy",
+              "nl": "Bezet",
+              "de": "Beschäftigt",
+              "fr": "Occupé",
+              "it": "Occupato",
+              "sv": "Upptagen",
+              "no": "Opptatt",
+              "es": "Ocupado",
+              "da": "Optaget",
+              "ru": "Занят",
+              "pl": "Zajęty",
+              "ko": "바쁨",
+              "ar": "مشغول"
+            },
+            "example": true
           }
         ],
         "id": "time_to_leave"
@@ -6756,6 +8157,147 @@
           }
         ],
         "id": "busy_now"
+      },
+      {
+        "title": {
+          "en": "An event ends within … minutes",
+          "nl": "Een afspraak eindigt binnen … minuten",
+          "de": "Ein Termin endet innerhalb von … Minuten",
+          "fr": "Un événement se termine dans moins de … minutes",
+          "it": "Un evento finisce entro … minuti",
+          "sv": "En händelse slutar inom … minuter",
+          "no": "En avtale slutter innen … minutter",
+          "es": "Un evento termina dentro de … minutos",
+          "da": "En begivenhed slutter inden for … minutter",
+          "ru": "Событие закончится в течение … минут",
+          "pl": "Wydarzenie kończy się w ciągu … minut",
+          "ko": "… 분 이내에 일정이 끝남",
+          "ar": "ينتهي موعد خلال … دقائق"
+        },
+        "titleFormatted": {
+          "en": "An ongoing event [[keyword]] in [[calendar]] !{{ends|doesn't end}} within [[minutes]] minutes",
+          "nl": "Een lopende afspraak [[keyword]] in [[calendar]] eindigt !{{wel|niet}} binnen [[minutes]] minuten",
+          "de": "Ein laufender Termin [[keyword]] in [[calendar]] !{{endet|endet nicht}} innerhalb von [[minutes]] Minuten",
+          "fr": "Un événement en cours [[keyword]] dans [[calendar]] !{{se termine|ne se termine pas}} dans moins de [[minutes]] minutes",
+          "it": "Un evento in corso [[keyword]] in [[calendar]] !{{finisce|non finisce}} entro [[minutes]] minuti",
+          "sv": "En pågående händelse [[keyword]] i [[calendar]] !{{slutar|slutar inte}} inom [[minutes]] minuter",
+          "no": "En pågående avtale [[keyword]] i [[calendar]] !{{slutter|slutter ikke}} innen [[minutes]] minutter",
+          "es": "Un evento en curso [[keyword]] en [[calendar]] !{{termina|no termina}} dentro de [[minutes]] minutos",
+          "da": "En igangværende begivenhed [[keyword]] i [[calendar]] !{{slutter|slutter ikke}} inden for [[minutes]] minutter",
+          "ru": "Текущее событие [[keyword]] в [[calendar]] !{{закончится|не закончится}} в течение [[minutes]] минут",
+          "pl": "Trwające wydarzenie [[keyword]] w [[calendar]] !{{kończy się|nie kończy się}} w ciągu [[minutes]] minut",
+          "ko": "[[calendar]]의 진행 중인 일정 [[keyword]]이(가) [[minutes]]분 이내에 !{{끝남|끝나지 않음}}",
+          "ar": "موعد جارٍ [[keyword]] في [[calendar]] !{{ينتهي|لا ينتهي}} خلال [[minutes]] دقائق"
+        },
+        "args": [
+          {
+            "name": "keyword",
+            "type": "text",
+            "required": false,
+            "title": {
+              "en": "Title contains (optional)",
+              "nl": "Titel bevat (optioneel)",
+              "de": "Titel enthält (optional)",
+              "fr": "Le titre contient (facultatif)",
+              "it": "Il titolo contiene (facoltativo)",
+              "sv": "Titeln innehåller (valfritt)",
+              "no": "Tittelen inneholder (valgfritt)",
+              "es": "El título contiene (opcional)",
+              "da": "Titlen indeholder (valgfrit)",
+              "ru": "Название содержит (необязательно)",
+              "pl": "Tytuł zawiera (opcjonalnie)",
+              "ko": "제목에 포함(선택)",
+              "ar": "العنوان يحتوي على (اختياري)"
+            },
+            "placeholder": {
+              "en": "with any title",
+              "nl": "met elke titel",
+              "de": "mit beliebigem Titel",
+              "fr": "avec n'importe quel titre",
+              "it": "con qualsiasi titolo",
+              "sv": "med valfri titel",
+              "no": "med hvilken som helst tittel",
+              "es": "con cualquier título",
+              "da": "med enhver titel",
+              "ru": "с любым названием",
+              "pl": "z dowolnym tytułem",
+              "ko": "모든 제목",
+              "ar": "بأي عنوان"
+            }
+          },
+          {
+            "name": "calendar",
+            "type": "autocomplete",
+            "title": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            },
+            "placeholder": {
+              "en": "Any calendar",
+              "nl": "Elke agenda",
+              "de": "Jeder Kalender",
+              "fr": "N'importe quel calendrier",
+              "it": "Qualsiasi calendario",
+              "sv": "Valfri kalender",
+              "no": "Hvilken som helst kalender",
+              "es": "Cualquier calendario",
+              "da": "Enhver kalender",
+              "ru": "Любой календарь",
+              "pl": "Dowolny kalendarz",
+              "ko": "모든 캘린더",
+              "ar": "أي تقويم"
+            }
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "min": 1,
+            "max": 1440,
+            "step": 1,
+            "title": {
+              "en": "Minutes",
+              "nl": "Minuten",
+              "de": "Minuten",
+              "fr": "Minutes",
+              "it": "Minuti",
+              "sv": "Minuter",
+              "no": "Minutter",
+              "es": "Minutos",
+              "da": "Minutter",
+              "ru": "Минуты",
+              "pl": "Minuty",
+              "ko": "분",
+              "ar": "الدقائق"
+            },
+            "placeholder": {
+              "en": "15",
+              "nl": "15",
+              "de": "15",
+              "fr": "15",
+              "it": "15",
+              "sv": "15",
+              "no": "15",
+              "es": "15",
+              "da": "15",
+              "ru": "15",
+              "pl": "15",
+              "ko": "15",
+              "ar": "15"
+            }
+          }
+        ],
+        "id": "event_ends_within"
       },
       {
         "title": {
@@ -7001,6 +8543,384 @@
           }
         ],
         "id": "event_now"
+      },
+      {
+        "title": {
+          "en": "There is an event whose title, location or calendar contains …",
+          "nl": "Er is een afspraak waarvan de titel, locatie of agenda … bevat",
+          "de": "Es gibt einen Termin, dessen Titel, Ort oder Kalender … enthält",
+          "fr": "Il y a un événement dont le titre, le lieu ou le calendrier contient …",
+          "it": "C'è un evento il cui titolo, luogo o calendario contiene …",
+          "sv": "Det finns en händelse vars titel, plats eller kalender innehåller …",
+          "no": "Det finnes en avtale der tittel, sted eller kalender inneholder …",
+          "es": "Hay un evento cuyo título, ubicación o calendario contiene …",
+          "da": "Der er en begivenhed, hvor titel, sted eller kalender indeholder …",
+          "ru": "Есть событие, у которого название, место или календарь содержит …",
+          "pl": "Jest wydarzenie, którego tytuł, miejsce lub kalendarz zawiera …",
+          "ko": "제목, 장소 또는 캘린더에 …이(가) 포함된 일정이 있음",
+          "ar": "يوجد موعد يحتوي عنوانه أو موقعه أو تقويمه على …"
+        },
+        "titleFormatted": {
+          "en": "There !{{is|is no}} event where [[property]] contains [[value]], [[period]]",
+          "nl": "Er is !{{wel|geen}} afspraak waarvan [[property]] [[value]] bevat, [[period]]",
+          "de": "Es gibt !{{einen|keinen}} Termin, bei dem [[property]] [[value]] enthält, [[period]]",
+          "fr": "Il !{{y a|n'y a pas d'}} événement dont [[property]] contient [[value]], [[period]]",
+          "it": "!{{C'è|Non c'è}} un evento in cui [[property]] contiene [[value]], [[period]]",
+          "sv": "Det finns !{{en|ingen}} händelse där [[property]] innehåller [[value]], [[period]]",
+          "no": "Det finnes !{{en|ingen}} avtale der [[property]] inneholder [[value]], [[period]]",
+          "es": "!{{Hay|No hay}} un evento en el que [[property]] contiene [[value]], [[period]]",
+          "da": "Der er !{{en|ingen}} begivenhed, hvor [[property]] indeholder [[value]], [[period]]",
+          "ru": "!{{Есть|Нет}} события, у которого [[property]] содержит [[value]], [[period]]",
+          "pl": "!{{Jest|Nie ma}} wydarzenia, w którym [[property]] zawiera [[value]], [[period]]",
+          "ko": "[[period]] [[property]]에 [[value]]이(가) 포함된 일정이 !{{있음|없음}}",
+          "ar": "!{{يوجد|لا يوجد}} موعد يحتوي [[property]] فيه على [[value]]، [[period]]"
+        },
+        "args": [
+          {
+            "name": "property",
+            "type": "dropdown",
+            "title": {
+              "en": "Property",
+              "nl": "Eigenschap",
+              "de": "Eigenschaft",
+              "fr": "Propriété",
+              "it": "Proprietà",
+              "sv": "Egenskap",
+              "no": "Egenskap",
+              "es": "Propiedad",
+              "da": "Egenskab",
+              "ru": "Свойство",
+              "pl": "Właściwość",
+              "ko": "속성",
+              "ar": "الخاصية"
+            },
+            "values": [
+              {
+                "id": "title",
+                "title": {
+                  "en": "Title",
+                  "nl": "Titel",
+                  "de": "Titel",
+                  "fr": "Titre",
+                  "it": "Titolo",
+                  "sv": "Titel",
+                  "no": "Tittel",
+                  "es": "Título",
+                  "da": "Titel",
+                  "ru": "Название",
+                  "pl": "Tytuł",
+                  "ko": "제목",
+                  "ar": "العنوان"
+                }
+              },
+              {
+                "id": "location",
+                "title": {
+                  "en": "Location",
+                  "nl": "Locatie",
+                  "de": "Ort",
+                  "fr": "Lieu",
+                  "it": "Luogo",
+                  "sv": "Plats",
+                  "no": "Sted",
+                  "es": "Ubicación",
+                  "da": "Sted",
+                  "ru": "Место",
+                  "pl": "Miejsce",
+                  "ko": "장소",
+                  "ar": "الموقع"
+                }
+              },
+              {
+                "id": "calendar",
+                "title": {
+                  "en": "Calendar",
+                  "nl": "Agenda",
+                  "de": "Kalender",
+                  "fr": "Calendrier",
+                  "it": "Calendario",
+                  "sv": "Kalender",
+                  "no": "Kalender",
+                  "es": "Calendario",
+                  "da": "Kalender",
+                  "ru": "Календарь",
+                  "pl": "Kalendarz",
+                  "ko": "캘린더",
+                  "ar": "التقويم"
+                }
+              }
+            ]
+          },
+          {
+            "name": "value",
+            "type": "text",
+            "title": {
+              "en": "Contains",
+              "nl": "Bevat",
+              "de": "Enthält",
+              "fr": "Contient",
+              "it": "Contiene",
+              "sv": "Innehåller",
+              "no": "Inneholder",
+              "es": "Contiene",
+              "da": "Indeholder",
+              "ru": "Содержит",
+              "pl": "Zawiera",
+              "ko": "포함",
+              "ar": "يحتوي على"
+            },
+            "placeholder": {
+              "en": "Office",
+              "nl": "Kantoor",
+              "de": "Büro",
+              "fr": "Bureau",
+              "it": "Ufficio",
+              "sv": "Kontor",
+              "no": "Kontor",
+              "es": "Oficina",
+              "da": "Kontor",
+              "ru": "Офис",
+              "pl": "Biuro",
+              "ko": "사무실",
+              "ar": "المكتب"
+            }
+          },
+          {
+            "name": "period",
+            "type": "dropdown",
+            "title": {
+              "en": "When",
+              "nl": "Wanneer",
+              "de": "Wann",
+              "fr": "Quand",
+              "it": "Quando",
+              "sv": "När",
+              "no": "Når",
+              "es": "Cuándo",
+              "da": "Hvornår",
+              "ru": "Когда",
+              "pl": "Kiedy",
+              "ko": "언제",
+              "ar": "متى"
+            },
+            "values": [
+              {
+                "id": "now",
+                "title": {
+                  "en": "Right now",
+                  "nl": "Nu",
+                  "de": "Jetzt",
+                  "fr": "Maintenant",
+                  "it": "Adesso",
+                  "sv": "Just nu",
+                  "no": "Akkurat nå",
+                  "es": "Ahora",
+                  "da": "Lige nu",
+                  "ru": "Сейчас",
+                  "pl": "Teraz",
+                  "ko": "지금",
+                  "ar": "الآن"
+                }
+              },
+              {
+                "id": "today",
+                "title": {
+                  "en": "Today",
+                  "nl": "Vandaag",
+                  "de": "Heute",
+                  "fr": "Aujourd'hui",
+                  "it": "Oggi",
+                  "sv": "Idag",
+                  "no": "I dag",
+                  "es": "Hoy",
+                  "da": "I dag",
+                  "ru": "Сегодня",
+                  "pl": "Dzisiaj",
+                  "ko": "오늘",
+                  "ar": "اليوم"
+                }
+              },
+              {
+                "id": "tomorrow",
+                "title": {
+                  "en": "Tomorrow",
+                  "nl": "Morgen",
+                  "de": "Morgen",
+                  "fr": "Demain",
+                  "it": "Domani",
+                  "sv": "Imorgon",
+                  "no": "I morgen",
+                  "es": "Mañana",
+                  "da": "I morgen",
+                  "ru": "Завтра",
+                  "pl": "Jutro",
+                  "ko": "내일",
+                  "ar": "غدًا"
+                }
+              },
+              {
+                "id": "week",
+                "title": {
+                  "en": "In the coming 7 days",
+                  "nl": "In de komende 7 dagen",
+                  "de": "In den nächsten 7 Tagen",
+                  "fr": "Dans les 7 prochains jours",
+                  "it": "Nei prossimi 7 giorni",
+                  "sv": "Inom de kommande 7 dagarna",
+                  "no": "I løpet av de neste 7 dagene",
+                  "es": "En los próximos 7 días",
+                  "da": "Inden for de næste 7 dage",
+                  "ru": "В ближайшие 7 дней",
+                  "pl": "W ciągu najbliższych 7 dni",
+                  "ko": "앞으로 7일 이내",
+                  "ar": "خلال الأيام السبعة القادمة"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "event_property"
+      },
+      {
+        "title": {
+          "en": "An event starts within … minutes",
+          "nl": "Een afspraak begint binnen … minuten",
+          "de": "Ein Termin beginnt innerhalb von … Minuten",
+          "fr": "Un événement commence dans moins de … minutes",
+          "it": "Un evento inizia entro … minuti",
+          "sv": "En händelse börjar inom … minuter",
+          "no": "En avtale starter innen … minutter",
+          "es": "Un evento empieza dentro de … minutos",
+          "da": "En begivenhed starter inden for … minutter",
+          "ru": "Событие начнётся в течение … минут",
+          "pl": "Wydarzenie zaczyna się w ciągu … minut",
+          "ko": "… 분 이내에 일정이 시작됨",
+          "ar": "يبدأ موعد خلال … دقائق"
+        },
+        "titleFormatted": {
+          "en": "An event [[keyword]] in [[calendar]] !{{starts|doesn't start}} within [[minutes]] minutes",
+          "nl": "Een afspraak [[keyword]] in [[calendar]] begint !{{wel|niet}} binnen [[minutes]] minuten",
+          "de": "Ein Termin [[keyword]] in [[calendar]] !{{beginnt|beginnt nicht}} innerhalb von [[minutes]] Minuten",
+          "fr": "Un événement [[keyword]] dans [[calendar]] !{{commence|ne commence pas}} dans moins de [[minutes]] minutes",
+          "it": "Un evento [[keyword]] in [[calendar]] !{{inizia|non inizia}} entro [[minutes]] minuti",
+          "sv": "En händelse [[keyword]] i [[calendar]] !{{börjar|börjar inte}} inom [[minutes]] minuter",
+          "no": "En avtale [[keyword]] i [[calendar]] !{{starter|starter ikke}} innen [[minutes]] minutter",
+          "es": "Un evento [[keyword]] en [[calendar]] !{{empieza|no empieza}} dentro de [[minutes]] minutos",
+          "da": "En begivenhed [[keyword]] i [[calendar]] !{{starter|starter ikke}} inden for [[minutes]] minutter",
+          "ru": "Событие [[keyword]] в [[calendar]] !{{начнётся|не начнётся}} в течение [[minutes]] минут",
+          "pl": "Wydarzenie [[keyword]] w [[calendar]] !{{zaczyna się|nie zaczyna się}} w ciągu [[minutes]] minut",
+          "ko": "[[calendar]]의 일정 [[keyword]]이(가) [[minutes]]분 이내에 !{{시작됨|시작되지 않음}}",
+          "ar": "موعد [[keyword]] في [[calendar]] !{{يبدأ|لا يبدأ}} خلال [[minutes]] دقائق"
+        },
+        "args": [
+          {
+            "name": "keyword",
+            "type": "text",
+            "required": false,
+            "title": {
+              "en": "Title contains (optional)",
+              "nl": "Titel bevat (optioneel)",
+              "de": "Titel enthält (optional)",
+              "fr": "Le titre contient (facultatif)",
+              "it": "Il titolo contiene (facoltativo)",
+              "sv": "Titeln innehåller (valfritt)",
+              "no": "Tittelen inneholder (valgfritt)",
+              "es": "El título contiene (opcional)",
+              "da": "Titlen indeholder (valgfrit)",
+              "ru": "Название содержит (необязательно)",
+              "pl": "Tytuł zawiera (opcjonalnie)",
+              "ko": "제목에 포함(선택)",
+              "ar": "العنوان يحتوي على (اختياري)"
+            },
+            "placeholder": {
+              "en": "with any title",
+              "nl": "met elke titel",
+              "de": "mit beliebigem Titel",
+              "fr": "avec n'importe quel titre",
+              "it": "con qualsiasi titolo",
+              "sv": "med valfri titel",
+              "no": "med hvilken som helst tittel",
+              "es": "con cualquier título",
+              "da": "med enhver titel",
+              "ru": "с любым названием",
+              "pl": "z dowolnym tytułem",
+              "ko": "모든 제목",
+              "ar": "بأي عنوان"
+            }
+          },
+          {
+            "name": "calendar",
+            "type": "autocomplete",
+            "title": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            },
+            "placeholder": {
+              "en": "Any calendar",
+              "nl": "Elke agenda",
+              "de": "Jeder Kalender",
+              "fr": "N'importe quel calendrier",
+              "it": "Qualsiasi calendario",
+              "sv": "Valfri kalender",
+              "no": "Hvilken som helst kalender",
+              "es": "Cualquier calendario",
+              "da": "Enhver kalender",
+              "ru": "Любой календарь",
+              "pl": "Dowolny kalendarz",
+              "ko": "모든 캘린더",
+              "ar": "أي تقويم"
+            }
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "min": 1,
+            "max": 1440,
+            "step": 1,
+            "title": {
+              "en": "Minutes",
+              "nl": "Minuten",
+              "de": "Minuten",
+              "fr": "Minutes",
+              "it": "Minuti",
+              "sv": "Minuter",
+              "no": "Minutter",
+              "es": "Minutos",
+              "da": "Minutter",
+              "ru": "Минуты",
+              "pl": "Minuty",
+              "ko": "분",
+              "ar": "الدقائق"
+            },
+            "placeholder": {
+              "en": "15",
+              "nl": "15",
+              "de": "15",
+              "fr": "15",
+              "it": "15",
+              "sv": "15",
+              "no": "15",
+              "es": "15",
+              "da": "15",
+              "ru": "15",
+              "pl": "15",
+              "ko": "15",
+              "ar": "15"
+            }
+          }
+        ],
+        "id": "event_starts_within"
       },
       {
         "title": {
@@ -7598,6 +9518,144 @@
       },
       {
         "title": {
+          "en": "Delete events from a calendar",
+          "nl": "Afspraken uit een agenda verwijderen",
+          "de": "Termine aus einem Kalender löschen",
+          "fr": "Supprimer des événements d'un calendrier",
+          "it": "Elimina eventi da un calendario",
+          "sv": "Ta bort händelser från en kalender",
+          "no": "Slett avtaler fra en kalender",
+          "es": "Eliminar eventos de un calendario",
+          "da": "Slet begivenheder fra en kalender",
+          "ru": "Удалить события из календаря",
+          "pl": "Usuń wydarzenia z kalendarza",
+          "ko": "캘린더에서 일정 삭제",
+          "ar": "حذف مواعيد من تقويم"
+        },
+        "titleFormatted": {
+          "en": "Delete events whose title contains [[title]] from [[calendar]] on [[date]]",
+          "nl": "Verwijder afspraken waarvan de titel [[title]] bevat uit [[calendar]] op [[date]]",
+          "de": "Termine, deren Titel [[title]] enthält, aus [[calendar]] am [[date]] löschen",
+          "fr": "Supprimer les événements dont le titre contient [[title]] de [[calendar]] le [[date]]",
+          "it": "Elimina gli eventi il cui titolo contiene [[title]] da [[calendar]] il [[date]]",
+          "sv": "Ta bort händelser vars titel innehåller [[title]] från [[calendar]] den [[date]]",
+          "no": "Slett avtaler der tittelen inneholder [[title]] fra [[calendar]] den [[date]]",
+          "es": "Eliminar los eventos cuyo título contiene [[title]] de [[calendar]] el [[date]]",
+          "da": "Slet begivenheder, hvor titlen indeholder [[title]], fra [[calendar]] den [[date]]",
+          "ru": "Удалить события, название которых содержит [[title]], из [[calendar]] на [[date]]",
+          "pl": "Usuń wydarzenia, których tytuł zawiera [[title]], z [[calendar]] w dniu [[date]]",
+          "ko": "[[date]]에 [[calendar]]에서 제목에 [[title]]이(가) 포함된 일정 삭제",
+          "ar": "حذف المواعيد التي يحتوي عنوانها على [[title]] من [[calendar]] في [[date]]"
+        },
+        "args": [
+          {
+            "name": "calendar",
+            "type": "autocomplete",
+            "title": {
+              "en": "Calendar",
+              "nl": "Agenda",
+              "de": "Kalender",
+              "fr": "Calendrier",
+              "it": "Calendario",
+              "sv": "Kalender",
+              "no": "Kalender",
+              "es": "Calendario",
+              "da": "Kalender",
+              "ru": "Календарь",
+              "pl": "Kalendarz",
+              "ko": "캘린더",
+              "ar": "التقويم"
+            },
+            "placeholder": {
+              "en": "Any calendar",
+              "nl": "Elke agenda",
+              "de": "Jeder Kalender",
+              "fr": "N'importe quel calendrier",
+              "it": "Qualsiasi calendario",
+              "sv": "Valfri kalender",
+              "no": "Hvilken som helst kalender",
+              "es": "Cualquier calendario",
+              "da": "Enhver kalender",
+              "ru": "Любой календарь",
+              "pl": "Dowolny kalendarz",
+              "ko": "모든 캘린더",
+              "ar": "أي تقويم"
+            }
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "title": {
+              "en": "Title contains",
+              "nl": "Titel bevat",
+              "de": "Titel enthält",
+              "fr": "Le titre contient",
+              "it": "Il titolo contiene",
+              "sv": "Titeln innehåller",
+              "no": "Tittelen inneholder",
+              "es": "El título contiene",
+              "da": "Titlen indeholder",
+              "ru": "Название содержит",
+              "pl": "Tytuł zawiera",
+              "ko": "제목에 포함",
+              "ar": "العنوان يحتوي على"
+            },
+            "placeholder": {
+              "en": "Cleaning",
+              "nl": "Schoonmaak",
+              "de": "Putzen",
+              "fr": "Ménage",
+              "it": "Pulizie",
+              "sv": "Städning",
+              "no": "Rengjøring",
+              "es": "Limpieza",
+              "da": "Rengøring",
+              "ru": "Уборка",
+              "pl": "Sprzątanie",
+              "ko": "청소",
+              "ar": "تنظيف"
+            }
+          },
+          {
+            "name": "date",
+            "type": "text",
+            "required": false,
+            "title": {
+              "en": "Date (empty: the coming 3 months)",
+              "nl": "Datum (leeg: de komende 3 maanden)",
+              "de": "Datum (leer: die nächsten 3 Monate)",
+              "fr": "Date (vide : les 3 prochains mois)",
+              "it": "Data (vuoto: i prossimi 3 mesi)",
+              "sv": "Datum (tomt: de kommande 3 månaderna)",
+              "no": "Dato (tom: de neste 3 månedene)",
+              "es": "Fecha (vacío: los próximos 3 meses)",
+              "da": "Dato (tom: de næste 3 måneder)",
+              "ru": "Дата (пусто: ближайшие 3 месяца)",
+              "pl": "Data (puste: najbliższe 3 miesiące)",
+              "ko": "날짜(비우면 앞으로 3개월)",
+              "ar": "التاريخ (فارغ: الأشهر الثلاثة القادمة)"
+            },
+            "placeholder": {
+              "en": "tomorrow",
+              "nl": "morgen",
+              "de": "morgen",
+              "fr": "demain",
+              "it": "domani",
+              "sv": "imorgon",
+              "no": "i morgen",
+              "es": "mañana",
+              "da": "i morgen",
+              "ru": "завтра",
+              "pl": "jutro",
+              "ko": "내일",
+              "ar": "غدا"
+            }
+          }
+        ],
+        "id": "delete_event"
+      },
+      {
+        "title": {
           "en": "Get the agenda",
           "nl": "Haal de agenda op",
           "de": "Tagesübersicht abrufen",
@@ -8161,9 +10219,97 @@
           }
         ],
         "id": "get_next_event"
+      },
+      {
+        "title": {
+          "en": "Ask Weekdot to update",
+          "nl": "Vraag Weekdot om bij te werken",
+          "de": "Weekdot um Aktualisierung bitten",
+          "fr": "Demander à Weekdot de se mettre à jour",
+          "it": "Chiedi a Weekdot di aggiornare",
+          "sv": "Be Weekdot att uppdatera",
+          "no": "Be Weekdot om å oppdatere",
+          "es": "Pedir a Weekdot que actualice",
+          "da": "Bed Weekdot om at opdatere",
+          "ru": "Попросить Weekdot обновить",
+          "pl": "Poproś Weekdot o aktualizację",
+          "ko": "Weekdot에 업데이트 요청",
+          "ar": "اطلب من Weekdot التحديث"
+        },
+        "id": "request_update"
       }
     ]
   },
+  "drivers": [
+    {
+      "name": {
+        "en": "Weekdot status",
+        "nl": "Weekdot-status",
+        "de": "Weekdot-Status",
+        "fr": "Statut Weekdot",
+        "it": "Stato Weekdot",
+        "sv": "Weekdot-status",
+        "no": "Weekdot-status",
+        "es": "Estado de Weekdot",
+        "da": "Weekdot-status",
+        "ru": "Статус Weekdot",
+        "pl": "Status Weekdot",
+        "ko": "Weekdot 상태",
+        "ar": "حالة Weekdot"
+      },
+      "class": "other",
+      "capabilities": [
+        "weekdot_events",
+        "weekdot_today",
+        "weekdot_waiting",
+        "weekdot_last_sync",
+        "weekdot_device",
+        "alarm_generic"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic": {
+          "title": {
+            "en": "Not up to date",
+            "nl": "Niet bijgewerkt",
+            "de": "Nicht aktuell",
+            "fr": "Pas à jour",
+            "it": "Non aggiornato",
+            "sv": "Inte uppdaterad",
+            "no": "Ikke oppdatert",
+            "es": "No actualizado",
+            "da": "Ikke opdateret",
+            "ru": "Не обновлено",
+            "pl": "Nieaktualne",
+            "ko": "업데이트 안 됨",
+            "ar": "غير محدّث"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [],
+      "images": {
+        "small": "/drivers/status/assets/images/small.png",
+        "large": "/drivers/status/assets/images/large.png",
+        "xlarge": "/drivers/status/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "status"
+    }
+  ],
   "widgets": {
     "agenda": {
       "name": {
@@ -9349,6 +11495,121 @@
         }
       },
       "id": "week_list"
+    }
+  },
+  "capabilities": {
+    "weekdot_device": {
+      "type": "string",
+      "title": {
+        "en": "Sent by",
+        "nl": "Gestuurd door",
+        "de": "Gesendet von",
+        "fr": "Envoyé par",
+        "it": "Inviato da",
+        "sv": "Skickat av",
+        "no": "Sendt av",
+        "es": "Enviado por",
+        "da": "Sendt af",
+        "ru": "Отправлено с",
+        "pl": "Wysłane przez",
+        "ko": "보낸 기기",
+        "ar": "أُرسل من"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false
+    },
+    "weekdot_events": {
+      "type": "number",
+      "title": {
+        "en": "Events",
+        "nl": "Afspraken",
+        "de": "Termine",
+        "fr": "Événements",
+        "it": "Eventi",
+        "sv": "Händelser",
+        "no": "Avtaler",
+        "es": "Eventos",
+        "da": "Begivenheder",
+        "ru": "События",
+        "pl": "Wydarzenia",
+        "ko": "일정",
+        "ar": "المواعيد"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 0
+    },
+    "weekdot_last_sync": {
+      "type": "string",
+      "title": {
+        "en": "Last update",
+        "nl": "Laatste update",
+        "de": "Letzte Aktualisierung",
+        "fr": "Dernière mise à jour",
+        "it": "Ultimo aggiornamento",
+        "sv": "Senaste uppdatering",
+        "no": "Siste oppdatering",
+        "es": "Última actualización",
+        "da": "Seneste opdatering",
+        "ru": "Последнее обновление",
+        "pl": "Ostatnia aktualizacja",
+        "ko": "마지막 업데이트",
+        "ar": "آخر تحديث"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false
+    },
+    "weekdot_today": {
+      "type": "number",
+      "title": {
+        "en": "Events today",
+        "nl": "Afspraken vandaag",
+        "de": "Termine heute",
+        "fr": "Événements aujourd'hui",
+        "it": "Eventi oggi",
+        "sv": "Händelser idag",
+        "no": "Avtaler i dag",
+        "es": "Eventos hoy",
+        "da": "Begivenheder i dag",
+        "ru": "События сегодня",
+        "pl": "Wydarzenia dzisiaj",
+        "ko": "오늘 일정",
+        "ar": "مواعيد اليوم"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 0
+    },
+    "weekdot_waiting": {
+      "type": "number",
+      "title": {
+        "en": "Waiting for Weekdot",
+        "nl": "Wachten op Weekdot",
+        "de": "Warten auf Weekdot",
+        "fr": "En attente de Weekdot",
+        "it": "In attesa di Weekdot",
+        "sv": "Väntar på Weekdot",
+        "no": "Venter på Weekdot",
+        "es": "Esperando a Weekdot",
+        "da": "Venter på Weekdot",
+        "ru": "Ожидают Weekdot",
+        "pl": "Czeka na Weekdot",
+        "ko": "Weekdot 대기 중",
+        "ar": "بانتظار Weekdot"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 0
     }
   }
 }

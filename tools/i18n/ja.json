@@ -716,7 +716,9 @@
   "Add Shortcut": "ショートカットを追加",
   "Open Shortcuts": "ショートカットを開く",
   "Update Homey on a Schedule": "スケジュールでHomeyを更新",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Weekdotがいつバックグラウンドで動作できるかはiOSが決めます。ワンタップでショートカット「Homeyを更新」を追加し、ショートカットAppの個人用オートメーションで決まった時刻に、すぐに実行する設定で実行してください。"
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Weekdotがいつバックグラウンドで動作できるかはiOSが決めます。ワンタップでショートカット「Homeyを更新」を追加し、ショートカットAppの個人用オートメーションで決まった時刻に、すぐに実行する設定で実行してください。",
+  "Deleted from Homey: %@ (%lld)": "Homeyから削除: %@（%lld）",
+  "Weekdot could not delete the events.": "Weekdotは予定を削除できませんでした。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdotはカレンダー内のイベントを表示、作成、編集します。",

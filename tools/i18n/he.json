@@ -716,7 +716,9 @@
   "Add Shortcut": "הוספת קיצור",
   "Open Shortcuts": "פתיחת קיצורים",
   "Update Homey on a Schedule": "עדכון Homey לפי לוח זמנים",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS מחליט מתי Weekdot יכול לפעול ברקע. הוסיפו את הקיצור „עדכון Homey” בהקשה אחת והפעילו אותו בשעות קבועות מאוטומציה אישית ביישום קיצורים, מוגדרת להפעלה מיידית."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS מחליט מתי Weekdot יכול לפעול ברקע. הוסיפו את הקיצור „עדכון Homey” בהקשה אחת והפעילו אותו בשעות קבועות מאוטומציה אישית ביישום קיצורים, מוגדרת להפעלה מיידית.",
+  "Deleted from Homey: %@ (%lld)": "נמחק מ-Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot לא הצליח למחוק את האירועים."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot מציג, יוצר ועורך את האירועים בלוחות השנה שלך.",

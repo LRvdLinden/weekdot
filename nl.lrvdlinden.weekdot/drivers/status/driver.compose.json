@@ -1,0 +1,67 @@
+{
+  "name": {
+    "en": "Weekdot status",
+    "nl": "Weekdot-status",
+    "de": "Weekdot-Status",
+    "fr": "Statut Weekdot",
+    "it": "Stato Weekdot",
+    "sv": "Weekdot-status",
+    "no": "Weekdot-status",
+    "es": "Estado de Weekdot",
+    "da": "Weekdot-status",
+    "ru": "Статус Weekdot",
+    "pl": "Status Weekdot",
+    "ko": "Weekdot 상태",
+    "ar": "حالة Weekdot"
+  },
+  "class": "other",
+  "capabilities": [
+    "weekdot_events",
+    "weekdot_today",
+    "weekdot_waiting",
+    "weekdot_last_sync",
+    "weekdot_device",
+    "alarm_generic"
+  ],
+  "capabilitiesOptions": {
+    "alarm_generic": {
+      "title": {
+        "en": "Not up to date",
+        "nl": "Niet bijgewerkt",
+        "de": "Nicht aktuell",
+        "fr": "Pas à jour",
+        "it": "Non aggiornato",
+        "sv": "Inte uppdaterad",
+        "no": "Ikke oppdatert",
+        "es": "No actualizado",
+        "da": "Ikke opdateret",
+        "ru": "Не обновлено",
+        "pl": "Nieaktualne",
+        "ko": "업데이트 안 됨",
+        "ar": "غير محدّث"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

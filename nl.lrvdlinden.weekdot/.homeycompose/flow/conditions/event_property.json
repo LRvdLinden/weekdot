@@ -1,0 +1,236 @@
+{
+  "title": {
+    "en": "There is an event whose title, location or calendar contains …",
+    "nl": "Er is een afspraak waarvan de titel, locatie of agenda … bevat",
+    "de": "Es gibt einen Termin, dessen Titel, Ort oder Kalender … enthält",
+    "fr": "Il y a un événement dont le titre, le lieu ou le calendrier contient …",
+    "it": "C'è un evento il cui titolo, luogo o calendario contiene …",
+    "sv": "Det finns en händelse vars titel, plats eller kalender innehåller …",
+    "no": "Det finnes en avtale der tittel, sted eller kalender inneholder …",
+    "es": "Hay un evento cuyo título, ubicación o calendario contiene …",
+    "da": "Der er en begivenhed, hvor titel, sted eller kalender indeholder …",
+    "ru": "Есть событие, у которого название, место или календарь содержит …",
+    "pl": "Jest wydarzenie, którego tytuł, miejsce lub kalendarz zawiera …",
+    "ko": "제목, 장소 또는 캘린더에 …이(가) 포함된 일정이 있음",
+    "ar": "يوجد موعد يحتوي عنوانه أو موقعه أو تقويمه على …"
+  },
+  "titleFormatted": {
+    "en": "There !{{is|is no}} event where [[property]] contains [[value]], [[period]]",
+    "nl": "Er is !{{wel|geen}} afspraak waarvan [[property]] [[value]] bevat, [[period]]",
+    "de": "Es gibt !{{einen|keinen}} Termin, bei dem [[property]] [[value]] enthält, [[period]]",
+    "fr": "Il !{{y a|n'y a pas d'}} événement dont [[property]] contient [[value]], [[period]]",
+    "it": "!{{C'è|Non c'è}} un evento in cui [[property]] contiene [[value]], [[period]]",
+    "sv": "Det finns !{{en|ingen}} händelse där [[property]] innehåller [[value]], [[period]]",
+    "no": "Det finnes !{{en|ingen}} avtale der [[property]] inneholder [[value]], [[period]]",
+    "es": "!{{Hay|No hay}} un evento en el que [[property]] contiene [[value]], [[period]]",
+    "da": "Der er !{{en|ingen}} begivenhed, hvor [[property]] indeholder [[value]], [[period]]",
+    "ru": "!{{Есть|Нет}} события, у которого [[property]] содержит [[value]], [[period]]",
+    "pl": "!{{Jest|Nie ma}} wydarzenia, w którym [[property]] zawiera [[value]], [[period]]",
+    "ko": "[[period]] [[property]]에 [[value]]이(가) 포함된 일정이 !{{있음|없음}}",
+    "ar": "!{{يوجد|لا يوجد}} موعد يحتوي [[property]] فيه على [[value]]، [[period]]"
+  },
+  "args": [
+    {
+      "name": "property",
+      "type": "dropdown",
+      "title": {
+        "en": "Property",
+        "nl": "Eigenschap",
+        "de": "Eigenschaft",
+        "fr": "Propriété",
+        "it": "Proprietà",
+        "sv": "Egenskap",
+        "no": "Egenskap",
+        "es": "Propiedad",
+        "da": "Egenskab",
+        "ru": "Свойство",
+        "pl": "Właściwość",
+        "ko": "속성",
+        "ar": "الخاصية"
+      },
+      "values": [
+        {
+          "id": "title",
+          "title": {
+            "en": "Title",
+            "nl": "Titel",
+            "de": "Titel",
+            "fr": "Titre",
+            "it": "Titolo",
+            "sv": "Titel",
+            "no": "Tittel",
+            "es": "Título",
+            "da": "Titel",
+            "ru": "Название",
+            "pl": "Tytuł",
+            "ko": "제목",
+            "ar": "العنوان"
+          }
+        },
+        {
+          "id": "location",
+          "title": {
+            "en": "Location",
+            "nl": "Locatie",
+            "de": "Ort",
+            "fr": "Lieu",
+            "it": "Luogo",
+            "sv": "Plats",
+            "no": "Sted",
+            "es": "Ubicación",
+            "da": "Sted",
+            "ru": "Место",
+            "pl": "Miejsce",
+            "ko": "장소",
+            "ar": "الموقع"
+          }
+        },
+        {
+          "id": "calendar",
+          "title": {
+            "en": "Calendar",
+            "nl": "Agenda",
+            "de": "Kalender",
+            "fr": "Calendrier",
+            "it": "Calendario",
+            "sv": "Kalender",
+            "no": "Kalender",
+            "es": "Calendario",
+            "da": "Kalender",
+            "ru": "Календарь",
+            "pl": "Kalendarz",
+            "ko": "캘린더",
+            "ar": "التقويم"
+          }
+        }
+      ]
+    },
+    {
+      "name": "value",
+      "type": "text",
+      "title": {
+        "en": "Contains",
+        "nl": "Bevat",
+        "de": "Enthält",
+        "fr": "Contient",
+        "it": "Contiene",
+        "sv": "Innehåller",
+        "no": "Inneholder",
+        "es": "Contiene",
+        "da": "Indeholder",
+        "ru": "Содержит",
+        "pl": "Zawiera",
+        "ko": "포함",
+        "ar": "يحتوي على"
+      },
+      "placeholder": {
+        "en": "Office",
+        "nl": "Kantoor",
+        "de": "Büro",
+        "fr": "Bureau",
+        "it": "Ufficio",
+        "sv": "Kontor",
+        "no": "Kontor",
+        "es": "Oficina",
+        "da": "Kontor",
+        "ru": "Офис",
+        "pl": "Biuro",
+        "ko": "사무실",
+        "ar": "المكتب"
+      }
+    },
+    {
+      "name": "period",
+      "type": "dropdown",
+      "title": {
+        "en": "When",
+        "nl": "Wanneer",
+        "de": "Wann",
+        "fr": "Quand",
+        "it": "Quando",
+        "sv": "När",
+        "no": "Når",
+        "es": "Cuándo",
+        "da": "Hvornår",
+        "ru": "Когда",
+        "pl": "Kiedy",
+        "ko": "언제",
+        "ar": "متى"
+      },
+      "values": [
+        {
+          "id": "now",
+          "title": {
+            "en": "Right now",
+            "nl": "Nu",
+            "de": "Jetzt",
+            "fr": "Maintenant",
+            "it": "Adesso",
+            "sv": "Just nu",
+            "no": "Akkurat nå",
+            "es": "Ahora",
+            "da": "Lige nu",
+            "ru": "Сейчас",
+            "pl": "Teraz",
+            "ko": "지금",
+            "ar": "الآن"
+          }
+        },
+        {
+          "id": "today",
+          "title": {
+            "en": "Today",
+            "nl": "Vandaag",
+            "de": "Heute",
+            "fr": "Aujourd'hui",
+            "it": "Oggi",
+            "sv": "Idag",
+            "no": "I dag",
+            "es": "Hoy",
+            "da": "I dag",
+            "ru": "Сегодня",
+            "pl": "Dzisiaj",
+            "ko": "오늘",
+            "ar": "اليوم"
+          }
+        },
+        {
+          "id": "tomorrow",
+          "title": {
+            "en": "Tomorrow",
+            "nl": "Morgen",
+            "de": "Morgen",
+            "fr": "Demain",
+            "it": "Domani",
+            "sv": "Imorgon",
+            "no": "I morgen",
+            "es": "Mañana",
+            "da": "I morgen",
+            "ru": "Завтра",
+            "pl": "Jutro",
+            "ko": "내일",
+            "ar": "غدًا"
+          }
+        },
+        {
+          "id": "week",
+          "title": {
+            "en": "In the coming 7 days",
+            "nl": "In de komende 7 dagen",
+            "de": "In den nächsten 7 Tagen",
+            "fr": "Dans les 7 prochains jours",
+            "it": "Nei prossimi 7 giorni",
+            "sv": "Inom de kommande 7 dagarna",
+            "no": "I løpet av de neste 7 dagene",
+            "es": "En los próximos 7 días",
+            "da": "Inden for de næste 7 dage",
+            "ru": "В ближайшие 7 дней",
+            "pl": "W ciągu najbliższych 7 dni",
+            "ko": "앞으로 7일 이내",
+            "ar": "خلال الأيام السبعة القادمة"
+          }
+        }
+      ]
+    }
+  ]
+}

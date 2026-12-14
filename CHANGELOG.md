@@ -1,3 +1,8 @@
+## 1.1.1 (build 112) — Delete events from Homey
+
+iPhone, iPad, Mac and Android:
+- **Delete events from a Homey Flow**: with the card "Delete events from a calendar" of the Weekdot Homey app (1.1.3), Weekdot deletes the events whose title contains a word, in one calendar or any, on a given day or in the coming 3 months. Read-only calendars are skipped; a repeating event loses only the occurrences in that period. Weekdot now tells Homey it can delete (`outbox: 2`), so an older Weekdot never gets these.
+
 ## 1.1.1 (build 111) — Homey: sooner and more reliable
 
 iPhone, iPad and Mac:

@@ -716,7 +716,9 @@
   "Add Shortcut": "Legg til snarvei",
   "Open Shortcuts": "Åpne Snarveier",
   "Update Homey on a Schedule": "Oppdater Homey etter en tidsplan",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS bestemmer når Weekdot får kjøre i bakgrunnen. Legg til snarveien «Oppdater Homey» med ett trykk, og kjør den til faste tider fra en personlig automatisering i Snarveier-appen, satt til å kjøre umiddelbart."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "iOS bestemmer når Weekdot får kjøre i bakgrunnen. Legg til snarveien «Oppdater Homey» med ett trykk, og kjør den til faste tider fra en personlig automatisering i Snarveier-appen, satt til å kjøre umiddelbart.",
+  "Deleted from Homey: %@ (%lld)": "Slettet fra Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Weekdot kunne ikke slette hendelsene."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot viser, oppretter og redigerer hendelsene i kalenderne dine.",

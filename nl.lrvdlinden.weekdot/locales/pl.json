@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "Następne wydarzenie",
     "next_time": "Następne wydarzenie (godzina)",
-    "today_count": "Wydarzenia dzisiaj"
+    "today_count": "Wydarzenia dzisiaj",
+    "next_end": "Następne wydarzenie: godzina końca",
+    "next_date": "Następne wydarzenie: data",
+    "next_duration": "Następne wydarzenie: czas trwania (minuty)",
+    "next_calendar": "Następne wydarzenie: kalendarz",
+    "next_location": "Następne wydarzenie: miejsce",
+    "next_in": "Następne wydarzenie: zaczyna się za (minuty)",
+    "today_summary": "Wydarzenia dzisiaj",
+    "tomorrow_count": "Liczba wydarzeń jutro",
+    "tomorrow_summary": "Wydarzenia jutro",
+    "week": "Numer tygodnia",
+    "cal_next_title": "Następne wydarzenie w __calendar__",
+    "cal_next_time": "Następne wydarzenie w __calendar__: godzina",
+    "cal_today_count": "Wydarzenia dzisiaj w __calendar__"
   },
   "calendar": {
     "any": "Dowolny kalendarz"
@@ -25,7 +38,11 @@
     "bad_time": "Nie można odczytać godziny „__value__”. Użyj np. 18:30, 6:30 pm lub teraz.",
     "outbox_full": "Na Weekdot czeka już __max__ wydarzeń. Otwórz Weekdot na telefonie, iPadzie, Macu lub Androidzie, aby je dodać.",
     "expired": "Żaden iPhone, iPad, Mac ani Android z Weekdot nie pobrał wydarzenia w ciągu 2 dni.",
-    "not_added": "Weekdot nie mógł dodać wydarzenia."
+    "not_added": "Weekdot nie mógł dodać wydarzenia.",
+    "update_weekdot_delete": "Zaktualizuj Weekdot na iPhonie, iPadzie, Macu lub telefonie z Androidem do najnowszej wersji, aby usuwać wydarzenia z Homey.",
+    "none_deleted": "Nie znaleziono pasujących wydarzeń.",
+    "not_deleted": "Weekdot nie mógł usunąć wydarzeń.",
+    "wake_failed": "Weekdot jest teraz niedostępny. Zaktualizuje się przy następnym sprawdzeniu."
   },
   "settings": {
     "subtitle": "Twój kalendarz Weekdot w Homey.",
@@ -95,5 +112,9 @@
     "end": "koniec",
     "allDay": "cały dzień",
     "calendarId": "kalendarz"
+  },
+  "status": {
+    "device_name": "Status Weekdot",
+    "never": "Nigdy"
   }
 }

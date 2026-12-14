@@ -1,0 +1,161 @@
+{
+  "title": {
+    "en": "Weekdot has not sent events for … hours",
+    "nl": "Weekdot heeft al … uur geen afspraken gestuurd",
+    "de": "Weekdot hat seit … Stunden keine Termine gesendet",
+    "fr": "Weekdot n'a pas envoyé d'événements depuis … heures",
+    "it": "Weekdot non invia eventi da … ore",
+    "sv": "Weekdot har inte skickat händelser på … timmar",
+    "no": "Weekdot har ikke sendt avtaler på … timer",
+    "es": "Weekdot no ha enviado eventos en … horas",
+    "da": "Weekdot har ikke sendt begivenheder i … timer",
+    "ru": "Weekdot не отправлял события … часов",
+    "pl": "Weekdot nie wysłał wydarzeń od … godzin",
+    "ko": "Weekdot가 … 시간 동안 일정을 보내지 않음",
+    "ar": "لم يرسل Weekdot مواعيد منذ … ساعات"
+  },
+  "titleFormatted": {
+    "en": "Weekdot has not sent events for [[hours]] hours",
+    "nl": "Weekdot heeft al [[hours]] uur geen afspraken gestuurd",
+    "de": "Weekdot hat seit [[hours]] Stunden keine Termine gesendet",
+    "fr": "Weekdot n'a pas envoyé d'événements depuis [[hours]] heures",
+    "it": "Weekdot non invia eventi da [[hours]] ore",
+    "sv": "Weekdot har inte skickat händelser på [[hours]] timmar",
+    "no": "Weekdot har ikke sendt avtaler på [[hours]] timer",
+    "es": "Weekdot no ha enviado eventos en [[hours]] horas",
+    "da": "Weekdot har ikke sendt begivenheder i [[hours]] timer",
+    "ru": "Weekdot не отправлял события [[hours]] часов",
+    "pl": "Weekdot nie wysłał wydarzeń od [[hours]] godzin",
+    "ko": "Weekdot가 [[hours]]시간 동안 일정을 보내지 않음",
+    "ar": "لم يرسل Weekdot مواعيد منذ [[hours]] ساعات"
+  },
+  "args": [
+    {
+      "name": "hours",
+      "type": "number",
+      "min": 1,
+      "max": 168,
+      "step": 1,
+      "title": {
+        "en": "Hours",
+        "nl": "Uren",
+        "de": "Stunden",
+        "fr": "Heures",
+        "it": "Ore",
+        "sv": "Timmar",
+        "no": "Timer",
+        "es": "Horas",
+        "da": "Timer",
+        "ru": "Часы",
+        "pl": "Godziny",
+        "ko": "시간",
+        "ar": "الساعات"
+      },
+      "placeholder": {
+        "en": "6",
+        "nl": "6",
+        "de": "6",
+        "fr": "6",
+        "it": "6",
+        "sv": "6",
+        "no": "6",
+        "es": "6",
+        "da": "6",
+        "ru": "6",
+        "pl": "6",
+        "ko": "6",
+        "ar": "6"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "hours",
+      "type": "number",
+      "title": {
+        "en": "Hours without update",
+        "nl": "Uren zonder update",
+        "de": "Stunden ohne Aktualisierung",
+        "fr": "Heures sans mise à jour",
+        "it": "Ore senza aggiornamento",
+        "sv": "Timmar utan uppdatering",
+        "no": "Timer uten oppdatering",
+        "es": "Horas sin actualizar",
+        "da": "Timer uden opdatering",
+        "ru": "Часов без обновления",
+        "pl": "Godziny bez aktualizacji",
+        "ko": "업데이트 없는 시간",
+        "ar": "ساعات دون تحديث"
+      },
+      "example": 6
+    },
+    {
+      "name": "last_sync",
+      "type": "string",
+      "title": {
+        "en": "Last update",
+        "nl": "Laatste update",
+        "de": "Letzte Aktualisierung",
+        "fr": "Dernière mise à jour",
+        "it": "Ultimo aggiornamento",
+        "sv": "Senaste uppdatering",
+        "no": "Siste oppdatering",
+        "es": "Última actualización",
+        "da": "Seneste opdatering",
+        "ru": "Последнее обновление",
+        "pl": "Ostatnia aktualizacja",
+        "ko": "마지막 업데이트",
+        "ar": "آخر تحديث"
+      },
+      "example": {
+        "en": "2026-12-14 09:30",
+        "nl": "2026-12-14 09:30",
+        "de": "2026-12-14 09:30",
+        "fr": "2026-12-14 09:30",
+        "it": "2026-12-14 09:30",
+        "sv": "2026-12-14 09:30",
+        "no": "2026-12-14 09:30",
+        "es": "2026-12-14 09:30",
+        "da": "2026-12-14 09:30",
+        "ru": "2026-12-14 09:30",
+        "pl": "2026-12-14 09:30",
+        "ko": "2026-12-14 09:30",
+        "ar": "2026-12-14 09:30"
+      }
+    },
+    {
+      "name": "device",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "nl": "Apparaat",
+        "de": "Gerät",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "sv": "Enhet",
+        "no": "Enhet",
+        "es": "Dispositivo",
+        "da": "Enhed",
+        "ru": "Устройство",
+        "pl": "Urządzenie",
+        "ko": "기기",
+        "ar": "الجهاز"
+      },
+      "example": {
+        "en": "iPhone",
+        "nl": "iPhone",
+        "de": "iPhone",
+        "fr": "iPhone",
+        "it": "iPhone",
+        "sv": "iPhone",
+        "no": "iPhone",
+        "es": "iPhone",
+        "da": "iPhone",
+        "ru": "iPhone",
+        "pl": "iPhone",
+        "ko": "iPhone",
+        "ar": "iPhone"
+      }
+    }
+  ]
+}

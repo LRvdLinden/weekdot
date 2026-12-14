@@ -803,7 +803,9 @@
   "Add Shortcut",
   "Open Shortcuts",
   "Update Homey on a Schedule",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.",
+  "Deleted from Homey: %@ (%lld)",
+  "Weekdot could not delete the events."
  ],
  "plist": [
   "Weekdot shows, creates and edits the events in your calendars.",

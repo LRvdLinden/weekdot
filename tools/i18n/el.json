@@ -716,7 +716,9 @@
   "Add Shortcut": "Προσθήκη συντόμευσης",
   "Open Shortcuts": "Άνοιγμα Συντομεύσεων",
   "Update Homey on a Schedule": "Ενημέρωση Homey με χρονοδιάγραμμα",
-  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Το iOS αποφασίζει πότε το Weekdot μπορεί να εκτελείται στο παρασκήνιο. Προσθέστε τη συντόμευση «Ενημέρωση Homey» με ένα άγγιγμα και εκτελέστε τη σε σταθερές ώρες από έναν προσωπικό αυτοματισμό στην εφαρμογή Συντομεύσεις, ρυθμισμένο να εκτελείται αμέσως."
+  "iOS decides when Weekdot may run in the background. Add the shortcut “Update Homey” with one tap and run it at set times from a personal automation in the Shortcuts app, set to run immediately.": "Το iOS αποφασίζει πότε το Weekdot μπορεί να εκτελείται στο παρασκήνιο. Προσθέστε τη συντόμευση «Ενημέρωση Homey» με ένα άγγιγμα και εκτελέστε τη σε σταθερές ώρες από έναν προσωπικό αυτοματισμό στην εφαρμογή Συντομεύσεις, ρυθμισμένο να εκτελείται αμέσως.",
+  "Deleted from Homey: %@ (%lld)": "Διαγράφηκε από το Homey: %@ (%lld)",
+  "Weekdot could not delete the events.": "Το Weekdot δεν μπόρεσε να διαγράψει τα συμβάντα."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",

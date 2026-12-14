@@ -2,7 +2,20 @@
   "tokens": {
     "next_title": "Next event",
     "next_time": "Next event (time)",
-    "today_count": "Events today"
+    "today_count": "Events today",
+    "next_end": "Next event: end time",
+    "next_date": "Next event: date",
+    "next_duration": "Next event: duration (minutes)",
+    "next_calendar": "Next event: calendar",
+    "next_location": "Next event: location",
+    "next_in": "Next event: starts in (minutes)",
+    "today_summary": "Today's events",
+    "tomorrow_count": "Number of events tomorrow",
+    "tomorrow_summary": "Tomorrow's events",
+    "week": "Week number",
+    "cal_next_title": "Next event in __calendar__",
+    "cal_next_time": "Next event in __calendar__: time",
+    "cal_today_count": "Events today in __calendar__"
   },
   "calendar": {
     "any": "Any calendar"
@@ -25,7 +38,11 @@
     "bad_time": "Could not read the time \"__value__\". Use for example 18:30, 6:30 pm or now.",
     "outbox_full": "There are already __max__ events waiting for Weekdot. Open Weekdot on your phone, iPad, Mac or Android device to add them.",
     "expired": "No iPhone, iPad, Mac or Android device with Weekdot picked up the event within 2 days.",
-    "not_added": "Weekdot could not add the event."
+    "not_added": "Weekdot could not add the event.",
+    "update_weekdot_delete": "Update Weekdot on your iPhone, iPad, Mac or Android phone to the newest version to delete events from Homey.",
+    "none_deleted": "No matching events found.",
+    "not_deleted": "Weekdot could not delete the events.",
+    "wake_failed": "Weekdot could not be reached right now. It updates at its next check."
   },
   "settings": {
     "subtitle": "Your Weekdot calendar in Homey.",
@@ -95,5 +112,9 @@
     "end": "end",
     "allDay": "all-day",
     "calendarId": "calendar"
+  },
+  "status": {
+    "device_name": "Weekdot status",
+    "never": "Never"
   }
 }
