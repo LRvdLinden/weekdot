@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "你最长的空闲时段是%@。",
   "Printed on %@": "打印于 %@",
   "History on Homey": "Homey 上的历史记录",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "过去的日程会以灰色在 Homey 仪表板上保留这么多天。更早的会自动删除。"
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "过去的日程会以灰色在 Homey 仪表板上保留这么多天。更早的会自动删除。",
+  "Attachments": "附件",
+  "Add Attachment": "添加附件",
+  "Choose File": "选择文件",
+  "Choose Photo": "选择照片",
+  "Take Photo": "拍照",
+  "Scan Document": "扫描文稿",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "附件保留在 Weekdot 中，并通过 iCloud 同步。它们不会出现在其他日历 App 中。",
+  "Attachments in Calendar": "“日历”中的附件",
+  "View or add the attachments Apple Calendar keeps with this event.": "查看或添加 Apple“日历”为此日程保存的附件。",
+  "This file is too large (max. %@).": "此文件过大（最大 %@）。",
+  "Could not add the attachment.": "无法添加附件。",
+  "Delete Attachment": "删除附件",
+  "Photo": "照片",
+  "Scan": "扫描件",
+  "Files": "文件",
+  "Storage": "储存空间",
+  "Remove Attachments of Deleted Events": "移除已删除日程的附件",
+  "Files of events that were deleted stay until you remove them here.": "已删除日程的文件会保留，直到你在此处移除。",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "打开 Apple“日历”访问权限，以查找已删除日程的附件。",
+  "Attachments removed": "已移除附件"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 会显示、创建和编辑你日历中的日程。",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot 使用你的大致位置在日期上方显示天气预报。",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot 使用你的位置在日期上方显示天气预报，并显示前往日程的行程时间和路线。",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot 会在日历中显示带有截止日期的提醒事项。"
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot 会在日历中显示带有截止日期的提醒事项。",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot 使用相机将照片或扫描的文稿添加到日程。"
  },
  "web": {
   "nav.features": "功能",

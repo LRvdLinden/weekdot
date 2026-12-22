@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Ваш найдовший вільний час — %@.",
   "Printed on %@": "Надруковано %@",
   "History on Homey": "Історія на Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Минулі події залишаються сірими на панелі Homey стільки днів. Старіші видаляються автоматично."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Минулі події залишаються сірими на панелі Homey стільки днів. Старіші видаляються автоматично.",
+  "Attachments": "Вкладення",
+  "Add Attachment": "Додати вкладення",
+  "Choose File": "Вибрати файл",
+  "Choose Photo": "Вибрати фото",
+  "Take Photo": "Зробити фото",
+  "Scan Document": "Сканувати документ",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Вкладення зберігаються у Weekdot і синхронізуються через iCloud. В інших програмах календаря вони не відображаються.",
+  "Attachments in Calendar": "Вкладення в Календарі",
+  "View or add the attachments Apple Calendar keeps with this event.": "Переглядайте або додавайте вкладення, які Календар Apple зберігає з цією подією.",
+  "This file is too large (max. %@).": "Файл завеликий (макс. %@).",
+  "Could not add the attachment.": "Не вдалося додати вкладення.",
+  "Delete Attachment": "Видалити вкладення",
+  "Photo": "Фото",
+  "Scan": "Скан",
+  "Files": "Файли",
+  "Storage": "Сховище",
+  "Remove Attachments of Deleted Events": "Вилучити вкладення видалених подій",
+  "Files of events that were deleted stay until you remove them here.": "Файли видалених подій зберігаються, доки ви не вилучите їх тут.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Увімкніть доступ до Календаря Apple, щоб знайти вкладення видалених подій.",
+  "Attachments removed": "Вкладення вилучено"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot показує, створює й редагує події у ваших календарях.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot використовує ваше приблизне розташування, щоб показувати прогноз погоди над днями.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot використовує вашу локацію, щоб показувати прогноз погоди над днями, а також час у дорозі та маршрути до подій.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot показує в календарі ваші нагадування з терміном."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot показує в календарі ваші нагадування з терміном.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot використовує камеру, щоб додати до події фото або відсканований документ."
  },
  "web": {
   "nav.features": "Функції",

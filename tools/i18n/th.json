@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "ช่วงว่างที่ยาวที่สุดของคุณคือ %@",
   "Printed on %@": "พิมพ์เมื่อ %@",
   "History on Homey": "ประวัติบน Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "กิจกรรมที่ผ่านไปแล้วจะแสดงเป็นสีเทาบนแดชบอร์ด Homey ตามจำนวนวันนี้ ส่วนที่เก่ากว่าจะถูกลบโดยอัตโนมัติ"
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "กิจกรรมที่ผ่านไปแล้วจะแสดงเป็นสีเทาบนแดชบอร์ด Homey ตามจำนวนวันนี้ ส่วนที่เก่ากว่าจะถูกลบโดยอัตโนมัติ",
+  "Attachments": "ไฟล์แนบ",
+  "Add Attachment": "เพิ่มไฟล์แนบ",
+  "Choose File": "เลือกไฟล์",
+  "Choose Photo": "เลือกรูปภาพ",
+  "Take Photo": "ถ่ายรูป",
+  "Scan Document": "สแกนเอกสาร",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "ไฟล์แนบจะอยู่ใน Weekdot และซิงค์ผ่าน iCloud โดยจะไม่แสดงในแอปปฏิทินอื่น",
+  "Attachments in Calendar": "ไฟล์แนบในปฏิทิน",
+  "View or add the attachments Apple Calendar keeps with this event.": "ดูหรือเพิ่มไฟล์แนบที่ปฏิทินของ Apple เก็บไว้กับกิจกรรมนี้",
+  "This file is too large (max. %@).": "ไฟล์นี้ใหญ่เกินไป (สูงสุด %@)",
+  "Could not add the attachment.": "ไม่สามารถเพิ่มไฟล์แนบได้",
+  "Delete Attachment": "ลบไฟล์แนบ",
+  "Photo": "รูปภาพ",
+  "Scan": "สแกน",
+  "Files": "ไฟล์",
+  "Storage": "พื้นที่จัดเก็บ",
+  "Remove Attachments of Deleted Events": "ลบไฟล์แนบของกิจกรรมที่ถูกลบ",
+  "Files of events that were deleted stay until you remove them here.": "ไฟล์ของกิจกรรมที่ถูกลบจะยังอยู่จนกว่าคุณจะลบที่นี่",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "เปิดการเข้าถึงปฏิทินของ Apple เพื่อค้นหาไฟล์แนบของกิจกรรมที่ถูกลบ",
+  "Attachments removed": "ลบไฟล์แนบแล้ว"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot แสดง สร้าง และแก้ไขเหตุการณ์ในปฏิทินของคุณ",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot ใช้ตำแหน่งที่ตั้งโดยประมาณของคุณเพื่อแสดงพยากรณ์อากาศเหนือวันต่างๆ ของคุณ",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot ใช้ตำแหน่งที่ตั้งของคุณเพื่อแสดงพยากรณ์อากาศเหนือวันต่างๆ รวมถึงเวลาเดินทางและเส้นทางไปยังเหตุการณ์ของคุณ",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot แสดงรายการเตือนความจำที่มีวันครบกำหนดในปฏิทิน"
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot แสดงรายการเตือนความจำที่มีวันครบกำหนดในปฏิทิน",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot ใช้กล้องเพื่อเพิ่มรูปภาพหรือเอกสารที่สแกนลงในกิจกรรม"
  },
  "web": {
   "nav.features": "คุณสมบัติ",

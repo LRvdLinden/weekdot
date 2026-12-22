@@ -430,6 +430,215 @@
         }
       }
     },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Weekdot الكاميرا لإضافة صورة أو مستند ممسوح ضوئيًا إلى حدث."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot fa servir la càmera per afegir una foto o un document escanejat a un esdeveniment."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot používá fotoaparát k přidání fotky nebo naskenovaného dokumentu k události."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot bruger kameraet til at tilføje et foto eller et scannet dokument til en begivenhed."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot verwendet die Kamera, um einem Termin ein Foto oder ein gescanntes Dokument hinzuzufügen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Weekdot χρησιμοποιεί την κάμερα για να προσθέσει μια φωτογραφία ή ένα σαρωμένο έγγραφο σε ένα συμβάν."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot uses the camera to add a photo or a scanned document to an event."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot usa la cámara para añadir una foto o un documento escaneado a un evento."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot käyttää kameraa kuvan tai skannatun asiakirjan lisäämiseen tapahtumaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot utilise l'appareil photo pour ajouter une photo ou un document numérisé à un événement."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot משתמש במצלמה כדי להוסיף תמונה או מסמך סרוק לאירוע."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot किसी इवेंट में फ़ोटो या स्कैन किया गया दस्तावेज़ जोड़ने के लिए कैमरे का इस्तेमाल करता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot koristi kameru za dodavanje fotografije ili skeniranog dokumenta događaju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Weekdot a kamerát használja, hogy fotót vagy beolvasott dokumentumot adjon egy eseményhez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot menggunakan kamera untuk menambahkan foto atau dokumen hasil pindai ke acara."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot usa la fotocamera per aggiungere una foto o un documento scansionato a un evento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdotはカメラを使って、写真やスキャンした書類を予定に追加します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot은 카메라를 사용하여 이벤트에 사진이나 스캔한 문서를 추가합니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot menggunakan kamera untuk menambah foto atau dokumen yang diimbas pada acara."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot bruker kameraet til å legge til et bilde eller et skannet dokument i en hendelse."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot gebruikt de camera om een foto of een gescand document aan een afspraak toe te voegen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot używa aparatu, aby dodać zdjęcie lub zeskanowany dokument do wydarzenia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Weekdot usa a câmera para adicionar uma foto ou um documento escaneado a um evento."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Weekdot usa a câmara para adicionar uma fotografia ou um documento digitalizado a um evento."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot folosește camera pentru a adăuga o fotografie sau un document scanat la un eveniment."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot использует камеру, чтобы добавить к событию фото или отсканированный документ."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot používa fotoaparát na pridanie fotky alebo naskenovaného dokumentu k udalosti."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot använder kameran för att lägga till en bild eller ett skannat dokument i en händelse."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot ใช้กล้องเพื่อเพิ่มรูปภาพหรือเอกสารที่สแกนลงในกิจกรรม"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot, bir etkinliğe fotoğraf veya taranmış belge eklemek için kamerayı kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot використовує камеру, щоб додати до події фото або відсканований документ."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot dùng camera để thêm ảnh hoặc tài liệu đã quét vào sự kiện."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot 使用相机将照片或扫描的文稿添加到日程。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot 使用相機將照片或掃描的文件加入行程。"
+          }
+        }
+      }
+    },
     "NSLocationUsageDescription": {
       "extractionState": "manual",
       "localizations": {

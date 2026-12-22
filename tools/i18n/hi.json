@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "आपका सबसे लंबा खाली समय %@ है।",
   "Printed on %@": "%@ को प्रिंट किया गया",
   "History on Homey": "Homey पर इतिहास",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "बीते इवेंट इतने दिनों तक Homey डैशबोर्ड पर स्लेटी रंग में रहते हैं। पुराने अपने-आप हट जाते हैं।"
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "बीते इवेंट इतने दिनों तक Homey डैशबोर्ड पर स्लेटी रंग में रहते हैं। पुराने अपने-आप हट जाते हैं।",
+  "Attachments": "अटैचमेंट",
+  "Add Attachment": "अटैचमेंट जोड़ें",
+  "Choose File": "फ़ाइल चुनें",
+  "Choose Photo": "फ़ोटो चुनें",
+  "Take Photo": "फ़ोटो लें",
+  "Scan Document": "दस्तावेज़ स्कैन करें",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "अटैचमेंट Weekdot में रहते हैं और iCloud से सिंक होते हैं। वे दूसरे कैलेंडर ऐप्स में नहीं दिखते।",
+  "Attachments in Calendar": "कैलेंडर में अटैचमेंट",
+  "View or add the attachments Apple Calendar keeps with this event.": "Apple कैलेंडर इस इवेंट के साथ जो अटैचमेंट रखता है, उन्हें देखें या जोड़ें।",
+  "This file is too large (max. %@).": "यह फ़ाइल बहुत बड़ी है (अधिकतम %@)।",
+  "Could not add the attachment.": "अटैचमेंट नहीं जोड़ा जा सका।",
+  "Delete Attachment": "अटैचमेंट हटाएँ",
+  "Photo": "फ़ोटो",
+  "Scan": "स्कैन",
+  "Files": "फ़ाइलें",
+  "Storage": "स्टोरेज",
+  "Remove Attachments of Deleted Events": "हटाए गए इवेंट के अटैचमेंट हटाएँ",
+  "Files of events that were deleted stay until you remove them here.": "हटाए गए इवेंट की फ़ाइलें तब तक रहती हैं जब तक आप उन्हें यहाँ से न हटाएँ।",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "हटाए गए इवेंट के अटैचमेंट खोजने के लिए Apple कैलेंडर की ऐक्सेस चालू करें।",
+  "Attachments removed": "अटैचमेंट हटाए गए"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot आपके कैलेंडर में इवेंट दिखाता, बनाता और संपादित करता है।",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot आपके दिनों के ऊपर मौसम का पूर्वानुमान दिखाने के लिए आपके अनुमानित स्थान का उपयोग करता है।",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot आपके स्थान का उपयोग आपके दिनों के ऊपर मौसम का पूर्वानुमान और आपके इवेंट तक यात्रा का समय और दिशा-निर्देश दिखाने के लिए करता है।",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot नियत तारीख वाले आपके रिमाइंडर कैलेंडर में दिखाता है।"
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot नियत तारीख वाले आपके रिमाइंडर कैलेंडर में दिखाता है।",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot किसी इवेंट में फ़ोटो या स्कैन किया गया दस्तावेज़ जोड़ने के लिए कैमरे का इस्तेमाल करता है।"
  },
  "web": {
   "nav.features": "विशेषताएँ",

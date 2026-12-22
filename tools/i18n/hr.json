@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Vaš najdulji slobodni blok je %@.",
   "Printed on %@": "Ispisano %@",
   "History on Homey": "Povijest na Homeyju",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Prošli događaji ostaju sivi na Homeyjevoj ploči toliko dana. Stariji se automatski uklanjaju."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Prošli događaji ostaju sivi na Homeyjevoj ploči toliko dana. Stariji se automatski uklanjaju.",
+  "Attachments": "Privici",
+  "Add Attachment": "Dodaj privitak",
+  "Choose File": "Odaberi datoteku",
+  "Choose Photo": "Odaberi fotografiju",
+  "Take Photo": "Snimi fotografiju",
+  "Scan Document": "Skeniraj dokument",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Privici ostaju u Weekdotu i sinkroniziraju se putem iClouda. Ne prikazuju se u drugim aplikacijama za kalendar.",
+  "Attachments in Calendar": "Privici u Kalendaru",
+  "View or add the attachments Apple Calendar keeps with this event.": "Pregledajte ili dodajte privitke koje Appleov Kalendar čuva uz ovaj događaj.",
+  "This file is too large (max. %@).": "Datoteka je prevelika (maks. %@).",
+  "Could not add the attachment.": "Privitak nije moguće dodati.",
+  "Delete Attachment": "Izbriši privitak",
+  "Photo": "Fotografija",
+  "Scan": "Sken",
+  "Files": "Datoteke",
+  "Storage": "Prostor za pohranu",
+  "Remove Attachments of Deleted Events": "Ukloni privitke izbrisanih događaja",
+  "Files of events that were deleted stay until you remove them here.": "Datoteke izbrisanih događaja ostaju dok ih ovdje ne uklonite.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Uključite pristup Appleovom Kalendaru da biste pronašli privitke izbrisanih događaja.",
+  "Attachments removed": "Privici uklonjeni"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot prikazuje, stvara i uređuje događaje u vašim kalendarima.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot koristi vašu približnu lokaciju za prikaz vremenske prognoze iznad vaših dana.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot koristi vašu lokaciju za prikaz vremenske prognoze iznad vaših dana te vremena putovanja i uputa do vaših događaja.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot u kalendaru prikazuje vaše podsjetnike s rokom."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot u kalendaru prikazuje vaše podsjetnike s rokom.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot koristi kameru za dodavanje fotografije ili skeniranog dokumenta događaju."
  },
  "web": {
   "nav.features": "Značajke",

@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Deine längste freie Zeit ist %@.",
   "Printed on %@": "Gedruckt am %@",
   "History on Homey": "Verlauf auf Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Vergangene Termine bleiben so viele Tage grau auf dem Homey-Dashboard. Ältere werden automatisch entfernt."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Vergangene Termine bleiben so viele Tage grau auf dem Homey-Dashboard. Ältere werden automatisch entfernt.",
+  "Attachments": "Anhänge",
+  "Add Attachment": "Anhang hinzufügen",
+  "Choose File": "Datei auswählen",
+  "Choose Photo": "Foto auswählen",
+  "Take Photo": "Foto aufnehmen",
+  "Scan Document": "Dokument scannen",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Anhänge bleiben in Weekdot und werden über iCloud synchronisiert. In anderen Kalender-Apps erscheinen sie nicht.",
+  "Attachments in Calendar": "Anhänge in Kalender",
+  "View or add the attachments Apple Calendar keeps with this event.": "Sieh dir die Anhänge an, die Apple Kalender bei diesem Termin speichert, oder füge welche hinzu.",
+  "This file is too large (max. %@).": "Diese Datei ist zu groß (max. %@).",
+  "Could not add the attachment.": "Der Anhang konnte nicht hinzugefügt werden.",
+  "Delete Attachment": "Anhang löschen",
+  "Photo": "Foto",
+  "Scan": "Scan",
+  "Files": "Dateien",
+  "Storage": "Speicher",
+  "Remove Attachments of Deleted Events": "Anhänge gelöschter Termine entfernen",
+  "Files of events that were deleted stay until you remove them here.": "Dateien gelöschter Termine bleiben erhalten, bis du sie hier entfernst.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Erlaube den Zugriff auf Apple Kalender, um Anhänge gelöschter Kalendertermine zu finden.",
+  "Attachments removed": "Anhänge entfernt"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zeigt, erstellt und bearbeitet die Ereignisse in deinen Kalendern.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot verwendet deinen ungefähren Standort, um die Wettervorhersage über deinen Tagen anzuzeigen.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot verwendet deinen Standort, um die Wettervorhersage über deinen Tagen sowie die Reisezeit und Wegbeschreibung zu deinen Ereignissen anzuzeigen.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot zeigt deine Erinnerungen mit Fälligkeitsdatum im Kalender an."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot zeigt deine Erinnerungen mit Fälligkeitsdatum im Kalender an.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot verwendet die Kamera, um einem Termin ein Foto oder ein gescanntes Dokument hinzuzufügen."
  },
  "web": {
   "nav.features": "Funktionen",

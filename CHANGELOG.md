@@ -1,3 +1,16 @@
+## 1.1.2 (build 116) — Attachments
+
+iPhone, iPad and Mac:
+- **Attachments** in the event screen: add a file (Files), a photo, a new photo or a scanned document (iPhone and iPad) to any event, for example a ticket or a PDF. Tap to open it with Quick Look, share or delete it from its menu. Stored with Weekdot's own data and synced through iCloud (CloudKit), max. 25 MB per file. Only visible in Weekdot, not in other calendar apps. For a repeating event they belong to the whole series.
+- **Attachments in Calendar**: for Apple Calendar events (not subscriptions or birthdays) a row opens Apple's own event screen, which shows and adds the attachments Apple Calendar keeps with the event; EventKit does not give these to other apps. On the Mac it opens the event in Calendar.
+- **Settings › Attachments**: number of files, storage used, and removing the attachments of deleted events.
+- Camera permission text added (only asked when you take a photo or scan).
+
+Android:
+- **Attachments** in the event screen: a file, a photo or a new photo, opened with the app that fits. Stored on the device only. **Settings › Attachments** with storage and clean-up.
+
+Note: new CloudKit record type `CD_WDAttachment`. Run a development build once, then deploy the schema to Production in the CloudKit Console before the App Store build.
+
 ## 1.1.2 (build 115) — History on Homey
 
 iPhone, iPad, Mac and Android:

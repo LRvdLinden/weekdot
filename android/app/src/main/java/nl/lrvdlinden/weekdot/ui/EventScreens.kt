@@ -148,6 +148,7 @@ fun EventDetailScreen(e: EventItem, settings: AppSettings) {
                 Card { Text(n.trim(), color = c.text, fontSize = 15.sp, modifier = Modifier.padding(14.dp)) }
             }
         }
+        item { AttachmentsCard(e) }
         item {
             Spacer(Modifier.height(20.dp))
             Card {

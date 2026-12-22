@@ -54,6 +54,9 @@ struct SettingsView: View {
                             }
                         }
                     }
+                    NavigationLink { AttachmentsStorageView() } label: {
+                        Label("Attachments", systemImage: "paperclip")
+                    }
                 } header: {
                     Text("Calendars")
                 } footer: {

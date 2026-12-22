@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "חלון הזמן הפנוי הארוך ביותר שלך: %@.",
   "Printed on %@": "הודפס ב-%@",
   "History on Homey": "היסטוריה ב-Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "אירועים שעברו נשארים באפור בלוח הבקרה של Homey למשך מספר ימים זה. ישנים יותר נמחקים אוטומטית."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "אירועים שעברו נשארים באפור בלוח הבקרה של Homey למשך מספר ימים זה. ישנים יותר נמחקים אוטומטית.",
+  "Attachments": "קבצים מצורפים",
+  "Add Attachment": "הוספת קובץ מצורף",
+  "Choose File": "בחירת קובץ",
+  "Choose Photo": "בחירת תמונה",
+  "Take Photo": "צילום תמונה",
+  "Scan Document": "סריקת מסמך",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "הקבצים המצורפים נשארים ב-Weekdot ומסתנכרנים דרך iCloud. הם לא מופיעים באפליקציות לוח שנה אחרות.",
+  "Attachments in Calendar": "קבצים מצורפים בלוח השנה",
+  "View or add the attachments Apple Calendar keeps with this event.": "הצגה או הוספה של הקבצים המצורפים שלוח השנה של Apple שומר עם האירוע הזה.",
+  "This file is too large (max. %@).": "הקובץ גדול מדי (עד %@).",
+  "Could not add the attachment.": "לא ניתן היה להוסיף את הקובץ המצורף.",
+  "Delete Attachment": "מחיקת הקובץ המצורף",
+  "Photo": "תמונה",
+  "Scan": "סריקה",
+  "Files": "קבצים",
+  "Storage": "אחסון",
+  "Remove Attachments of Deleted Events": "הסרת קבצים מצורפים של אירועים שנמחקו",
+  "Files of events that were deleted stay until you remove them here.": "קבצים של אירועים שנמחקו נשמרים עד שתסיר אותם כאן.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "יש להפעיל גישה ללוח השנה של Apple כדי למצוא קבצים מצורפים של אירועים שנמחקו.",
+  "Attachments removed": "הקבצים המצורפים הוסרו"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot מציג, יוצר ועורך את האירועים בלוחות השנה שלך.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot משתמש במיקום המשוער שלך כדי להציג את תחזית מזג האוויר מעל הימים שלך.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot משתמש במיקום שלך כדי להציג את תחזית מזג האוויר מעל הימים שלך ואת זמן הנסיעה וההוראות להגעה לאירועים שלך.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot מציג בלוח השנה את התזכורות שלך שיש להן תאריך יעד."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot מציג בלוח השנה את התזכורות שלך שיש להן תאריך יעד.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot משתמש במצלמה כדי להוסיף תמונה או מסמך סרוק לאירוע."
  },
  "web": {
   "nav.features": "תכונות",

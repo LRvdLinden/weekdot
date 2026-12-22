@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "A leghosszabb szabad időd: %@.",
   "Printed on %@": "Nyomtatva: %@",
   "History on Homey": "Előzmények a Homeyn",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "A korábbi események ennyi napig szürkén maradnak a Homey irányítópultján. A régebbiek automatikusan törlődnek."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "A korábbi események ennyi napig szürkén maradnak a Homey irányítópultján. A régebbiek automatikusan törlődnek.",
+  "Attachments": "Mellékletek",
+  "Add Attachment": "Melléklet hozzáadása",
+  "Choose File": "Fájl kiválasztása",
+  "Choose Photo": "Fotó kiválasztása",
+  "Take Photo": "Fotó készítése",
+  "Scan Document": "Dokumentum beolvasása",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "A mellékletek a Weekdotban maradnak, és az iCloudon keresztül szinkronizálódnak. Más naptárappokban nem jelennek meg.",
+  "Attachments in Calendar": "Mellékletek a Naptárban",
+  "View or add the attachments Apple Calendar keeps with this event.": "Az Apple Naptár által ehhez az eseményhez tárolt mellékletek megtekintése vagy hozzáadása.",
+  "This file is too large (max. %@).": "Ez a fájl túl nagy (max. %@).",
+  "Could not add the attachment.": "Nem sikerült hozzáadni a mellékletet.",
+  "Delete Attachment": "Melléklet törlése",
+  "Photo": "Fotó",
+  "Scan": "Beolvasás",
+  "Files": "Fájlok",
+  "Storage": "Tárhely",
+  "Remove Attachments of Deleted Events": "Törölt események mellékleteinek eltávolítása",
+  "Files of events that were deleted stay until you remove them here.": "A törölt események fájljai megmaradnak, amíg itt el nem távolítod őket.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Engedélyezd az Apple Naptár elérését a törölt események mellékleteinek megtalálásához.",
+  "Attachments removed": "Mellékletek eltávolítva"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "A Weekdot a hozzávetőleges helyzetét használja, hogy megjelenítse az időjárás-előrejelzést a napjai felett.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "A Weekdot a helyzetét használja, hogy megjelenítse az időjárás-előrejelzést a napjai felett, valamint az eseményeihez vezető utazási időt és útvonalat.",
-  "Weekdot shows your reminders with a due date in the calendar.": "A Weekdot megjeleníti a naptárban a határidővel rendelkező emlékeztetőit."
+  "Weekdot shows your reminders with a due date in the calendar.": "A Weekdot megjeleníti a naptárban a határidővel rendelkező emlékeztetőit.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "A Weekdot a kamerát használja, hogy fotót vagy beolvasott dokumentumot adjon egy eseményhez."
  },
  "web": {
   "nav.features": "Funkciók",
