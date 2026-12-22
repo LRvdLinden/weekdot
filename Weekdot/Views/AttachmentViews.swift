@@ -145,8 +145,8 @@ struct AttachmentsSection: View {
                     ?? UTType(filenameExtension: url.pathExtension)
                 return (data, type)
             }.value
-            if let (data, type) = loaded {
-                add(name: url.lastPathComponent, type: type, data: data)
+            if let loaded {
+                add(name: url.lastPathComponent, type: loaded.1, data: loaded.0)
             } else {
                 state.showToast(String(localized: "Could not add the attachment."))
             }
