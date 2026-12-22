@@ -42,3 +42,18 @@ def extend(S, C, R, W, T, CHANGELOG):
         "Minione wydarzenia zostają na pulpicie: z Historią na Homey w Weekdot (7, 14 lub 30 dni) stają się szare zamiast znikać. Przegląd tygodnia i miesiąca może pokazywać minione dni, a widżet odliczania ostatni raz („3 dni temu”). Starsza historia jest usuwana automatycznie.",
         "지난 일정이 대시보드에 남습니다: Weekdot에서 Homey 기록(7, 14 또는 30일)을 켜면 사라지지 않고 회색으로 표시됩니다. 주간·월간 개요에 지난 날짜를 표시할 수 있고, 카운트다운 위젯은 마지막 시점(“3일 전”)을 보여 줄 수 있습니다. 오래된 기록은 자동으로 삭제됩니다.",
         "تبقى المواعيد الماضية على لوحة التحكم: مع «السجل على Homey» في Weekdot ‏(7 أو 14 أو 30 يومًا) تظهر رمادية بدلًا من أن تختفي. يمكن لنظرتي الأسبوع والشهر إظهار الأيام الماضية، ويمكن لأداة العد التنازلي إظهار آخر مرة («منذ 3 أيام»). يُحذف السجل الأقدم تلقائيًا.")
+
+    CHANGELOG["1.1.7"] = T(
+        "Fixed a typo in a Dutch message.",
+        "Typfout in een Nederlandse melding verbeterd.",
+        "Tippfehler in einer niederländischen Meldung behoben.",
+        "Faute de frappe corrigée dans un message néerlandais.",
+        "Corretto un errore di battitura in un messaggio olandese.",
+        "Stavfel i ett nederländskt meddelande rättat.",
+        "Skrivefeil i en nederlandsk melding rettet.",
+        "Corregida una errata en un mensaje en neerlandés.",
+        "Stavefejl i en nederlandsk besked rettet.",
+        "Исправлена опечатка в сообщении на нидерландском.",
+        "Poprawiono literówkę w niderlandzkim komunikacie.",
+        "네덜란드어 메시지의 오타를 수정했습니다.",
+        "تم تصحيح خطأ إملائي في رسالة باللغة الهولندية.")

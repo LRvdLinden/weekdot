@@ -42,7 +42,7 @@
     "update_weekdot_delete": "Werk Weekdot op je iPhone, iPad, Mac of Android-telefoon bij naar de nieuwste versie om afspraken vanuit Homey te verwijderen.",
     "none_deleted": "Geen passende afspraken gevonden.",
     "not_deleted": "Weekdot kon de afspraken niet verwijderen.",
-    "wake_failed": "Weekdot is nu niet bereikbaar. Het werkt bij bij de volgende controle."
+    "wake_failed": "Weekdot is nu niet bereikbaar. Het wordt bijgewerkt bij de volgende controle."
   },
   "settings": {
     "subtitle": "Je Weekdot-agenda in Homey.",
