@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Pisin vapaa jaksosi on %@.",
   "Printed on %@": "Tulostettu %@",
   "History on Homey": "Historia Homeyssa",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Menneet tapahtumat pysyvät harmaina Homeyn kojelaudalla näin monta päivää. Vanhemmat poistetaan automaattisesti."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Menneet tapahtumat pysyvät harmaina Homeyn kojelaudalla näin monta päivää. Vanhemmat poistetaan automaattisesti.",
+  "Attachments": "Liitteet",
+  "Add Attachment": "Lisää liite",
+  "Choose File": "Valitse tiedosto",
+  "Choose Photo": "Valitse kuva",
+  "Take Photo": "Ota kuva",
+  "Scan Document": "Skannaa asiakirja",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Liitteet pysyvät Weekdotissa ja synkronoituvat iCloudin kautta. Ne eivät näy muissa kalenteriapeissa.",
+  "Attachments in Calendar": "Liitteet Kalenterissa",
+  "View or add the attachments Apple Calendar keeps with this event.": "Näytä tai lisää liitteet, jotka Applen Kalenteri tallentaa tämän tapahtuman kanssa.",
+  "This file is too large (max. %@).": "Tiedosto on liian suuri (enint. %@).",
+  "Could not add the attachment.": "Liitettä ei voitu lisätä.",
+  "Delete Attachment": "Poista liite",
+  "Photo": "Kuva",
+  "Scan": "Skannaus",
+  "Files": "Tiedostot",
+  "Storage": "Tallennustila",
+  "Remove Attachments of Deleted Events": "Poista poistettujen tapahtumien liitteet",
+  "Files of events that were deleted stay until you remove them here.": "Poistettujen tapahtumien tiedostot säilyvät, kunnes poistat ne täältä.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Salli pääsy Applen Kalenteriin löytääksesi poistettujen tapahtumien liitteet.",
+  "Attachments removed": "Liitteet poistettu"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot näyttää, luo ja muokkaa kalentereidesi tapahtumia.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot käyttää likimääräistä sijaintiasi näyttääkseen sääennusteen päiviesi yläpuolella.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot käyttää sijaintiasi näyttääkseen sääennusteen päivien yläpuolella sekä matka-ajan ja reittiohjeet tapahtumiisi.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot näyttää kalenterissa muistutuksesi, joilla on eräpäivä."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot näyttää kalenterissa muistutuksesi, joilla on eräpäivä.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot käyttää kameraa kuvan tai skannatun asiakirjan lisäämiseen tapahtumaan."
  },
  "web": {
   "nav.features": "Ominaisuudet",

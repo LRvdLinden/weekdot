@@ -122,6 +122,8 @@ final class LocalStore: ObservableObject {
     let container: ModelContainer?
     @Published private(set) var calendars: [WDCalendar] = []
     @Published private(set) var revision = 0
+    /// Bumped when attachments change (here or through iCloud).
+    @Published var attachmentsRevision = 0
     /// Called after every change (local or from iCloud).
     var onChange: (() -> Void)?
     private(set) var storageError: String?
@@ -130,7 +132,7 @@ final class LocalStore: ObservableObject {
     nonisolated static func isLocalID(_ id: String?) -> Bool { id?.hasPrefix(prefix) ?? false }
 
     init() {
-        let schema = Schema([WDCalendar.self, WDEvent.self])
+        let schema = Schema([WDCalendar.self, WDEvent.self, WDAttachment.self])
         // Only use the app group / iCloud when they are really available: SwiftData and CloudKit stop the app
         // (instead of throwing) when the group container or the iCloud account is missing — seen on Apple Watch.
         let hasGroup = Weekdot.groupContainer != nil
@@ -169,6 +171,7 @@ final class LocalStore: ObservableObject {
     private func changed() {
         reloadCalendars()
         revision += 1
+        attachmentsRevision += 1
         onChange?()
     }
 

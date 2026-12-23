@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Váš nejdelší volný blok je %@.",
   "Printed on %@": "Vytištěno %@",
   "History on Homey": "Historie na Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Minulé události zůstanou na nástěnce Homey šedě po tento počet dní. Starší se odstraní automaticky."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Minulé události zůstanou na nástěnce Homey šedě po tento počet dní. Starší se odstraní automaticky.",
+  "Attachments": "Přílohy",
+  "Add Attachment": "Přidat přílohu",
+  "Choose File": "Vybrat soubor",
+  "Choose Photo": "Vybrat fotku",
+  "Take Photo": "Vyfotit",
+  "Scan Document": "Naskenovat dokument",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Přílohy zůstávají ve Weekdotu a synchronizují se přes iCloud. V jiných kalendářových aplikacích se nezobrazují.",
+  "Attachments in Calendar": "Přílohy v Kalendáři",
+  "View or add the attachments Apple Calendar keeps with this event.": "Zobrazte nebo přidejte přílohy, které Kalendář Apple ukládá k této události.",
+  "This file is too large (max. %@).": "Tento soubor je příliš velký (max. %@).",
+  "Could not add the attachment.": "Přílohu se nepodařilo přidat.",
+  "Delete Attachment": "Smazat přílohu",
+  "Photo": "Fotka",
+  "Scan": "Sken",
+  "Files": "Soubory",
+  "Storage": "Úložiště",
+  "Remove Attachments of Deleted Events": "Odstranit přílohy smazaných událostí",
+  "Files of events that were deleted stay until you remove them here.": "Soubory smazaných událostí zůstanou, dokud je zde neodstraníte.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Zapněte přístup ke Kalendáři Apple, abyste našli přílohy smazaných událostí.",
+  "Attachments removed": "Přílohy odstraněny"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytváří a upravuje události ve vašich kalendářích.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot používá vaši přibližnou polohu k zobrazení předpovědi počasí nad vašimi dny.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot používá vaši polohu k zobrazení předpovědi počasí nad vašimi dny a doby cesty a navigace k vašim událostem.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot zobrazuje v kalendáři vaše připomínky s termínem."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot zobrazuje v kalendáři vaše připomínky s termínem.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot používá fotoaparát k přidání fotky nebo naskenovaného dokumentu k události."
  },
  "web": {
   "nav.features": "Funkce",

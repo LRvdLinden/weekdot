@@ -139,6 +139,20 @@ struct EventDetailView: View {
                 }
 
                 if !item.isReminder {
+                    AttachmentsSection(item: item)
+                    if let ek = ekEvent, CalendarAttachmentsRow.isAvailable(for: ek) {
+                        Section {
+                            CalendarAttachmentsRow(event: ek) {
+                                data = store.data(for: item)
+                                ekEvent = store.ekEvent(for: item)
+                            }
+                        } footer: {
+                            Text("View or add the attachments Apple Calendar keeps with this event.")
+                        }
+                    }
+                }
+
+                if !item.isReminder {
                     Section {
                         Button { open(EditorRequest(item: item)) } label: { Label("Edit", systemImage: "pencil") }
                         Button { open(EditorRequest(start: item.start, duplicateOf: item)) } label: {

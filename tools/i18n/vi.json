@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Khoảng trống dài nhất của bạn là %@.",
   "Printed on %@": "In lúc %@",
   "History on Homey": "Lịch sử trên Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Sự kiện đã qua vẫn hiển thị màu xám trên bảng điều khiển Homey trong số ngày này. Sự kiện cũ hơn tự động bị xóa."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Sự kiện đã qua vẫn hiển thị màu xám trên bảng điều khiển Homey trong số ngày này. Sự kiện cũ hơn tự động bị xóa.",
+  "Attachments": "Tệp đính kèm",
+  "Add Attachment": "Thêm tệp đính kèm",
+  "Choose File": "Chọn tệp",
+  "Choose Photo": "Chọn ảnh",
+  "Take Photo": "Chụp ảnh",
+  "Scan Document": "Quét tài liệu",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Tệp đính kèm nằm trong Weekdot và đồng bộ qua iCloud. Chúng không xuất hiện trong các ứng dụng lịch khác.",
+  "Attachments in Calendar": "Tệp đính kèm trong Lịch",
+  "View or add the attachments Apple Calendar keeps with this event.": "Xem hoặc thêm tệp đính kèm mà Lịch của Apple lưu cùng sự kiện này.",
+  "This file is too large (max. %@).": "Tệp này quá lớn (tối đa %@).",
+  "Could not add the attachment.": "Không thể thêm tệp đính kèm.",
+  "Delete Attachment": "Xóa tệp đính kèm",
+  "Photo": "Ảnh",
+  "Scan": "Bản quét",
+  "Files": "Tệp",
+  "Storage": "Dung lượng",
+  "Remove Attachments of Deleted Events": "Xóa tệp đính kèm của sự kiện đã xóa",
+  "Files of events that were deleted stay until you remove them here.": "Tệp của các sự kiện đã xóa sẽ được giữ cho đến khi bạn xóa chúng tại đây.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Bật quyền truy cập Lịch của Apple để tìm tệp đính kèm của sự kiện đã xóa.",
+  "Attachments removed": "Đã xóa tệp đính kèm"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot sử dụng vị trí gần đúng của bạn để hiển thị dự báo thời tiết phía trên các ngày.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot sử dụng vị trí của bạn để hiển thị dự báo thời tiết phía trên các ngày, cũng như thời gian di chuyển và chỉ đường đến các sự kiện của bạn.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot hiển thị các lời nhắc có ngày đến hạn trong lịch."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot hiển thị các lời nhắc có ngày đến hạn trong lịch.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot dùng camera để thêm ảnh hoặc tài liệu đã quét vào sự kiện."
  },
  "web": {
   "nav.features": "Tính năng",

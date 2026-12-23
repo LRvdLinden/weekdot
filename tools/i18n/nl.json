@@ -832,13 +832,34 @@
   "Your longest free block is %@.": "Je langste vrije blok is %@.",
   "Printed on %@": "Afgedrukt op %@",
   "History on Homey": "Geschiedenis op Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Voorbije afspraken blijven zo veel dagen grijs op het dashboard van Homey staan. Oudere verdwijnen vanzelf."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Voorbije afspraken blijven zo veel dagen grijs op het dashboard van Homey staan. Oudere verdwijnen vanzelf.",
+  "Attachments": "Bijlagen",
+  "Add Attachment": "Voeg bijlage toe",
+  "Choose File": "Kies bestand",
+  "Choose Photo": "Kies foto",
+  "Take Photo": "Maak foto",
+  "Scan Document": "Scan document",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Bijlagen blijven in Weekdot en synchroniseren via iCloud. Ze verschijnen niet in andere agenda-apps.",
+  "Attachments in Calendar": "Bijlagen in Agenda",
+  "View or add the attachments Apple Calendar keeps with this event.": "Bekijk of voeg de bijlagen toe die Apple Agenda bij deze afspraak bewaart.",
+  "This file is too large (max. %@).": "Dit bestand is te groot (max. %@).",
+  "Could not add the attachment.": "De bijlage kon niet worden toegevoegd.",
+  "Delete Attachment": "Verwijder bijlage",
+  "Photo": "Foto",
+  "Scan": "Scan",
+  "Files": "Bestanden",
+  "Storage": "Opslag",
+  "Remove Attachments of Deleted Events": "Verwijder bijlagen van verwijderde afspraken",
+  "Files of events that were deleted stay until you remove them here.": "Bestanden van verwijderde afspraken blijven bewaard tot je ze hier verwijdert.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Zet toegang tot Apple Agenda aan om bijlagen van verwijderde Agenda-afspraken te vinden.",
+  "Attachments removed": "Bijlagen verwijderd"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot toont, maakt en wijzigt de activiteiten in je agenda's.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot gebruikt je geschatte locatie om de weersverwachting boven je dagen te tonen.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot gebruikt je locatie om de weersverwachting boven je dagen en de reistijd en route naar je activiteiten te tonen.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot toont je herinneringen met een vervaldatum in de agenda."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot toont je herinneringen met een vervaldatum in de agenda.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot gebruikt de camera om een foto of een gescand document aan een afspraak toe te voegen."
  },
  "web": {
   "nav.features": "Functies",
