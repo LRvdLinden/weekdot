@@ -1,4 +1,4 @@
-## 1.1.2 (build 116) — Attachments
+## 1.1.3 (build 116) — Attachments
 
 iPhone, iPad and Mac:
 - **Attachments** in the event screen: add a file (Files), a photo, a new photo or a scanned document (iPhone and iPad) to any event, for example a ticket or a PDF. Tap to open it with Quick Look, share or delete it from its menu. Stored with Weekdot's own data and synced through iCloud (CloudKit), max. 25 MB per file. Only visible in Weekdot, not in other calendar apps. For a repeating event they belong to the whole series.
