@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "أطول وقت فراغ لديك هو %@.",
   "Printed on %@": "طُبع في %@",
   "History on Homey": "السجل على Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "تبقى المواعيد الماضية على لوحة Homey باللون الرمادي لهذا العدد من الأيام. تُحذف الأقدم تلقائيًا."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "تبقى المواعيد الماضية على لوحة Homey باللون الرمادي لهذا العدد من الأيام. تُحذف الأقدم تلقائيًا.",
+  "Attachments": "المرفقات",
+  "Add Attachment": "إضافة مرفق",
+  "Choose File": "اختيار ملف",
+  "Choose Photo": "اختيار صورة",
+  "Take Photo": "التقاط صورة",
+  "Scan Document": "مسح مستند ضوئيًا",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "تبقى المرفقات في Weekdot وتتم مزامنتها عبر iCloud. ولا تظهر في تطبيقات التقويم الأخرى.",
+  "Attachments in Calendar": "المرفقات في التقويم",
+  "View or add the attachments Apple Calendar keeps with this event.": "اعرض المرفقات التي يحفظها تقويم Apple مع هذا الحدث أو أضف مرفقات.",
+  "This file is too large (max. %@).": "هذا الملف كبير جدًا (الحد الأقصى %@).",
+  "Could not add the attachment.": "تعذرت إضافة المرفق.",
+  "Delete Attachment": "حذف المرفق",
+  "Photo": "صورة",
+  "Scan": "مسح ضوئي",
+  "Files": "الملفات",
+  "Storage": "التخزين",
+  "Remove Attachments of Deleted Events": "إزالة مرفقات الأحداث المحذوفة",
+  "Files of events that were deleted stay until you remove them here.": "تبقى ملفات الأحداث المحذوفة إلى أن تزيلها من هنا.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "شغّل الوصول إلى تقويم Apple للعثور على مرفقات أحداث التقويم المحذوفة.",
+  "Attachments removed": "تمت إزالة المرفقات"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "يعرض Weekdot الأحداث في تقويماتك وينشئها ويعدّلها.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "يستخدم Weekdot موقعك التقريبي لعرض توقعات الطقس فوق أيامك.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "يستخدم Weekdot موقعك لعرض توقعات الطقس فوق أيامك ووقت التنقل والاتجاهات إلى أحداثك.",
-  "Weekdot shows your reminders with a due date in the calendar.": "يعرض Weekdot تذكيراتك ذات تاريخ الاستحقاق في التقويم."
+  "Weekdot shows your reminders with a due date in the calendar.": "يعرض Weekdot تذكيراتك ذات تاريخ الاستحقاق في التقويم.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "يستخدم Weekdot الكاميرا لإضافة صورة أو مستند ممسوح ضوئيًا إلى حدث."
  },
  "web": {
   "nav.features": "الميزات",

@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Blok lapang terpanjang anda ialah %@.",
   "Printed on %@": "Dicetak pada %@",
   "History on Homey": "Sejarah pada Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Acara yang telah berlalu kekal kelabu pada papan pemuka Homey selama bilangan hari ini. Yang lebih lama dibuang secara automatik."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Acara yang telah berlalu kekal kelabu pada papan pemuka Homey selama bilangan hari ini. Yang lebih lama dibuang secara automatik.",
+  "Attachments": "Lampiran",
+  "Add Attachment": "Tambah lampiran",
+  "Choose File": "Pilih fail",
+  "Choose Photo": "Pilih foto",
+  "Take Photo": "Ambil foto",
+  "Scan Document": "Imbas dokumen",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Lampiran kekal dalam Weekdot dan disegerakkan melalui iCloud. Lampiran tidak dipaparkan dalam apl kalendar lain.",
+  "Attachments in Calendar": "Lampiran dalam Kalendar",
+  "View or add the attachments Apple Calendar keeps with this event.": "Lihat atau tambah lampiran yang disimpan oleh Kalendar Apple bersama acara ini.",
+  "This file is too large (max. %@).": "Fail ini terlalu besar (maks. %@).",
+  "Could not add the attachment.": "Lampiran tidak dapat ditambah.",
+  "Delete Attachment": "Padam lampiran",
+  "Photo": "Foto",
+  "Scan": "Imbasan",
+  "Files": "Fail",
+  "Storage": "Storan",
+  "Remove Attachments of Deleted Events": "Alih keluar lampiran acara yang dipadam",
+  "Files of events that were deleted stay until you remove them here.": "Fail acara yang dipadam kekal sehingga anda mengalih keluarnya di sini.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Hidupkan akses ke Kalendar Apple untuk mencari lampiran acara yang dipadam.",
+  "Attachments removed": "Lampiran dialih keluar"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot menunjukkan, mencipta dan mengedit acara dalam kalendar anda.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot menggunakan anggaran lokasi anda untuk menunjukkan ramalan cuaca di atas hari anda.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot menggunakan lokasi anda untuk menunjukkan ramalan cuaca di atas hari anda serta masa perjalanan dan arah ke acara anda.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot menunjukkan peringatan anda yang mempunyai tarikh akhir dalam kalendar."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot menunjukkan peringatan anda yang mempunyai tarikh akhir dalam kalendar.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot menggunakan kamera untuk menambah foto atau dokumen yang diimbas pada acara."
  },
  "web": {
   "nav.features": "Ciri",

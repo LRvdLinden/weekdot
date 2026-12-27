@@ -842,12 +842,33 @@
   "Your longest free block is %@.",
   "Printed on %@",
   "History on Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.",
+  "Attachments",
+  "Add Attachment",
+  "Choose File",
+  "Choose Photo",
+  "Take Photo",
+  "Scan Document",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.",
+  "Attachments in Calendar",
+  "View or add the attachments Apple Calendar keeps with this event.",
+  "This file is too large (max. %@).",
+  "Could not add the attachment.",
+  "Delete Attachment",
+  "Photo",
+  "Scan",
+  "Files",
+  "Storage",
+  "Remove Attachments of Deleted Events",
+  "Files of events that were deleted stay until you remove them here.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.",
+  "Attachments removed"
  ],
  "plist": [
   "Weekdot shows, creates and edits the events in your calendars.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.",
-  "Weekdot shows your reminders with a due date in the calendar."
+  "Weekdot shows your reminders with a due date in the calendar.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event."
  ],
  "web": {
   "nav.features": "Features",

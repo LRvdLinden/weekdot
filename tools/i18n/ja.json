@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "最長の空き時間は%@です。",
   "Printed on %@": "%@に印刷",
   "History on Homey": "Homeyの履歴",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "過去の予定はこの日数だけHomeyのダッシュボードにグレーで残ります。それより古いものは自動的に削除されます。"
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "過去の予定はこの日数だけHomeyのダッシュボードにグレーで残ります。それより古いものは自動的に削除されます。",
+  "Attachments": "添付ファイル",
+  "Add Attachment": "添付ファイルを追加",
+  "Choose File": "ファイルを選択",
+  "Choose Photo": "写真を選択",
+  "Take Photo": "写真を撮る",
+  "Scan Document": "書類をスキャン",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "添付ファイルはWeekdot内に保存され、iCloudで同期されます。ほかのカレンダーAppには表示されません。",
+  "Attachments in Calendar": "カレンダーの添付ファイル",
+  "View or add the attachments Apple Calendar keeps with this event.": "Appleのカレンダーがこの予定に保存している添付ファイルを表示または追加します。",
+  "This file is too large (max. %@).": "このファイルは大きすぎます（最大%@）。",
+  "Could not add the attachment.": "添付ファイルを追加できませんでした。",
+  "Delete Attachment": "添付ファイルを削除",
+  "Photo": "写真",
+  "Scan": "スキャン",
+  "Files": "ファイル",
+  "Storage": "ストレージ",
+  "Remove Attachments of Deleted Events": "削除した予定の添付ファイルを削除",
+  "Files of events that were deleted stay until you remove them here.": "削除した予定のファイルは、ここで削除するまで残ります。",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "削除した予定の添付ファイルを見つけるには、Appleのカレンダーへのアクセスをオンにしてください。",
+  "Attachments removed": "添付ファイルを削除しました"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdotはカレンダー内のイベントを表示、作成、編集します。",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdotはおおよその位置情報を使用して、日付の上に天気予報を表示します。",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdotは位置情報を使用して、日付の上に天気予報を表示し、イベントまでの移動時間と経路を表示します。",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdotは期限が設定されたリマインダーをカレンダーに表示します。"
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdotは期限が設定されたリマインダーをカレンダーに表示します。",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdotはカメラを使って、写真やスキャンした書類を予定に追加します。"
  },
  "web": {
   "nav.features": "機能",

@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Tu bloque libre más largo es el %@.",
   "Printed on %@": "Impreso el %@",
   "History on Homey": "Historial en Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Los eventos pasados se quedan en gris en el panel de Homey durante estos días. Los más antiguos se eliminan solos."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Los eventos pasados se quedan en gris en el panel de Homey durante estos días. Los más antiguos se eliminan solos.",
+  "Attachments": "Adjuntos",
+  "Add Attachment": "Añadir adjunto",
+  "Choose File": "Elegir archivo",
+  "Choose Photo": "Elegir foto",
+  "Take Photo": "Hacer foto",
+  "Scan Document": "Escanear documento",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Los adjuntos se quedan en Weekdot y se sincronizan a través de iCloud. No aparecen en otras apps de calendario.",
+  "Attachments in Calendar": "Adjuntos en Calendario",
+  "View or add the attachments Apple Calendar keeps with this event.": "Consulta o añade los adjuntos que Calendario de Apple guarda con este evento.",
+  "This file is too large (max. %@).": "Este archivo es demasiado grande (máx. %@).",
+  "Could not add the attachment.": "No se ha podido añadir el adjunto.",
+  "Delete Attachment": "Eliminar adjunto",
+  "Photo": "Foto",
+  "Scan": "Escaneo",
+  "Files": "Archivos",
+  "Storage": "Almacenamiento",
+  "Remove Attachments of Deleted Events": "Eliminar adjuntos de eventos eliminados",
+  "Files of events that were deleted stay until you remove them here.": "Los archivos de eventos eliminados se conservan hasta que los elimines aquí.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Activa el acceso a Calendario de Apple para encontrar adjuntos de eventos eliminados.",
+  "Attachments removed": "Adjuntos eliminados"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot muestra, crea y edita los eventos de tus calendarios.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot usa tu ubicación aproximada para mostrar la previsión del tiempo sobre tus días.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot usa tu ubicación para mostrar la previsión del tiempo sobre tus días, así como el tiempo de trayecto y las indicaciones hasta tus eventos.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot muestra en el calendario tus recordatorios con fecha de vencimiento."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot muestra en el calendario tus recordatorios con fecha de vencimiento.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot usa la cámara para añadir una foto o un documento escaneado a un evento."
  },
  "web": {
   "nav.features": "Funciones",

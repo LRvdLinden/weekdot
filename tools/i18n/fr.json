@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Votre plus long créneau libre est %@.",
   "Printed on %@": "Imprimé le %@",
   "History on Homey": "Historique sur Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Les événements passés restent en gris sur le tableau de bord Homey pendant ce nombre de jours. Les plus anciens sont supprimés automatiquement."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Les événements passés restent en gris sur le tableau de bord Homey pendant ce nombre de jours. Les plus anciens sont supprimés automatiquement.",
+  "Attachments": "Pièces jointes",
+  "Add Attachment": "Ajouter une pièce jointe",
+  "Choose File": "Choisir un fichier",
+  "Choose Photo": "Choisir une photo",
+  "Take Photo": "Prendre une photo",
+  "Scan Document": "Numériser un document",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Les pièces jointes restent dans Weekdot et se synchronisent via iCloud. Elles n'apparaissent pas dans les autres apps de calendrier.",
+  "Attachments in Calendar": "Pièces jointes dans Calendrier",
+  "View or add the attachments Apple Calendar keeps with this event.": "Consultez ou ajoutez les pièces jointes qu'Apple Calendrier conserve avec cet événement.",
+  "This file is too large (max. %@).": "Ce fichier est trop volumineux (max. %@).",
+  "Could not add the attachment.": "Impossible d'ajouter la pièce jointe.",
+  "Delete Attachment": "Supprimer la pièce jointe",
+  "Photo": "Photo",
+  "Scan": "Numérisation",
+  "Files": "Fichiers",
+  "Storage": "Stockage",
+  "Remove Attachments of Deleted Events": "Supprimer les pièces jointes des événements supprimés",
+  "Files of events that were deleted stay until you remove them here.": "Les fichiers des événements supprimés sont conservés jusqu'à ce que vous les supprimiez ici.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Activez l'accès à Apple Calendrier pour trouver les pièces jointes des événements supprimés.",
+  "Attachments removed": "Pièces jointes supprimées"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot affiche, crée et modifie les événements de vos calendriers.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot utilise votre position approximative pour afficher les prévisions météo au-dessus de vos journées.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot utilise votre position pour afficher les prévisions météo au-dessus de vos journées ainsi que le temps de trajet et l’itinéraire vers vos événements.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot affiche dans le calendrier vos rappels ayant une date d’échéance."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot affiche dans le calendrier vos rappels ayant une date d’échéance.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot utilise l'appareil photo pour ajouter une photo ou un document numérisé à un événement."
  },
  "web": {
   "nav.features": "Fonctionnalités",

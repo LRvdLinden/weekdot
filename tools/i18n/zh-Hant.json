@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "你最長的空閒時段是%@。",
   "Printed on %@": "列印於 %@",
   "History on Homey": "Homey 上的歷史記錄",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "過去的行程會以灰色在 Homey 儀表板上保留這麼多天。更早的會自動刪除。"
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "過去的行程會以灰色在 Homey 儀表板上保留這麼多天。更早的會自動刪除。",
+  "Attachments": "附件",
+  "Add Attachment": "加入附件",
+  "Choose File": "選擇檔案",
+  "Choose Photo": "選擇照片",
+  "Take Photo": "拍照",
+  "Scan Document": "掃描文件",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "附件會保留在 Weekdot 中，並透過 iCloud 同步。它們不會出現在其他行事曆 App 中。",
+  "Attachments in Calendar": "「行事曆」中的附件",
+  "View or add the attachments Apple Calendar keeps with this event.": "檢視或加入 Apple「行事曆」為此行程保存的附件。",
+  "This file is too large (max. %@).": "此檔案過大（最大 %@）。",
+  "Could not add the attachment.": "無法加入附件。",
+  "Delete Attachment": "刪除附件",
+  "Photo": "照片",
+  "Scan": "掃描檔",
+  "Files": "檔案",
+  "Storage": "儲存空間",
+  "Remove Attachments of Deleted Events": "移除已刪除行程的附件",
+  "Files of events that were deleted stay until you remove them here.": "已刪除行程的檔案會保留，直到你在此處移除。",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "開啟 Apple「行事曆」取用權限，以尋找已刪除行程的附件。",
+  "Attachments removed": "已移除附件"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 會顯示、建立和編輯你行事曆中的行程。",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot 使用你的大略位置，在日期上方顯示天氣預報。",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot 會使用你的位置在日期上方顯示天氣預報，並顯示前往行程的交通時間和路線。",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot 會在行事曆中顯示設有截止日期的提醒事項。"
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot 會在行事曆中顯示設有截止日期的提醒事項。",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot 使用相機將照片或掃描的文件加入行程。"
  },
  "web": {
   "nav.features": "功能",

@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Cel mai lung interval liber al tău este %@.",
   "Printed on %@": "Tipărit pe %@",
   "History on Homey": "Istoric pe Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Evenimentele trecute rămân gri pe panoul Homey atâtea zile. Cele mai vechi sunt eliminate automat."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Evenimentele trecute rămân gri pe panoul Homey atâtea zile. Cele mai vechi sunt eliminate automat.",
+  "Attachments": "Atașamente",
+  "Add Attachment": "Adaugă atașament",
+  "Choose File": "Alege fișier",
+  "Choose Photo": "Alege fotografie",
+  "Take Photo": "Fă o fotografie",
+  "Scan Document": "Scanează document",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Atașamentele rămân în Weekdot și se sincronizează prin iCloud. Nu apar în alte aplicații de calendar.",
+  "Attachments in Calendar": "Atașamente în Calendar",
+  "View or add the attachments Apple Calendar keeps with this event.": "Vezi sau adaugă atașamentele pe care Calendarul Apple le păstrează la acest eveniment.",
+  "This file is too large (max. %@).": "Fișierul este prea mare (max. %@).",
+  "Could not add the attachment.": "Atașamentul nu a putut fi adăugat.",
+  "Delete Attachment": "Șterge atașamentul",
+  "Photo": "Fotografie",
+  "Scan": "Scanare",
+  "Files": "Fișiere",
+  "Storage": "Spațiu de stocare",
+  "Remove Attachments of Deleted Events": "Elimină atașamentele evenimentelor șterse",
+  "Files of events that were deleted stay until you remove them here.": "Fișierele evenimentelor șterse rămân până când le elimini de aici.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Activează accesul la Calendarul Apple pentru a găsi atașamentele evenimentelor șterse.",
+  "Attachments removed": "Atașamente eliminate"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot afișează, creează și editează evenimentele din calendarele dvs.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot folosește localizarea dvs. aproximativă pentru a afișa prognoza meteo deasupra zilelor dvs.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot folosește localizarea dvs. pentru a afișa prognoza meteo deasupra zilelor, precum și durata și indicațiile de călătorie către evenimente.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot afișează în calendar mementourile dvs. cu dată scadentă."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot afișează în calendar mementourile dvs. cu dată scadentă.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot folosește camera pentru a adăuga o fotografie sau un document scanat la un eveniment."
  },
  "web": {
   "nav.features": "Funcționalități",

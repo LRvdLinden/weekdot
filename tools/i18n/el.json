@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Το μεγαλύτερο ελεύθερο διάστημά σας είναι %@.",
   "Printed on %@": "Εκτυπώθηκε στις %@",
   "History on Homey": "Ιστορικό στο Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Τα περασμένα συμβάντα μένουν γκρι στον πίνακα του Homey για τόσες ημέρες. Τα παλαιότερα αφαιρούνται αυτόματα."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Τα περασμένα συμβάντα μένουν γκρι στον πίνακα του Homey για τόσες ημέρες. Τα παλαιότερα αφαιρούνται αυτόματα.",
+  "Attachments": "Συνημμένα",
+  "Add Attachment": "Προσθήκη συνημμένου",
+  "Choose File": "Επιλογή αρχείου",
+  "Choose Photo": "Επιλογή φωτογραφίας",
+  "Take Photo": "Λήψη φωτογραφίας",
+  "Scan Document": "Σάρωση εγγράφου",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Τα συνημμένα μένουν στο Weekdot και συγχρονίζονται μέσω iCloud. Δεν εμφανίζονται σε άλλες εφαρμογές ημερολογίου.",
+  "Attachments in Calendar": "Συνημμένα στο Ημερολόγιο",
+  "View or add the attachments Apple Calendar keeps with this event.": "Δείτε ή προσθέστε τα συνημμένα που κρατά το Ημερολόγιο της Apple με αυτό το συμβάν.",
+  "This file is too large (max. %@).": "Το αρχείο είναι πολύ μεγάλο (μέγ. %@).",
+  "Could not add the attachment.": "Δεν ήταν δυνατή η προσθήκη του συνημμένου.",
+  "Delete Attachment": "Διαγραφή συνημμένου",
+  "Photo": "Φωτογραφία",
+  "Scan": "Σάρωση",
+  "Files": "Αρχεία",
+  "Storage": "Αποθηκευτικός χώρος",
+  "Remove Attachments of Deleted Events": "Αφαίρεση συνημμένων διαγραμμένων συμβάντων",
+  "Files of events that were deleted stay until you remove them here.": "Τα αρχεία διαγραμμένων συμβάντων παραμένουν μέχρι να τα αφαιρέσετε εδώ.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Ενεργοποιήστε την πρόσβαση στο Ημερολόγιο της Apple για να βρείτε συνημμένα διαγραμμένων συμβάντων.",
+  "Attachments removed": "Τα συνημμένα αφαιρέθηκαν"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Το Weekdot χρησιμοποιεί την κατά προσέγγιση τοποθεσία σας για να εμφανίζει την πρόγνωση του καιρού πάνω από τις ημέρες σας.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Το Weekdot χρησιμοποιεί την τοποθεσία σας για να εμφανίζει την πρόγνωση του καιρού πάνω από τις ημέρες σας, καθώς και τον χρόνο μετακίνησης και τις οδηγίες προς τα συμβάντα σας.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Το Weekdot εμφανίζει στο ημερολόγιο τις υπομνήσεις σας που έχουν ημερομηνία λήξης."
+  "Weekdot shows your reminders with a due date in the calendar.": "Το Weekdot εμφανίζει στο ημερολόγιο τις υπομνήσεις σας που έχουν ημερομηνία λήξης.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Το Weekdot χρησιμοποιεί την κάμερα για να προσθέσει μια φωτογραφία ή ένα σαρωμένο έγγραφο σε ένα συμβάν."
  },
  "web": {
   "nav.features": "Δυνατότητες",

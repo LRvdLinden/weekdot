@@ -152,6 +152,8 @@ fun SettingsScreen(s: AppSettings) {
                 Row(t("Templates"), value = s.templates.size.takeIf { it > 0 }?.toString(), chevron = true, onClick = { Nav.push(Screen.Templates) })
                 Divider()
                 Row(t("Hidden Events"), value = s.hidden.size.takeIf { it > 0 }?.toString(), chevron = true, onClick = { Nav.push(Screen.Hidden) })
+                Divider()
+                Row(t("Attachments"), chevron = true, onClick = { Nav.push(Screen.Attachments) })
             }
         }
         item {

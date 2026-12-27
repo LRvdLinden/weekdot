@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "En uzun boş zamanınız %@.",
   "Printed on %@": "Yazdırılma: %@",
   "History on Homey": "Homey'de geçmiş",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Geçmiş etkinlikler bu kadar gün boyunca Homey panosunda gri olarak kalır. Daha eskileri otomatik olarak kaldırılır."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Geçmiş etkinlikler bu kadar gün boyunca Homey panosunda gri olarak kalır. Daha eskileri otomatik olarak kaldırılır.",
+  "Attachments": "Ekler",
+  "Add Attachment": "Ek ekle",
+  "Choose File": "Dosya seç",
+  "Choose Photo": "Fotoğraf seç",
+  "Take Photo": "Fotoğraf çek",
+  "Scan Document": "Belge tara",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Ekler Weekdot'ta kalır ve iCloud üzerinden eşzamanlanır. Diğer takvim uygulamalarında görünmez.",
+  "Attachments in Calendar": "Takvim'deki ekler",
+  "View or add the attachments Apple Calendar keeps with this event.": "Apple Takvim'in bu etkinlikle sakladığı ekleri görüntüleyin veya ekleyin.",
+  "This file is too large (max. %@).": "Bu dosya çok büyük (en fazla %@).",
+  "Could not add the attachment.": "Ek eklenemedi.",
+  "Delete Attachment": "Eki sil",
+  "Photo": "Fotoğraf",
+  "Scan": "Tarama",
+  "Files": "Dosyalar",
+  "Storage": "Depolama",
+  "Remove Attachments of Deleted Events": "Silinen etkinliklerin eklerini kaldır",
+  "Files of events that were deleted stay until you remove them here.": "Silinen etkinliklerin dosyaları, siz buradan kaldırana kadar saklanır.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Silinen etkinliklerin eklerini bulmak için Apple Takvim erişimini açın.",
+  "Attachments removed": "Ekler kaldırıldı"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot, günlerinizin üstünde hava durumu tahminini göstermek için yaklaşık konumunuzu kullanır.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot, günlerinizin üzerinde hava durumu tahminini ve etkinliklerinize yolculuk süresini ve yol tariflerini göstermek için konumunuzu kullanır.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot, son tarihi olan anımsatıcılarınızı takvimde gösterir."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot, son tarihi olan anımsatıcılarınızı takvimde gösterir.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot, bir etkinliğe fotoğraf veya taranmış belge eklemek için kamerayı kullanır."
  },
  "web": {
   "nav.features": "Özellikler",

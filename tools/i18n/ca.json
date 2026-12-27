@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "El teu bloc lliure més llarg és %@.",
   "Printed on %@": "Imprès el %@",
   "History on Homey": "Historial a Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Els esdeveniments passats es queden al tauler de Homey, en gris, durant aquests dies. Els més antics s'eliminen automàticament."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Els esdeveniments passats es queden al tauler de Homey, en gris, durant aquests dies. Els més antics s'eliminen automàticament.",
+  "Attachments": "Fitxers adjunts",
+  "Add Attachment": "Afegeix un fitxer adjunt",
+  "Choose File": "Tria un fitxer",
+  "Choose Photo": "Tria una foto",
+  "Take Photo": "Fes una foto",
+  "Scan Document": "Escaneja un document",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Els fitxers adjunts es queden a Weekdot i se sincronitzen amb l'iCloud. No apareixen en altres apps de calendari.",
+  "Attachments in Calendar": "Fitxers adjunts al Calendari",
+  "View or add the attachments Apple Calendar keeps with this event.": "Mira o afegeix els fitxers adjunts que el Calendari d'Apple desa amb aquest esdeveniment.",
+  "This file is too large (max. %@).": "Aquest fitxer és massa gran (màx. %@).",
+  "Could not add the attachment.": "No s'ha pogut afegir el fitxer adjunt.",
+  "Delete Attachment": "Elimina el fitxer adjunt",
+  "Photo": "Foto",
+  "Scan": "Escaneig",
+  "Files": "Fitxers",
+  "Storage": "Emmagatzematge",
+  "Remove Attachments of Deleted Events": "Elimina els fitxers adjunts d'esdeveniments eliminats",
+  "Files of events that were deleted stay until you remove them here.": "Els fitxers dels esdeveniments eliminats es conserven fins que els eliminis aquí.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Activa l'accés al Calendari d'Apple per trobar fitxers adjunts d'esdeveniments eliminats.",
+  "Attachments removed": "S'han eliminat els fitxers adjunts"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "El Weekdot mostra, crea i edita els esdeveniments dels teus calendaris.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "El Weekdot utilitza la teva ubicació aproximada per mostrar la previsió del temps damunt dels teus dies.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "El Weekdot utilitza la teva ubicació per mostrar la previsió del temps damunt dels teus dies i el temps de trajecte i les indicacions fins als teus esdeveniments.",
-  "Weekdot shows your reminders with a due date in the calendar.": "El Weekdot mostra al calendari els teus recordatoris amb data de venciment."
+  "Weekdot shows your reminders with a due date in the calendar.": "El Weekdot mostra al calendari els teus recordatoris amb data de venciment.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot fa servir la càmera per afegir una foto o un document escanejat a un esdeveniment."
  },
  "web": {
   "nav.features": "Funcions",

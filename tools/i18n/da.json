@@ -755,13 +755,34 @@
   "Your longest free block is %@.": "Din længste ledige tid er %@.",
   "Printed on %@": "Udskrevet %@",
   "History on Homey": "Historik på Homey",
-  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Tidligere begivenheder bliver på Homeys dashboard, grå, i så mange dage. Ældre fjernes automatisk."
+  "Past events stay on Homey's dashboard, grey, for this many days. Older ones are removed automatically.": "Tidligere begivenheder bliver på Homeys dashboard, grå, i så mange dage. Ældre fjernes automatisk.",
+  "Attachments": "Vedhæftede filer",
+  "Add Attachment": "Tilføj vedhæftet fil",
+  "Choose File": "Vælg fil",
+  "Choose Photo": "Vælg foto",
+  "Take Photo": "Tag foto",
+  "Scan Document": "Scan dokument",
+  "Attachments stay in Weekdot and sync through iCloud. They do not appear in other calendar apps.": "Vedhæftede filer bliver i Weekdot og synkroniseres via iCloud. De vises ikke i andre kalenderapps.",
+  "Attachments in Calendar": "Vedhæftede filer i Kalender",
+  "View or add the attachments Apple Calendar keeps with this event.": "Se eller tilføj de vedhæftede filer, som Apple Kalender gemmer med denne begivenhed.",
+  "This file is too large (max. %@).": "Filen er for stor (maks. %@).",
+  "Could not add the attachment.": "Den vedhæftede fil kunne ikke tilføjes.",
+  "Delete Attachment": "Slet vedhæftet fil",
+  "Photo": "Foto",
+  "Scan": "Scanning",
+  "Files": "Filer",
+  "Storage": "Lagerplads",
+  "Remove Attachments of Deleted Events": "Fjern vedhæftede filer fra slettede begivenheder",
+  "Files of events that were deleted stay until you remove them here.": "Filer fra slettede begivenheder bliver gemt, indtil du fjerner dem her.",
+  "Turn on access to Apple Calendar to find attachments of deleted Calendar events.": "Slå adgang til Apple Kalender til for at finde vedhæftede filer fra slettede begivenheder.",
+  "Attachments removed": "Vedhæftede filer fjernet"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot viser, opretter og redigerer begivenhederne i dine kalendere.",
   "Weekdot uses your approximate location to show the weather forecast above your days.": "Weekdot bruger din omtrentlige placering til at vise vejrudsigten over dine dage.",
   "Weekdot uses your location to show the weather forecast above your days and the travel time and directions to your events.": "Weekdot bruger din lokalitet til at vise vejrudsigten over dine dage samt rejsetid og rutevejledning til dine begivenheder.",
-  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot viser dine påmindelser med forfaldsdato i kalenderen."
+  "Weekdot shows your reminders with a due date in the calendar.": "Weekdot viser dine påmindelser med forfaldsdato i kalenderen.",
+  "Weekdot uses the camera to add a photo or a scanned document to an event.": "Weekdot bruger kameraet til at tilføje et foto eller et scannet dokument til en begivenhed."
  },
  "web": {
   "nav.features": "Funktioner",

@@ -10,8 +10,8 @@ import hashlib, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEAM = "EU3UY476T6"
 BUNDLE = "nl.lrvdlinden.weekdot"
-VERSION = "1.1.2"
-BUILD = "115"
+VERSION = "1.1.3"
+BUILD = "116"
 
 
 def oid(*parts):
