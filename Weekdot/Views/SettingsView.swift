@@ -117,6 +117,9 @@ struct SettingsView: View {
                         }
                     }
                     Toggle("Week Numbers", isOn: s.showWeekNumbers)
+                    NavigationLink { AppIconView() } label: {
+                        LabeledContent("App Icon") { Text(AppIconChoice.current.title) }
+                    }
                     Picker("Alternate Calendar", selection: s.alternateCalendar) {
                         Text("Off").tag("none")
                         ForEach(AltCalendar.all, id: \.self) { id in Text(AltCalendar.name(id)).tag(id) }

@@ -28,7 +28,8 @@ enum NotificationScheduler {
     static let joinAction = "wd.join"
     private static let prefix = "wd."
     /// iOS keeps at most 64 pending notifications per app.
-    private static let maxPending = 60
+    /// 1.1.4: 4 of them are kept for the week / day number on the app icon when that is on.
+    private static var maxPending: Int { IconBadge.mode == .off ? 60 : 60 - IconBadge.slots }
 
     /// Set at launch so background refresh and notification actions can reach the data.
     static weak var store: CalendarStore?
@@ -169,6 +170,8 @@ enum NotificationScheduler {
                 NSLog("[Weekdot Alerts] Unable to schedule alert: %@", error.localizedDescription)
             }
         }
+        // 4. The week / day number on the app icon (1.1.4).
+        await IconBadge.update(calendar: cal)
     }
 
     /// Daily overview (1.1.0): every morning a notification with the day's events, for the coming 7 days.
@@ -393,6 +396,11 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        // 1.1.4: badge-only notifications (week / day number on the icon) just update the badge.
+        if notification.request.identifier.hasPrefix("wdbadge.") {
+            completionHandler([.badge])
+            return
+        }
         completionHandler([.banner, .list, .sound])
     }
 

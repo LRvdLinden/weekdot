@@ -105,6 +105,8 @@ fun SettingsScreen(s: AppSettings) {
                 Divider()
                 ToggleRow(t("Week Numbers"), s.showWeekNumbers) { v -> set { it.copy(showWeekNumbers = v) } }
                 Divider()
+                Row(t("App Icon"), value = t(AppIcons.current(context).titleKey), chevron = true, onClick = { Nav.push(Screen.AppIcon) })
+                Divider()
                 ToggleRow(t("Shade Weekends"), s.shadeWeekends) { v -> set { it.copy(shadeWeekends = v) } }
                 Divider()
                 ToggleRow(t("Show Declined Events"), s.showDeclined) { v -> set { it.copy(showDeclined = v) } }

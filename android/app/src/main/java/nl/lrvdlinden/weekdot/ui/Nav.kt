@@ -20,6 +20,7 @@ sealed interface Screen {
     data object Alerts : Screen
     data object Hidden : Screen
     data object Attachments : Screen
+    data object AppIcon : Screen
     data object About : Screen
     data object Search : Screen
     data object QuickAdd : Screen
