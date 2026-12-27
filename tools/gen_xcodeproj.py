@@ -10,8 +10,8 @@ import hashlib, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEAM = "EU3UY476T6"
 BUNDLE = "nl.lrvdlinden.weekdot"
-VERSION = "1.1.3"
-BUILD = "116"
+VERSION = "1.1.4"
+BUILD = "117"
 
 
 def oid(*parts):
@@ -147,6 +147,9 @@ usage = "Weekdot shows, creates and edits the events in your calendars."
 
 app_settings = {
     "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+    # 1.1.4: alternate app icons for iPhone and iPad (Settings > Display > App Icon)
+    "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphoneos*]": "AppIcon-Night AppIcon-Red AppIcon-Blue AppIcon-Green AppIcon-Purple AppIcon-Pink",
+    "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphonesimulator*]": "AppIcon-Night AppIcon-Red AppIcon-Blue AppIcon-Green AppIcon-Purple AppIcon-Pink",
     "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
     "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": "Config/Weekdot-iOS.entitlements",
     "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": "Config/Weekdot-iOS.entitlements",

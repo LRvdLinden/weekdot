@@ -127,6 +127,7 @@ private fun ScreenHost(s: Screen, settings: AppSettings) {
         Screen.Alerts -> AlertsScreen(settings)
         Screen.Hidden -> HiddenScreen(settings)
         Screen.Attachments -> AttachmentsStorageScreen()
+        Screen.AppIcon -> AppIconScreen()
         Screen.About -> AboutScreen()
         Screen.Search -> SearchScreen(settings)
         Screen.QuickAdd -> QuickAddScreen(settings)

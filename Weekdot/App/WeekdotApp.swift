@@ -57,6 +57,9 @@ struct WeekdotApp: App {
                     if ScreenshotMode.isActive { prepareScreenshot() }
                     else { ReviewPrompter.markFirstUse() }
                     applyTimeZone()
+                    #if os(macOS)
+                    AppIconChoice.applyMac()
+                    #endif
                     NotificationScheduler.setUp(store: store)
                     HomeyService.shared.calendarStore = store
                     NotificationScheduler.scheduleBackgroundRefresh()
