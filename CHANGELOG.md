@@ -1,11 +1,11 @@
 ## 1.1.4 (build 117) — App icons and week number on the icon
 
 iPhone, iPad and Mac:
-- **App Icon** (Settings › Display › App Icon): eight icons — Standard (follows light/dark), Black, Night, Red, Blue, Green, Purple and Pink. iPhone and iPad use alternate app icons (iOS shows its short confirmation); the Mac shows the chosen icon in the Dock while Weekdot runs.
+- **App Icon** (Settings › Display › App Icon): seven icons — Standard (white in light mode, black in dark mode), Night, Red, Blue, Green, Purple and Pink; Blue, Green, Purple and Pink also have a dark and tinted version, like Standard. iPhone and iPad use alternate app icons (iOS shows its short confirmation); the Mac shows the chosen icon in the Dock while Weekdot runs.
 - **Badge on App Icon**: Off, Week Number or Day of the Month, as the red badge on the icon (feedback from a tester). The number is set right away and changes at midnight or at the start of the week through silent badge-only notifications, also while Weekdot is closed; they are planned a few changes ahead every time Weekdot plans its alerts. Uses the week settings of Weekdot (first weekday). Asks for badge permission when turned on; 4 of the 64 notification slots are kept for it.
 
 Android:
-- **App Icon** (Settings › Views › App Icon): the same eight icons, through launcher aliases. Android has no number badges for apps, so no week number on the icon there.
+- **App Icon** (Settings › Views › App Icon): the same seven icons, through launcher aliases. Android has no number badges for apps, so no week number on the icon there.
 
 ## 1.1.3 (build 116) — Attachments
 

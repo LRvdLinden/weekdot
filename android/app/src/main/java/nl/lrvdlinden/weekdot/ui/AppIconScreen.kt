@@ -40,7 +40,6 @@ object AppIcons {
 
     val all = listOf(
         Icon("standard", ".IconStandard", "Standard", R.drawable.icon_preview_standard),
-        Icon("black", ".IconBlack", "Black", R.drawable.icon_preview_black),
         Icon("night", ".IconNight", "Night", R.drawable.icon_preview_night),
         Icon("red", ".IconRed", "Red", R.drawable.icon_preview_red),
         Icon("blue", ".IconBlue", "Blue", R.drawable.icon_preview_blue),

@@ -20,7 +20,6 @@ struct AppIconChoice: Identifiable, Hashable {
 
     static let all: [AppIconChoice] = [
         .init(id: "standard", iconName: nil, title: "Standard"),
-        .init(id: "black", iconName: "AppIcon-Black", title: "Black"),
         .init(id: "night", iconName: "AppIcon-Night", title: "Night"),
         .init(id: "red", iconName: "AppIcon-Red", title: "Red"),
         .init(id: "blue", iconName: "AppIcon-Blue", title: "Blue"),

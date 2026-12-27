@@ -186,7 +186,6 @@ def main():
 # ---------- 1.1.4: alternate app icons (Settings > Display > App Icon) ----------
 # id, iOS icon name, label, colors (band, tile, dots, wordmark)
 VARIANTS = [
-    ("black", "AppIcon-Black", dict(band=RED, tile=BLACK, dot=BLACK, text=WHITE)),
     ("night", "AppIcon-Night", dict(band=BLACK, tile=(28, 28, 30), dot=RED, text=RED)),
     ("red", "AppIcon-Red", dict(band=(178, 34, 30), tile=RED, dot=RED, text=WHITE)),
     ("blue", "AppIcon-Blue", dict(band=(37, 99, 235), tile=WHITE, dot=WHITE, text=(37, 99, 235))),
@@ -195,6 +194,16 @@ VARIANTS = [
     ("pink", "AppIcon-Pink", dict(band=(236, 72, 153), tile=WHITE, dot=WHITE, text=(236, 72, 153))),
 ]
 STANDARD = dict(band=RED, tile=WHITE, dot=WHITE, text=RED)
+# Light icons get a dark version like the standard icon (band stays, black tile, black dots, white wordmark).
+HAS_DARK = {"blue", "green", "purple", "pink"}
+
+
+def dark_of(c):
+    return dict(band=c["band"], tile=BLACK, dot=BLACK, text=WHITE)
+
+
+def tinted_of():
+    return dict(band=WHITE, tile=(0, 0, 0), dot=(0, 0, 0), text=WHITE)
 
 
 def draw_colored(img, box, c, band=True, tile=True):
@@ -256,8 +265,15 @@ def alternates():
             # iOS / iPadOS alternate icon (fixed look, no dark/tinted variants)
             p = ensure(os.path.join(xc, name + ".appiconset"))
             full.convert("RGB").save(os.path.join(p, "icon-1024.png"))
-            write_contents(p, {"images": [{"filename": "icon-1024.png", "idiom": "universal", "platform": "ios",
-                                           "size": "1024x1024"}], "info": INFO})
+            imgs = [{"filename": "icon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}]
+            if vid in HAS_DARK:
+                colored_full(dark_of(c)).convert("RGB").save(os.path.join(p, "icon-dark-1024.png"))
+                colored_full(tinted_of()).convert("RGB").save(os.path.join(p, "icon-tinted-1024.png"))
+                imgs += [{"appearances": [{"appearance": "luminosity", "value": "dark"}], "filename": "icon-dark-1024.png",
+                          "idiom": "universal", "platform": "ios", "size": "1024x1024"},
+                         {"appearances": [{"appearance": "luminosity", "value": "tinted"}], "filename": "icon-tinted-1024.png",
+                          "idiom": "universal", "platform": "ios", "size": "1024x1024"}]
+            write_contents(p, {"images": imgs, "info": INFO})
             # Mac: Dock icon while Weekdot runs
             p = ensure(os.path.join(xc, "MacIcon-" + vid + ".imageset"))
             colored_mac(c, 512).save(os.path.join(p, "macicon.png"))
