@@ -1109,8 +1109,8 @@
   "hs.alerts.4.a": "Voor reistijd is een plek met adres nodig en toegang tot je locatie terwijl je Weekdot gebruikt. Sta dat toe in Instellingen › Privacy en beveiliging › Locatievoorzieningen › Weekdot.",
   "hs.alerts.5.q": "Welke widgets zijn er en hoe voeg ik ze toe?",
   "hs.alerts.5.a": "Datum en klok, Hierna, Lijst, Maand, Week en Vandaag voor het beginscherm, plus widgets voor het toegangsscherm op iPhone. Houd je vinger op het beginscherm, tik op Wijzig › Voeg widget toe en kies Weekdot.",
-  "hs.alerts.6.q": "Waarom toont het app-icoon niet de datum van vandaag?",
-  "hs.alerts.6.a": "Alleen Apples eigen Agenda-app kan zijn icoon zelf veranderen. Zet de Weekdot-widget Datum en klok of Vandaag op je beginscherm voor een actuele datum. Op de Mac toont het Dock-icoon de datum zolang Weekdot open is.",
+  "hs.alerts.6.q": "Kan het app-icoon de datum of het weeknummer tonen?",
+  "hs.alerts.6.a": "Ja, op iPhone, iPad en Mac. Kies onder Instellingen › Weergave › App-icoon voor Weeknummer of Dag van de maand als badge op het icoon; het wisselt vanzelf om middernacht of als een nieuwe week begint. Daar kies je ook een ander app-icoon. Wil je de datum groot zien, zet dan de Weekdot-widget Datum en klok of Vandaag op je beginscherm.",
   "hs.alerts.7.q": "Mijn widget is niet actueel",
   "hs.alerts.7.a": "Je apparaat bepaalt wanneer widgets verversen. Als je Weekdot opent, worden ze meteen bijgewerkt. Widgets tonen dezelfde agenda's als de app, dus verborgen agenda's blijven daar ook verborgen.",
   "hs.watch.1.q": "Wat kan ik op de Apple Watch?",
@@ -1350,6 +1350,13 @@
   "q21": "Wat laat Inzichten zien?",
   "a21": "Hoeveel tijd je per agenda in afspraken zat, je drukste dag, je langste vrije blok tussen 08:00 en 20:00 en je videogesprekken, voor een week, maand of jaar en vergeleken met de periode ervoor. Je opent het via het menu Weergaven (op de Mac met ⇧⌘I). Elk getal wordt op je apparaat uitgerekend. Als Apple Intelligence beschikbaar is op je apparaat, schrijft het de samenvatting op het apparaat; anders schrijft Weekdot hem zelf op basis van dezelfde getallen. Op Android schrijft Weekdot de samenvatting altijd zelf.",
   "q22": "Kan Snel toevoegen een geplakt bericht lezen?",
-  "a22": "Ja. Plak een bericht, bijvoorbeeld uit een chat, en Snel toevoegen vindt de datum (“zaterdag de 20e”), de tijd (“half 4”, “van 3 tot 5”), de plaats, de titel en de notities, en slaat begroetingen over. De regels werken in het Nederlands, Engels, Duits, Frans en Spaans; andere talen gebruiken de datumherkenning van het systeem. Als Apple Intelligence beschikbaar is op je apparaat, leest het lange berichten ook voor de titel, plaats en notities, op het apparaat. Met Meer opties gaat alles mee naar de editor. De Siri-actie Afspraak toevoegen gebruikt dezelfde regels, en ook Android heeft Snel toevoegen."
+  "a22": "Ja. Plak een bericht, bijvoorbeeld uit een chat, en Snel toevoegen vindt de datum (“zaterdag de 20e”), de tijd (“half 4”, “van 3 tot 5”), de plaats, de titel en de notities, en slaat begroetingen over. De regels werken in het Nederlands, Engels, Duits, Frans en Spaans; andere talen gebruiken de datumherkenning van het systeem. Als Apple Intelligence beschikbaar is op je apparaat, leest het lange berichten ook voor de titel, plaats en notities, op het apparaat. Met Meer opties gaat alles mee naar de editor. De Siri-actie Afspraak toevoegen gebruikt dezelfde regels, en ook Android heeft Snel toevoegen.",
+  "f27.t": "Bijlagen bij je afspraken",
+  "f27.d": "Voeg een ticket, een pdf, een foto of een gescand document toe aan een afspraak en open het met één tik. Op iPhone, iPad en Mac synchroniseren bijlagen via iCloud; op Android blijven ze op je telefoon. Bij een afspraak uit Apple Agenda opent Weekdot ook de bijlagen die Agenda erbij bewaart.",
+  "x.att.ticket": "Ticket.pdf",
+  "x.att.photo": "Stoelen.jpg",
+  "x.att.add": "Voeg bijlage toe",
+  "f28.t": "Je eigen app-icoon, met het weeknummer",
+  "f28.d": "Kies je app-icoon: Standaard, Nacht, Rood, Blauw, Groen, Paars of Roze. Standaard en de kleuren worden donker in de donkere modus. Op iPhone, iPad en Mac kan het icoon het weeknummer of de dag van de maand tonen, en dat wisselt vanzelf. Op Android kies je het icoon."
  }
 }

@@ -459,3 +459,15 @@
     if (name(0)) c.textContent = v;
   });
 })();
+
+/* 1.1.4: the current ISO week number on the app icon badge in the feature tile */
+(function () {
+  var el = document.getElementById("x-week");
+  if (!el) return;
+  var n = new Date();
+  var d = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
+  var day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day);
+  var y = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  el.textContent = Math.ceil(((d - y) / 864e5 + 1) / 7);
+})();

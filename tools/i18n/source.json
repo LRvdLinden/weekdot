@@ -1118,8 +1118,8 @@
   "hs.alerts.4.a": "Travel time needs a place with an address and access to your location while you use Weekdot. Allow it in Settings › Privacy & Security › Location Services › Weekdot.",
   "hs.alerts.5.q": "Which widgets are there and how do I add them?",
   "hs.alerts.5.a": "Date & Clock, Up Next, List, Month, Week and Today for the Home Screen, plus Lock Screen widgets on iPhone. Touch and hold the Home Screen, tap Edit › Add Widget and choose Weekdot.",
-  "hs.alerts.6.q": "Why doesn't the app icon show today's date?",
-  "hs.alerts.6.a": "Only Apple's own Calendar app can change its icon by itself. Add the Weekdot Date & Clock or Today widget to your Home Screen for a live date. On the Mac, the Dock icon shows today's date while Weekdot is open.",
+  "hs.alerts.6.q": "Can the app icon show the date or week number?",
+  "hs.alerts.6.a": "Yes, on iPhone, iPad and Mac. In Settings › Display › App Icon, choose Week Number or Day of the Month as the badge on the icon; it changes by itself at midnight or when a new week starts. There you also choose another app icon. For the date in large type, add the Weekdot Date & Clock or Today widget to your Home Screen.",
   "hs.alerts.7.q": "My widget is not up to date",
   "hs.alerts.7.a": "Your device decides when widgets refresh. Opening Weekdot updates them straight away. Widgets show the same calendars as the app, so hidden calendars stay hidden there too.",
   "hs.watch.1.q": "What can I do on Apple Watch?",
@@ -1359,6 +1359,13 @@
   "q21": "What does Insights show?",
   "a21": "How much time you spent in events per calendar, your busiest day, your longest free block between 08:00 and 20:00, and your video calls, for a week, month or year and compared with the period before. Open it from the Views menu (on the Mac with ⇧⌘I). Every number is worked out on your device. When Apple Intelligence is available on your device, it writes the summary on the device; otherwise Weekdot writes it from the same numbers. On Android, Weekdot always writes the summary itself.",
   "q22": "Can Quick Add read a message I paste?",
-  "a22": "Yes. Paste a message, for example from a chat, and Quick Add finds the date (“next Wednesday”), the time (“3-5pm”), the place, the title and the notes, and skips greetings. The rules work in Dutch, English, German, French and Spanish; other languages use the date detection of the system. When Apple Intelligence is available on your device, it also reads long messages for the title, place and notes, on the device. More Options takes everything to the editor. The Siri action Add Event uses the same rules, and Quick Add is on Android too."
+  "a22": "Yes. Paste a message, for example from a chat, and Quick Add finds the date (“next Wednesday”), the time (“3-5pm”), the place, the title and the notes, and skips greetings. The rules work in Dutch, English, German, French and Spanish; other languages use the date detection of the system. When Apple Intelligence is available on your device, it also reads long messages for the title, place and notes, on the device. More Options takes everything to the editor. The Siri action Add Event uses the same rules, and Quick Add is on Android too.",
+  "f27.t": "Attachments with your events",
+  "f27.d": "Add a ticket, a PDF, a photo or a scanned document to an event and open it in one tap. On iPhone, iPad and Mac attachments sync through iCloud; on Android they stay on your phone. For an Apple Calendar event, Weekdot also opens the attachments Calendar keeps with it.",
+  "x.att.ticket": "Ticket.pdf",
+  "x.att.photo": "Seats.jpg",
+  "x.att.add": "Add Attachment",
+  "f28.t": "Your app icon, with the week number",
+  "f28.d": "Choose your app icon: Standard, Night, Red, Blue, Green, Purple or Pink. Standard and the colours turn dark in dark mode. On iPhone, iPad and Mac the icon can show the week number or the day of the month, and it changes by itself. On Android you choose the icon."
  }
 }
