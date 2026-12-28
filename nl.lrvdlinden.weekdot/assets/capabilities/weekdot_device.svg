@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<!-- phone: the device that sent the events -->
-<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<!-- phone: the device that sent the events 1.1.8: outlines as filled paths with their colour on every shape (Homey drew the old stroke-only icon as a solid block). -->
+  <path fill="#000" d="M9,1 L15,1 Q19,1 19,5 L19,19 Q19,23 15,23 L9,23 Q7.343,23 6.172,21.828 Q5,20.657 5,19 L5,5 Q5,1 9,1 Z M9,3 Q7,3 7,5 L7,19 Q7,19.828 7.586,20.414 Q8.172,21 9,21 L15,21 Q17,21 17,19 L17,5 Q17,3 15,3 Z"/>
+  <path fill="#000" d="M10.5,17.5 L13.5,17.5 Q13.914,17.5 14.207,17.793 Q14.5,18.086 14.5,18.5 Q14.5,18.914 14.207,19.207 Q13.914,19.5 13.5,19.5 L10.5,19.5 Q10.086,19.5 9.793,19.207 Q9.5,18.914 9.5,18.5 Q9.5,18.086 9.793,17.793 Q10.086,17.5 10.5,17.5 Z"/>
 </svg>
+

@@ -253,5 +253,20 @@
     "pl": "Poprawiono literówkę w niderlandzkim komunikacie.",
     "ko": "네덜란드어 메시지의 오타를 수정했습니다.",
     "ar": "تم تصحيح خطأ إملائي في رسالة باللغة الهولندية."
+  },
+  "1.1.8": {
+    "en": "The icons of the Weekdot status device and its values are shown correctly again.",
+    "nl": "De iconen van het apparaat Weekdot-status en zijn waarden worden weer goed getoond.",
+    "de": "Die Symbole des Geräts Weekdot-Status und seiner Werte werden wieder richtig angezeigt.",
+    "fr": "Les icônes de l'appareil Statut Weekdot et de ses valeurs s'affichent de nouveau correctement.",
+    "it": "Le icone del dispositivo Stato Weekdot e dei suoi valori vengono di nuovo mostrate correttamente.",
+    "sv": "Ikonerna för enheten Weekdot-status och dess värden visas rätt igen.",
+    "no": "Ikonene for enheten Weekdot-status og verdiene vises riktig igjen.",
+    "es": "Los iconos del dispositivo Estado de Weekdot y de sus valores vuelven a mostrarse correctamente.",
+    "da": "Ikonerne for enheden Weekdot-status og dens værdier vises korrekt igen.",
+    "ru": "Значки устройства «Статус Weekdot» и его значений снова отображаются правильно.",
+    "pl": "Ikony urządzenia Status Weekdot i jego wartości znów wyświetlają się poprawnie.",
+    "ko": "Weekdot 상태 기기와 그 값의 아이콘이 다시 올바르게 표시됩니다.",
+    "ar": "تظهر أيقونات جهاز حالة Weekdot وقيمه بشكل صحيح مرة أخرى."
   }
 }

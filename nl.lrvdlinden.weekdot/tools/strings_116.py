@@ -57,3 +57,18 @@ def extend(S, C, R, W, T, CHANGELOG):
         "Poprawiono literówkę w niderlandzkim komunikacie.",
         "네덜란드어 메시지의 오타를 수정했습니다.",
         "تم تصحيح خطأ إملائي في رسالة باللغة الهولندية.")
+
+    CHANGELOG["1.1.8"] = T(
+        "The icons of the Weekdot status device and its values are shown correctly again.",
+        "De iconen van het apparaat Weekdot-status en zijn waarden worden weer goed getoond.",
+        "Die Symbole des Geräts Weekdot-Status und seiner Werte werden wieder richtig angezeigt.",
+        "Les icônes de l'appareil Statut Weekdot et de ses valeurs s'affichent de nouveau correctement.",
+        "Le icone del dispositivo Stato Weekdot e dei suoi valori vengono di nuovo mostrate correttamente.",
+        "Ikonerna för enheten Weekdot-status och dess värden visas rätt igen.",
+        "Ikonene for enheten Weekdot-status og verdiene vises riktig igjen.",
+        "Los iconos del dispositivo Estado de Weekdot y de sus valores vuelven a mostrarse correctamente.",
+        "Ikonerne for enheden Weekdot-status og dens værdier vises korrekt igen.",
+        "Значки устройства «Статус Weekdot» и его значений снова отображаются правильно.",
+        "Ikony urządzenia Status Weekdot i jego wartości znów wyświetlają się poprawnie.",
+        "Weekdot 상태 기기와 그 값의 아이콘이 다시 올바르게 표시됩니다.",
+        "تظهر أيقونات جهاز حالة Weekdot وقيمه بشكل صحيح مرة أخرى.")
