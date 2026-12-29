@@ -794,7 +794,11 @@
   "Could not change the app icon.": "ไม่สามารถเปลี่ยนไอคอนแอปได้",
   "Highlight Today": "เน้นวันนี้",
   "Half-Hour Lines": "เส้นครึ่งชั่วโมง",
-  "Time Line Across All Days": "เส้นเวลาผ่านทุกวัน"
+  "Time Line Across All Days": "เส้นเวลาผ่านทุกวัน",
+  "Happy New Year!": "สวัสดีปีใหม่!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "ทีม Weekdot ขอให้คุณมีความสุขในปีใหม่และมีปี %@ ที่วางแผนไว้อย่างดี",
+  "New Year Greeting": "คำอวยพรปีใหม่",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "เวลาเที่ยงคืนของวันที่ 1 มกราคม ตามเขตเวลาของคุณ คำอวยพรปีใหม่สั้นๆ จากทีม Weekdot"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot แสดง สร้าง และแก้ไขเหตุการณ์ในปฏิทินของคุณ",

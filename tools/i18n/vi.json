@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Không thể đổi biểu tượng ứng dụng.",
   "Highlight Today": "Làm nổi bật hôm nay",
   "Half-Hour Lines": "Đường nửa giờ",
-  "Time Line Across All Days": "Đường thời gian qua mọi ngày"
+  "Time Line Across All Days": "Đường thời gian qua mọi ngày",
+  "Happy New Year!": "Chúc mừng năm mới!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Đội ngũ Weekdot chúc bạn năm mới vui vẻ và một năm %@ được lên kế hoạch thật tốt.",
+  "New Year Greeting": "Lời chúc năm mới",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "Vào nửa đêm ngày 1 tháng 1, theo múi giờ của bạn, một lời chúc năm mới ngắn từ đội ngũ Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",

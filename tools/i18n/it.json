@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Impossibile cambiare l'icona dell'app.",
   "Highlight Today": "Evidenzia oggi",
   "Half-Hour Lines": "Linee della mezz'ora",
-  "Time Line Across All Days": "Linea dell'ora su tutti i giorni"
+  "Time Line Across All Days": "Linea dell'ora su tutti i giorni",
+  "Happy New Year!": "Buon anno!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Il team di Weekdot ti augura buon anno e un %@ ben organizzato.",
+  "New Year Greeting": "Auguri di buon anno",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "A mezzanotte del 1° gennaio, nel tuo fuso orario, un breve augurio di buon anno dal team di Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot mostra, crea e modifica gli eventi nei tuoi calendari.",

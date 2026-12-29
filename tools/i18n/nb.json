@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Kunne ikke endre appikonet.",
   "Highlight Today": "Fremhev i dag",
   "Half-Hour Lines": "Halvtimeslinjer",
-  "Time Line Across All Days": "Tidslinje over alle dager"
+  "Time Line Across All Days": "Tidslinje over alle dager",
+  "Happy New Year!": "Godt nytt år!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Team Weekdot ønsker deg et godt nytt år og et godt planlagt %@.",
+  "New Year Greeting": "Nyttårshilsen",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "Ved midnatt 1. januar, i din egen tidssone, en kort nyttårshilsen fra team Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot viser, oppretter og redigerer hendelsene i kalenderne dine.",

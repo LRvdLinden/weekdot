@@ -871,7 +871,11 @@
   "Could not change the app icon.": "Het app-icoon kon niet worden gewijzigd.",
   "Highlight Today": "Vandaag uitlichten",
   "Half-Hour Lines": "Halfuurlijnen",
-  "Time Line Across All Days": "Tijdlijn over alle dagen"
+  "Time Line Across All Days": "Tijdlijn over alle dagen",
+  "Happy New Year!": "Gelukkig nieuwjaar!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Team Weekdot wenst je een gelukkig nieuwjaar en een goed gepland %@.",
+  "New Year Greeting": "Nieuwjaarswens",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "Om middernacht op 1 januari, in je eigen tijdzone, een korte nieuwjaarswens van team Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot toont, maakt en wijzigt de activiteiten in je agenda's.",

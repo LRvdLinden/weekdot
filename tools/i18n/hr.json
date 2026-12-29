@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Ikonu aplikacije nije moguće promijeniti.",
   "Highlight Today": "Istakni danas",
   "Half-Hour Lines": "Crte za pola sata",
-  "Time Line Across All Days": "Crta vremena preko svih dana"
+  "Time Line Across All Days": "Crta vremena preko svih dana",
+  "Happy New Year!": "Sretna Nova godina!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Tim Weekdota želi vam sretnu Novu godinu i dobro isplaniranu %@.",
+  "New Year Greeting": "Novogodišnja čestitka",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "U ponoć 1. siječnja, u vašoj vremenskoj zoni, kratka novogodišnja čestitka tima Weekdota."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot prikazuje, stvara i uređuje događaje u vašim kalendarima.",

@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Не вдалося змінити іконку програми.",
   "Highlight Today": "Виділяти сьогодні",
   "Half-Hour Lines": "Лінії пів години",
-  "Time Line Across All Days": "Лінія часу через усі дні"
+  "Time Line Across All Days": "Лінія часу через усі дні",
+  "Happy New Year!": "З Новим роком!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Команда Weekdot вітає вас із Новим роком і бажає добре спланованого %@ року.",
+  "New Year Greeting": "Новорічне привітання",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "Опівночі 1 січня, у вашому часовому поясі, коротке новорічне привітання від команди Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot показує, створює й редагує події у ваших календарях.",

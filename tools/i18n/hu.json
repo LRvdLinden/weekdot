@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Nem sikerült módosítani az appikont.",
   "Highlight Today": "Mai nap kiemelése",
   "Half-Hour Lines": "Félórás vonalak",
-  "Time Line Across All Days": "Időjelző vonal minden napon"
+  "Time Line Across All Days": "Időjelző vonal minden napon",
+  "Happy New Year!": "Boldog új évet!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "A Weekdot csapata boldog új évet és jól megtervezett %@-t kíván.",
+  "New Year Greeting": "Újévi jókívánság",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "Január 1-jén éjfélkor, a saját időzónádban, rövid újévi jókívánság a Weekdot csapatától."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",

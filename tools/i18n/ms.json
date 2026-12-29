@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Ikon apl tidak dapat ditukar.",
   "Highlight Today": "Serlahkan hari ini",
   "Half-Hour Lines": "Garisan setengah jam",
-  "Time Line Across All Days": "Garis masa merentas semua hari"
+  "Time Line Across All Days": "Garis masa merentas semua hari",
+  "Happy New Year!": "Selamat Tahun Baru!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Pasukan Weekdot mengucapkan Selamat Tahun Baru dan %@ yang dirancang dengan baik.",
+  "New Year Greeting": "Ucapan Tahun Baru",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "Pada tengah malam 1 Januari, dalam zon waktu anda sendiri, ucapan Tahun Baru ringkas daripada pasukan Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot menunjukkan, mencipta dan mengedit acara dalam kalendar anda.",

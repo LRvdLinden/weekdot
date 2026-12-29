@@ -216,6 +216,11 @@ struct SettingsView: View {
                 } footer: {
                     Text("Every morning a quiet notification with what's planned for your day.")
                 }
+                Section {
+                    Toggle("New Year Greeting", isOn: s.newYearGreeting)
+                } footer: {
+                    Text("At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.")
+                }
 
                 #if os(iOS)
                 Section {

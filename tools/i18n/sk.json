@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Ikonu aplikácie sa nepodarilo zmeniť.",
   "Highlight Today": "Zvýrazniť dnešok",
   "Half-Hour Lines": "Polhodinové čiary",
-  "Time Line Across All Days": "Časová čiara cez všetky dni"
+  "Time Line Across All Days": "Časová čiara cez všetky dni",
+  "Happy New Year!": "Šťastný nový rok!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Tím Weekdot vám praje šťastný nový rok a dobre naplánovaný rok %@.",
+  "New Year Greeting": "Novoročné prianie",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "O polnoci 1. januára vo vašom časovom pásme krátke novoročné prianie od tímu Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytvára a upravuje udalosti vo vašich kalendároch.",

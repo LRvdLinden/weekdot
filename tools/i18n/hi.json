@@ -794,7 +794,11 @@
   "Could not change the app icon.": "ऐप आइकन नहीं बदला जा सका।",
   "Highlight Today": "आज को हाइलाइट करें",
   "Half-Hour Lines": "आधे घंटे की रेखाएँ",
-  "Time Line Across All Days": "सभी दिनों पर समय रेखा"
+  "Time Line Across All Days": "सभी दिनों पर समय रेखा",
+  "Happy New Year!": "नया साल मुबारक!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "टीम Weekdot आपको नए साल की शुभकामनाएँ और एक अच्छी तरह से योजनाबद्ध %@ की कामना करती है।",
+  "New Year Greeting": "नए साल की शुभकामना",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "1 जनवरी की आधी रात को, आपके अपने समय क्षेत्र में, टीम Weekdot की ओर से नए साल की एक छोटी शुभकामना।"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot आपके कैलेंडर में इवेंट दिखाता, बनाता और संपादित करता है।",

@@ -144,7 +144,8 @@ enum NotificationScheduler {
         // 1. Build every request first (travel-time lookups can take a moment). The alerts that are already
         //    scheduled stay in place meanwhile, so nothing is missing while Weekdot works or is sent to the
         //    background halfway (before build 62 they were removed first, which could drop alerts).
-        var requests: [UNNotificationRequest] = dailyOverview(store: store, settings: settings, now: now)
+        var requests: [UNNotificationRequest] = newYearGreeting(settings: settings, now: now)
+            + dailyOverview(store: store, settings: settings, now: now)
         var travelLookups = 0
         for a in list.filter({ $0.fire > Date() }).sorted(by: { $0.fire < $1.fire }).prefix(maxPending - requests.count) {
             var travel: Int?
@@ -172,6 +173,27 @@ enum NotificationScheduler {
         }
         // 4. The week / day number on the app icon (1.1.4).
         await IconBadge.update(calendar: cal)
+    }
+
+    /// 1.1.5 (119): "Happy New Year" from team Weekdot at exactly 00:00 on 1 January in the device's own time zone
+    /// (floating date components, so it follows the time zone the device is in that night) and in the app's language.
+    /// Planned in the last 60 days of the year only, so it doesn't hold an alert slot all year.
+    private static func newYearGreeting(settings: AppSettings, now: Date) -> [UNNotificationRequest] {
+        guard settings.newYearGreeting else { return [] }
+        var g = Calendar(identifier: .gregorian)
+        g.timeZone = .current
+        let year = g.component(.year, from: now) + 1
+        guard let midnight = g.date(from: DateComponents(year: year, month: 1, day: 1)),
+              midnight.timeIntervalSince(now) < 60 * 86_400 else { return [] }
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Happy New Year!")
+        content.body = String(localized: "Team Weekdot wishes you a happy New Year and a well-planned \(String(year)).")
+        content.sound = .default
+        content.threadIdentifier = "wd.newyear"
+        var c = DateComponents()
+        c.year = year; c.month = 1; c.day = 1; c.hour = 0; c.minute = 0; c.second = 0
+        let trigger = UNCalendarNotificationTrigger(dateMatching: c, repeats: false)
+        return [UNNotificationRequest(identifier: prefix + "newyear." + String(year), content: content, trigger: trigger)]
     }
 
     /// Daily overview (1.1.0): every morning a notification with the day's events, for the coming 7 days.
