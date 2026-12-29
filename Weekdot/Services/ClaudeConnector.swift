@@ -494,17 +494,27 @@ enum StoredZip {
         func u16(_ v: Int) -> Data { withUnsafeBytes(of: UInt16(v).littleEndian) { Data($0) } }
         func u32(_ v: UInt32) -> Data { withUnsafeBytes(of: v.littleEndian) { Data($0) } }
         for (name, data) in files {
-            let n = Data(name.utf8), crc = crc32(data), offset = UInt32(out.count)
-            out += u32(0x04034b50) + u16(20) + u16(0x0800) + u16(0) + u16(0) + u16(0x21)
-                + u32(crc) + u32(UInt32(data.count)) + u32(UInt32(data.count)) + u16(n.count) + u16(0) + n + data
-            central += u32(0x02014b50) + u16(20) + u16(20) + u16(0x0800) + u16(0) + u16(0) + u16(0x21)
-                + u32(crc) + u32(UInt32(data.count)) + u32(UInt32(data.count)) + u16(n.count) + u16(0) + u16(0)
-                + u16(0) + u16(0) + u32(0o100644 << 16) + u32(offset) + n
+            let n = Data(name.utf8)
+            let crc = crc32(data)
+            let offset = UInt32(out.count)
+            let size = UInt32(data.count)
+            var local = Data()
+            local.append(u32(0x04034b50)); local.append(u16(20)); local.append(u16(0x0800)); local.append(u16(0))
+            local.append(u16(0)); local.append(u16(0x21)); local.append(u32(crc)); local.append(u32(size))
+            local.append(u32(size)); local.append(u16(n.count)); local.append(u16(0)); local.append(n); local.append(data)
+            out.append(local)
+            var entry = Data()
+            entry.append(u32(0x02014b50)); entry.append(u16(20)); entry.append(u16(20)); entry.append(u16(0x0800))
+            entry.append(u16(0)); entry.append(u16(0)); entry.append(u16(0x21)); entry.append(u32(crc))
+            entry.append(u32(size)); entry.append(u32(size)); entry.append(u16(n.count)); entry.append(u16(0))
+            entry.append(u16(0)); entry.append(u16(0)); entry.append(u16(0)); entry.append(u32(UInt32(0o100644) << 16))
+            entry.append(u32(offset)); entry.append(n)
+            central.append(entry)
         }
         let cdOffset = UInt32(out.count)
-        out += central
-        out += u32(0x06054b50) + u16(0) + u16(0) + u16(files.count) + u16(files.count)
-            + u32(UInt32(central.count)) + u32(cdOffset) + u16(0)
+        out.append(central)
+        out.append(u32(0x06054b50)); out.append(u16(0)); out.append(u16(0)); out.append(u16(files.count))
+        out.append(u16(files.count)); out.append(u32(UInt32(central.count))); out.append(u32(cdOffset)); out.append(u16(0))
         return out
     }
 
