@@ -113,6 +113,12 @@ struct AppSettings: Codable, Equatable {
     var dayStartHour: Int = 7
     var showWeekNumbers: Bool = true
     var shadeWeekends: Bool = true
+    /// 1.1.5: thin line at every half hour in the time grid.
+    var halfHourLines: Bool = true
+    /// 1.1.5: today's column / cell gets a light tint in every view.
+    var highlightToday: Bool = true
+    /// 1.1.5: the current-time line runs over all days in the time grid (strong on today).
+    var nowLineAllDays: Bool = true
     var defaultDurationMinutes: Int = 60
     /// Minutes before the start; -1 = no alert.
     var defaultAlarmMinutes: Int = 15
@@ -165,7 +171,7 @@ struct AppSettings: Codable, Equatable {
              autofillFromHistory, accentHex, activeSetID, useAppleCalendar, onboardingDone, timeZoneOverride,
              alternateCalendar, showReminders, defaultAllDayAlarmMinutes, birthdayAlarmMinutes, locationSuggestions,
              showBirthdays, timeFormat, mutedAlertCalendarIDs, dailyOverview, dailyOverviewMinutes, liveActivities, menuBarExtra,
-             weekGridOrder
+             weekGridOrder, halfHourLines, highlightToday, nowLineAllDays
         // New key name so the old "off" default from build 7 doesn't stick: alerts are on for everyone.
         case alertsForAllCalendars = "alertsForAllCalendarsOn"
     }
@@ -216,6 +222,9 @@ struct AppSettings: Codable, Equatable {
         liveActivities = (try? c.decode(Bool.self, forKey: .liveActivities)) ?? d.liveActivities
         menuBarExtra = (try? c.decode(Bool.self, forKey: .menuBarExtra)) ?? d.menuBarExtra
         weekGridOrder = (try? c.decode(WeekGridOrder.self, forKey: .weekGridOrder)) ?? d.weekGridOrder
+        halfHourLines = (try? c.decode(Bool.self, forKey: .halfHourLines)) ?? d.halfHourLines
+        highlightToday = (try? c.decode(Bool.self, forKey: .highlightToday)) ?? d.highlightToday
+        nowLineAllDays = (try? c.decode(Bool.self, forKey: .nowLineAllDays)) ?? d.nowLineAllDays
     }
 
     /// Does Weekdot alert for events in this calendar? (Before 1.0.9 there was one switch for all Apple calendars:

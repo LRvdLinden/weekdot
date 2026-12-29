@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOS จะยืนยันการเปลี่ยนแปลงด้วยข้อความสั้นๆ",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "อนุญาตป้ายสำหรับ Weekdot ในการตั้งค่า › การแจ้งเตือน เพื่อดูตัวเลขบนไอคอน",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "แสดงหมายเลขสัปดาห์หรือวันที่บนไอคอนแอป โดยจะเปลี่ยนเองตอนเที่ยงคืนหรือเมื่อเริ่มสัปดาห์ใหม่",
-  "Could not change the app icon.": "ไม่สามารถเปลี่ยนไอคอนแอปได้"
+  "Could not change the app icon.": "ไม่สามารถเปลี่ยนไอคอนแอปได้",
+  "Highlight Today": "เน้นวันนี้",
+  "Half-Hour Lines": "เส้นครึ่งชั่วโมง",
+  "Time Line Across All Days": "เส้นเวลาผ่านทุกวัน"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot แสดง สร้าง และแก้ไขเหตุการณ์ในปฏิทินของคุณ",

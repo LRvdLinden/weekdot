@@ -84,6 +84,12 @@ data class AppSettings(
     val dayStartHour: Int = 7,
     val showWeekNumbers: Boolean = true,
     val shadeWeekends: Boolean = true,
+    /** 1.1.5: thin line at every half hour in the time grid. */
+    val halfHourLines: Boolean = true,
+    /** 1.1.5: today's column / cell gets a light tint in every view. */
+    val highlightToday: Boolean = true,
+    /** 1.1.5: the current-time line runs over all days in the time grid (strong on today). */
+    val nowLineAllDays: Boolean = true,
     val defaultDurationMinutes: Int = 60,
     /** Minutes before; -1 = none. */
     val defaultAlarmMinutes: Int = 15,

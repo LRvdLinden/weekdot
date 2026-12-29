@@ -868,7 +868,10 @@
   "iOS confirms the change with a short message.": "iOS bevestigt de wijziging met een korte melding.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "Sta badges voor Weekdot toe in Instellingen › Berichtgeving om het getal op het icoon te zien.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "Toont het weeknummer of de dag van de maand op het app-icoon. Het verandert vanzelf om middernacht of als een nieuwe week begint.",
-  "Could not change the app icon.": "Het app-icoon kon niet worden gewijzigd."
+  "Could not change the app icon.": "Het app-icoon kon niet worden gewijzigd.",
+  "Highlight Today": "Vandaag uitlichten",
+  "Half-Hour Lines": "Halfuurlijnen",
+  "Time Line Across All Days": "Tijdlijn over alle dagen"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot toont, maakt en wijzigt de activiteiten in je agenda's.",

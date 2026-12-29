@@ -1,3 +1,11 @@
+## 1.1.5 (build 118) — Clearer week view
+
+iPhone, iPad, Mac and Android (Settings › Display, all on by default):
+- **Half-Hour Lines**: a thin dashed line at every half hour in the day, multi-day and week (timeline) views.
+- **Highlight Today**: today's column gets a light tint in the accent colour, also in its header; in the week grid, mini month and month & list views the cell of today is tinted too.
+- **Time Line Across All Days**: the red current-time line runs, thinner, over all days in view (strong with the dot on today), with the current time in the hour column.
+(Feedback from a WeekCal user.)
+
 ## 1.1.4 (build 117) — App icons and week number on the icon
 
 iPhone, iPad and Mac:

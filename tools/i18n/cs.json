@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOS změnu potvrdí krátkou zprávou.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "Povolte odznaky pro Weekdot v Nastavení › Oznámení, abyste viděli číslo na ikoně.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "Zobrazuje číslo týdne nebo den v měsíci na ikoně aplikace. Mění se samo o půlnoci nebo na začátku nového týdne.",
-  "Could not change the app icon.": "Ikonu aplikace se nepodařilo změnit."
+  "Could not change the app icon.": "Ikonu aplikace se nepodařilo změnit.",
+  "Highlight Today": "Zvýraznit dnešek",
+  "Half-Hour Lines": "Půlhodinové čáry",
+  "Time Line Across All Days": "Časová čára přes všechny dny"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot zobrazuje, vytváří a upravuje události ve vašich kalendářích.",

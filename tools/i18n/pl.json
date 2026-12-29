@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOS potwierdza zmianę krótkim komunikatem.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "Zezwól na plakietki dla Weekdot w Ustawieniach › Powiadomieniach, aby widzieć numer na ikonie.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "Pokazuje numer tygodnia lub dzień miesiąca na ikonie aplikacji. Zmienia się sam o północy lub na początku nowego tygodnia.",
-  "Could not change the app icon.": "Nie udało się zmienić ikony aplikacji."
+  "Could not change the app icon.": "Nie udało się zmienić ikony aplikacji.",
+  "Highlight Today": "Wyróżnij dzisiaj",
+  "Half-Hour Lines": "Linie co pół godziny",
+  "Time Line Across All Days": "Linia czasu przez wszystkie dni"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot pokazuje, tworzy i edytuje wydarzenia w Twoich kalendarzach.",

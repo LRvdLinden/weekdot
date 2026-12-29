@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "Az iOS egy rövid üzenettel megerősíti a változást.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "Engedélyezd a jelvényeket a Weekdot számára a Beállítások › Értesítések menüben, hogy lásd a számot az ikonon.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "A hét számát vagy a hónap napját mutatja az appikonon. Éjfélkor vagy új hét kezdetekor magától változik.",
-  "Could not change the app icon.": "Nem sikerült módosítani az appikont."
+  "Could not change the app icon.": "Nem sikerült módosítani az appikont.",
+  "Highlight Today": "Mai nap kiemelése",
+  "Half-Hour Lines": "Félórás vonalak",
+  "Time Line Across All Days": "Időjelző vonal minden napon"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "A Weekdot megjeleníti, létrehozza és szerkeszti a naptáraiban lévő eseményeket.",

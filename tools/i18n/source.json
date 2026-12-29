@@ -878,7 +878,10 @@
   "iOS confirms the change with a short message.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.",
-  "Could not change the app icon."
+  "Could not change the app icon.",
+  "Highlight Today",
+  "Half-Hour Lines",
+  "Time Line Across All Days"
  ],
  "plist": [
   "Weekdot shows, creates and edits the events in your calendars.",

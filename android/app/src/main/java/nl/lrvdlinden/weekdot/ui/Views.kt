@@ -39,6 +39,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -114,7 +118,11 @@ fun WeekGrid(anchor: LocalDate, settings: AppSettings, revision: Int, weather: W
 private fun DayBox(day: LocalDate, events: List<EventItem>, settings: AppSettings, weather: Weather, open: Open, add: Add, modifier: Modifier, compact: Boolean = false) {
     val c = LocalWeekdot.current
     val today = day == Dates.today()
-    val bg = if (settings.shadeWeekends && Dates.isWeekend(day)) c.weekend.let { if (c.dark) c.card.copy(alpha = 0.7f) else it } else c.card
+    val bg = when {
+        today && settings.highlightToday -> c.accent.copy(alpha = 0.10f).compositeOver(c.card)   // 1.1.5
+        settings.shadeWeekends && Dates.isWeekend(day) -> c.weekend.let { if (c.dark) c.card.copy(alpha = 0.7f) else it }
+        else -> c.card
+    }
     Column(
         modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(bg)
             .let { if (today) it.border(1.5.dp, c.accent, RoundedCornerShape(12.dp)) else it }
@@ -162,7 +170,12 @@ fun TimeGrid(start: LocalDate, count: Int, settings: AppSettings, revision: Int,
             Spacer(Modifier.width(gutter))
             days.forEach { d ->
                 val today = d == Dates.today()
-                Column(Modifier.weight(1f).padding(horizontal = 1.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                val lit = today && settings.highlightToday && count > 1   // 1.1.5
+                Column(
+                    Modifier.weight(1f).padding(horizontal = 1.dp).clip(RoundedCornerShape(8.dp))
+                        .background(if (lit) c.accent.copy(alpha = 0.12f) else Color.Transparent).padding(vertical = 2.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
                     if (count > 1) {
                         Text(Fmt.weekdayShort(d).uppercase(), fontSize = 11.sp, color = if (today) c.accent else c.secondary, fontWeight = FontWeight.SemiBold)
                         Box(Modifier.size(28.dp).clip(CircleShape).background(if (today) c.accent else Color.Transparent).clickable { Nav.anchor.value = d; setView(nl.lrvdlinden.weekdot.core.ViewMode.DAY) }, contentAlignment = Alignment.Center) {
@@ -192,11 +205,29 @@ fun TimeGrid(start: LocalDate, count: Int, settings: AppSettings, revision: Int,
                         Box(Modifier.weight(1f).height(0.5.dp).background(c.separator))
                     }
                 }
+                // 1.1.5: thin dashed line at every half hour
+                if (settings.halfHourLines) {
+                    val dash = with(density) { 3.dp.toPx() }
+                    val line = c.separator.copy(alpha = 0.6f)
+                    for (h in 0 until 24) {
+                        Canvas(Modifier.offset(y = hour * h + hour / 2).padding(start = gutter, end = 6.dp).fillMaxWidth().height(1.dp)) {
+                            drawLine(line, Offset(0f, size.height / 2), Offset(size.width, size.height / 2),
+                                strokeWidth = 0.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash)))
+                        }
+                    }
+                }
                 Row(Modifier.fillMaxWidth().height(hour * 24).padding(start = gutter, end = 6.dp)) {
                     days.forEach { d ->
                         val weekend = settings.shadeWeekends && Dates.isWeekend(d) && count > 1
+                        val todayTint = settings.highlightToday && d == Dates.today()   // 1.1.5
                         BoxWithConstraints(
-                            Modifier.weight(1f).fillMaxHeight().background(if (weekend) c.weekend.copy(alpha = if (c.dark) 0.35f else 1f) else Color.Transparent)
+                            Modifier.weight(1f).fillMaxHeight().background(
+                                when {
+                                    todayTint -> c.accent.copy(alpha = if (count > 1) 0.07f else 0.04f)
+                                    weekend -> c.weekend.copy(alpha = if (c.dark) 0.35f else 1f)
+                                    else -> Color.Transparent
+                                }
+                            )
                                 .pointerInput(d, hour) {
                                     detectTapGestures(onLongPress = { off -> add(d.atTime(slot(off.y, hour.toPx())), false) }, onDoubleTap = { off -> add(d.atTime(slot(off.y, hour.toPx())), false) })
                                 },
@@ -226,6 +257,20 @@ fun TimeGrid(start: LocalDate, count: Int, settings: AppSettings, revision: Int,
                                 Box(Modifier.offset(y = y - 1.dp).fillMaxWidth().height(2.dp).background(c.accent))
                             }
                         }
+                    }
+                }
+                // 1.1.5: the time line also runs, thinner, over the other days, with the time in the gutter
+                if (settings.nowLineAllDays && days.contains(Dates.today())) {
+                    val y = hour * (now.hour + now.minute / 60f)
+                    if (count > 1) {
+                        Box(Modifier.offset(y = y - 0.5.dp).padding(start = gutter, end = 6.dp).fillMaxWidth().height(1.dp)
+                            .background(c.accent.copy(alpha = 0.45f)))
+                    }
+                    Box(Modifier.offset(y = y - 8.dp).width(gutter - 2.dp), contentAlignment = Alignment.CenterEnd) {
+                        Text(
+                            Fmt.time(now), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1,
+                            modifier = Modifier.clip(RoundedCornerShape(50)).background(c.accent).padding(horizontal = 3.dp, vertical = 1.dp),
+                        )
                     }
                 }
             }
@@ -282,7 +327,7 @@ fun WeeksView(anchor: LocalDate, settings: AppSettings, revision: Int, open: Ope
                     val today = d == Dates.today()
                     Column(
                         Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(8.dp))
-                            .background(if (settings.shadeWeekends && Dates.isWeekend(d)) c.weekend else c.card)
+                            .background(if (settings.highlightToday && d == Dates.today()) c.accent.copy(alpha = 0.10f).compositeOver(c.card) else if (settings.shadeWeekends && Dates.isWeekend(d)) c.weekend else c.card)
                             .let { if (today) it.border(1.5.dp, c.accent, RoundedCornerShape(8.dp)) else it }
                             .clickable { openDay(d) }.padding(2.dp),
                     ) {

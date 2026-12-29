@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOSが短いメッセージで変更を確認します。",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "アイコンに数字を表示するには、「設定」›「通知」でWeekdotのバッジを許可してください。",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "Appアイコンに週番号または日付を表示します。午前0時や新しい週の始まりに自動で変わります。",
-  "Could not change the app icon.": "Appアイコンを変更できませんでした。"
+  "Could not change the app icon.": "Appアイコンを変更できませんでした。",
+  "Highlight Today": "今日を強調",
+  "Half-Hour Lines": "30分の線",
+  "Time Line Across All Days": "すべての日に時刻線"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdotはカレンダー内のイベントを表示、作成、編集します。",

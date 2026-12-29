@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "Το iOS επιβεβαιώνει την αλλαγή με ένα σύντομο μήνυμα.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "Επιτρέψτε τα σήματα για το Weekdot στις Ρυθμίσεις › Γνωστοποιήσεις για να βλέπετε τον αριθμό στο εικονίδιο.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "Δείχνει τον αριθμό εβδομάδας ή την ημέρα του μήνα στο εικονίδιο. Αλλάζει μόνο του τα μεσάνυχτα ή όταν ξεκινά νέα εβδομάδα.",
-  "Could not change the app icon.": "Δεν ήταν δυνατή η αλλαγή του εικονιδίου."
+  "Could not change the app icon.": "Δεν ήταν δυνατή η αλλαγή του εικονιδίου.",
+  "Highlight Today": "Επισήμανση σήμερα",
+  "Half-Hour Lines": "Γραμμές μισής ώρας",
+  "Time Line Across All Days": "Γραμμή ώρας σε όλες τις ημέρες"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",

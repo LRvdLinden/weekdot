@@ -109,6 +109,12 @@ fun SettingsScreen(s: AppSettings) {
                 Divider()
                 ToggleRow(t("Shade Weekends"), s.shadeWeekends) { v -> set { it.copy(shadeWeekends = v) } }
                 Divider()
+                ToggleRow(t("Highlight Today"), s.highlightToday) { v -> set { it.copy(highlightToday = v) } }
+                Divider()
+                ToggleRow(t("Half-Hour Lines"), s.halfHourLines) { v -> set { it.copy(halfHourLines = v) } }
+                Divider()
+                ToggleRow(t("Time Line Across All Days"), s.nowLineAllDays) { v -> set { it.copy(nowLineAllDays = v) } }
+                Divider()
                 ToggleRow(t("Show Declined Events"), s.showDeclined) { v -> set { it.copy(showDeclined = v) } }
                 Divider()
                 ToggleRow(t("Busy Days in Year View"), s.showYearHeatmap) { v -> set { it.copy(showYearHeatmap = v) } }
