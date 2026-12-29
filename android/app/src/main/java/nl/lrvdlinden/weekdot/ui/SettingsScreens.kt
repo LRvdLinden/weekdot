@@ -193,11 +193,6 @@ fun SettingsScreen(s: AppSettings) {
                         }, h, m, android.text.format.DateFormat.is24HourFormat(context)).show()
                     })
                 }
-                Divider()
-                ToggleRow(t("New Year Greeting"), s.newYearGreeting, t("At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.")) { v ->
-                    set { it.copy(newYearGreeting = v) }
-                    nl.lrvdlinden.weekdot.sync.NewYear.schedule(context)
-                }
             }
         }
         item {

@@ -27,7 +27,7 @@ object NewYear {
         val am = context.getSystemService(AlarmManager::class.java) ?: return
         val pi = pending(context)
         am.cancel(pi)
-        if (!App.settings.value.newYearGreeting) return
+        // Always on (no setting); only the system's notification switch for Weekdot turns it off.
         val zone = ZoneId.systemDefault()
         val year = LocalDate.now(zone).year + 1
         val at = LocalDate.of(year, 1, 1).atStartOfDay(zone).toInstant().toEpochMilli()
@@ -46,7 +46,6 @@ object NewYear {
 
     fun show(context: Context) {
         App.init(context)
-        if (!App.settings.value.newYearGreeting) return
         val nm = NotificationManagerCompat.from(context)
         if (!nm.areNotificationsEnabled()) return
         val year = LocalDate.now().year.toString()

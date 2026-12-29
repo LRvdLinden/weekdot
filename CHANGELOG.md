@@ -1,3 +1,7 @@
+## 1.1.5 (build 120) — New Year greeting always on
+
+- The New Year greeting is always on: the switch in Settings is gone (only the system's notification setting for Weekdot turns it off).
+
 ## 1.1.5 (build 119) — New Year greeting
 
 - **New Year Greeting** (iPhone, iPad, Mac, Android; Settings › Notifications, on by default): at exactly 00:00 on 1 January, in the device's own time zone and in the app's language, "Happy New Year!" from team Weekdot. Apple: a local notification with floating date components (planned in the last 60 days of the year). Android: an exact alarm (USE_EXACT_ALARM), planned again at start-up, after a reboot and on a time-zone change.
