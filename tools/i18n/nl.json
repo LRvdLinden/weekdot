@@ -1419,6 +1419,24 @@
   "x.att.photo": "Stoelen.jpg",
   "x.att.add": "Voeg bijlage toe",
   "f28.t": "Je eigen app-icoon, met het weeknummer",
-  "f28.d": "Kies je app-icoon: Standaard, Nacht, Rood, Blauw, Groen, Paars of Roze. Standaard en de kleuren worden donker in de donkere modus. Op iPhone, iPad en Mac kan het icoon het weeknummer of de dag van de maand tonen, en dat wisselt vanzelf. Op Android kies je het icoon."
+  "f28.d": "Kies je app-icoon: Standaard, Nacht, Rood, Blauw, Groen, Paars of Roze. Standaard en de kleuren worden donker in de donkere modus. Op iPhone, iPad en Mac kan het icoon het weeknummer of de dag van de maand tonen, en dat wisselt vanzelf. Op Android kies je het icoon.",
+  "f29.t": "Kwartaalweergave en een tweede tijdzone",
+  "f29.d": "Zie drie maanden tegelijk, met weeknummers en een gekleurd stipje per agenda op drukke dagen, of 13 weken vanaf deze week. In de dag- en weekweergave voeg je een tweede urenkolom toe voor een andere tijdzone, bijvoorbeeld New York, met een eigen korte naam. Beide kolommen hebben hun eigen ruimte, zodat de tijden nooit over elkaar vallen.",
+  "f30.t": "Een afspraak uit een foto of screenshot",
+  "f30.d": "Kies een foto, een screenshot of een scan van een uitnodiging, een poster of een ticket, en Snel toevoegen maakt van de tekst een afspraak met datum, tijd en plaats. De tekst wordt op je apparaat zelf gelezen. Weekdot waarschuwt je ook als een nieuwe afspraak over een andere heen valt, zodat je jezelf niet dubbel boekt.",
+  "f31.t": "Wekkers en uitnodigingen",
+  "f31.d": "Laat belangrijke afspraken afgaan als wekker, per agenda of voor één afspraak, ook in de stille modus, tot je hem stopt. Op iPhone en iPad kan dit vanaf iOS 26. Ben je uitgenodigd, dan accepteer of weiger je vanuit de afspraak of antwoord je misschien, en je antwoord gaat via je agenda-account naar de organisator.",
+  "f32.t": "Claude op je Mac",
+  "f32.d": "Verbind Weekdot met Claude in Instellingen op je Mac. Claude kan dan je agenda lezen, vrije tijd zoeken en afspraken toevoegen en verplaatsen. Verwijderen kan niet. De verbinding blijft op je Mac en werkt alleen met je eigen sleutel.",
+  "x.q.cal": "Agenda",
+  "x.alarm.stop": "Stop",
+  "x.inv.acc": "Accepteer",
+  "x.inv.may": "Misschien",
+  "x.inv.dec": "Weiger",
+  "x.photo.msg": "Concert · vr 15 jan · 20:00 · Paradiso",
+  "x.photo.title": "Concert",
+  "x.photo.when": "vr 20:00 · Paradiso",
+  "x.claude.ask": "Wanneer ben ik donderdag vrij?",
+  "x.claude.ans": "Donderdag ben je vrij van 13:00 tot 15:30."
  }
 }
