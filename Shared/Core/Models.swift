@@ -120,6 +120,7 @@ struct AppSettings: Codable, Equatable {
     /// 1.1.5: the current-time line runs over all days in the time grid (strong on today).
     var nowLineAllDays: Bool = true
     /// 1.1.5 (119): "Happy New Year" from team Weekdot at 00:00 on 1 January, local time.
+    /// Build 120: no longer a setting (always on); kept so settings from build 119 still decode.
     var newYearGreeting: Bool = true
     var defaultDurationMinutes: Int = 60
     /// Minutes before the start; -1 = no alert.

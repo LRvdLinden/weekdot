@@ -178,8 +178,8 @@ enum NotificationScheduler {
     /// 1.1.5 (119): "Happy New Year" from team Weekdot at exactly 00:00 on 1 January in the device's own time zone
     /// (floating date components, so it follows the time zone the device is in that night) and in the app's language.
     /// Planned in the last 60 days of the year only, so it doesn't hold an alert slot all year.
+    /// Always on (no setting, build 120); only the system's notification switch for Weekdot turns it off.
     private static func newYearGreeting(settings: AppSettings, now: Date) -> [UNNotificationRequest] {
-        guard settings.newYearGreeting else { return [] }
         var g = Calendar(identifier: .gregorian)
         g.timeZone = .current
         let year = g.component(.year, from: now) + 1
