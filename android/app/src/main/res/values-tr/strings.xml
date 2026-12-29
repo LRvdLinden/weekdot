@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Bugünün günü ve tarihi.</string>
     <string name="channel_alerts">Uyarılar</string>
     <string name="channel_alerts_desc">Görüntülü aramalar için Katıl düğmesiyle etkinlik uyarıları.</string>
+    <string name="channel_alarms">Alarmlar</string>
+    <string name="channel_alarms_desc">Seçtiğiniz etkinlikler siz durdurana kadar alarm olarak çalar.</string>
     <string name="channel_sync">Eşzamanla</string>
     <string name="channel_updates">Güncellemeler</string>
     <string name="channel_updates_desc">Yeni sürüm hazır olduğunda indirme bağlantılı bir bildirim alırsınız.</string>

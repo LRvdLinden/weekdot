@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">היום והתאריך של היום.</string>
     <string name="channel_alerts">התראות</string>
     <string name="channel_alerts_desc">התראות לאירועים שלך, עם כפתור הצטרפות לשיחות וידאו.</string>
+    <string name="channel_alarms">שעונים מעוררים</string>
+    <string name="channel_alarms_desc">אירועים שבחרת מצלצלים כשעון מעורר עד שתעצור אותם.</string>
     <string name="channel_sync">סנכרון</string>
     <string name="channel_updates">עדכונים</string>
     <string name="channel_updates_desc">תקבל התראה עם קישור להורדה כשגרסה חדשה מוכנה.</string>

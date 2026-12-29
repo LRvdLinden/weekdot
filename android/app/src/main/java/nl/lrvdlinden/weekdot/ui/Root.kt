@@ -125,6 +125,7 @@ private fun ScreenHost(s: Screen, settings: AppSettings) {
         Screen.Rules -> RulesScreen(settings)
         Screen.Templates -> TemplatesScreen(settings)
         Screen.Alerts -> AlertsScreen(settings)
+        Screen.Alarms -> AlarmsScreen(settings)
         Screen.Hidden -> HiddenScreen(settings)
         Screen.Attachments -> AttachmentsStorageScreen()
         Screen.AppIcon -> AppIconScreen()

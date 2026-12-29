@@ -4,7 +4,8 @@ import Foundation
 
 enum CalendarViewMode: String, Codable, CaseIterable, Identifiable {
     // Keep the existing raw values for users upgrading from 1.0.0.
-    case list, day, days, week, weeks, month, monthList, year
+    // 1.1.5 (121): quarter sits between Month & List and Year in menus (raw values stay the same).
+    case list, day, days, week, weeks, month, monthList, quarter, year
     var id: String { rawValue }
 
     var titleKey: String {
@@ -16,6 +17,7 @@ enum CalendarViewMode: String, Codable, CaseIterable, Identifiable {
         case .weeks: return "Multiple Weeks"
         case .month: return "Mini Month"
         case .monthList: return "Month & List"
+        case .quarter: return "Quarter"
         case .year: return "Year"
         }
     }
@@ -29,6 +31,7 @@ enum CalendarViewMode: String, Codable, CaseIterable, Identifiable {
         case .weeks: return "calendar.badge.clock"
         case .month: return "square.grid.3x3"
         case .monthList: return "rectangle.split.1x2"
+        case .quarter: return "rectangle.split.3x1"
         case .year: return "square.grid.4x3.fill"
         }
     }
@@ -122,6 +125,17 @@ struct AppSettings: Codable, Equatable {
     /// 1.1.5 (119): "Happy New Year" from team Weekdot at 00:00 on 1 January, local time.
     /// Build 120: no longer a setting (always on); kept so settings from build 119 still decode.
     var newYearGreeting: Bool = true
+    /// 1.1.5 (121): the quarter view starts at the current week (13 weeks) instead of the first month of the quarter.
+    var quarterFromThisWeek: Bool = false
+    /// 1.1.5 (121): second hour column in the time grid (off = nil). The label is shown above the column.
+    var secondTimeZone: String? = nil
+    var secondTimeZoneLabel: String = ""
+    /// 1.1.5 (121): warn when a new or changed event overlaps another one (events shown as Free don't count).
+    var conflictWarning: Bool = true
+    /// 1.1.5 (121): events in these calendars ring as an alarm (AlarmKit on iPhone and iPad, iOS 26 and later).
+    var alarmCalendarIDs: [String] = []
+    /// 1.1.5 (121): single events that ring as an alarm (event identifier).
+    var alarmEventIDs: [String] = []
     var defaultDurationMinutes: Int = 60
     /// Minutes before the start; -1 = no alert.
     var defaultAlarmMinutes: Int = 15
@@ -174,7 +188,8 @@ struct AppSettings: Codable, Equatable {
              autofillFromHistory, accentHex, activeSetID, useAppleCalendar, onboardingDone, timeZoneOverride,
              alternateCalendar, showReminders, defaultAllDayAlarmMinutes, birthdayAlarmMinutes, locationSuggestions,
              showBirthdays, timeFormat, mutedAlertCalendarIDs, dailyOverview, dailyOverviewMinutes, liveActivities, menuBarExtra,
-             weekGridOrder, halfHourLines, highlightToday, nowLineAllDays, newYearGreeting
+             weekGridOrder, halfHourLines, highlightToday, nowLineAllDays, newYearGreeting,
+             quarterFromThisWeek, secondTimeZone, secondTimeZoneLabel, conflictWarning, alarmCalendarIDs, alarmEventIDs
         // New key name so the old "off" default from build 7 doesn't stick: alerts are on for everyone.
         case alertsForAllCalendars = "alertsForAllCalendarsOn"
     }
@@ -229,6 +244,12 @@ struct AppSettings: Codable, Equatable {
         highlightToday = (try? c.decode(Bool.self, forKey: .highlightToday)) ?? d.highlightToday
         nowLineAllDays = (try? c.decode(Bool.self, forKey: .nowLineAllDays)) ?? d.nowLineAllDays
         newYearGreeting = (try? c.decode(Bool.self, forKey: .newYearGreeting)) ?? d.newYearGreeting
+        quarterFromThisWeek = (try? c.decode(Bool.self, forKey: .quarterFromThisWeek)) ?? d.quarterFromThisWeek
+        secondTimeZone = try? c.decode(String.self, forKey: .secondTimeZone)
+        secondTimeZoneLabel = (try? c.decode(String.self, forKey: .secondTimeZoneLabel)) ?? d.secondTimeZoneLabel
+        conflictWarning = (try? c.decode(Bool.self, forKey: .conflictWarning)) ?? d.conflictWarning
+        alarmCalendarIDs = (try? c.decode([String].self, forKey: .alarmCalendarIDs)) ?? d.alarmCalendarIDs
+        alarmEventIDs = (try? c.decode([String].self, forKey: .alarmEventIDs)) ?? d.alarmEventIDs
     }
 
     /// Does Weekdot alert for events in this calendar? (Before 1.0.9 there was one switch for all Apple calendars:
@@ -236,6 +257,21 @@ struct AppSettings: Codable, Equatable {
     func alerts(forCalendarID id: String, isApple: Bool) -> Bool {
         if isApple && !alertsForAllCalendars { return false }
         return !mutedAlertCalendarIDs.contains(id)
+    }
+
+    /// 1.1.5 (121): does this event ring as an alarm?
+    func ringsAsAlarm(_ item: EventItem) -> Bool {
+        alarmEventIDs.contains(item.eventIdentifier) || alarmCalendarIDs.contains(item.calendarID)
+    }
+
+    /// 1.1.5 (121): the second time zone of the time grid, or nil when it is off.
+    var secondZone: TimeZone? { secondTimeZone.flatMap(TimeZone.init(identifier:)) }
+
+    /// 1.1.5 (121): short label above the second hour column ("NYC"), or the zone's abbreviation.
+    var secondZoneLabel: String {
+        let t = secondTimeZoneLabel.trimmingCharacters(in: .whitespaces)
+        if !t.isEmpty { return String(t.prefix(5)) }
+        return secondZone?.abbreviation() ?? ""
     }
 
     /// The calendar used for all date math (respects the chosen first weekday).

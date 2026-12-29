@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">يوم وتاريخ اليوم.</string>
     <string name="channel_alerts">التنبيهات</string>
     <string name="channel_alerts_desc">تنبيهات لأحداثك، مع زر انضمام لمكالمات الفيديو.</string>
+    <string name="channel_alarms">المنبهات</string>
+    <string name="channel_alarms_desc">الأحداث التي تختارها ترن كمنبه إلى أن توقفها.</string>
     <string name="channel_sync">مزامنة</string>
     <string name="channel_updates">التحديثات</string>
     <string name="channel_updates_desc">ستصلك إشعار برابط تنزيل عندما يصبح إصدار جديد جاهزًا.</string>

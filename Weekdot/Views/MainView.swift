@@ -231,6 +231,13 @@ struct MainView: View {
     private var title: String {
         switch state.mode {
         case .year: return state.date.formatted(.dateTime.year())
+        case .quarter:
+            let r = state.quarterRange(settings: settings)
+            if settings.quarterFromThisWeek {
+                return dateRangeTitle(start: r.start, count: 7 * 13)
+            }
+            let q = (cal.component(.month, from: r.start) - 1) / 3 + 1
+            return String(localized: "Quarter \(q)") + " " + r.start.formatted(.dateTime.year())
         case .day: return state.date.formatted(.dateTime.day().month(.wide).year())
         case .days:
             return dateRangeTitle(start: state.date, count: settings.clampedMultiDayCount)
@@ -286,6 +293,8 @@ struct MainView: View {
             MonthView(month: state.date)
         case .monthList:
             MonthListView()
+        case .quarter:
+            QuarterView()
         case .year:
             YearView(year: state.date)
         case .list:

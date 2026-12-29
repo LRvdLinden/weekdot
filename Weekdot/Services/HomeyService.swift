@@ -495,7 +495,7 @@ final class HomeyService: NSObject, ObservableObject {
             "events": events,
             // Weekdot fetches the events made in Homey Flows (Homey app 1.0.8+); 2 = also deletes events (Homey app 1.1.3+)
             "outbox": 2,
-            // days of history in this schedule (Homey app 1.1.6+ keeps them, grey, and removes older ones)
+            // days of history in this schedule (Homey app 1.1.5 (121)+ keeps them, grey, and removes older ones)
             "historyDays": historyDays,
         ]
     }

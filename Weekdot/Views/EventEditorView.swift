@@ -22,6 +22,8 @@ struct EventEditorView: View {
     @State private var loaded = false
     @State private var savingInProgress = false
     @State private var askSpan = false
+    @State private var conflictText: String?
+    @State private var conflictChecked = false
     @State private var askDelete = false
     @State private var showEmoji = false
     @State private var templateName = ""
@@ -71,6 +73,16 @@ struct EventEditorView: View {
                         .disabled(savingInProgress)
                         .fontWeight(.semibold)
                 }
+            }
+            .alert("Overlapping Event", isPresented: Binding(get: { conflictText != nil }, set: { if !$0 { conflictText = nil } })) {
+                Button("Save Anyway") {
+                    conflictText = nil
+                    conflictChecked = true
+                    trySave()
+                }
+                Button("Cancel", role: .cancel) { conflictText = nil }
+            } message: {
+                Text(conflictText ?? "")
             }
             .confirmationDialog("This is a repeating event.", isPresented: $askSpan, titleVisibility: .visible) {
                 Button("Save for This Event Only") { save(span: .thisEvent) }
@@ -470,6 +482,15 @@ struct EventEditorView: View {
     // MARK: Saving
 
     private func trySave() {
+        // 1.1.5 (121): warn about an overlap once, when the time is new or changed
+        if synced.settings.conflictWarning, !conflictChecked, !draft.isAllDay, draft.availability != "free",
+           isNew || draft.start != original.start || draft.end != original.end {
+            let list = store.conflicts(start: draft.start, end: draft.end, excluding: request.item)
+            if !list.isEmpty {
+                conflictText = CalendarStore.conflictMessage(list)
+                return
+            }
+        }
         if let item = request.item, item.isRecurring, !isReadOnlySource, draft.recurrence != original.recurrence {
             // a changed repeat applies to this and the following events (as in Apple Calendar)
             save(span: .futureEvents)

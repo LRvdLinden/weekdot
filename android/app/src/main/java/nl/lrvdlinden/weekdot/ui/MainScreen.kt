@@ -79,6 +79,7 @@ fun MainScreen(settings: AppSettings) {
             ViewMode.WEEK -> anchor.plusWeeks(dir.toLong())
             ViewMode.WEEKS -> anchor.plusWeeks(dir.toLong() * settings.multiWeekCount)
             ViewMode.MONTH, ViewMode.MONTH_LIST -> anchor.plusMonths(dir.toLong())
+            ViewMode.QUARTER -> if (settings.quarterFromThisWeek) anchor.plusWeeks(13L * dir) else anchor.plusMonths(3L * dir)
             ViewMode.YEAR -> anchor.plusYears(dir.toLong())
             ViewMode.LIST -> anchor.plusWeeks(dir.toLong() * 2)
         }
@@ -97,6 +98,7 @@ fun MainScreen(settings: AppSettings) {
             val isToday = when (view) {
                 ViewMode.DAY -> anchor == Dates.today()
                 ViewMode.YEAR -> anchor.year == Dates.today().year
+                ViewMode.QUARTER -> quarterRange(anchor, settings).let { r -> !Dates.today().isBefore(r.first) && Dates.today().isBefore(r.second) }
                 ViewMode.MONTH, ViewMode.MONTH_LIST -> YearMonth.from(anchor) == YearMonth.now()
                 else -> Dates.startOfWeek(anchor, settings.weekStart) == Dates.startOfWeek(Dates.today(), settings.weekStart)
             }
@@ -128,6 +130,7 @@ fun MainScreen(settings: AppSettings) {
                 ViewMode.WEEKS -> WeeksView(anchor, settings, revision, open) { anchor = it; setView(ViewMode.DAY) }
                 ViewMode.MONTH -> MonthView(anchor, settings, revision, weather, mini = true, open = open, onDay = { anchor = it })
                 ViewMode.MONTH_LIST -> MonthView(anchor, settings, revision, weather, mini = false, open = open, onDay = { anchor = it })
+                ViewMode.QUARTER -> QuarterView(anchor, settings, revision)
                 ViewMode.YEAR -> YearView(anchor.year, settings, revision) { anchor = it; setView(ViewMode.MONTH) }
                 ViewMode.LIST -> ListView(anchor, settings, revision, weather, open)
             }
@@ -143,6 +146,11 @@ private fun periodTitle(view: ViewMode, anchor: LocalDate, s: AppSettings): Pair
     return when (view) {
         ViewMode.DAY -> Fmt.weekdayLong(anchor).let { with(Fmt) { it.cap() } } + " " + Fmt.dayMonth(anchor) to (if (s.showWeekNumbers) week(anchor) else "")
         ViewMode.YEAR -> anchor.year.toString() to ""
+        ViewMode.QUARTER -> {
+            val r = quarterRange(anchor, s)
+            if (s.quarterFromThisWeek) Fmt.dayMonth(r.first) + " – " + Fmt.dayMonth(r.second.minusDays(1)) to (if (s.showWeekNumbers) t("Week %lld", Dates.weekNumber(r.first)) else "")
+            else t("Quarter %lld", (r.first.monthValue - 1) / 3 + 1) + " " + r.first.year to ""
+        }
         ViewMode.MONTH, ViewMode.MONTH_LIST -> Fmt.monthYear(YearMonth.from(anchor)) to ""
         ViewMode.DAYS -> {
             val end = anchor.plusDays(s.multiDayCount - 1L)

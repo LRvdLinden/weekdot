@@ -79,3 +79,65 @@ enum AlertCalendars {
         return String(localized: "\(on) of \(all.count) calendars")
     }
 }
+
+/// 1.1.5 (121): calendars whose events ring as an alarm (AlarmKit, iPhone and iPad with iOS 26 and later).
+struct AlarmCalendarsView: View {
+    @EnvironmentObject private var synced: SyncedStore
+    @EnvironmentObject private var store: CalendarStore
+
+    var body: some View {
+        Form {
+            Section {
+                if EventAlarms.isDenied {
+                    Label("Alarms are off for Weekdot. Turn them on in the Settings app.", systemImage: "exclamationmark.triangle")
+                        .foregroundStyle(.orange)
+                }
+            } footer: {
+                Text("Events in these calendars ring as an alarm at their alert time (or at the start), also in Silent mode and Focus, until you stop it. You can also turn this on for a single event.")
+            }
+            let local = store.allChoices.filter(\.isLocal)
+            if !local.isEmpty {
+                Section("Weekdot") { ForEach(local) { row($0) } }
+            }
+            if store.appleEnabled {
+                let apple = store.allChoices.filter { !$0.isLocal }
+                let groups = Dictionary(grouping: apple) { $0.sourceTitle }
+                ForEach(groups.keys.sorted(), id: \.self) { source in
+                    Section(source) { ForEach(groups[source] ?? []) { row($0) } }
+                }
+            }
+            if !synced.settings.alarmEventIDs.isEmpty {
+                Section {
+                    Button("Turn Off for Single Events", role: .destructive) {
+                        synced.settings.alarmEventIDs = []
+                        Task { await NotificationScheduler.reschedule(store: store) }
+                    }
+                } footer: {
+                    Text("\(synced.settings.alarmEventIDs.count.formatted()) events")
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .navigationTitle(Text("Alarms"))
+    }
+
+    private func row(_ c: CalendarChoice) -> some View {
+        Toggle(isOn: Binding(
+            get: { synced.settings.alarmCalendarIDs.contains(c.id) },
+            set: { on in
+                var ids = synced.settings.alarmCalendarIDs.filter { $0 != c.id }
+                if on { ids.append(c.id) }
+                synced.settings.alarmCalendarIDs = ids
+                Task {
+                    if on { await EventAlarms.requestAuthorization() }
+                    await NotificationScheduler.reschedule(store: store)
+                }
+            }
+        )) {
+            HStack(spacing: 10) {
+                Circle().fill(Color(hex: c.colorHex) ?? .gray).frame(width: 12, height: 12)
+                Text(c.title)
+            }
+        }
+    }
+}

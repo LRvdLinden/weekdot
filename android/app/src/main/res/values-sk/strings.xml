@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Dnešný deň a dátum.</string>
     <string name="channel_alerts">Upozornenia</string>
     <string name="channel_alerts_desc">Upozornenia na udalosti s tlačidlom Pripojiť sa pre videohovory.</string>
+    <string name="channel_alarms">Budíky</string>
+    <string name="channel_alarms_desc">Vybrané udalosti zvonia ako budík, kým ich nezastavíte.</string>
     <string name="channel_sync">Synchronizácia</string>
     <string name="channel_updates">Aktualizácie</string>
     <string name="channel_updates_desc">Keď bude nová verzia pripravená, dostanete upozornenie s odkazom na stiahnutie.</string>

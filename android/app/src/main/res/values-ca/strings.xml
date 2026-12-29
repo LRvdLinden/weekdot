@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">El dia i la data d’avui.</string>
     <string name="channel_alerts">Avisos</string>
     <string name="channel_alerts_desc">Avisos dels teus esdeveniments, amb un botó Uneix-t\'hi per a videotrucades.</string>
+    <string name="channel_alarms">Alarmes</string>
+    <string name="channel_alarms_desc">Els esdeveniments que triïs sonen com a alarma fins que l\'aturis.</string>
     <string name="channel_sync">Sincronització</string>
     <string name="channel_updates">Actualitzacions</string>
     <string name="channel_updates_desc">Rebràs una notificació amb un enllaç de baixada quan hi hagi una versió nova.</string>

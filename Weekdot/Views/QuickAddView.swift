@@ -1,4 +1,5 @@
 import SwiftUI
+import PhotosUI
 
 extension CalendarStore {
     /// Moves an event and offers Undo.
@@ -28,6 +29,14 @@ struct QuickAddView: View {
     @State private var aiFor = ""
     @State private var reading = false
     @FocusState private var focused: Bool
+    @State private var photoItem: PhotosPickerItem?
+    @State private var showPhotos = false
+    @State private var showCamera = false
+    @State private var showImageFile = false
+    @State private var readingImage = false
+    @State private var conflictText: String?
+    /// Set when Quick Add opens with an image (shared screenshot, paste).
+    var initialImage: Data? = nil
 
     private var rules: QuickAddResult {
         QuickAddParser.parseFull(text, fallback: state.suggestedStart(settings: synced.settings),
@@ -51,8 +60,11 @@ struct QuickAddView: View {
                         .focused($focused)
                         .submitLabel(.done)
                         .onSubmit(add)
+                    imageButtons
                 } footer: {
-                    if WeekdotAI.isAvailable {
+                    if readingImage {
+                        Label("Reading the text in the image…", systemImage: "text.viewfinder")
+                    } else if WeekdotAI.isAvailable {
                         Text("Type what and when, or paste a message. Apple Intelligence helps to read longer messages.")
                     } else {
                         Text("Type what and when, or paste a message. Weekdot recognises dates, times and places.")
@@ -88,12 +100,84 @@ struct QuickAddView: View {
                     Button("Add", action: add).disabled(isEmpty)
                 }
             }
-            .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { focused = true } }
+            .onAppear {
+                if let initialImage {
+                    Task { await readImage(initialImage) }
+                } else {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { focused = true }
+                }
+            }
+            .alert("Overlapping Event", isPresented: Binding(get: { conflictText != nil }, set: { if !$0 { conflictText = nil } })) {
+                Button("Save Anyway") { conflictText = nil; addEvent(checked: true) }
+                Button("Cancel", role: .cancel) { conflictText = nil }
+            } message: {
+                Text(conflictText ?? "")
+            }
+            .photosPicker(isPresented: $showPhotos, selection: $photoItem, matching: .any(of: [.images, .screenshots]))
+            .onChange(of: photoItem) { _, picked in
+                guard let picked else { return }
+                photoItem = nil
+                Task {
+                    if let data = try? await picked.loadTransferable(type: Data.self) { await readImage(data) }
+                }
+            }
+            .fileImporter(isPresented: $showImageFile, allowedContentTypes: [.image]) { result in
+                guard case .success(let url) = result else { return }
+                let ok = url.startAccessingSecurityScopedResource()
+                defer { if ok { url.stopAccessingSecurityScopedResource() } }
+                if let data = try? Data(contentsOf: url) { Task { await readImage(data) } }
+            }
+            #if os(iOS)
+            .fullScreenCover(isPresented: $showCamera) {
+                CameraPicker { image in
+                    showCamera = false
+                    if let data = image?.jpegData(compressionQuality: 0.9) { Task { await readImage(data) } }
+                }
+                .ignoresSafeArea()
+            }
+            #endif
             .task(id: text) { await readWithAI() }
         }
         #if os(macOS)
         .frame(minWidth: 440, minHeight: 340)
         #endif
+    }
+
+    /// 1.1.5 (121): an event from a photo or screenshot (an invitation, a poster, a ticket, a chat).
+    private var imageButtons: some View {
+        HStack(spacing: 16) {
+            Button { showPhotos = true } label: {
+                Label("From Photo or Screenshot", systemImage: "photo.badge.plus")
+            }
+            #if os(iOS)
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                Button { showCamera = true } label: {
+                    Label("Take Photo", systemImage: "camera")
+                }
+                .labelStyle(.iconOnly)
+            }
+            #else
+            Button { showImageFile = true } label: {
+                Label("Choose File", systemImage: "folder")
+            }
+            .labelStyle(.iconOnly)
+            #endif
+            Spacer(minLength: 0)
+        }
+        .buttonStyle(.borderless)
+        .disabled(readingImage)
+    }
+
+    private func readImage(_ data: Data) async {
+        readingImage = true
+        let found = await TextFromImage.read(data)
+        readingImage = false
+        let t = found.trimmingCharacters(in: .whitespacesAndNewlines)
+        if t.isEmpty {
+            state.showToast(String(localized: "No text found in this image."))
+        } else {
+            text = t
+        }
     }
 
     @ViewBuilder
@@ -167,9 +251,15 @@ struct QuickAddView: View {
         return d
     }
 
-    private func add() {
+    private func add() { addEvent(checked: false) }
+
+    private func addEvent(checked: Bool) {
         guard !isEmpty else { return }
         let d = eventData(parsed)
+        if !checked, synced.settings.conflictWarning, !d.isAllDay {
+            let list = store.conflicts(start: d.start, end: d.end)
+            if !list.isEmpty { conflictText = CalendarStore.conflictMessage(list); return }
+        }
         if store.saveEvent(d, calendarID: store.defaultCalendarID, existing: nil, span: .thisEvent) {
             state.date = d.start
             state.showToast(String(localized: "Event added"))

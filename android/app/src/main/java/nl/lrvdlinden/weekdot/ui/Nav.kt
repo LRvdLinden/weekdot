@@ -18,6 +18,7 @@ sealed interface Screen {
     data object Rules : Screen
     data object Templates : Screen
     data object Alerts : Screen
+    data object Alarms : Screen
     data object Hidden : Screen
     data object Attachments : Screen
     data object AppIcon : Screen

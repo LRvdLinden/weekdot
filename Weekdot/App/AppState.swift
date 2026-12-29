@@ -93,6 +93,9 @@ final class AppState: ObservableObject {
             case .week: date = cal.addingDays(direction * 7, to: date)
             case .weeks: date = cal.addingDays(direction * 7 * settings.clampedMultiWeekCount, to: date)
             case .month, .monthList: date = cal.date(byAdding: .month, value: direction, to: date) ?? date
+            case .quarter:
+                if settings.quarterFromThisWeek { date = cal.addingDays(direction * 7 * 13, to: date) }
+                else { date = cal.date(byAdding: .month, value: 3 * direction, to: date) ?? date }
             case .year: date = cal.date(byAdding: .year, value: direction, to: date) ?? date
             case .list: date = cal.addingDays(direction * 30, to: date)
             }
@@ -110,8 +113,26 @@ final class AppState: ObservableObject {
         case .week: return within(weekStart(settings: settings), days: 7)
         case .weeks: return within(weekStart(settings: settings), days: 7 * settings.clampedMultiWeekCount)
         case .month, .monthList: return cal.isDate(date, equalTo: now, toGranularity: .month)
+        case .quarter:
+            let r = quarterRange(settings: settings)
+            return now >= r.start && now < r.end
         case .year: return cal.isDate(date, equalTo: now, toGranularity: .year)
         }
+    }
+
+    /// 1.1.5 (121): the period of the quarter view: the calendar quarter of `date`, or 13 weeks from the week of `date`.
+    func quarterRange(settings: AppSettings) -> (start: Date, end: Date) {
+        let cal = settings.calendar
+        if settings.quarterFromThisWeek {
+            let s = cal.startOfWeek(for: date)
+            return (s, cal.addingDays(7 * 13, to: s))
+        }
+        let m = cal.component(.month, from: date)
+        var c = cal.dateComponents([.year], from: date)
+        c.month = ((m - 1) / 3) * 3 + 1
+        c.day = 1
+        let s = cal.date(from: c).map { cal.startOfDay(for: $0) } ?? cal.startOfDay(for: date)
+        return (s, cal.date(byAdding: .month, value: 3, to: s) ?? s)
     }
 
     func goToday() {

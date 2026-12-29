@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Il giorno e la data di oggi.</string>
     <string name="channel_alerts">Avvisi</string>
     <string name="channel_alerts_desc">Avvisi per i tuoi eventi, con un pulsante Partecipa per le videochiamate.</string>
+    <string name="channel_alarms">Sveglie</string>
+    <string name="channel_alarms_desc">Gli eventi che scegli suonano come sveglia finché non li fermi.</string>
     <string name="channel_sync">Sincronizza</string>
     <string name="channel_updates">Aggiornamenti</string>
     <string name="channel_updates_desc">Ricevi una notifica con un link di download quando è pronta una nuova versione.</string>

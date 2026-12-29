@@ -131,6 +131,37 @@ struct SettingsView: View {
                             .flatMap { TimeZone(identifier: $0) }
                             .map { $0.localizedName(for: .generic, locale: .current) ?? $0.identifier } ?? String(localized: "Off"))
                     }
+                    Toggle("Second Time Zone", isOn: Binding(
+                        get: { synced.settings.secondTimeZone != nil },
+                        set: { on in
+                            synced.settings.secondTimeZone = on
+                                ? (TimeZone.current.identifier == "America/New_York" ? "Europe/London" : "America/New_York") : nil
+                        }))
+                    if synced.settings.secondTimeZone != nil {
+                        NavigationLink {
+                            TimeZonePickerView(selection: Binding(
+                                get: { synced.settings.secondTimeZone },
+                                set: { v in
+                                    synced.settings.secondTimeZone = v ?? TimeZone.current.identifier
+                                    synced.settings.secondTimeZoneLabel = ""
+                                }))
+                        } label: {
+                            LabeledContent("Time Zone", value: synced.settings.secondZone
+                                .map { $0.localizedName(for: .generic, locale: .current) ?? $0.identifier } ?? "")
+                        }
+                        LabeledContent("Short Name") {
+                            TextField(synced.settings.secondZone?.abbreviation() ?? "", text: s.secondTimeZoneLabel)
+                                .multilineTextAlignment(.trailing)
+                                #if os(iOS)
+                                .textInputAutocapitalization(.characters)
+                                #endif
+                                .autocorrectionDisabled()
+                                .onChange(of: synced.settings.secondTimeZoneLabel) { _, v in
+                                    if v.count > 5 { synced.settings.secondTimeZoneLabel = String(v.prefix(5)) }
+                                }
+                        }
+                    }
+                    Toggle("Quarter Starts This Week", isOn: s.quarterFromThisWeek)
                     Toggle("Shade Weekends", isOn: s.shadeWeekends)
                     Toggle("Highlight Today", isOn: s.highlightToday)
                     Toggle("Half-Hour Lines", isOn: s.halfHourLines)
@@ -196,6 +227,7 @@ struct SettingsView: View {
                         ForEach([5, 10, 15, 30, 60], id: \.self) { Text(Fmt.duration(minutes: $0)).tag($0) }
                     }
                     Toggle("Suggest From Earlier Events", isOn: s.autofillFromHistory)
+                    Toggle("Warn About Overlapping Events", isOn: s.conflictWarning)
                 }
 
                 Section {
@@ -206,6 +238,17 @@ struct SettingsView: View {
                     Text("Notifications")
                 } footer: {
                     Text("Choose which calendars Weekdot alerts you for. New calendars are on automatically. The Calendar app may also alert for iCloud, Google and Exchange events.")
+                }
+
+                if EventAlarms.isSupported {
+                    Section {
+                        NavigationLink { AlarmCalendarsView() } label: {
+                            LabeledContent("Alarms", value: synced.settings.alarmCalendarIDs.isEmpty
+                                ? String(localized: "Off") : String(localized: "\(synced.settings.alarmCalendarIDs.count.formatted()) calendars"))
+                        }
+                    } footer: {
+                        Text("Important events ring as an alarm, also in Silent mode, until you stop it.")
+                    }
                 }
 
                 Section {
@@ -276,6 +319,20 @@ struct SettingsView: View {
                         Text("Uses your approximate location. Weather data is provided only by Apple WeatherKit.")
                     }
                 }
+
+                #if os(macOS)
+                Section {
+                    NavigationLink { ClaudeSettingsView() } label: {
+                        LabeledContent {
+                            Text(ClaudeConnector.shared.isEnabled ? String(localized: "On") : String(localized: "Off"))
+                        } label: {
+                            Label("Claude", systemImage: "sparkle")
+                        }
+                    }
+                } footer: {
+                    Text("Let Claude read your calendar, find free time and add events. The connection stays on this Mac.")
+                }
+                #endif
 
                 Section {
                     NavigationLink { VideoCallSettingsView() } label: {

@@ -241,7 +241,7 @@ class HomeyService(private val context: Context, private val repo: CalendarRepo,
             "timeZone" to JsonPrimitive(zone.id), "language" to JsonPrimitive(L.code.substringBefore('-')),
             "from" to JsonPrimitive(iso.format(from.atStartOfDay(zone).toInstant())), "to" to JsonPrimitive(iso.format(to.atStartOfDay(zone).toInstant())),
             "calendars" to calendars, "events" to events, "outbox" to JsonPrimitive(2),   // 2: also deletes events (Homey app 1.1.3+)
-            "historyDays" to JsonPrimitive(history),   // Homey app 1.1.6+ keeps these days (grey) and removes older ones
+            "historyDays" to JsonPrimitive(history),   // Homey app 1.1.5 (121)+ keeps these days (grey) and removes older ones
         )
     }
 

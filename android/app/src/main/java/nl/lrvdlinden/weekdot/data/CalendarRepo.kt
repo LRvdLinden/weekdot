@@ -298,6 +298,45 @@ class CalendarRepo(private val context: Context, private val settings: SettingsS
         return out
     }
 
+    /**
+     * 1.1.5 (121): your own answer to an invitation (Attendees.ATTENDEE_STATUS_ACCEPTED / _TENTATIVE / _DECLINED).
+     * The calendar account (Google, Exchange …) sends it to the organiser on its next sync.
+     */
+    fun respond(item: EventItem, status: Int): Boolean {
+        val account = calendar(item.calendarId)?.accountName?.lowercase() ?: return false
+        val eventId = item.originalId ?: item.eventId
+        return runCatching {
+            var id: Long? = null
+            resolver.query(Attendees.CONTENT_URI, arrayOf(Attendees._ID, Attendees.ATTENDEE_EMAIL),
+                "${Attendees.EVENT_ID}=?", arrayOf(eventId.toString()), null)?.use { c ->
+                while (c.moveToNext()) if ((c.getString(1) ?: "").lowercase() == account) { id = c.getLong(0); break }
+            }
+            val rowId = id ?: return false
+            val n = resolver.update(android.content.ContentUris.withAppendedId(Attendees.CONTENT_URI, rowId),
+                ContentValues().apply { put(Attendees.ATTENDEE_STATUS, status) }, null, null)
+            invalidate()
+            n > 0
+        }.getOrDefault(false)
+    }
+
+    /** 1.1.5 (121): timed events that overlap [start]–[end] (not all-day, Free or declined events, not [except]). */
+    fun conflicts(start: java.time.LocalDateTime, end: java.time.LocalDateTime, except: EventItem?): List<EventItem> {
+        val zone = java.time.ZoneId.systemDefault()
+        val s = start.atZone(zone).toInstant().toEpochMilli(); val e = end.atZone(zone).toInstant().toEpochMilli()
+        if (e <= s) return emptyList()
+        val skip = except?.let { it.originalId ?: it.eventId }
+        return events(start.toLocalDate(), end.toLocalDate().plusDays(1))
+            .filter { !it.isAllDay && !it.availabilityFree && !it.isDeclined && it.start < e && it.end > s && (it.originalId ?: it.eventId) != skip && it.eventId != except?.eventId }
+            .distinctBy { it.id }.sortedBy { it.start }
+    }
+
+    /** Is the user invited to this event by someone else (not the organiser)? */
+    fun isInvitation(item: EventItem, people: List<Attendee>): Boolean {
+        val account = calendar(item.calendarId)?.accountName?.lowercase() ?: return false
+        val me = people.firstOrNull { it.email.lowercase() == account } ?: return false
+        return !me.organizer
+    }
+
     /** The editor's draft of an existing occurrence. */
     fun draft(item: EventItem): EventDraft {
         val s = item.startLocal(); val e = item.endLocal()

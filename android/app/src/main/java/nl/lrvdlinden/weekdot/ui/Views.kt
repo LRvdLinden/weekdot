@@ -161,13 +161,36 @@ fun TimeGrid(start: LocalDate, count: Int, settings: AppSettings, revision: Int,
     val density = LocalDensity.current
     LaunchedEffect(start, count) { scroll.scrollTo(with(density) { (hour * settings.dayStartHour.coerceIn(0, 20)).roundToPx() }) }
     var now by remember { mutableStateOf(LocalTime.now()) }
-    LaunchedEffect(Unit) { while (true) { delay(60_000); now = LocalTime.now() } }
-    val gutter = 46.dp
+    // 1.1.5 (121): live time, updated at the start of every minute
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = LocalTime.now()
+            delay(60_000L - (System.currentTimeMillis() % 60_000L) + 50)
+        }
+    }
+    // 1.1.5 (121): a second hour column of its own for the second time zone, so the times never overlap
+    val second = settings.secondTimeZone?.let { runCatching { java.time.ZoneId.of(it) }.getOrNull() }
+    val primaryGutter = 46.dp
+    val secondGutter = 42.dp
+    val gutter = if (second != null) primaryGutter + secondGutter else primaryGutter
+    val nowVisible = settings.nowLineAllDays && days.contains(Dates.today())
+    fun nearNow(h: Int) = nowVisible && kotlin.math.abs(now.hour * 60 + now.minute - h * 60) < 14
+    fun secondLabel(h: Int): String {
+        val z = second ?: return ""
+        val t = start.atTime(h, 0).atZone(java.time.ZoneId.systemDefault()).withZoneSameInstant(z).toLocalTime()
+        return if (t.minute == 0) Fmt.hourLabel(t.hour) else Fmt.time(t)
+    }
 
     Column(Modifier.fillMaxSize()) {
         // day headers + all-day events
         Row(Modifier.fillMaxWidth().padding(end = 6.dp)) {
-            Spacer(Modifier.width(gutter))
+            if (second != null) {
+                Row(Modifier.width(gutter).padding(top = 4.dp)) {
+                    Text(java.time.ZoneId.systemDefault().getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.getDefault()),
+                        Modifier.width(primaryGutter - 4.dp), fontSize = 9.sp, color = c.secondary, textAlign = TextAlign.End, maxLines = 1, fontWeight = FontWeight.SemiBold)
+                    Text(settings.secondZoneLabel, Modifier.width(secondGutter - 4.dp), fontSize = 9.sp, color = c.secondary, textAlign = TextAlign.End, maxLines = 1, fontWeight = FontWeight.SemiBold)
+                }
+            } else Spacer(Modifier.width(gutter))
             days.forEach { d ->
                 val today = d == Dates.today()
                 val lit = today && settings.highlightToday && count > 1   // 1.1.5
@@ -198,10 +221,17 @@ fun TimeGrid(start: LocalDate, count: Int, settings: AppSettings, revision: Int,
                 for (h in 0..24) {
                     Row(Modifier.offset(y = hour * h).fillMaxWidth(), verticalAlignment = Alignment.Top) {
                         Text(
-                            if (h in 1..23) Fmt.hourLabel(h) else "", fontSize = 10.sp, color = c.secondary, textAlign = TextAlign.End,
-                            modifier = Modifier.width(gutter - 6.dp).offset(y = (-7).dp),
+                            if (h in 1..23 && !nearNow(h)) Fmt.hourLabel(h) else "", fontSize = 10.sp, color = c.secondary, textAlign = TextAlign.End,
+                            maxLines = 1, modifier = Modifier.width(primaryGutter - 6.dp).offset(y = (-7).dp),
                         )
                         Spacer(Modifier.width(6.dp))
+                        if (second != null) {
+                            Text(
+                                if (h in 1..23 && !nearNow(h)) secondLabel(h) else "", fontSize = 10.sp, color = c.secondary.copy(alpha = 0.7f), textAlign = TextAlign.End,
+                                maxLines = 1, modifier = Modifier.width(secondGutter - 6.dp).offset(y = (-7).dp),
+                            )
+                            Spacer(Modifier.width(6.dp))
+                        }
                         Box(Modifier.weight(1f).height(0.5.dp).background(c.separator))
                     }
                 }
@@ -266,11 +296,20 @@ fun TimeGrid(start: LocalDate, count: Int, settings: AppSettings, revision: Int,
                         Box(Modifier.offset(y = y - 0.5.dp).padding(start = gutter, end = 6.dp).fillMaxWidth().height(1.dp)
                             .background(c.accent.copy(alpha = 0.45f)))
                     }
-                    Box(Modifier.offset(y = y - 8.dp).width(gutter - 2.dp), contentAlignment = Alignment.CenterEnd) {
+                    Box(Modifier.offset(y = y - 8.dp).width(primaryGutter - 2.dp), contentAlignment = Alignment.CenterEnd) {
                         Text(
                             Fmt.time(now), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1,
                             modifier = Modifier.clip(RoundedCornerShape(50)).background(c.accent).padding(horizontal = 3.dp, vertical = 1.dp),
                         )
+                    }
+                    if (second != null) {
+                        val t2 = java.time.ZonedDateTime.now().withZoneSameInstant(second).toLocalTime()
+                        Box(Modifier.offset(x = primaryGutter, y = y - 8.dp).width(secondGutter - 2.dp), contentAlignment = Alignment.CenterEnd) {
+                            Text(
+                                Fmt.time(t2), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = c.accent, maxLines = 1,
+                                modifier = Modifier.clip(RoundedCornerShape(50)).border(1.dp, c.accent, RoundedCornerShape(50)).padding(horizontal = 3.dp, vertical = 1.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -441,6 +480,89 @@ fun YearView(year: Int, settings: AppSettings, revision: Int, onMonth: (LocalDat
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- Quarter (1.1.5, build 121)
+
+/** The quarter of [anchor] (first day, day after the last), or 13 weeks from its week. */
+fun quarterRange(anchor: LocalDate, s: AppSettings): Pair<LocalDate, LocalDate> {
+    if (s.quarterFromThisWeek) {
+        val st = Dates.startOfWeek(anchor, s.weekStart)
+        return st to st.plusWeeks(13)
+    }
+    val first = LocalDate.of(anchor.year, ((anchor.monthValue - 1) / 3) * 3 + 1, 1)
+    return first to first.plusMonths(3)
+}
+
+/** Three months at a glance with week numbers and a coloured dot per calendar on busy days. */
+@Composable
+fun QuarterView(anchor: LocalDate, settings: AppSettings, revision: Int) {
+    val c = LocalWeekdot.current
+    val (from, to) = quarterRange(anchor, settings)
+    val gridStart = Dates.startOfWeek(from, settings.weekStart)
+    val dayCount = (to.toEpochDay() - gridStart.toEpochDay()).toInt() + 7
+    val map = eventsFor(gridStart, dayCount, revision, settings)
+    val openDay: (LocalDate) -> Unit = { d -> Nav.anchor.value = d; setView(nl.lrvdlinden.weekdot.core.ViewMode.DAY) }
+
+    @Composable
+    fun header() = Row(Modifier.fillMaxWidth()) {
+        Spacer(Modifier.width(26.dp))
+        Dates.weekdays(settings.weekStart).forEach { Text(Fmt.weekdayNarrow(it), Modifier.weight(1f), textAlign = TextAlign.Center, fontSize = 11.sp, color = c.secondary, fontWeight = FontWeight.SemiBold) }
+    }
+
+    @Composable
+    fun week(first: LocalDate, month: YearMonth?) = Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(Dates.weekNumber(first).toString(), Modifier.width(26.dp).clickable { Nav.anchor.value = first; setView(nl.lrvdlinden.weekdot.core.ViewMode.WEEK) },
+            fontSize = 10.sp, color = c.secondary.copy(alpha = 0.7f), textAlign = TextAlign.Center)
+        for (i in 0 until 7) {
+            val d = first.plusDays(i.toLong())
+            val inMonth = month == null || YearMonth.from(d) == month
+            if (!inMonth) { Spacer(Modifier.weight(1f)); continue }
+            val today = d == Dates.today()
+            val colors = map[d].orEmpty().filter { !it.isDeclined }.map { it.color }.distinct().take(3)
+            Column(
+                Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(6.dp))
+                    .background(if (today && settings.highlightToday) c.accent.copy(alpha = 0.08f) else Color.Transparent)
+                    .clickable { openDay(d) },
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+            ) {
+                Box(Modifier.size(24.dp).clip(CircleShape).background(if (today) c.accent else Color.Transparent), contentAlignment = Alignment.Center) {
+                    Text(d.dayOfMonth.toString(), fontSize = 13.sp, fontWeight = if (today) FontWeight.Bold else FontWeight.Normal,
+                        color = if (today) Color.White else if (Dates.isWeekend(d)) c.secondary else c.text)
+                }
+                Row(Modifier.height(6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    colors.forEach { col -> Box(Modifier.size(4.dp).clip(CircleShape).background(Color(col or 0xFF000000.toInt()))) }
+                }
+            }
+        }
+    }
+
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 10.dp, end = 10.dp, bottom = 96.dp)) {
+        if (settings.quarterFromThisWeek) {
+            item { header() }
+            items((0 until 13).toList()) { w ->
+                val first = gridStart.plusWeeks(w.toLong())
+                val startsMonth = (0 until 7).firstOrNull { first.plusDays(it.toLong()).dayOfMonth == 1 }
+                if (w == 0 || startsMonth != null) {
+                    val m = YearMonth.from(first.plusDays((startsMonth ?: 0).toLong()))
+                    Text(Fmt.monthYear(m), color = if (m == YearMonth.now()) c.accent else c.text, fontWeight = FontWeight.Bold, fontSize = 16.sp,
+                        modifier = Modifier.padding(top = if (w == 0) 4.dp else 10.dp, bottom = 2.dp))
+                }
+                week(first, null)
+            }
+        } else {
+            items((0 until 3).toList()) { i ->
+                val ym = YearMonth.from(from.plusMonths(i.toLong()))
+                Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                    Text(Fmt.month(ym), color = if (ym == YearMonth.now()) c.accent else c.text, fontWeight = FontWeight.Bold, fontSize = 16.sp,
+                        modifier = Modifier.clickable { Nav.anchor.value = ym.atDay(1); setView(nl.lrvdlinden.weekdot.core.ViewMode.MONTH) }.padding(bottom = 2.dp))
+                    header()
+                    var w = Dates.startOfWeek(ym.atDay(1), settings.weekStart)
+                    while (!w.isAfter(ym.atEndOfMonth())) { week(w, ym); w = w.plusWeeks(1) }
                 }
             }
         }

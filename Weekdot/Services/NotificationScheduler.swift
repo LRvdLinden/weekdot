@@ -133,6 +133,20 @@ enum NotificationScheduler {
             }
         }
 
+        // 1.1.5 (121): events chosen to ring as an alarm (AlarmKit). An event without an alert rings at its start.
+        var ringing = Set<String>()
+        if EventAlarms.isSupported {
+            if !settings.alarmCalendarIDs.isEmpty || !settings.alarmEventIDs.isEmpty {
+                let withAlert = Set(list.map(\.item.id))
+                for item in store.events(from: now, to: cal.addingDays(8, to: now))
+                where !item.isAllDay && !item.isReminder && item.start > now
+                    && settings.ringsAsAlarm(item) && !withAlert.contains(item.id) {
+                    list.append(Alarm(id: "ak." + item.id, item: item, fire: item.start))
+                }
+            }
+            ringing = await EventAlarms.sync(list, settings: settings, now: now)
+        }
+
         let center = UNUserNotificationCenter.current()
         var auth = await center.notificationSettings()
         if auth.authorizationStatus == .notDetermined {
@@ -147,7 +161,7 @@ enum NotificationScheduler {
         var requests: [UNNotificationRequest] = newYearGreeting(settings: settings, now: now)
             + dailyOverview(store: store, settings: settings, now: now)
         var travelLookups = 0
-        for a in list.filter({ $0.fire > Date() }).sorted(by: { $0.fire < $1.fire }).prefix(maxPending - requests.count) {
+        for a in list.filter({ $0.fire > Date() && !ringing.contains($0.id) }).sorted(by: { $0.fire < $1.fire }).prefix(maxPending - requests.count) {
             var travel: Int?
             if let loc = a.item.location, !loc.isEmpty, !a.item.isAllDay, travelLookups < 6,
                a.fire.timeIntervalSince(now) < 24 * 3600, TravelService.shared.canUseLocation {

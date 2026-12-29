@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">今日の曜日と日付</string>
     <string name="channel_alerts">通知</string>
     <string name="channel_alerts_desc">イベントの通知。ビデオ通話には参加ボタン付き。</string>
+    <string name="channel_alarms">アラーム</string>
+    <string name="channel_alarms_desc">選んだ予定は止めるまでアラームとして鳴ります。</string>
     <string name="channel_sync">同期</string>
     <string name="channel_updates">アップデート</string>
     <string name="channel_updates_desc">新しいバージョンの準備ができると、ダウンロードリンク付きの通知が届きます。</string>

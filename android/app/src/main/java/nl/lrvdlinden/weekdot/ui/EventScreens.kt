@@ -133,6 +133,49 @@ fun EventDetailScreen(e: EventItem, settings: AppSettings) {
                 Row(t("Show As"), value = if (e.availabilityFree) t("Free") else t("Busy"))
                 extra?.first?.takeIf { it.isNotEmpty() }?.let { al -> Divider(); Row(t("Alerts"), value = al.joinToString(", ") { alarmLabel(it) }) }
                 cal?.let { if (!it.writable) { Divider(); Row(t("Read only"), value = it.sourceTitle) } }
+                // 1.1.5 (121): ring as an alarm
+                if (!e.isAllDay) {
+                    Divider()
+                    val byCalendar = e.calendarId in settings.alarmCalendarIds
+                    ToggleRow(t("Ring as Alarm"), settings.ringsAsAlarm(e),
+                        if (byCalendar) t("All events in this calendar ring as an alarm. Change this in Settings › Notifications › Alarms.") else null) { on ->
+                        if (!byCalendar) {
+                            App.settings.update { s -> s.copy(alarmEventIds = if (on) s.alarmEventIds + e.eventId else s.alarmEventIds - e.eventId) }
+                            nl.lrvdlinden.weekdot.sync.EventAlarms.schedule(context)
+                        }
+                    }
+                }
+            }
+        }
+        // 1.1.5 (121): accept, decline or answer maybe
+        extra?.second?.takeIf { it.isNotEmpty() && App.repo.isInvitation(e, it) }?.let { _ ->
+            item {
+                var status by remember(e.id) { mutableStateOf(e.selfStatus) }
+                SectionHeader(t("Respond to Invitation"))
+                Card {
+                    Row(Modifier.fillMaxWidth().padding(10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(
+                            android.provider.CalendarContract.Attendees.ATTENDEE_STATUS_ACCEPTED to t("Accept"),
+                            android.provider.CalendarContract.Attendees.ATTENDEE_STATUS_TENTATIVE to t("Maybe"),
+                            android.provider.CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED to t("Decline"),
+                        ).forEach { (value, label) ->
+                            val on = status == value
+                            Box(
+                                Modifier.weight(1f).clip(RoundedCornerShape(10.dp))
+                                    .background(if (on) c.accent else c.accent.copy(alpha = 0.12f))
+                                    .clickable {
+                                        scope.launch {
+                                            val ok = withContext(Dispatchers.IO) { App.repo.respond(e, value) }
+                                            if (ok) { status = value; Nav.show(t("Answer sent")); SyncWorker.soon(context) } else Nav.show(t("Something went wrong"))
+                                        }
+                                    }
+                                    .padding(vertical = 10.dp),
+                                contentAlignment = Alignment.Center,
+                            ) { Text(label, color = if (on) Color.White else c.accent, fontWeight = FontWeight.SemiBold, fontSize = 15.sp) }
+                        }
+                    }
+                }
+                SectionFooter(t("Your answer goes to the organiser through your calendar account."))
             }
         }
         extra?.second?.takeIf { it.isNotEmpty() }?.let { people ->
@@ -268,6 +311,10 @@ fun EditorScreen(s: Screen.Editor, settings: AppSettings) {
     var saving by remember { mutableStateOf(false) }
     var templateName by remember { mutableStateOf<String?>(null) }
     val calendars = remember { App.repo.writableCalendars() }
+    // 1.1.5 (121): overlap warning, once per save
+    var conflict by remember { mutableStateOf<String?>(null) }
+    var conflictChecked by remember { mutableStateOf(false) }
+    val original = remember(s) { if (existing != null) d.start to d.end else null }
 
     fun doSave(span: Span) {
         if (saving) return
@@ -288,6 +335,11 @@ fun EditorScreen(s: Screen.Editor, settings: AppSettings) {
         actions = {
             TextButton(onClick = {
                 if (calendars.isEmpty()) { Nav.show(t("Something went wrong")); return@TextButton }
+                val changed = original == null || original.first != d.start || original.second != d.end
+                if (settings.conflictWarning && !conflictChecked && !d.allDay && !d.free && changed) {
+                    val list = App.repo.conflicts(d.start, d.end, existing)
+                    if (list.isNotEmpty()) { conflict = conflictMessage(list); return@TextButton }
+                }
                 if (existing?.isRecurring == true) askSpan = true else doSave(Span.ALL)
             }, enabled = !saving) { Text(t("Save"), color = c.accent, fontWeight = FontWeight.Bold, fontSize = 17.sp) }
         },
@@ -370,6 +422,20 @@ fun EditorScreen(s: Screen.Editor, settings: AppSettings) {
                 Row(t("Save as Template"), titleColor = c.accent, onClick = { templateName = d.title })
             }
         }
+    }
+    conflict?.let { msg ->
+        AlertDialog(
+            onDismissRequest = { conflict = null },
+            title = { Text(t("Overlapping Event")) },
+            text = { Text(msg) },
+            confirmButton = {
+                TextButton({
+                    conflict = null; conflictChecked = true
+                    if (existing?.isRecurring == true) askSpan = true else doSave(Span.ALL)
+                }) { Text(t("Save Anyway"), color = c.accent) }
+            },
+            dismissButton = { TextButton({ conflict = null }) { Text(t("Cancel"), color = c.accent) } },
+        )
     }
     if (askSpan) SpanDialog(t("Edit Event"), recurring = true, onDismiss = { askSpan = false }) { span -> askSpan = false; doSave(span) }
     templateName?.let { name ->
@@ -530,4 +596,11 @@ fun SearchScreen(settings: AppSettings) {
         }
     }
 
+}
+
+/** 1.1.5 (121): "Overlaps with Lunch (12:00 – 13:00)." or "… and 2 more." */
+fun conflictMessage(list: List<EventItem>): String {
+    val f = list.first()
+    val one = f.displayTitle + " (" + Fmt.time(f.start) + " – " + Fmt.time(f.end) + ")"
+    return if (list.size == 1) t("Overlaps with %@.", one) else t("Overlaps with %@ and %@ more.", one, (list.size - 1).toString())
 }

@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Dagens ugedag og dato.</string>
     <string name="channel_alerts">Påmindelser</string>
     <string name="channel_alerts_desc">Påmindelser om dine begivenheder med en Deltag-knap til videoopkald.</string>
+    <string name="channel_alarms">Alarmer</string>
+    <string name="channel_alarms_desc">Begivenheder, du vælger, ringer som alarm, indtil du stopper den.</string>
     <string name="channel_sync">Synkroniser</string>
     <string name="channel_updates">Opdateringer</string>
     <string name="channel_updates_desc">Du får en notifikation med et downloadlink, når en ny version er klar.</string>

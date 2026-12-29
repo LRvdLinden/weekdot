@@ -10,6 +10,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- 1.1.5: the New Year greeting at exactly 00:00 (calendar apps may use exact alarms) -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
 
     <queries>
@@ -154,6 +155,7 @@
         </provider>
 
         <receiver android:name=".sync.NewYearReceiver" android:exported="false" />
+        <receiver android:name=".sync.EventAlarmReceiver" android:exported="false" />
         <receiver android:name=".sync.ReminderReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.EVENT_REMINDER" />

@@ -35,6 +35,8 @@ RESOURCES = {
     "widget_clock_desc": "Today's day and date.",
     "channel_alerts": "Alerts",
     "channel_alerts_desc": "Alerts for your events, with a Join button for video calls.",
+    "channel_alarms": "Alarms",
+    "channel_alarms_desc": "Events you chose ring as an alarm until you stop it.",
     "channel_sync": "Sync",
     "channel_updates": "Updates",
     "channel_updates_desc": "You get a notification with a download link when a new version is ready.",
