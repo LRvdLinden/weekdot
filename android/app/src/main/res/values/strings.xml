@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Today\'s day and date.</string>
     <string name="channel_alerts">Alerts</string>
     <string name="channel_alerts_desc">Alerts for your events, with a Join button for video calls.</string>
+    <string name="channel_alarms">Alarms</string>
+    <string name="channel_alarms_desc">Events you chose ring as an alarm until you stop it.</string>
     <string name="channel_sync">Sync</string>
     <string name="channel_updates">Updates</string>
     <string name="channel_updates_desc">You get a notification with a download link when a new version is ready.</string>

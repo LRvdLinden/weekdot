@@ -16,6 +16,7 @@ struct EventDetailView: View {
     @State private var askDelete = false
     @State private var coordinate: CLLocationCoordinate2D?
     @State private var travelMinutes: Int?
+    @State private var showRespond = false
 
     private var color: Color { Color(hex: item.colorHex) ?? .accentColor }
     private var cal: Calendar { synced.settings.calendar }
@@ -132,6 +133,22 @@ struct EventDetailView: View {
 
                 inviteesSection
 
+                // 1.1.5 (121): ring as an alarm (AlarmKit, iOS 26 and later)
+                if EventAlarms.isSupported && !item.isReminder && !item.isAllDay {
+                    Section {
+                        Toggle(isOn: alarmBinding) {
+                            Label("Ring as Alarm", systemImage: "alarm")
+                        }
+                        .disabled(synced.settings.alarmCalendarIDs.contains(item.calendarID))
+                    } footer: {
+                        if synced.settings.alarmCalendarIDs.contains(item.calendarID) {
+                            Text("All events in this calendar ring as an alarm. Change this in Settings › Notifications › Alarms.")
+                        } else {
+                            Text("At the alert time (or the start) the event rings as an alarm, also in Silent mode, until you stop it.")
+                        }
+                    }
+                }
+
                 if let notes = data?.notes, !notes.isEmpty {
                     Section("Notes") {
                         Text(notes).textSelection(.enabled)
@@ -224,8 +241,80 @@ struct EventDetailView: View {
         }
     }
 
+    /// 1.1.5 (121): per-event alarm switch.
+    private var alarmBinding: Binding<Bool> {
+        Binding(
+            get: { synced.settings.ringsAsAlarm(item) },
+            set: { on in
+                var ids = synced.settings.alarmEventIDs.filter { $0 != item.eventIdentifier }
+                if on { ids.append(item.eventIdentifier) }
+                synced.settings.alarmEventIDs = ids
+                Task {
+                    if on { await EventAlarms.requestAuthorization() }
+                    await NotificationScheduler.reschedule(store: store)
+                }
+            })
+    }
+
+    /// 1.1.5 (121): you are invited (not the organiser): show your answer and a way to accept, decline or say maybe.
+    private var myInvitation: EKParticipant? {
+        guard let ek = ekEvent, let me = ek.attendees?.first(where: \.isCurrentUser) else { return nil }
+        if ek.organizer?.isCurrentUser == true { return nil }
+        return me
+    }
+
+    private func statusText(_ s: EKParticipantStatus) -> LocalizedStringKey {
+        switch s {
+        case .accepted: return "Accepted"
+        case .declined: return "Declined"
+        case .tentative: return "Maybe"
+        default: return "Not answered yet"
+        }
+    }
+
+    @ViewBuilder private var respondRow: some View {
+        if let me = myInvitation, let ek = ekEvent {
+            Button {
+                #if os(iOS)
+                showRespond = true
+                #else
+                let id = ek.calendarItemIdentifier
+                let encoded = id.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? id
+                if let url = URL(string: "ical://ekevent/\(encoded)?method=show&options=more") { NSWorkspace.shared.open(url) }
+                #endif
+            } label: {
+                LabeledContent {
+                    Text(statusText(me.participantStatus))
+                } label: {
+                    Label("Respond to Invitation", systemImage: "envelope.open")
+                }
+            }
+            #if os(iOS)
+            .sheet(isPresented: $showRespond, onDismiss: {
+                store.reload()
+                data = store.data(for: item)
+                ekEvent = store.ekEvent(for: item)
+            }) {
+                SystemEventView(event: ek) { showRespond = false }
+                    .ignoresSafeArea()
+            }
+            #endif
+        }
+    }
+
     @ViewBuilder private var inviteesSection: some View {
         if let attendees = ekEvent?.attendees, !attendees.isEmpty {
+            if myInvitation != nil {
+                Section {
+                    respondRow
+                } footer: {
+                    #if os(iOS)
+                    Text("Your answer goes to the organiser through your calendar account.")
+                    #else
+                    Text("Opens the event in Calendar, where you accept, decline or answer maybe.")
+                    #endif
+                }
+            }
             Section("Invitees") {
                 ForEach(Array(attendees.enumerated()), id: \.offset) { _, a in
                     HStack {

@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Dzisiejszy dzień i data.</string>
     <string name="channel_alerts">Alerty</string>
     <string name="channel_alerts_desc">Powiadomienia o wydarzeniach z przyciskiem Dołącz do rozmów wideo.</string>
+    <string name="channel_alarms">Budziki</string>
+    <string name="channel_alarms_desc">Wybrane wydarzenia dzwonią jak budzik, dopóki go nie zatrzymasz.</string>
     <string name="channel_sync">Synchronizuj</string>
     <string name="channel_updates">Aktualizacje</string>
     <string name="channel_updates_desc">Dostaniesz powiadomienie z linkiem do pobrania, gdy nowa wersja będzie gotowa.</string>

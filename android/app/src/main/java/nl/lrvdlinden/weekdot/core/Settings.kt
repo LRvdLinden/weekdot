@@ -15,7 +15,7 @@ import java.util.UUID
 @Serializable
 enum class ViewMode(val titleKey: String) {
     LIST("List"), DAY("Day"), DAYS("Multiple Days"), WEEK("Week"), WEEKS("Multiple Weeks"),
-    MONTH("Mini Month"), MONTH_LIST("Month & List"), YEAR("Year")
+    MONTH("Mini Month"), MONTH_LIST("Month & List"), QUARTER("Quarter"), YEAR("Year")
 }
 
 @Serializable enum class Appearance(val titleKey: String) { SYSTEM("Automatic"), LIGHT("Light"), DARK("Dark") }
@@ -92,6 +92,16 @@ data class AppSettings(
     val nowLineAllDays: Boolean = true,
     /** 1.1.5: "Happy New Year" from team Weekdot at 00:00 on 1 January, local time. */
     val newYearGreeting: Boolean = true,
+    /** 1.1.5 (121): the quarter view starts at the current week (13 weeks) instead of the first month of the quarter. */
+    val quarterFromThisWeek: Boolean = false,
+    /** 1.1.5 (121): second hour column in the time grid (null = off) and its short label. */
+    val secondTimeZone: String? = null,
+    val secondTimeZoneLabel: String = "",
+    /** 1.1.5 (121): warn when a new or changed event overlaps another one. */
+    val conflictWarning: Boolean = true,
+    /** 1.1.5 (121): events in these calendars, and these single events, ring as an alarm. */
+    val alarmCalendarIds: Set<Long> = emptySet(),
+    val alarmEventIds: Set<Long> = emptySet(),
     val defaultDurationMinutes: Int = 60,
     /** Minutes before; -1 = none. */
     val defaultAlarmMinutes: Int = 15,
@@ -139,6 +149,14 @@ data class AppSettings(
     /** Does Weekdot alert for this calendar? Before 1.0.9 one switch covered all non-Weekdot calendars. */
     fun alerts(calendarId: Long, isWeekdot: Boolean): Boolean =
         (isWeekdot || alertsForAllCalendars) && calendarId !in mutedAlertCalendarIds
+
+    fun ringsAsAlarm(e: EventItem): Boolean = e.eventId in alarmEventIds || e.calendarId in alarmCalendarIds
+
+    /** Label above the second hour column ("NYC"), or the zone's short name. */
+    val secondZoneLabel: String
+        get() = secondTimeZoneLabel.trim().take(5).ifEmpty {
+            secondTimeZone?.let { runCatching { java.time.ZoneId.of(it).getDisplayName(java.time.format.TextStyle.SHORT, Locale.getDefault()) }.getOrNull() } ?: ""
+        }
 
     val weekStart: DayOfWeek
         get() = if (firstWeekday in 1..7) {

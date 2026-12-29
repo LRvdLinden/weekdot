@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">O dia e a data de hoje.</string>
     <string name="channel_alerts">Alertas</string>
     <string name="channel_alerts_desc">Alertas dos seus eventos, com um botão Entrar para chamadas de vídeo.</string>
+    <string name="channel_alarms">Alarmes</string>
+    <string name="channel_alarms_desc">Os eventos escolhidos tocam como alarme até você parar.</string>
     <string name="channel_sync">Sincronizar</string>
     <string name="channel_updates">Atualizações</string>
     <string name="channel_updates_desc">Você recebe uma notificação com um link de download quando uma nova versão estiver pronta.</string>

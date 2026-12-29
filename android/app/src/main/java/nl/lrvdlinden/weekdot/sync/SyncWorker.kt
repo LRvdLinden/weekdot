@@ -38,6 +38,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         runCatching { App.weather.refresh() }
         runCatching { Widgets.updateAll(applicationContext) }
         runCatching { NowNext.update(applicationContext) }
+        runCatching { EventAlarms.schedule(applicationContext) }
         runCatching { nl.lrvdlinden.weekdot.update.UpdateChecker.maybeCheck(applicationContext) }
         return Result.success()
     }
@@ -94,6 +95,7 @@ class ReminderReceiver : BroadcastReceiver() {
                 SyncWorker.schedule(context)
                 Widgets.requestUpdate(context)
                 NewYear.schedule(context)
+                EventAlarms.schedule(context)
             }
         }
     }
@@ -127,6 +129,11 @@ class ReminderReceiver : BroadcastReceiver() {
                     val title = c.getString(3)?.ifBlank { null } ?: t("New Event")
                     val location = c.getString(4)
                     val allDay = c.getInt(6) == 1
+                    // 1.1.5 (121): marked events ring as an alarm instead
+                    if (!allDay && (eventId in settings.alarmEventIds || calId in settings.alarmCalendarIds)) {
+                        EventAlarms.ring(context, eventId, begin, end, (settings.eventEmoji[eventId.toString()]?.let { "$it " } ?: "") + title, location, cal?.color)
+                        continue
+                    }
                     val whenText = if (allDay) t("All-day") else Fmt.time(begin) + " – " + Fmt.time(end)
                     val text = listOfNotNull(whenText, location?.takeIf { it.isNotBlank() }).joinToString(" · ")
                     val id = (eventId * 31 + begin / 60000).toInt()

@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Dagens veckodag och datum.</string>
     <string name="channel_alerts">Påminnelser</string>
     <string name="channel_alerts_desc">Påminnelser för dina händelser, med en Anslut-knapp för videosamtal.</string>
+    <string name="channel_alarms">Alarm</string>
+    <string name="channel_alarms_desc">Händelser du väljer ringer som alarm tills du stoppar det.</string>
     <string name="channel_sync">Synkronisera</string>
     <string name="channel_updates">Uppdateringar</string>
     <string name="channel_updates_desc">Du får en notis med en nedladdningslänk när en ny version är klar.</string>

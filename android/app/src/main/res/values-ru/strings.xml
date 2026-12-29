@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Сегодняшний день и дата.</string>
     <string name="channel_alerts">Напоминания</string>
     <string name="channel_alerts_desc">Напоминания о событиях с кнопкой «Подключиться» для видеозвонков.</string>
+    <string name="channel_alarms">Будильники</string>
+    <string name="channel_alarms_desc">Выбранные события звонят как будильник, пока вы их не остановите.</string>
     <string name="channel_sync">Синхронизация</string>
     <string name="channel_updates">Обновления</string>
     <string name="channel_updates_desc">Вы получите уведомление со ссылкой на загрузку, когда новая версия будет готова.</string>

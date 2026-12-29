@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Ziua și data de azi.</string>
     <string name="channel_alerts">Alerte</string>
     <string name="channel_alerts_desc">Alerte pentru evenimentele tale, cu un buton Alătură-te pentru apeluri video.</string>
+    <string name="channel_alarms">Alarme</string>
+    <string name="channel_alarms_desc">Evenimentele alese sună ca alarmă până le oprești.</string>
     <string name="channel_sync">Sincronizare</string>
     <string name="channel_updates">Actualizări</string>
     <string name="channel_updates_desc">Primești o notificare cu link de descărcare când o versiune nouă e gata.</string>

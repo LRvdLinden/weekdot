@@ -1,3 +1,17 @@
+## 1.1.5 (build 121) — Quarter, photo to event, alarms, invitations, second time zone, Claude
+
+iPhone, iPad, Mac and Android:
+- **Quarter view** (Views › Quarter): the three months of the quarter with week numbers and a coloured dot per calendar on busy days; tap a day to open it, the week number to open the week. Settings › Views › Quarter Starts This Week shows 13 weeks from the current week instead.
+- **Second Time Zone** (Settings › Views, off by default): a second hour column of its own next to the first in the day, multi-day and week (timeline) views, with a short name above it (e.g. NYC). Both columns have their own width, so the times never overlap; zones with half hours show the minutes.
+- **Live time in the time line**: the time capsule on the red line updates at the start of every minute (also in the second zone), and the hour label under it is hidden so they never overlap.
+- **Event from a photo or screenshot** (Quick Add › From Photo or Screenshot, plus Take Photo on iPhone and iPad and Choose File on the Mac): the text is read on the device itself (Vision / ML Kit) and then read by Quick Add (and Apple Intelligence for long text).
+- **Overlap warning** (Settings › New Events › Warn About Overlapping Events, on by default): saving a new or moved event that overlaps another one asks "Save Anyway?" (events shown as Free, all-day and declined events don't count). Android's Quick Add shows the overlap after saving.
+- **Ring as Alarm**: Settings › Notifications › Alarms (per calendar) and Ring as Alarm in an event. iPhone and iPad with iOS 26 and later: a real alarm (AlarmKit) at the alert time, or at the start when the event has no alert, also in Silent mode and Focus; it replaces the notification. Android: an alarm notification with alarm sound that keeps ringing (full screen on the lock screen) until Stop.
+- **Respond to Invitation**: when you are invited (not the organiser), the event shows your answer. iPhone and iPad open Apple's event screen with Accept / Maybe / Decline; the Mac opens the event in Calendar; Android answers in Weekdot itself (Accept / Maybe / Decline, sent through the calendar account).
+
+Mac:
+- **Claude** (Settings › Claude, off by default): Weekdot as an MCP server for Claude, only on this Mac (127.0.0.1:51207) and only with the secret key. Tools: list_calendars, list_events, search_events, find_free_time, create_event, move_event (no delete). "Make Claude Desktop Extension…" saves Weekdot.mcpb (a small bridge for Claude Desktop with this Mac's key); Claude Code and other MCP apps use the address with "Authorization: Bearer <key>".
+
 ## 1.1.5 (build 120) — New Year greeting always on
 
 - The New Year greeting is always on: the switch in Settings is gone (only the system's notification setting for Weekdot turns it off).

@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Tag und Datum von heute.</string>
     <string name="channel_alerts">Hinweise</string>
     <string name="channel_alerts_desc">Erinnerungen für deine Termine, mit einer Beitreten-Taste für Videoanrufe.</string>
+    <string name="channel_alarms">Wecker</string>
+    <string name="channel_alarms_desc">Termine, die du auswählst, klingeln als Wecker, bis du ihn stoppst.</string>
     <string name="channel_sync">Synchronisieren</string>
     <string name="channel_updates">Updates</string>
     <string name="channel_updates_desc">Du bekommst eine Mitteilung mit Download-Link, sobald eine neue Version bereitsteht.</string>

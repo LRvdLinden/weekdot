@@ -59,6 +59,7 @@ struct WeekdotApp: App {
                     applyTimeZone()
                     #if os(macOS)
                     AppIconChoice.applyMac()
+                    ClaudeConnector.shared.startIfEnabled(store: store)
                     #endif
                     NotificationScheduler.setUp(store: store)
                     HomeyService.shared.calendarStore = store

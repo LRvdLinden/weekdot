@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Thứ và ngày hôm nay.</string>
     <string name="channel_alerts">Thông báo</string>
     <string name="channel_alerts_desc">Cảnh báo cho sự kiện của bạn, kèm nút Tham gia cho cuộc gọi video.</string>
+    <string name="channel_alarms">Báo thức</string>
+    <string name="channel_alarms_desc">Sự kiện bạn chọn đổ chuông như báo thức cho đến khi bạn tắt.</string>
     <string name="channel_sync">Đồng bộ</string>
     <string name="channel_updates">Bản cập nhật</string>
     <string name="channel_updates_desc">Bạn sẽ nhận thông báo kèm liên kết tải về khi có phiên bản mới.</string>

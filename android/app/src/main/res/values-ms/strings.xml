@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Hari dan tarikh hari ini.</string>
     <string name="channel_alerts">Amaran</string>
     <string name="channel_alerts_desc">Amaran untuk acara anda, dengan butang Sertai untuk panggilan video.</string>
+    <string name="channel_alarms">Penggera</string>
+    <string name="channel_alarms_desc">Acara yang anda pilih berbunyi sebagai penggera sehingga anda menghentikannya.</string>
     <string name="channel_sync">Selaras</string>
     <string name="channel_updates">Kemas Kini</string>
     <string name="channel_updates_desc">Anda menerima pemberitahuan dengan pautan muat turun apabila versi baharu sedia.</string>

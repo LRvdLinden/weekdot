@@ -12,7 +12,12 @@ struct TimeGridView: View {
     @GestureState private var pinch: CGFloat = 1
     @State private var didScroll = false
 
-    private let gutter: CGFloat = 48
+    /// Width of the hour column of the own time zone. 1.1.5 (121): with a second time zone a second column of its own
+    /// sits next to it, so the two times never overlap.
+    private let primaryGutter: CGFloat = 48
+    private let secondGutter: CGFloat = 44
+    private var second: TimeZone? { settings.secondZone }
+    private var gutter: CGFloat { second == nil ? primaryGutter : primaryGutter + secondGutter }
     private var settings: AppSettings { synced.settings }
     private var cal: Calendar { settings.calendar }
     private var hourHeight: CGFloat { CGFloat(settings.hourHeight) * pinch }
@@ -62,13 +67,18 @@ struct TimeGridView: View {
 
     private func dayHeader(colWidth: CGFloat) -> some View {
         HStack(spacing: 0) {
-            Group {
+            VStack(spacing: 4) {
                 if settings.showWeekNumbers, let first = days.first {
                     Text("W\(cal.weekNumber(first))")
                         .font(.system(size: 11 * scale, weight: .semibold))
                         .foregroundStyle(.secondary)
-                } else {
-                    Color.clear
+                }
+                // 1.1.5 (121): the names of both time zones above their hour column
+                if second != nil {
+                    HStack(spacing: 0) {
+                        zoneLabel(cal.timeZone.abbreviation() ?? "", width: primaryGutter)
+                        zoneLabel(settings.secondZoneLabel, width: secondGutter)
+                    }
                 }
             }
             .frame(width: gutter)
@@ -196,12 +206,24 @@ struct TimeGridView: View {
             // hour lines + labels
             ForEach(0..<25, id: \.self) { h in
                 HStack(spacing: 0) {
-                    Text(h < 24 && h > 0 ? Fmt.hourLabel(h) : "")
+                    Text(h < 24 && h > 0 && !nearNow(hour: h) ? Fmt.hourLabel(h) : "")
                         .font(.system(size: 10 * scale, weight: .medium))
                         .foregroundStyle(.secondary)
-                        .frame(width: gutter - 6, alignment: .trailing)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(width: primaryGutter - 6, alignment: .trailing)
                         .padding(.trailing, 6)
                         .offset(y: -6)
+                    if let zone = second {
+                        Text(h < 24 && h > 0 && !nearNow(hour: h) ? secondHourLabel(h, zone: zone) : "")
+                            .font(.system(size: 10 * scale, weight: .medium))
+                            .foregroundStyle(.tertiary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                            .frame(width: secondGutter - 6, alignment: .trailing)
+                            .padding(.trailing, 6)
+                            .offset(y: -6)
+                    }
                     Rectangle()
                         .fill(Color.secondary.opacity(0.22))
                         .frame(height: 0.5)
@@ -251,7 +273,7 @@ struct TimeGridView: View {
                 }
             }
             // now line
-            TimelineView(.periodic(from: .now, by: 60)) { context in
+            TimelineView(.everyMinute) { context in
                 if let idx = days.firstIndex(where: { cal.isDate($0, inSameDayAs: context.date) }) {
                     let y = CGFloat(cal.minutesSinceStartOfDay(context.date)) / 60 * hourHeight + 8
                     // 1.1.5: the line also runs, thinner, over the other days, with the time in the gutter
@@ -272,9 +294,23 @@ struct TimeGridView: View {
                             .padding(.horizontal, 3)
                             .padding(.vertical, 1)
                             .background(Capsule().fill(Color.weekdotRed))
-                            .frame(width: gutter - 2, alignment: .trailing)
+                            .frame(width: primaryGutter - 2, alignment: .trailing)
                             .offset(y: y - 8)
                             .allowsHitTesting(false)
+                        if let zone = second {
+                            Text(Self.time(context.date, in: zone))
+                                .font(.system(size: 10 * scale, weight: .bold))
+                                .monospacedDigit()
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
+                                .foregroundStyle(Color.weekdotRed)
+                                .padding(.horizontal, 3)
+                                .padding(.vertical, 1)
+                                .background(Capsule().strokeBorder(Color.weekdotRed, lineWidth: 1))
+                                .frame(width: secondGutter - 2, alignment: .trailing)
+                                .offset(x: primaryGutter, y: y - 8)
+                                .allowsHitTesting(false)
+                        }
                     }
                     ZStack(alignment: .leading) {
                         Rectangle().fill(Color.weekdotRed).frame(width: colWidth, height: 1.5)
@@ -285,6 +321,41 @@ struct TimeGridView: View {
                 }
             }
         }
+    }
+
+    // MARK: Hour labels (1.1.5 (121))
+
+    /// The hour label is hidden when the live time capsule sits on top of it.
+    private func nearNow(hour h: Int) -> Bool {
+        guard settings.nowLineAllDays, days.contains(where: { cal.isDateInToday($0) }) else { return false }
+        let m = cal.minutesSinceStartOfDay(Date())
+        return abs(m - h * 60) < 14
+    }
+
+    private func zoneLabel(_ text: String, width: CGFloat) -> some View {
+        Text(text)
+            .font(.system(size: 9 * scale, weight: .semibold))
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .frame(width: width - 4, alignment: .trailing)
+            .padding(.trailing, 4)
+    }
+
+    /// The time in the second zone at hour `h` of the first day on screen (also for zones with half hours).
+    private func secondHourLabel(_ h: Int, zone: TimeZone) -> String {
+        let date = cal.date(on: days.first ?? Date(), minutes: h * 60)
+        var zc = Calendar(identifier: .gregorian)
+        zc.timeZone = zone
+        let c = zc.dateComponents([.hour, .minute], from: date)
+        if (c.minute ?? 0) == 0 { return Fmt.hourLabel(c.hour ?? 0) }
+        return Self.time(date, in: zone)
+    }
+
+    static func time(_ date: Date, in zone: TimeZone) -> String {
+        var style = Date.FormatStyle(date: .omitted, time: .shortened).locale(TimeStyle.locale)
+        style.timeZone = zone
+        return date.formatted(style)
     }
 
     // MARK: Interaction

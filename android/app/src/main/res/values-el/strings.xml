@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Η σημερινή ημέρα και ημερομηνία.</string>
     <string name="channel_alerts">Ειδοποιήσεις</string>
     <string name="channel_alerts_desc">Ειδοποιήσεις για τα συμβάντα σας, με κουμπί Συμμετοχή για βιντεοκλήσεις.</string>
+    <string name="channel_alarms">Ξυπνητήρια</string>
+    <string name="channel_alarms_desc">Τα γεγονότα που επιλέγετε χτυπούν ως ξυπνητήρι μέχρι να τα σταματήσετε.</string>
     <string name="channel_sync">Συγχρονισμός</string>
     <string name="channel_updates">Ενημερώσεις</string>
     <string name="channel_updates_desc">Θα λάβετε ειδοποίηση με σύνδεσμο λήψης μόλις είναι έτοιμη μια νέα έκδοση.</string>

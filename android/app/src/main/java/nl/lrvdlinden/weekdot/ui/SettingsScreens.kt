@@ -107,6 +107,20 @@ fun SettingsScreen(s: AppSettings) {
                 Divider()
                 Row(t("App Icon"), value = t(AppIcons.current(context).titleKey), chevron = true, onClick = { Nav.push(Screen.AppIcon) })
                 Divider()
+                // 1.1.5 (121): second hour column in the time grid (off by default)
+                ToggleRow(t("Second Time Zone"), s.secondTimeZone != null) { v ->
+                    set { it.copy(secondTimeZone = if (v) (if (java.time.ZoneId.systemDefault().id == "America/New_York") "Europe/London" else "America/New_York") else null) }
+                }
+                if (s.secondTimeZone != null) {
+                    Divider()
+                    val zones = (SECOND_ZONES + listOfNotNull(s.secondTimeZone)).distinct()
+                    PickerRow(t("Time Zone"), zones, s.secondTimeZone, { zoneName(it) }) { v -> set { it.copy(secondTimeZone = v, secondTimeZoneLabel = "") } }
+                    Divider()
+                    Field(s.secondTimeZoneLabel, t("Short Name") + " (" + s.secondZoneLabel + ")") { v -> set { it.copy(secondTimeZoneLabel = v.take(5)) } }
+                }
+                Divider()
+                ToggleRow(t("Quarter Starts This Week"), s.quarterFromThisWeek) { v -> set { it.copy(quarterFromThisWeek = v) } }
+                Divider()
                 ToggleRow(t("Shade Weekends"), s.shadeWeekends) { v -> set { it.copy(shadeWeekends = v) } }
                 Divider()
                 ToggleRow(t("Highlight Today"), s.highlightToday) { v -> set { it.copy(highlightToday = v) } }
@@ -155,6 +169,8 @@ fun SettingsScreen(s: AppSettings) {
                 Divider()
                 ToggleRow(t("Suggest From Earlier Events"), s.autofillFromHistory) { v -> set { it.copy(autofillFromHistory = v) } }
                 Divider()
+                ToggleRow(t("Warn About Overlapping Events"), s.conflictWarning) { v -> set { it.copy(conflictWarning = v) } }
+                Divider()
                 Row(t("Colour & Emoji Rules"), value = s.rules.size.takeIf { it > 0 }?.toString(), chevron = true, onClick = { Nav.push(Screen.Rules) })
                 Divider()
                 Row(t("Templates"), value = s.templates.size.takeIf { it > 0 }?.toString(), chevron = true, onClick = { Nav.push(Screen.Templates) })
@@ -168,6 +184,8 @@ fun SettingsScreen(s: AppSettings) {
             SectionHeader(t("Notifications"))
             Card {
                 Row(t("Weekdot Alerts"), value = alertSummary(s), chevron = true, onClick = { Nav.push(Screen.Alerts) })
+                Divider()
+                Row(t("Alarms"), value = if (s.alarmCalendarIds.isEmpty()) t("Off") else t("%@ calendars", s.alarmCalendarIds.size.toString()), chevron = true, onClick = { Nav.push(Screen.Alarms) })
                 Divider()
                 Row(t("Notifications"), chevron = true, onClick = {
                     context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
@@ -372,6 +390,65 @@ fun AlertsScreen(s: AppSettings) {
         }
     }
 }
+
+/** 1.1.5 (121): calendars whose events ring as an alarm. */
+@Composable
+fun AlarmsScreen(s: AppSettings) {
+    val context = LocalContext.current
+    val calendars = remember { App.repo.calendars() }
+    fun setCal(id: Long, on: Boolean) {
+        App.settings.update { it.copy(alarmCalendarIds = if (on) it.alarmCalendarIds + id else it.alarmCalendarIds - id) }
+        nl.lrvdlinden.weekdot.sync.EventAlarms.schedule(context)
+    }
+    Page(t("Alarms"), onBack = { Nav.pop() }) {
+        item {
+            SectionFooter(t("Events in these calendars ring as an alarm at their alert time (or at the start), also in Silent mode and Focus, until you stop it. You can also turn this on for a single event."))
+        }
+        calendars.groupBy { it.sourceTitle }.forEach { (source, list) ->
+            item {
+                SectionHeader(source)
+                Card {
+                    list.forEachIndexed { i, cal ->
+                        if (i > 0) Divider()
+                        val on = cal.id in s.alarmCalendarIds
+                        Row(cal.title, leading = { Dot(Color(cal.color)) }, onClick = { setCal(cal.id, !on) }) {
+                            androidx.compose.material3.Switch(
+                                checked = on, onCheckedChange = { setCal(cal.id, it) },
+                                colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = Color(0xFF34C759), checkedThumbColor = Color.White, checkedBorderColor = Color.Transparent),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        if (s.alarmEventIds.isNotEmpty()) item {
+            Spacer(Modifier.height(16.dp))
+            Card {
+                Row(t("Turn Off for Single Events"), titleColor = Color(0xFFFF3B30), onClick = {
+                    App.settings.update { it.copy(alarmEventIds = emptySet()) }
+                    nl.lrvdlinden.weekdot.sync.EventAlarms.schedule(context)
+                })
+            }
+        }
+    }
+}
+
+/** Common zones for the second hour column. */
+val SECOND_ZONES = listOf(
+    "Europe/London", "Europe/Amsterdam", "Europe/Lisbon", "Europe/Helsinki", "Europe/Istanbul", "Europe/Moscow",
+    "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu",
+    "America/Toronto", "America/Mexico_City", "America/Sao_Paulo", "America/Argentina/Buenos_Aires",
+    "Africa/Lagos", "Africa/Johannesburg", "Africa/Cairo", "Asia/Dubai", "Asia/Kolkata", "Asia/Bangkok", "Asia/Jakarta",
+    "Asia/Singapore", "Asia/Hong_Kong", "Asia/Shanghai", "Asia/Tokyo", "Asia/Seoul", "Australia/Perth", "Australia/Sydney",
+    "Pacific/Auckland", "UTC",
+)
+
+fun zoneName(id: String): String = runCatching {
+    val z = java.time.ZoneId.of(id)
+    val city = id.substringAfterLast('/').replace('_', ' ')
+    val off = z.rules.getOffset(java.time.Instant.now()).id.let { if (it == "Z") "+00:00" else it }
+    "$city (UTC$off)"
+}.getOrDefault(id)
 
 // ---------------------------------------------------------------- Homey
 

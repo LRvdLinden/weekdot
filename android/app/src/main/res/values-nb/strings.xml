@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">Dagens ukedag og dato.</string>
     <string name="channel_alerts">Varsler</string>
     <string name="channel_alerts_desc">Varsler for avtalene dine, med en Bli med-knapp for videosamtaler.</string>
+    <string name="channel_alarms">Alarmer</string>
+    <string name="channel_alarms_desc">Hendelser du velger, ringer som alarm til du stopper den.</string>
     <string name="channel_sync">Synkroniser</string>
     <string name="channel_updates">Oppdateringer</string>
     <string name="channel_updates_desc">Du får et varsel med nedlastingslenke når en ny versjon er klar.</string>

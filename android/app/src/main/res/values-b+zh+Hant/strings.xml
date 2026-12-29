@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">今天的星期和日期。</string>
     <string name="channel_alerts">提示</string>
     <string name="channel_alerts_desc">行程提醒，視訊通話附有「加入」按鈕。</string>
+    <string name="channel_alarms">鬧鐘</string>
+    <string name="channel_alarms_desc">你選擇的活動會以鬧鐘響鈴，直到你停止。</string>
     <string name="channel_sync">同步</string>
     <string name="channel_updates">更新</string>
     <string name="channel_updates_desc">新版本就緒時，你會收到附下載連結的通知。</string>

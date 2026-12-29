@@ -14,6 +14,8 @@
     <string name="widget_clock_desc">A mai nap és dátum.</string>
     <string name="channel_alerts">Riasztások</string>
     <string name="channel_alerts_desc">Értesítések az eseményeidről, Csatlakozás gombbal a videohívásokhoz.</string>
+    <string name="channel_alarms">Ébresztők</string>
+    <string name="channel_alarms_desc">A kiválasztott események ébresztőként csörögnek, amíg le nem állítod.</string>
     <string name="channel_sync">Szinkronizálás</string>
     <string name="channel_updates">Frissítések</string>
     <string name="channel_updates_desc">Értesítést kapsz letöltési linkkel, amint új verzió érhető el.</string>

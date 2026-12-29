@@ -3,6 +3,9 @@ package nl.lrvdlinden.weekdot.ui
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,9 +69,23 @@ import java.time.temporal.WeekFields
 @Composable
 fun QuickAddScreen(settings: AppSettings) {
     val c = LocalWeekdot.current
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var text by remember { mutableStateOf("") }
+    var reading by remember { mutableStateOf(false) }
     val blank = text.isBlank()
+    // 1.1.5 (121): an event from a photo or screenshot; the text is read on the phone (ML Kit), nothing is sent
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        reading = true
+        runCatching {
+            val image = com.google.mlkit.vision.common.InputImage.fromFilePath(context, uri)
+            com.google.mlkit.vision.text.TextRecognition.getClient(com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS)
+                .process(image)
+                .addOnSuccessListener { r -> reading = false; if (r.text.isBlank()) Nav.show(t("No text found in this image.")) else text = r.text.trim() }
+                .addOnFailureListener { reading = false; Nav.show(t("No text found in this image.")) }
+        }.onFailure { reading = false; Nav.show(t("Something went wrong")) }
+    }
     val r = remember(text) {
         QuickParse.parse(text.trim(), LocalDateTime.now(), settings.defaultDurationMinutes, L.locale.country == "US")
     }
@@ -91,11 +109,12 @@ fun QuickAddScreen(settings: AppSettings) {
             onClick = {
                 val d = draft()
                 scope.launch {
+                    val overlaps = if (settings.conflictWarning && !d.allDay) withContext(Dispatchers.IO) { App.repo.conflicts(d.start, d.end, null) } else emptyList()
                     val ok = withContext(Dispatchers.IO) { App.repo.save(d, null) }
                     if (ok) {
                         Nav.anchor.value = d.start.toLocalDate()
                         Nav.pop()
-                        Nav.show(t("Event added"))
+                        Nav.show(if (overlaps.isEmpty()) t("Event added") else t("Event added") + " " + conflictMessage(overlaps))
                     } else Nav.show(t("Weekdot could not add the event."))
                 }
             },
@@ -109,7 +128,10 @@ fun QuickAddScreen(settings: AppSettings) {
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = c.accent, cursorColor = c.accent, unfocusedContainerColor = c.card, focusedContainerColor = c.card),
             )
-            SectionFooter(t("Type what and when, or paste a message. Weekdot recognises dates, times and places."))
+            Row(t("From Photo or Screenshot"), titleColor = c.accent, onClick = {
+                if (!reading) pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            })
+            SectionFooter(if (reading) t("Reading the text in the image…") else t("Type what and when, or paste a message. Weekdot recognises dates, times and places."))
         }
         if (!blank) {
             item {

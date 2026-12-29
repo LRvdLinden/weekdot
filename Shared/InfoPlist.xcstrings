@@ -12,6 +12,215 @@
         }
       }
     },
+    "NSAlarmKitUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يرن Weekdot منبهًا للأحداث التي تختارها حتى لا تفوتك."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot fa sonar una alarma per als esdeveniments que triïs, perquè no te'ls perdis."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot spustí budík u vybraných událostí, abyste je nezmeškali."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot ringer med en alarm for de begivenheder, du vælger, så du ikke går glip af dem."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot lässt für die Termine, die du auswählst, einen Wecker klingeln, damit du sie nicht verpasst."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Weekdot χτυπά ξυπνητήρι για τα γεγονότα που επιλέγετε, ώστε να μην τα χάσετε."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot rings an alarm for the events you choose, so you don't miss them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot hace sonar una alarma para los eventos que elijas, para que no te los pierdas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot soittaa herätyksen valitsemillesi tapahtumille, jotta et missaa niitä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot fait sonner une alarme pour les événements que vous choisissez, afin que vous ne les manquiez pas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot מפעיל שעון מעורר לאירועים שתבחר, כדי שלא תפספס אותם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot आपके चुने हुए इवेंट के लिए अलार्म बजाता है, ताकि आप उन्हें न भूलें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot pokreće alarm za odabrane događaje kako ih ne biste propustili."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Weekdot ébresztőt szólaltat meg a kiválasztott eseményeknél, hogy ne maradj le róluk."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot membunyikan alarm untuk acara yang Anda pilih agar tidak terlewat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot fa suonare una sveglia per gli eventi che scegli, così non te li perdi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選んだ予定を見逃さないよう、Weekdotがアラームを鳴らします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 이벤트를 놓치지 않도록 Weekdot이 알람을 울립니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot membunyikan penggera untuk acara yang anda pilih supaya anda tidak terlepas."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot ringer med en alarm for hendelsene du velger, så du ikke går glipp av dem."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot laat een wekker afgaan voor de afspraken die je kiest, zodat je ze niet mist."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot włącza budzik dla wybranych wydarzeń, aby żadne Ci nie umknęło."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Weekdot toca um alarme para os eventos que você escolher, para você não perdê-los."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Weekdot toca um alarme para os eventos que escolher, para não os perder."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot sună o alarmă pentru evenimentele pe care le alegi, ca să nu le ratezi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot включает будильник для выбранных событий, чтобы вы их не пропустили."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot spustí budík pri vybraných udalostiach, aby ste ich nezmeškali."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot ringer ett alarm för de händelser du väljer, så att du inte missar dem."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot จะส่งเสียงนาฬิกาปลุกสำหรับกิจกรรมที่คุณเลือก เพื่อไม่ให้คุณพลาด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot, seçtiğiniz etkinlikleri kaçırmamanız için alarm çalar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot вмикає будильник для вибраних подій, щоб ви їх не пропустили."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot đổ chuông báo thức cho các sự kiện bạn chọn để bạn không bỏ lỡ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot 会为你选择的日程响起闹钟，以免你错过。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot 會為你選擇的活動響起鬧鐘，以免你錯過。"
+          }
+        }
+      }
+    },
     "NSCalendarsFullAccessUsageDescription": {
       "extractionState": "manual",
       "localizations": {
