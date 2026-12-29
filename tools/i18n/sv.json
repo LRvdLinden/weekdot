@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Det gick inte att ändra appsymbolen.",
   "Highlight Today": "Markera i dag",
   "Half-Hour Lines": "Halvtimmeslinjer",
-  "Time Line Across All Days": "Tidslinje över alla dagar"
+  "Time Line Across All Days": "Tidslinje över alla dagar",
+  "Happy New Year!": "Gott nytt år!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Team Weekdot önskar dig ett gott nytt år och ett välplanerat %@.",
+  "New Year Greeting": "Nyårshälsning",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "Vid midnatt den 1 januari, i din egen tidszon, en kort nyårshälsning från team Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot visar, skapar och redigerar händelserna i dina kalendrar.",

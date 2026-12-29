@@ -794,7 +794,11 @@
   "Could not change the app icon.": "No s'ha pogut canviar la icona de l'app.",
   "Highlight Today": "Ressalta avui",
   "Half-Hour Lines": "Línies de mitja hora",
-  "Time Line Across All Days": "Línia de l'hora a tots els dies"
+  "Time Line Across All Days": "Línia de l'hora a tots els dies",
+  "Happy New Year!": "Bon any nou!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "L'equip de Weekdot et desitja un bon any nou i un %@ ben planificat.",
+  "New Year Greeting": "Felicitació d'any nou",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "A mitjanit de l'1 de gener, a la teva zona horària, una breu felicitació d'any nou de l'equip de Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "El Weekdot mostra, crea i edita els esdeveniments dels teus calendaris.",

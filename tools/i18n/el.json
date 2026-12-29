@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Δεν ήταν δυνατή η αλλαγή του εικονιδίου.",
   "Highlight Today": "Επισήμανση σήμερα",
   "Half-Hour Lines": "Γραμμές μισής ώρας",
-  "Time Line Across All Days": "Γραμμή ώρας σε όλες τις ημέρες"
+  "Time Line Across All Days": "Γραμμή ώρας σε όλες τις ημέρες",
+  "Happy New Year!": "Καλή χρονιά!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Η ομάδα του Weekdot σας εύχεται καλή χρονιά και ένα καλά οργανωμένο %@.",
+  "New Year Greeting": "Ευχές για τη νέα χρονιά",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "Τα μεσάνυχτα της 1ης Ιανουαρίου, στη δική σας ζώνη ώρας, μια σύντομη ευχή από την ομάδα του Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Το Weekdot εμφανίζει, δημιουργεί και επεξεργάζεται τα συμβάντα στα ημερολόγιά σας.",

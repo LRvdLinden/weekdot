@@ -58,6 +58,7 @@ class WeekdotApplication : Application() {
         createChannels()
         SyncWorker.schedule(this)
         nl.lrvdlinden.weekdot.sync.DailyOverview.schedule(this)
+        nl.lrvdlinden.weekdot.sync.NewYear.schedule(this)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

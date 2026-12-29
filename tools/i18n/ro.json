@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Pictograma aplicației nu a putut fi schimbată.",
   "Highlight Today": "Evidențiază ziua de azi",
   "Half-Hour Lines": "Linii la jumătate de oră",
-  "Time Line Across All Days": "Linia orei peste toate zilele"
+  "Time Line Across All Days": "Linia orei peste toate zilele",
+  "Happy New Year!": "La mulți ani!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Echipa Weekdot îți urează La mulți ani și un %@ bine planificat.",
+  "New Year Greeting": "Urare de Anul Nou",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "La miezul nopții pe 1 ianuarie, în fusul tău orar, o scurtă urare de Anul Nou de la echipa Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot afișează, creează și editează evenimentele din calendarele dvs.",

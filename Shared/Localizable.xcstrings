@@ -18606,6 +18606,209 @@
         }
       }
     },
+    "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند منتصف ليل 1 يناير، في منطقتك الزمنية، تهنئة قصيرة برأس السنة من فريق Weekdot."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mitjanit de l'1 de gener, a la teva zona horària, una breu felicitació d'any nou de l'equip de Weekdot."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O půlnoci 1. ledna ve vašem časovém pásmu krátké novoroční přání od týmu Weekdot."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ved midnat den 1. januar, i din egen tidszone, en kort nytårshilsen fra team Weekdot."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um Mitternacht am 1. Januar, in deiner eigenen Zeitzone, ein kurzer Neujahrsgruß vom Weekdot-Team."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τα μεσάνυχτα της 1ης Ιανουαρίου, στη δική σας ζώνη ώρας, μια σύντομη ευχή από την ομάδα του Weekdot."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A medianoche del 1 de enero, en tu propia zona horaria, una breve felicitación de Año Nuevo del equipo de Weekdot."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskiyöllä 1. tammikuuta omalla aikavyöhykkeelläsi lyhyt uudenvuodentervehdys Weekdot-tiimiltä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À minuit le 1er janvier, dans votre propre fuseau horaire, de courts vœux de l'équipe Weekdot."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחצות ב-1 בינואר, באזור הזמן שלך, ברכת שנה חדשה קצרה מצוות Weekdot."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 जनवरी की आधी रात को, आपके अपने समय क्षेत्र में, टीम Weekdot की ओर से नए साल की एक छोटी शुभकामना।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U ponoć 1. siječnja, u vašoj vremenskoj zoni, kratka novogodišnja čestitka tima Weekdota."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Január 1-jén éjfélkor, a saját időzónádban, rövid újévi jókívánság a Weekdot csapatától."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tengah malam 1 Januari, di zona waktu Anda sendiri, ucapan Tahun Baru singkat dari tim Weekdot."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mezzanotte del 1° gennaio, nel tuo fuso orario, un breve augurio di buon anno dal team di Weekdot."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1月1日の午前0時に、あなたのタイムゾーンで、Weekdotチームから短い新年のあいさつが届きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1월 1일 자정에 사용자의 시간대로 Weekdot 팀의 짧은 새해 인사가 도착합니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pada tengah malam 1 Januari, dalam zon waktu anda sendiri, ucapan Tahun Baru ringkas daripada pasukan Weekdot."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ved midnatt 1. januar, i din egen tidssone, en kort nyttårshilsen fra team Weekdot."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om middernacht op 1 januari, in je eigen tijdzone, een korte nieuwjaarswens van team Weekdot."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O północy 1 stycznia, w Twojej strefie czasowej, krótkie życzenia noworoczne od zespołu Weekdot."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À meia-noite de 1º de janeiro, no seu próprio fuso horário, uma breve mensagem de Ano Novo da equipe Weekdot."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À meia-noite de 1 de janeiro, no seu fuso horário, uma breve mensagem de Ano Novo da equipa Weekdot."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La miezul nopții pe 1 ianuarie, în fusul tău orar, o scurtă urare de Anul Nou de la echipa Weekdot."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В полночь 1 января, в вашем часовом поясе, короткое новогоднее поздравление от команды Weekdot."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O polnoci 1. januára vo vašom časovom pásme krátke novoročné prianie od tímu Weekdot."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vid midnatt den 1 januari, i din egen tidszon, en kort nyårshälsning från team Weekdot."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เวลาเที่ยงคืนของวันที่ 1 มกราคม ตามเขตเวลาของคุณ คำอวยพรปีใหม่สั้นๆ จากทีม Weekdot"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Ocak gece yarısı, kendi saat diliminizde, Weekdot ekibinden kısa bir yeni yıl tebriği."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Опівночі 1 січня, у вашому часовому поясі, коротке новорічне привітання від команди Weekdot."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vào nửa đêm ngày 1 tháng 1, theo múi giờ của bạn, một lời chúc năm mới ngắn từ đội ngũ Weekdot."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 月 1 日午夜，按你所在的时区，收到 Weekdot 团队的简短新年祝福。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 月 1 日午夜，依你所在的時區，收到 Weekdot 團隊的簡短新年祝福。"
+          }
+        }
+      }
+    },
     "At time of event": {
       "extractionState": "manual",
       "localizations": {
@@ -60730,6 +60933,209 @@
         }
       }
     },
+    "Happy New Year!": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة جديدة سعيدة!"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bon any nou!"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šťastný nový rok!"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Godt nytår!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frohes neues Jahr!"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Καλή χρονιά!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Feliz Año Nuevo!"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hyvää uutta vuotta!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonne année !"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שנה טובה!"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नया साल मुबारक!"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sretna Nova godina!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boldog új évet!"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selamat Tahun Baru!"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buon anno!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "明けましておめでとうございます！"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새해 복 많이 받으세요!"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selamat Tahun Baru!"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Godt nytt år!"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelukkig nieuwjaar!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szczęśliwego Nowego Roku!"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feliz Ano Novo!"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feliz Ano Novo!"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mulți ani!"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С Новым годом!"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Šťastný nový rok!"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gott nytt år!"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สวัสดีปีใหม่!"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mutlu yıllar!"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "З Новим роком!"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chúc mừng năm mới!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新年快乐！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新年快樂！"
+          }
+        }
+      }
+    },
     "Health & Sport": {
       "extractionState": "manual",
       "localizations": {
@@ -81724,6 +82130,209 @@
           "stringUnit": {
             "state": "translated",
             "value": "新開始時間"
+          }
+        }
+      }
+    },
+    "New Year Greeting": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تهنئة رأس السنة"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Felicitació d'any nou"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novoroční přání"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nytårshilsen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neujahrsgruß"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ευχές για τη νέα χρονιά"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Felicitación de Año Nuevo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uudenvuodentervehdys"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vœux de nouvel an"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברכת שנה חדשה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नए साल की शुभकामना"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novogodišnja čestitka"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Újévi jókívánság"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ucapan Tahun Baru"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auguri di buon anno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新年のあいさつ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새해 인사"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ucapan Tahun Baru"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyttårshilsen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwjaarswens"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Życzenia noworoczne"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensagem de Ano Novo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensagem de Ano Novo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urare de Anul Nou"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новогоднее поздравление"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novoročné prianie"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyårshälsning"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำอวยพรปีใหม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni yıl tebriği"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новорічне привітання"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời chúc năm mới"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新年祝福"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新年祝福"
           }
         }
       }
@@ -123357,6 +123966,209 @@
           "stringUnit": {
             "state": "translated",
             "value": "點一下時間或日期來貼上「%@」"
+          }
+        }
+      }
+    },
+    "Team Weekdot wishes you a happy New Year and a well-planned %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتمنى لك فريق Weekdot سنة جديدة سعيدة وعام %@ منظمًا جيدًا."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'equip de Weekdot et desitja un bon any nou i un %@ ben planificat."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tým Weekdot vám přeje šťastný nový rok a dobře naplánovaný rok %@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team Weekdot ønsker dig et godt nytår og et velplanlagt %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Weekdot-Team wünscht dir ein frohes neues Jahr und ein gut geplantes %@."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ομάδα του Weekdot σας εύχεται καλή χρονιά και ένα καλά οργανωμένο %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El equipo de Weekdot te desea un feliz Año Nuevo y un %@ bien planificado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot-tiimi toivottaa hyvää uutta vuotta ja hyvin suunniteltua vuotta %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'équipe Weekdot vous souhaite une bonne année et un %@ bien organisé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צוות Weekdot מאחל לך שנה טובה ו-%@ מתוכננת היטב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टीम Weekdot आपको नए साल की शुभकामनाएँ और एक अच्छी तरह से योजनाबद्ध %@ की कामना करती है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tim Weekdota želi vam sretnu Novu godinu i dobro isplaniranu %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Weekdot csapata boldog új évet és jól megtervezett %@-t kíván."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tim Weekdot mengucapkan selamat Tahun Baru dan %@ yang terencana dengan baik."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il team di Weekdot ti augura buon anno e un %@ ben organizzato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdotチームより、新年のお祝いと、よく計画された%@年になりますように。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot 팀이 새해 복 많이 받으시고 잘 계획된 %@년 되시길 바랍니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasukan Weekdot mengucapkan Selamat Tahun Baru dan %@ yang dirancang dengan baik."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team Weekdot ønsker deg et godt nytt år og et godt planlagt %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team Weekdot wenst je een gelukkig nieuwjaar en een goed gepland %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zespół Weekdot życzy Ci szczęśliwego Nowego Roku i dobrze zaplanowanego %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A equipe Weekdot deseja a você um feliz Ano Novo e um %@ bem planejado."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A equipa Weekdot deseja-lhe um feliz Ano Novo e um %@ bem planeado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Echipa Weekdot îți urează La mulți ani și un %@ bine planificat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда Weekdot поздравляет вас с Новым годом и желает хорошо спланированного %@ года."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tím Weekdot vám praje šťastný nový rok a dobre naplánovaný rok %@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team Weekdot önskar dig ett gott nytt år och ett välplanerat %@."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ทีม Weekdot ขอให้คุณมีความสุขในปีใหม่และมีปี %@ ที่วางแผนไว้อย่างดี"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot ekibi mutlu yıllar ve iyi planlanmış bir %@ diler."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда Weekdot вітає вас із Новим роком і бажає добре спланованого %@ року."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đội ngũ Weekdot chúc bạn năm mới vui vẻ và một năm %@ được lên kế hoạch thật tốt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot 团队祝你新年快乐，%@ 年安排得井井有条。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot 團隊祝你新年快樂，%@ 年安排得井井有條。"
           }
         }
       }

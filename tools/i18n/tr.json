@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Uygulama simgesi değiştirilemedi.",
   "Highlight Today": "Bugünü vurgula",
   "Half-Hour Lines": "Yarım saat çizgileri",
-  "Time Line Across All Days": "Tüm günlerde saat çizgisi"
+  "Time Line Across All Days": "Tüm günlerde saat çizgisi",
+  "Happy New Year!": "Mutlu yıllar!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Weekdot ekibi mutlu yıllar ve iyi planlanmış bir %@ diler.",
+  "New Year Greeting": "Yeni yıl tebriği",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "1 Ocak gece yarısı, kendi saat diliminizde, Weekdot ekibinden kısa bir yeni yıl tebriği."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot, takvimlerinizdeki etkinlikleri gösterir, oluşturur ve düzenler.",

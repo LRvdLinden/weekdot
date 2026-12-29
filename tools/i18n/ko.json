@@ -794,7 +794,11 @@
   "Could not change the app icon.": "앱 아이콘을 변경할 수 없습니다.",
   "Highlight Today": "오늘 강조",
   "Half-Hour Lines": "30분 선",
-  "Time Line Across All Days": "모든 날에 시간선"
+  "Time Line Across All Days": "모든 날에 시간선",
+  "Happy New Year!": "새해 복 많이 받으세요!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Weekdot 팀이 새해 복 많이 받으시고 잘 계획된 %@년 되시길 바랍니다.",
+  "New Year Greeting": "새해 인사",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "1월 1일 자정에 사용자의 시간대로 Weekdot 팀의 짧은 새해 인사가 도착합니다."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot은 캘린더의 이벤트를 표시, 생성 및 편집합니다.",

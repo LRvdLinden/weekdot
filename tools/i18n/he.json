@@ -794,7 +794,11 @@
   "Could not change the app icon.": "לא ניתן היה לשנות את סמל האפליקציה.",
   "Highlight Today": "הדגשת היום",
   "Half-Hour Lines": "קווי חצי שעה",
-  "Time Line Across All Days": "קו השעה לאורך כל הימים"
+  "Time Line Across All Days": "קו השעה לאורך כל הימים",
+  "Happy New Year!": "שנה טובה!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "צוות Weekdot מאחל לך שנה טובה ו-%@ מתוכננת היטב.",
+  "New Year Greeting": "ברכת שנה חדשה",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "בחצות ב-1 בינואר, באזור הזמן שלך, ברכת שנה חדשה קצרה מצוות Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot מציג, יוצר ועורך את האירועים בלוחות השנה שלך.",

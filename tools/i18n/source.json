@@ -881,7 +881,11 @@
   "Could not change the app icon.",
   "Highlight Today",
   "Half-Hour Lines",
-  "Time Line Across All Days"
+  "Time Line Across All Days",
+  "Happy New Year!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.",
+  "New Year Greeting",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot."
  ],
  "plist": [
   "Weekdot shows, creates and edits the events in your calendars.",

@@ -90,6 +90,8 @@ data class AppSettings(
     val highlightToday: Boolean = true,
     /** 1.1.5: the current-time line runs over all days in the time grid (strong on today). */
     val nowLineAllDays: Boolean = true,
+    /** 1.1.5: "Happy New Year" from team Weekdot at 00:00 on 1 January, local time. */
+    val newYearGreeting: Boolean = true,
     val defaultDurationMinutes: Int = 60,
     /** Minutes before; -1 = none. */
     val defaultAlarmMinutes: Int = 15,

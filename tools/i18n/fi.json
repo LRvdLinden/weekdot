@@ -794,7 +794,11 @@
   "Could not change the app icon.": "Apin kuvaketta ei voitu vaihtaa.",
   "Highlight Today": "Korosta tämä päivä",
   "Half-Hour Lines": "Puolen tunnin viivat",
-  "Time Line Across All Days": "Aikaviiva kaikkien päivien yli"
+  "Time Line Across All Days": "Aikaviiva kaikkien päivien yli",
+  "Happy New Year!": "Hyvää uutta vuotta!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Weekdot-tiimi toivottaa hyvää uutta vuotta ja hyvin suunniteltua vuotta %@.",
+  "New Year Greeting": "Uudenvuodentervehdys",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "Keskiyöllä 1. tammikuuta omalla aikavyöhykkeelläsi lyhyt uudenvuodentervehdys Weekdot-tiimiltä."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot näyttää, luo ja muokkaa kalentereidesi tapahtumia.",

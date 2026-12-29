@@ -794,7 +794,11 @@
   "Could not change the app icon.": "تعذر تغيير أيقونة التطبيق.",
   "Highlight Today": "إبراز اليوم",
   "Half-Hour Lines": "خطوط نصف الساعة",
-  "Time Line Across All Days": "خط الوقت عبر كل الأيام"
+  "Time Line Across All Days": "خط الوقت عبر كل الأيام",
+  "Happy New Year!": "سنة جديدة سعيدة!",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "يتمنى لك فريق Weekdot سنة جديدة سعيدة وعام %@ منظمًا جيدًا.",
+  "New Year Greeting": "تهنئة رأس السنة",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "عند منتصف ليل 1 يناير، في منطقتك الزمنية، تهنئة قصيرة برأس السنة من فريق Weekdot."
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "يعرض Weekdot الأحداث في تقويماتك وينشئها ويعدّلها.",

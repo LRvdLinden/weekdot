@@ -794,7 +794,11 @@
   "Could not change the app icon.": "無法更改 App 圖像。",
   "Highlight Today": "突顯今天",
   "Half-Hour Lines": "半小時線",
-  "Time Line Across All Days": "時間線橫跨所有日期"
+  "Time Line Across All Days": "時間線橫跨所有日期",
+  "Happy New Year!": "新年快樂！",
+  "Team Weekdot wishes you a happy New Year and a well-planned %@.": "Weekdot 團隊祝你新年快樂，%@ 年安排得井井有條。",
+  "New Year Greeting": "新年祝福",
+  "At midnight on 1 January, in your own time zone, a short New Year's wish from team Weekdot.": "1 月 1 日午夜，依你所在的時區，收到 Weekdot 團隊的簡短新年祝福。"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 會顯示、建立和編輯你行事曆中的行程。",
