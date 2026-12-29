@@ -5,6 +5,9 @@ iPhone, iPad, Mac and Android (Settings › Display, all on by default):
 - **Highlight Today**: today's column gets a light tint in the accent colour, also in its header; in the week grid, mini month and month & list views the cell of today is tinted too.
 - **Time Line Across All Days**: the red current-time line runs, thinner, over all days in view (strong with the dot on today), with the current time in the hour column.
 (Feedback from a WeekCal user.)
+- **Today button** (iPhone, iPad, Mac): a "Today" capsule next to the title whenever the period on screen doesn't contain today (Android already had it).
+- **Search in one tap**: the search field is active straight away and the keyboard opens (iOS and Android).
+- **iPhone Duo**: opened (wide and low inner display), the bottom bar and the navigation bar make room for a slim rail on the right with Settings, Calendars, Views, Add and Search, and a low title row. Other iPhones keep the usual layout.
 
 ## 1.1.4 (build 117) — App icons and week number on the icon
 

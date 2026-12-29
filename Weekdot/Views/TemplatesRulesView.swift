@@ -257,6 +257,8 @@ struct SearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var results: [EventItem] = []
+    /// 1.1.5: the search field is active straight away, so one tap on Search is enough to type.
+    @State private var searching = false
 
     var body: some View {
         NavigationStack {
@@ -283,7 +285,12 @@ struct SearchView: View {
                     ContentUnavailableView.search(text: query)
                 }
             }
-            .searchable(text: $query, prompt: Text("Search events"))
+            .searchable(text: $query, isPresented: $searching, prompt: Text("Search events"))
+            .task {
+                // Wait for the sheet to settle, then focus the field (opens the keyboard).
+                try? await Task.sleep(nanoseconds: 350_000_000)
+                searching = true
+            }
             .task(id: query) {
                 try? await Task.sleep(nanoseconds: 250_000_000)
                 guard !Task.isCancelled else { return }

@@ -99,6 +99,21 @@ final class AppState: ObservableObject {
         }
     }
 
+    /// 1.1.5: whether the period on screen contains today (the Today button only shows when it doesn't).
+    func showsToday(settings: AppSettings) -> Bool {
+        let cal = settings.calendar
+        let now = Date()
+        func within(_ start: Date, days: Int) -> Bool { now >= start && now < cal.addingDays(days, to: start) }
+        switch mode {
+        case .day, .list: return cal.isDate(date, inSameDayAs: now)
+        case .days: return within(cal.startOfDay(for: date), days: settings.clampedMultiDayCount)
+        case .week: return within(weekStart(settings: settings), days: 7)
+        case .weeks: return within(weekStart(settings: settings), days: 7 * settings.clampedMultiWeekCount)
+        case .month, .monthList: return cal.isDate(date, equalTo: now, toGranularity: .month)
+        case .year: return cal.isDate(date, equalTo: now, toGranularity: .year)
+        }
+    }
+
     func goToday() {
         withAnimation(.snappy(duration: 0.25)) { date = Date() }
     }
