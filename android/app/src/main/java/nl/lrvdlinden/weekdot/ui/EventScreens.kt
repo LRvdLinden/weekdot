@@ -1,5 +1,9 @@
 package nl.lrvdlinden.weekdot.ui
 
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Intent
@@ -507,10 +511,14 @@ fun SearchScreen(settings: AppSettings) {
     val results by produceState(emptyList<EventItem>(), q) {
         value = if (q.trim().length < 2) emptyList() else withContext(Dispatchers.IO) { App.repo.search(q) }
     }
+    // 1.1.5: focus the field right away, so the keyboard is open after one tap on Search.
+    val focus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(Unit) { kotlinx.coroutines.delay(250); runCatching { focus.requestFocus(); keyboard?.show() } }
     Page(t("Search"), onBack = { Nav.pop() }) {
         item {
             OutlinedTextField(
-                q, { q = it }, placeholder = { Text(t("Search events")) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                q, { q = it }, placeholder = { Text(t("Search events")) }, singleLine = true, modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = c.accent, cursorColor = c.accent, unfocusedContainerColor = c.card, focusedContainerColor = c.card),
             )

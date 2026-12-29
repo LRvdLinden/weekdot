@@ -144,7 +144,8 @@ private struct MonthCell: View {
         }
         .padding(.horizontal, 2)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(synced.settings.shadeWeekends && cal.isWeekend(day) ? Color.primary.opacity(0.035) : Color.clear)
+        .background(synced.settings.highlightToday && cal.isDateInToday(day) ? Color.accentColor.opacity(0.1)
+                    : (synced.settings.shadeWeekends && cal.isWeekend(day) ? Color.primary.opacity(0.035) : Color.clear))
         .opacity(inMonth ? 1 : 0.55)
         .contentShape(Rectangle())
         .onTapGesture(count: 2) {

@@ -171,7 +171,7 @@ private struct WeekDayBox: View {
         // Use a bounded rectangular background; a SwiftUI background Color style
         // can bleed into the top safe-area/navigation bar on iPhone.
         .background {
-            Rectangle().fill(isToday ? Color.secondary.opacity(0.14) :
+            Rectangle().fill(isToday ? (synced.settings.highlightToday ? Color.accentColor.opacity(0.1) : Color.secondary.opacity(0.14)) :
                 (synced.settings.shadeWeekends && cal.isWeekend(day) ? Color.primary.opacity(0.03) : Color.clear))
         }
         .contentShape(Rectangle())

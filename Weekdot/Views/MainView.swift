@@ -71,10 +71,38 @@ struct MainView: View {
     }
 
     private var calendarScreen: some View {
-        NavigationStack {
-            calendarSurface
-            .toolbar {
-                ToolbarItem(placement: .principal) {
+        GeometryReader { geo in
+            NavigationStack {
+                #if os(iOS)
+                if DuoLayout.useSideRail(size: geo.size) {
+                    railScreen
+                } else {
+                    standardScreen
+                }
+                #else
+                standardScreen
+                #endif
+            }
+        }
+    }
+
+    /// 1.1.5: "Today" capsule next to the title, only when the period on screen doesn't contain today.
+    @ViewBuilder private var todayButton: some View {
+        if !state.showsToday(settings: settings) {
+            Button { state.goToday() } label: {
+                Text("Today")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .padding(.horizontal, 9).padding(.vertical, 3)
+                    .overlay(Capsule().strokeBorder(Color.accentColor, lineWidth: 1))
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .transition(.opacity.combined(with: .scale(scale: 0.9)))
+        }
+    }
+
+    private var titleButton: some View {
                     Button { state.sheet = .goToDate } label: {
                         HStack(spacing: 6) {
                             Text(periodTitle)
@@ -102,6 +130,17 @@ struct MainView: View {
                         Button("Today") { state.goToday() }
                         Button("Next") { state.step(1, settings: settings) }
                     }
+    }
+
+    private var standardScreen: some View {
+            calendarSurface
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    HStack(spacing: 8) {
+                        titleButton
+                        todayButton
+                    }
+                    .animation(.snappy, value: state.showsToday(settings: settings))
                 }
                 ToolbarItem(placement: .navigation) {
                     Button { state.sheet = .calendars } label: {
@@ -117,8 +156,53 @@ struct MainView: View {
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-        }
     }
+
+    #if os(iOS)
+    /// 1.1.5: iPhone Duo opened (wide and low): a low title row and the actions in a slim rail on the right,
+    /// so almost as much of the calendar shows as on a regular iPhone.
+    private var railScreen: some View {
+        HStack(spacing: 0) {
+            VStack(spacing: 0) {
+                HStack(spacing: 8) {
+                    titleButton
+                    todayButton
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 12)
+                .frame(height: 30)
+                .animation(.snappy, value: state.showsToday(settings: settings))
+                calendarBody
+            }
+            sideRail
+        }
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private var sideRail: some View {
+        VStack(spacing: 2) {
+            Button { state.sheet = .settings } label: { railLabel("Settings", symbol: "gearshape") }
+            Button { state.sheet = .calendars } label: { railLabel("Calendars", symbol: "calendar.badge.checkmark") }
+            Spacer(minLength: 4)
+            navigationButtons(rail: true)
+            Spacer(minLength: 4)
+        }
+        .buttonStyle(.plain)
+        .padding(.vertical, 8)
+        .frame(width: 52)
+        .background(.ultraThinMaterial)
+        .overlay(alignment: .leading) { Rectangle().fill(Color.primary.opacity(0.1)).frame(width: 0.5) }
+    }
+
+    private func railLabel(_ title: LocalizedStringKey, symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: 20))
+            .foregroundStyle(Color.primary)
+            .frame(width: 44, height: 40)
+            .contentShape(Rectangle())
+            .accessibilityLabel(Text(title))
+    }
+    #endif
 
     private var calendarSurface: some View {
         calendarBody.safeAreaInset(edge: .bottom, spacing: 0) { bottomNavigation }
@@ -296,7 +380,14 @@ struct MainView: View {
     }
 
     private var navigationActions: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 4) { navigationButtons(rail: false) }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 3)
+    }
+
+    /// The Views, Add and Search buttons; in a row at the bottom, or stacked in the iPhone Duo rail.
+    @ViewBuilder private func navigationButtons(rail: Bool) -> some View {
             Menu {
                 viewModeButtons
                 Divider()
@@ -307,7 +398,7 @@ struct MainView: View {
                     Label("Print or Save as PDF…", systemImage: "printer")
                 }
             } label: {
-                navigationLabel("Views", symbol: "rectangle.3.group")
+                navigationLabel("Views", symbol: "rectangle.3.group", compact: rail)
                     .foregroundStyle(Color.accentColor)
             }
             Menu {
@@ -330,17 +421,13 @@ struct MainView: View {
                     Label("Manage Templates", systemImage: "square.on.square")
                 }
             } label: {
-                navigationLabel("Add", symbol: "plus.circle.fill", emphasized: true)
+                navigationLabel("Add", symbol: "plus.circle.fill", emphasized: true, compact: rail)
                     .foregroundStyle(Color.accentColor)
             }
             Button { state.sheet = .search } label: {
-                navigationLabel("Search", symbol: "magnifyingglass")
+                navigationLabel("Search", symbol: "magnifyingglass", compact: rail)
                     .foregroundStyle(Color.accentColor)
             }
-        }
-        .buttonStyle(.plain)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 3)
     }
 
     private var viewModeButtons: some View {
@@ -355,12 +442,12 @@ struct MainView: View {
         }
     }
 
-    private func navigationLabel(_ title: LocalizedStringKey, symbol: String, emphasized: Bool = false) -> some View {
+    private func navigationLabel(_ title: LocalizedStringKey, symbol: String, emphasized: Bool = false, compact: Bool = false) -> some View {
         Image(systemName: symbol)
-            .font(.system(size: emphasized ? 35 : 26, weight: .regular))
+            .font(.system(size: compact ? (emphasized ? 30 : 21) : (emphasized ? 35 : 26), weight: .regular))
             .foregroundStyle(emphasized ? Color.weekdotRed : Color.primary)
             // Compact, label-free controls with consistent touch targets.
-            .frame(width: emphasized ? 70 : 64, height: 53)
+            .frame(width: compact ? 44 : (emphasized ? 70 : 64), height: compact ? 46 : 53)
             .contentShape(Rectangle())
             .accessibilityLabel(Text(title))
     }

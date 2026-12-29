@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOS एक छोटे संदेश से बदलाव की पुष्टि करता है।",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "आइकन पर नंबर देखने के लिए सेटिंग्स › सूचनाएँ में Weekdot के लिए बैज की अनुमति दें।",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "ऐप आइकन पर सप्ताह संख्या या महीने का दिन दिखाता है। यह आधी रात को या नया सप्ताह शुरू होने पर अपने आप बदलता है।",
-  "Could not change the app icon.": "ऐप आइकन नहीं बदला जा सका।"
+  "Could not change the app icon.": "ऐप आइकन नहीं बदला जा सका।",
+  "Highlight Today": "आज को हाइलाइट करें",
+  "Half-Hour Lines": "आधे घंटे की रेखाएँ",
+  "Time Line Across All Days": "सभी दिनों पर समय रेखा"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot आपके कैलेंडर में इवेंट दिखाता, बनाता और संपादित करता है।",

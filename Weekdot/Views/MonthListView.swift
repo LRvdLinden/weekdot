@@ -180,7 +180,8 @@ private struct MiniMonthDay: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: height)
-        .background(synced.settings.shadeWeekends && cal.isWeekend(day) ? Color.primary.opacity(0.05) : Color.clear)
+        .background(synced.settings.highlightToday && cal.isDateInToday(day) ? Color.accentColor.opacity(0.1)
+                    : (synced.settings.shadeWeekends && cal.isWeekend(day) ? Color.primary.opacity(0.05) : Color.clear))
         .opacity(inMonth ? 1 : 0.5)
         .contentShape(Rectangle())
         .onTapGesture(count: 2) {

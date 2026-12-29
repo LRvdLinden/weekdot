@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOS mengonfirmasi perubahan dengan pesan singkat.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "Izinkan badge untuk Weekdot di Pengaturan › Notifikasi untuk melihat angka di ikon.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "Menampilkan nomor minggu atau tanggal di ikon app. Angkanya berganti sendiri tengah malam atau saat minggu baru dimulai.",
-  "Could not change the app icon.": "Ikon app tidak dapat diubah."
+  "Could not change the app icon.": "Ikon app tidak dapat diubah.",
+  "Highlight Today": "Sorot hari ini",
+  "Half-Hour Lines": "Garis setengah jam",
+  "Time Line Across All Days": "Garis waktu di semua hari"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot menampilkan, membuat, dan mengedit acara di kalender Anda.",

@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOS bekräftar ändringen med ett kort meddelande.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "Tillåt brickor för Weekdot i Inställningar › Notiser för att se numret på symbolen.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "Visar veckonumret eller dagen i månaden på appsymbolen. Det byts av sig självt vid midnatt eller när en ny vecka börjar.",
-  "Could not change the app icon.": "Det gick inte att ändra appsymbolen."
+  "Could not change the app icon.": "Det gick inte att ändra appsymbolen.",
+  "Highlight Today": "Markera i dag",
+  "Half-Hour Lines": "Halvtimmeslinjer",
+  "Time Line Across All Days": "Tidslinje över alla dagar"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot visar, skapar och redigerar händelserna i dina kalendrar.",

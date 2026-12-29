@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOS xác nhận thay đổi bằng một thông báo ngắn.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "Cho phép huy hiệu cho Weekdot trong Cài đặt › Thông báo để thấy số trên biểu tượng.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "Hiển thị số tuần hoặc ngày trong tháng trên biểu tượng ứng dụng. Số tự đổi lúc nửa đêm hoặc khi tuần mới bắt đầu.",
-  "Could not change the app icon.": "Không thể đổi biểu tượng ứng dụng."
+  "Could not change the app icon.": "Không thể đổi biểu tượng ứng dụng.",
+  "Highlight Today": "Làm nổi bật hôm nay",
+  "Half-Hour Lines": "Đường nửa giờ",
+  "Time Line Across All Days": "Đường thời gian qua mọi ngày"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot hiển thị, tạo và sửa các sự kiện trong lịch của bạn.",

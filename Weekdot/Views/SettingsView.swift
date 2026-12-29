@@ -132,6 +132,9 @@ struct SettingsView: View {
                             .map { $0.localizedName(for: .generic, locale: .current) ?? $0.identifier } ?? String(localized: "Off"))
                     }
                     Toggle("Shade Weekends", isOn: s.shadeWeekends)
+                    Toggle("Highlight Today", isOn: s.highlightToday)
+                    Toggle("Half-Hour Lines", isOn: s.halfHourLines)
+                    Toggle("Time Line Across All Days", isOn: s.nowLineAllDays)
                     Toggle("Show Declined Events", isOn: s.showDeclined)
                     Toggle("Busy Days in Year View", isOn: s.showYearHeatmap)
                 }

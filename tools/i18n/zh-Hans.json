@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOS 会用一条简短信息确认更改。",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "在“设置”›“通知”中允许 Weekdot 使用标记，即可在图标上看到数字。",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "在 App 图标上显示周数或日期。它会在午夜或新一周开始时自动更改。",
-  "Could not change the app icon.": "无法更改 App 图标。"
+  "Could not change the app icon.": "无法更改 App 图标。",
+  "Highlight Today": "突出显示今天",
+  "Half-Hour Lines": "半小时线",
+  "Time Line Across All Days": "时间线贯穿所有日期"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot 会显示、创建和编辑你日历中的日程。",

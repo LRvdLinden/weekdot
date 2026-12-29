@@ -82,6 +82,7 @@ struct TimeGridView: View {
                             .font(.system(size: 11 * scale, weight: .semibold))
                             .textCase(.uppercase)
                             .foregroundStyle(isToday ? Color.accentColor : .secondary)
+                            .fontWeight(isToday && settings.highlightToday ? .bold : .semibold)
                         Text(day.formatted(.dateTime.day()))
                             .font(.system(size: 17 * scale, weight: isToday ? .bold : .medium))
                             .foregroundStyle(isToday ? Color.white : (cal.isWeekend(day) ? .secondary : .primary))
@@ -100,6 +101,14 @@ struct TimeGridView: View {
                     }
                     .frame(width: colWidth)
                     .padding(.vertical, 6)
+                    .background {
+                        // 1.1.5: today's column stands out, also in the header.
+                        if isToday && settings.highlightToday && days.count > 1 {
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(Color.accentColor.opacity(0.12))
+                                .padding(.horizontal, 1)
+                        }
+                    }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -166,6 +175,24 @@ struct TimeGridView: View {
                     }
                 }
             }
+            // 1.1.5: today's column gets a light tint (in the day view only on today)
+            if settings.highlightToday, let idx = days.firstIndex(where: { cal.isDateInToday($0) }) {
+                Rectangle()
+                    .fill(Color.accentColor.opacity(days.count > 1 ? 0.07 : 0.04))
+                    .frame(width: colWidth, height: hourHeight * 24)
+                    .offset(x: gutter + CGFloat(idx) * colWidth, y: 8)
+                    .allowsHitTesting(false)
+            }
+            // 1.1.5: thin dashed line at every half hour
+            if settings.halfHourLines && hourHeight >= 30 {
+                ForEach(0..<24, id: \.self) { h in
+                    HalfHourLine()
+                        .stroke(Color.secondary.opacity(0.18), style: StrokeStyle(lineWidth: 0.5, dash: [3, 3]))
+                        .frame(width: colWidth * CGFloat(days.count), height: 1)
+                        .offset(x: gutter, y: CGFloat(h) * hourHeight + hourHeight / 2 + 8)
+                        .allowsHitTesting(false)
+                }
+            }
             // hour lines + labels
             ForEach(0..<25, id: \.self) { h in
                 HStack(spacing: 0) {
@@ -227,6 +254,28 @@ struct TimeGridView: View {
             TimelineView(.periodic(from: .now, by: 60)) { context in
                 if let idx = days.firstIndex(where: { cal.isDate($0, inSameDayAs: context.date) }) {
                     let y = CGFloat(cal.minutesSinceStartOfDay(context.date)) / 60 * hourHeight + 8
+                    // 1.1.5: the line also runs, thinner, over the other days, with the time in the gutter
+                    if settings.nowLineAllDays && days.count > 1 {
+                        Rectangle()
+                            .fill(Color.weekdotRed.opacity(0.45))
+                            .frame(width: colWidth * CGFloat(days.count), height: 1)
+                            .offset(x: gutter, y: y - 0.5)
+                            .allowsHitTesting(false)
+                    }
+                    if settings.nowLineAllDays {
+                        Text(Fmt.time(context.date))
+                            .font(.system(size: 10 * scale, weight: .bold))
+                            .monospacedDigit()
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 3)
+                            .padding(.vertical, 1)
+                            .background(Capsule().fill(Color.weekdotRed))
+                            .frame(width: gutter - 2, alignment: .trailing)
+                            .offset(y: y - 8)
+                            .allowsHitTesting(false)
+                    }
                     ZStack(alignment: .leading) {
                         Rectangle().fill(Color.weekdotRed).frame(width: colWidth, height: 1.5)
                         Circle().fill(Color.weekdotRed).frame(width: 9, height: 9).offset(x: -4.5)
@@ -499,5 +548,15 @@ struct EventContextMenu: View {
                 }
             } label: { Label("Delete", systemImage: "trash") }
         }
+    }
+}
+
+/// 1.1.5: a horizontal line through the middle of its frame (dashed half-hour line in the time grid).
+struct HalfHourLine: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: rect.minX, y: rect.midY))
+        p.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+        return p
     }
 }

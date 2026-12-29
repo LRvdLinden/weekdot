@@ -791,7 +791,10 @@
   "iOS confirms the change with a short message.": "iOS מאשר את השינוי בהודעה קצרה.",
   "Allow badges for Weekdot in Settings › Notifications to see the number on the icon.": "יש לאפשר תגים עבור Weekdot בהגדרות › עדכונים כדי לראות את המספר על הסמל.",
   "Shows the week number or the day of the month on the app icon. It changes by itself at midnight or when a new week starts.": "מציג את מספר השבוע או את היום בחודש על סמל האפליקציה. הוא מתחלף מעצמו בחצות או כששבוע חדש מתחיל.",
-  "Could not change the app icon.": "לא ניתן היה לשנות את סמל האפליקציה."
+  "Could not change the app icon.": "לא ניתן היה לשנות את סמל האפליקציה.",
+  "Highlight Today": "הדגשת היום",
+  "Half-Hour Lines": "קווי חצי שעה",
+  "Time Line Across All Days": "קו השעה לאורך כל הימים"
  },
  "plist": {
   "Weekdot shows, creates and edits the events in your calendars.": "Weekdot מציג, יוצר ועורך את האירועים בלוחות השנה שלך.",
