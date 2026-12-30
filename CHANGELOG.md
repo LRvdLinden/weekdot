@@ -1,3 +1,8 @@
+## 1.1.5 (build 122) — Weather for your own town
+
+iPhone, iPad and Mac:
+- **Fixed**: with a town entered under Settings › Weather (for example Apeldoorn), the weather could stay on "Weather location unavailable". The town was looked up again on every keystroke, so Apple's geocoder refused further lookups for a while, and its real message ("Town not found") was overwritten. Weekdot now waits until you stop typing, looks the town up once and remembers it, tries Maps search when the geocoder fails, and shows the right message.
+
 ## 1.1.5 (build 121) — Quarter, photo to event, alarms, invitations, second time zone, Claude
 
 iPhone, iPad, Mac and Android:
