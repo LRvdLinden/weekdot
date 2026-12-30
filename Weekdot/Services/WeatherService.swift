@@ -123,7 +123,7 @@ final class WeatherService: NSObject, ObservableObject, CLLocationManagerDelegat
     private enum CityLookup { case found(CLLocation), changed, notFound }
     private static let cityCacheKey = "weekdot.weather.cityCache"
 
-    /// 1.1.5 (122): the town is looked up once and remembered (no lookup per keystroke, which made Apple's
+    /// 1.1.6 (122): the town is looked up once and remembered (no lookup per keystroke, which made Apple's
     /// geocoder refuse further requests for a while). While typing, the lookup waits until the name is stable.
     /// When Apple's geocoder fails, Maps search is tried as well, then the geocoder once more.
     private func locationForManualCity(force: Bool) async -> CityLookup {

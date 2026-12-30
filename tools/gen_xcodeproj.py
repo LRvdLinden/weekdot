@@ -10,7 +10,7 @@ import hashlib, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEAM = "EU3UY476T6"
 BUNDLE = "nl.lrvdlinden.weekdot"
-VERSION = "1.1.5"
+VERSION = "1.1.6"
 BUILD = "122"
 
 
