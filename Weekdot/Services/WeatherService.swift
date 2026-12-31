@@ -1,6 +1,7 @@
 import Foundation
 import CoreLocation
 import WeatherKit
+import MapKit
 
 /// Native Apple WeatherKit forecast. No third-party weather provider is used.
 /// WeatherKit authentication requires Apple-side App ID service enablement and
@@ -58,13 +59,20 @@ final class WeatherService: NSObject, ObservableObject, CLLocationManagerDelegat
         if !force, let last = lastFetch, Date().timeIntervalSince(last) < 3 * 3600,
            lastUnit == unit, lastLocationKey == locationKey, !days.isEmpty { return }
         let loc: CLLocation?
+        var townNotFound = false
         if !manualCity.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            loc = await locationForManualCity()
+            switch await locationForManualCity(force: force) {
+            case .found(let l): loc = l
+            case .changed: return            // still typing: the next refresh looks up the new name
+            case .notFound: loc = nil; townNotFound = true
+            }
         } else {
             loc = await currentLocation()
         }
         guard let loc else {
-            statusMessage = String(localized: "Weather location unavailable. Enter your town under Settings → Weather, or allow location access.")
+            statusMessage = townNotFound
+                ? String(localized: "Town not found. Check the spelling or use your device location.")
+                : String(localized: "Weather location unavailable. Enter your town under Settings → Weather, or allow location access.")
             return
         }
         do {
@@ -112,16 +120,44 @@ final class WeatherService: NSObject, ObservableObject, CLLocationManagerDelegat
         }
     }
 
-    private func locationForManualCity() async -> CLLocation? {
+    private enum CityLookup { case found(CLLocation), changed, notFound }
+    private static let cityCacheKey = "weekdot.weather.cityCache"
+
+    /// 1.1.6 (122): the town is looked up once and remembered (no lookup per keystroke, which made Apple's
+    /// geocoder refuse further requests for a while). While typing, the lookup waits until the name is stable.
+    /// When Apple's geocoder fails, Maps search is tried as well, then the geocoder once more.
+    private func locationForManualCity(force: Bool) async -> CityLookup {
         let name = manualCity.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty else { return nil }
-        do {
-            let places = try await CLGeocoder().geocodeAddressString(name)
-            return places.first?.location
-        } catch {
-            statusMessage = String(localized: "Town not found. Check the spelling or use your device location.")
-            return nil
+        guard !name.isEmpty else { return .notFound }
+        let key = name.lowercased()
+        var cache = UserDefaults.standard.dictionary(forKey: Self.cityCacheKey) as? [String: [Double]] ?? [:]
+        if let v = cache[key], v.count == 2 {
+            return .found(CLLocation(latitude: v[0], longitude: v[1]))
         }
+        if !force {
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            guard manualCity.trimmingCharacters(in: .whitespacesAndNewlines) == name else { return .changed }
+        }
+        var found: CLLocation? = try? await CLGeocoder().geocodeAddressString(name).first?.location
+        if found == nil { found = await searchMaps(name) }
+        if found == nil {
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            found = try? await CLGeocoder().geocodeAddressString(name).first?.location
+        }
+        guard let found else { return .notFound }
+        if cache.count > 20 { cache.removeAll() }
+        cache[key] = [found.coordinate.latitude, found.coordinate.longitude]
+        UserDefaults.standard.set(cache, forKey: Self.cityCacheKey)
+        return .found(found)
+    }
+
+    private func searchMaps(_ name: String) async -> CLLocation? {
+        let request = MKLocalSearch.Request()
+        request.naturalLanguageQuery = name
+        request.resultTypes = .address
+        guard let item = try? await MKLocalSearch(request: request).start().mapItems.first else { return nil }
+        if #available(iOS 26.0, macOS 26.0, *) { return item.location }
+        return item.placemark.location
     }
 
     private func currentLocation() async -> CLLocation? {
