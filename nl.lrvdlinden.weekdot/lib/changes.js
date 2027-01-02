@@ -44,12 +44,12 @@ class Changes {
     this.homey.settings.unset('changes');
   }
 
-  save() {
+  save(now = Date.now()) {
     // keep the most recent devices only
     const names = Object.keys(this.state.devices)
       .sort((a, b) => (this.state.devices[b].at || 0) - (this.state.devices[a].at || 0));
     for (const n of names.slice(MAX_DEVICES)) delete this.state.devices[n];
-    const old = Date.now() - SEEN_DAYS * 86400000;
+    const old = now - SEEN_DAYS * 86400000;
     for (const [k, v] of Object.entries(this.state.seen)) if (!v || v.at < old) delete this.state.seen[k];
     this.homey.settings.set('changes', this.state);
   }
@@ -68,7 +68,7 @@ class Changes {
     this.state.devices[device] = { at: now, from: data.from, to: data.to, calendars, events };
     const result = { added: [], changed: [], deleted: [], skipped: 0 };
     if (!prev) {
-      this.save();
+      this.save(now);
       return result;
     }
     const prevFrom = Date.parse(prev.from) || 0;
@@ -113,7 +113,7 @@ class Changes {
     if (total > MAX_CHANGES) {
       // probably a setting in Weekdot (details hidden, other calendars); remember the new state without reporting
       for (const e of after) this.state.seen[e.id] = { s: signature(e), at: now };
-      this.save();
+      this.save(now);
       result.skipped = total;
       return result;
     }
@@ -134,7 +134,7 @@ class Changes {
       if (!seenAs(e.id, 'deleted') && !seenAs(e.id, 'moved')) result.deleted.push(e);
       this.state.seen[e.id] = { s: 'deleted', at: now };
     }
-    this.save();
+    this.save(now);
     return result;
   }
 }

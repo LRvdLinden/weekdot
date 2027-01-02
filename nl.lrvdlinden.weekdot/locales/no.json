@@ -120,5 +120,12 @@
   "status": {
     "device_name": "Weekdot-status",
     "never": "Aldri"
+  },
+  "stores": {
+    "section": "Weekdot-appen",
+    "text": "Den gratis Weekdot-appen for iPhone, iPad, Mac og Android sender avtalene dine til denne Homey-appen.",
+    "apple_a11y": "Last ned Weekdot fra App Store",
+    "android_top": "Last ned for",
+    "android_a11y": "Last ned Weekdot for Android"
   }
 }

@@ -120,5 +120,12 @@
   "status": {
     "device_name": "حالة Weekdot",
     "never": "أبدًا"
+  },
+  "stores": {
+    "section": "تطبيق Weekdot",
+    "text": "يرسل تطبيق Weekdot المجاني لأجهزة iPhone وiPad وMac وAndroid أحداثك إلى تطبيق Homey هذا.",
+    "apple_a11y": "تنزيل Weekdot من App Store",
+    "android_top": "تنزيل لـ",
+    "android_a11y": "تنزيل Weekdot لنظام Android"
   }
 }

@@ -268,5 +268,20 @@
     "pl": "Ikony urządzenia Status Weekdot i jego wartości znów wyświetlają się poprawnie.",
     "ko": "Weekdot 상태 기기와 그 값의 아이콘이 다시 올바르게 표시됩니다.",
     "ar": "تظهر أيقونات جهاز حالة Weekdot وقيمه بشكل صحيح مرة أخرى."
+  },
+  "1.1.9": {
+    "en": "Small improvements to the settings page.",
+    "nl": "Kleine verbeteringen in de instellingenpagina.",
+    "de": "Kleine Verbesserungen auf der Einstellungsseite.",
+    "fr": "Petites améliorations de la page des réglages.",
+    "it": "Piccoli miglioramenti nella pagina delle impostazioni.",
+    "sv": "Små förbättringar på inställningssidan.",
+    "no": "Små forbedringer på innstillingssiden.",
+    "es": "Pequeñas mejoras en la página de ajustes.",
+    "da": "Små forbedringer på indstillingssiden.",
+    "ru": "Небольшие улучшения на странице настроек.",
+    "pl": "Drobne ulepszenia strony ustawień.",
+    "ko": "설정 페이지를 조금 개선했습니다.",
+    "ar": "تحسينات صغيرة على صفحة الإعدادات."
   }
 }

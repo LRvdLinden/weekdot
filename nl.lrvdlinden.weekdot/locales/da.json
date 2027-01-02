@@ -120,5 +120,12 @@
   "status": {
     "device_name": "Weekdot-status",
     "never": "Aldrig"
+  },
+  "stores": {
+    "section": "Weekdot-appen",
+    "text": "Den gratis Weekdot-app til iPhone, iPad, Mac og Android sender dine begivenheder til denne Homey-app.",
+    "apple_a11y": "Hent Weekdot i App Store",
+    "android_top": "Hent til",
+    "android_a11y": "Hent Weekdot til Android"
   }
 }

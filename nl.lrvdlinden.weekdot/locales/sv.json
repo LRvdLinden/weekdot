@@ -120,5 +120,12 @@
   "status": {
     "device_name": "Weekdot-status",
     "never": "Aldrig"
+  },
+  "stores": {
+    "section": "Weekdot-appen",
+    "text": "Den kostnadsfria Weekdot-appen för iPhone, iPad, Mac och Android skickar dina händelser till den här Homey-appen.",
+    "apple_a11y": "Hämta Weekdot i App Store",
+    "android_top": "Hämta för",
+    "android_a11y": "Hämta Weekdot för Android"
   }
 }

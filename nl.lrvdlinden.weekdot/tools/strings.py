@@ -703,3 +703,7 @@ _extend_113(S, C, R, T, CHANGELOG)
 # 1.1.6
 from strings_116 import extend as _extend_116  # noqa: E402
 _extend_116(S, C, R, W, T, CHANGELOG)
+
+# 1.1.9
+from strings_119 import extend as _extend_119  # noqa: E402
+_extend_119(S, C, R, W, T, CHANGELOG)

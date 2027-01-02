@@ -120,5 +120,12 @@
   "status": {
     "device_name": "Weekdot-status",
     "never": "Nooit"
+  },
+  "stores": {
+    "section": "Weekdot-app",
+    "text": "De gratis Weekdot-app voor iPhone, iPad, Mac en Android stuurt je afspraken naar deze Homey-app.",
+    "apple_a11y": "Download Weekdot in de App Store",
+    "android_top": "Download voor",
+    "android_a11y": "Download Weekdot voor Android"
   }
 }

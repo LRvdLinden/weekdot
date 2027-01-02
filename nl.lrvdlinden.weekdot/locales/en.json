@@ -120,5 +120,12 @@
   "status": {
     "device_name": "Weekdot status",
     "never": "Never"
+  },
+  "stores": {
+    "section": "Weekdot app",
+    "text": "The free Weekdot app for iPhone, iPad, Mac and Android sends your events to this Homey app.",
+    "apple_a11y": "Download Weekdot on the App Store",
+    "android_top": "Download for",
+    "android_a11y": "Download Weekdot for Android"
   }
 }

@@ -120,5 +120,12 @@
   "status": {
     "device_name": "Weekdot 상태",
     "never": "없음"
+  },
+  "stores": {
+    "section": "Weekdot 앱",
+    "text": "iPhone, iPad, Mac, Android용 무료 Weekdot 앱이 일정을 이 Homey 앱으로 보냅니다.",
+    "apple_a11y": "App Store에서 Weekdot 다운로드",
+    "android_top": "다운로드:",
+    "android_a11y": "Android용 Weekdot 다운로드"
   }
 }
